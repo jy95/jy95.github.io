@@ -45,7 +45,7 @@ GamesPassionFR is a bilingual French and English catalog for the GamesPassionFR 
 - Published games: 194
 - Available walkthrough duration: 1027 hours 1 minutes 40 seconds
 - Total catalog duration: 1122 hours 31 minutes 27 seconds
-- Backlog candidates: 191
+- Backlog candidates: 192
 - Planned items: 24
 
 ## Published games
