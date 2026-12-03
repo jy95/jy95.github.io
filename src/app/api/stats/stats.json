@@ -197,7 +197,7 @@
 		"games": {
 			"total": 217,
 			"total_available": 194,
-			"total_unavailable": 24
+			"total_unavailable": 23
 		},
 		"dlcs": {
 			"total": 17,
@@ -216,9 +216,9 @@
 				"seconds": 40
 			},
 			"total_unavailable": {
-				"hours": 83,
-				"minutes": 54,
-				"seconds": 43
+				"hours": 81,
+				"minutes": 31,
+				"seconds": 40
 			}
 		}
 	}
