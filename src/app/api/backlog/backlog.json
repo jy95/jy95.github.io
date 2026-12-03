@@ -1513,6 +1513,9 @@
 	{
 		"id": 216,
 		"title": "Ridge Racer: Unbounded",
-		"platform": 6
+		"platform": 6,
+		"hltb_main": "08:13:14",
+		"hltb_extra": "14:30:41",
+		"hltb_completionist": "18:21:18"
 	}
 ]

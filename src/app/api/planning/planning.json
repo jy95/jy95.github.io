@@ -1,30 +1,5 @@
 [
 	{
-		"id": 212,
-		"title": "The Club",
-		"playlistId": "PLRfhDHeBTBJ65AQNzKB8-aH88V4MK-73m",
-		"releaseDate": "2008-02-08",
-		"duration": "02:23:03​",
-		"platform": 6,
-		"genres": [
-			16
-		],
-		"developers": [
-			{
-				"id": 166,
-				"name": "Bizarre Creations"
-			}
-		],
-		"publishers": [
-			{
-				"id": 154,
-				"name": "Sega"
-			}
-		],
-		"availableAt": "2026-11-16",
-		"endAt": "2026-12-02"
-	},
-	{
 		"id": 213,
 		"title": "Portal",
 		"videoId": "IwBRxURrIDM",
