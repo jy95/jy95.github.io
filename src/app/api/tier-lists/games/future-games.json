@@ -67,17 +67,6 @@
 			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ62ZYUUxF6M2NyjpoRN_CEB",
 			"url_type": "PLAYLIST",
 			"imagePath": "/covers/PLRfhDHeBTBJ62ZYUUxF6M2NyjpoRN_CEB/cover.webp"
-		},
-		{
-			"videoId": "IwBRxURrIDM",
-			"title": "Portal",
-			"releaseDate": "2008-01-17",
-			"duration": "01:36:53",
-			"platform": 6,
-			"id": "IwBRxURrIDM",
-			"url": "https://www.youtube.com/watch?v=IwBRxURrIDM",
-			"url_type": "VIDEO",
-			"imagePath": "/covers/IwBRxURrIDM/cover.webp"
 		}
 	],
 	"tier_good": [
