@@ -42,11 +42,11 @@ GamesPassionFR is a bilingual French and English catalog for the GamesPassionFR 
 
 ## Current catalog
 
-- Published games: 194
-- Available walkthrough duration: 1027 hours 1 minutes 40 seconds
+- Published games: 195
+- Available walkthrough duration: 1028 hours 38 minutes 33 seconds
 - Total catalog duration: 1122 hours 31 minutes 27 seconds
 - Backlog candidates: 192
-- Planned items: 23
+- Planned items: 22
 
 ## Published games
 
@@ -160,6 +160,7 @@ The complete list below is alphabetical.
 - [NeverDead](https://www.youtube.com/playlist?list=PLRfhDHeBTBJ4SmSeWcd6XmhEQqYwo9jLW)
 - [Operation Flashpoint : Red River](https://www.youtube.com/playlist?list=PLRfhDHeBTBJ6f5QrjCB29OvgA784vgiQ7)
 - [Pokémon Uranium](https://www.youtube.com/playlist?list=PLRfhDHeBTBJ6nITizlIWkG5aiqeF8iJeh)
+- [Portal](https://www.youtube.com/watch?v=IwBRxURrIDM)
 - [Prince of Persia 2008](https://www.youtube.com/playlist?list=PLRfhDHeBTBJ4H78MI_RvItygKp29dg0bc)
 - [Prince of Persia : L'Ame du guerrier](https://www.youtube.com/playlist?list=PLRfhDHeBTBJ5FBZQLKtgH6QsC536I4ggr)
 - [Prince of Persia : Les Deux Royaumes](https://www.youtube.com/playlist?list=PLRfhDHeBTBJ6ptBn3Rkq74O50hly24Gqg)
