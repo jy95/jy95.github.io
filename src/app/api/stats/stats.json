@@ -18,8 +18,8 @@
 			"id": 5,
 			"platform": "PS2",
 			"total": 23,
-			"total_available": 21,
-			"total_unavailable": 2
+			"total_available": 22,
+			"total_unavailable": 1
 		},
 		{
 			"id": 3,
@@ -76,8 +76,8 @@
 			"id": 16,
 			"genre": "Shooter",
 			"total": 58,
-			"total_available": 49,
-			"total_unavailable": 9
+			"total_available": 50,
+			"total_unavailable": 8
 		},
 		{
 			"id": 14,
@@ -196,7 +196,7 @@
 		"channel_start_date": "2014-04-15T17:35:16+00:00",
 		"games": {
 			"total": 217,
-			"total_available": 195,
+			"total_available": 196,
 			"total_unavailable": 22
 		},
 		"dlcs": {
@@ -211,9 +211,9 @@
 				"seconds": 27
 			},
 			"total_available": {
-				"hours": 1028,
-				"minutes": 38,
-				"seconds": 33
+				"hours": 1034,
+				"minutes": 22,
+				"seconds": 52
 			},
 			"total_unavailable": {
 				"hours": 79,

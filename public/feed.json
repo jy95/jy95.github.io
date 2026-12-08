@@ -14,6 +14,14 @@
     },
     "items": [
         {
+            "id": "yt:PLRfhDHeBTBJ7L1GF1v5dpn8wLtuaEJm7y",
+            "content_html": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ7L1GF1v5dpn8wLtuaEJm7y",
+            "url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ7L1GF1v5dpn8wLtuaEJm7y",
+            "title": "Half-Life",
+            "image": "https://raw.githubusercontent.com/jy95/jy95.github.io/refs/heads/master/public/covers/PLRfhDHeBTBJ7L1GF1v5dpn8wLtuaEJm7y/cover.webp",
+            "date_modified": "2026-12-07T00:00:00.000Z"
+        },
+        {
             "id": "yt:IwBRxURrIDM",
             "content_html": "https://www.youtube.com/watch?v=IwBRxURrIDM",
             "url": "https://www.youtube.com/watch?v=IwBRxURrIDM",
@@ -124,14 +132,6 @@
             "title": "Child of Eden",
             "image": "https://raw.githubusercontent.com/jy95/jy95.github.io/refs/heads/master/public/covers/PLRfhDHeBTBJ7bt9lfpD3nzQKdyoN01UYR/cover.webp",
             "date_modified": "2026-03-22T00:00:00.000Z"
-        },
-        {
-            "id": "yt:PLRfhDHeBTBJ7gJk4SVq-JG3rNnnHuNnv3",
-            "content_html": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ7gJk4SVq-JG3rNnnHuNnv3",
-            "url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ7gJk4SVq-JG3rNnnHuNnv3",
-            "title": "Vanquish",
-            "image": "https://raw.githubusercontent.com/jy95/jy95.github.io/refs/heads/master/public/covers/PLRfhDHeBTBJ7gJk4SVq-JG3rNnnHuNnv3/cover.webp",
-            "date_modified": "2026-02-18T00:00:00.000Z"
         }
     ]
 }

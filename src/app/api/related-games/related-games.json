@@ -336,10 +336,10 @@
 			"url_type": "PLAYLIST"
 		},
 		{
-			"id": "PLRfhDHeBTBJ6sm2gbS9qtdovdSGygP-3f",
-			"title": "Dead to Rights : Retribution",
-			"imagePath": "/covers/PLRfhDHeBTBJ6sm2gbS9qtdovdSGygP-3f/cover.webp",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ6sm2gbS9qtdovdSGygP-3f",
+			"id": "PLRfhDHeBTBJ7L1GF1v5dpn8wLtuaEJm7y",
+			"title": "Half-Life",
+			"imagePath": "/covers/PLRfhDHeBTBJ7L1GF1v5dpn8wLtuaEJm7y/cover.webp",
+			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ7L1GF1v5dpn8wLtuaEJm7y",
 			"url_type": "PLAYLIST"
 		}
 	],
@@ -431,6 +431,13 @@
 	],
 	"PLRfhDHeBTBJ5-m-EYS85h0SY9bTkrFMor": [
 		{
+			"id": "PLRfhDHeBTBJ7L1GF1v5dpn8wLtuaEJm7y",
+			"title": "Half-Life",
+			"imagePath": "/covers/PLRfhDHeBTBJ7L1GF1v5dpn8wLtuaEJm7y/cover.webp",
+			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ7L1GF1v5dpn8wLtuaEJm7y",
+			"url_type": "PLAYLIST"
+		},
+		{
 			"id": "PLRfhDHeBTBJ5R8zWiWBkY-DBMU2AFb9mu",
 			"title": "Ratchet & Clank 2",
 			"imagePath": "/covers/PLRfhDHeBTBJ5R8zWiWBkY-DBMU2AFb9mu/cover.webp",
@@ -506,16 +513,16 @@
 			"imagePath": "/covers/PLRfhDHeBTBJ7gViU4fNr0LhQvSAWk55T2/cover.webp",
 			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ7gViU4fNr0LhQvSAWk55T2",
 			"url_type": "PLAYLIST"
-		},
-		{
-			"id": "PLRfhDHeBTBJ6ho33uahEjHiIyL5nSi_3O",
-			"title": "Le parrain II",
-			"imagePath": "/covers/PLRfhDHeBTBJ6ho33uahEjHiIyL5nSi_3O/cover.webp",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ6ho33uahEjHiIyL5nSi_3O",
-			"url_type": "PLAYLIST"
 		}
 	],
 	"PLRfhDHeBTBJ5KDoHmDZpEkos5dgvTwHR-": [
+		{
+			"id": "PLRfhDHeBTBJ7L1GF1v5dpn8wLtuaEJm7y",
+			"title": "Half-Life",
+			"imagePath": "/covers/PLRfhDHeBTBJ7L1GF1v5dpn8wLtuaEJm7y/cover.webp",
+			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ7L1GF1v5dpn8wLtuaEJm7y",
+			"url_type": "PLAYLIST"
+		},
 		{
 			"id": "PLRfhDHeBTBJ67wrk9BvDqa4pGRwq4jO-8",
 			"title": "XIII - le jeu",
@@ -592,16 +599,16 @@
 			"imagePath": "/covers/PLRfhDHeBTBJ5ysRbqhFaSSapvvuEVOu7M/cover.webp",
 			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ5ysRbqhFaSSapvvuEVOu7M",
 			"url_type": "PLAYLIST"
-		},
-		{
-			"id": "IwBRxURrIDM",
-			"title": "Portal",
-			"imagePath": "/covers/IwBRxURrIDM/cover.webp",
-			"url": "https://www.youtube.com/watch?v=IwBRxURrIDM",
-			"url_type": "VIDEO"
 		}
 	],
 	"PLRfhDHeBTBJ62ZYUUxF6M2NyjpoRN_CEB": [
+		{
+			"id": "PLRfhDHeBTBJ7L1GF1v5dpn8wLtuaEJm7y",
+			"title": "Half-Life",
+			"imagePath": "/covers/PLRfhDHeBTBJ7L1GF1v5dpn8wLtuaEJm7y/cover.webp",
+			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ7L1GF1v5dpn8wLtuaEJm7y",
+			"url_type": "PLAYLIST"
+		},
 		{
 			"id": "PLRfhDHeBTBJ67wrk9BvDqa4pGRwq4jO-8",
 			"title": "XIII - le jeu",
@@ -677,13 +684,6 @@
 			"title": "Sly Raccoon",
 			"imagePath": "/covers/PLRfhDHeBTBJ4ZNp1r0Rlsc2yopGcndh3x/cover.webp",
 			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ4ZNp1r0Rlsc2yopGcndh3x",
-			"url_type": "PLAYLIST"
-		},
-		{
-			"id": "PLRfhDHeBTBJ4uA4ArliLWDLuJgaykBcIY",
-			"title": "Ratchet & Clank : Opération Destruction",
-			"imagePath": "/covers/PLRfhDHeBTBJ4uA4ArliLWDLuJgaykBcIY/cover.webp",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ4uA4ArliLWDLuJgaykBcIY",
 			"url_type": "PLAYLIST"
 		}
 	],
