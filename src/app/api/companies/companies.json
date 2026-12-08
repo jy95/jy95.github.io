@@ -2339,6 +2339,37 @@
 		"publisherItems": []
 	},
 	{
+		"id": 156,
+		"name": "Sierra Entertainment",
+		"developerItems": [],
+		"publisherItems": [
+			{
+				"id": 157,
+				"title": "Robots",
+				"playlistId": "PLRfhDHeBTBJ56jE5Kb3Wb6vBZZKLgM0dR",
+				"duration": "03:28:59",
+				"platform": 5,
+				"tierCategory": "tier_good"
+			},
+			{
+				"id": 113,
+				"title": "The Simpsons Hit & Run",
+				"playlistId": "PLRfhDHeBTBJ4Z99FBhfpJO6T_pe5HymRV",
+				"duration": "04:04:20",
+				"platform": 1,
+				"tierCategory": "tier_masterpiece"
+			},
+			{
+				"id": 214,
+				"title": "Half-Life",
+				"playlistId": "PLRfhDHeBTBJ7L1GF1v5dpn8wLtuaEJm7y",
+				"duration": "05:44:19",
+				"platform": 5,
+				"tierCategory": "tier_excellent"
+			}
+		]
+	},
+	{
 		"id": 237,
 		"name": "Sonic Team",
 		"developerItems": [
@@ -2430,6 +2461,38 @@
 			}
 		],
 		"publisherItems": []
+	},
+	{
+		"id": 408,
+		"name": "Valve",
+		"developerItems": [
+			{
+				"id": 214,
+				"title": "Half-Life",
+				"playlistId": "PLRfhDHeBTBJ7L1GF1v5dpn8wLtuaEJm7y",
+				"duration": "05:44:19",
+				"platform": 5,
+				"tierCategory": "tier_excellent"
+			},
+			{
+				"id": 213,
+				"title": "Portal",
+				"videoId": "IwBRxURrIDM",
+				"duration": "01:36:53",
+				"platform": 6,
+				"tierCategory": "tier_excellent"
+			}
+		],
+		"publisherItems": [
+			{
+				"id": 213,
+				"title": "Portal",
+				"videoId": "IwBRxURrIDM",
+				"duration": "01:36:53",
+				"platform": 6,
+				"tierCategory": "tier_excellent"
+			}
+		]
 	},
 	{
 		"id": 61,
@@ -3005,29 +3068,6 @@
 		]
 	},
 	{
-		"id": 156,
-		"name": "Sierra Entertainment",
-		"developerItems": [],
-		"publisherItems": [
-			{
-				"id": 157,
-				"title": "Robots",
-				"playlistId": "PLRfhDHeBTBJ56jE5Kb3Wb6vBZZKLgM0dR",
-				"duration": "03:28:59",
-				"platform": 5,
-				"tierCategory": "tier_good"
-			},
-			{
-				"id": 113,
-				"title": "The Simpsons Hit & Run",
-				"playlistId": "PLRfhDHeBTBJ4Z99FBhfpJO6T_pe5HymRV",
-				"duration": "04:04:20",
-				"platform": 1,
-				"tierCategory": "tier_masterpiece"
-			}
-		]
-	},
-	{
 		"id": 345,
 		"name": "SNK Playmore",
 		"developerItems": [
@@ -3235,30 +3275,6 @@
 			}
 		],
 		"publisherItems": []
-	},
-	{
-		"id": 408,
-		"name": "Valve",
-		"developerItems": [
-			{
-				"id": 213,
-				"title": "Portal",
-				"videoId": "IwBRxURrIDM",
-				"duration": "01:36:53",
-				"platform": 6,
-				"tierCategory": "tier_excellent"
-			}
-		],
-		"publisherItems": [
-			{
-				"id": 213,
-				"title": "Portal",
-				"videoId": "IwBRxURrIDM",
-				"duration": "01:36:53",
-				"platform": 6,
-				"tierCategory": "tier_excellent"
-			}
-		]
 	},
 	{
 		"id": 78,
@@ -3618,6 +3634,21 @@
 				"duration": "03:33:36",
 				"platform": 1,
 				"tierCategory": "tier_good"
+			}
+		],
+		"publisherItems": []
+	},
+	{
+		"id": 409,
+		"name": "Gearbox Software",
+		"developerItems": [
+			{
+				"id": 214,
+				"title": "Half-Life",
+				"playlistId": "PLRfhDHeBTBJ7L1GF1v5dpn8wLtuaEJm7y",
+				"duration": "05:44:19",
+				"platform": 5,
+				"tierCategory": "tier_excellent"
 			}
 		],
 		"publisherItems": []
