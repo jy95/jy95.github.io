@@ -3,6 +3,7 @@ import { cachedJson } from "@/lib/http/cachedJson";
 import { loadCompanies, toCompanySummary } from "./data";
 import type { CompanyRole, CompanySummary } from "./data";
 import { COMPANY_SORTS } from "./sort";
+import type { CompanySort } from "./sort";
 
 export type { CompanyType, CompanyGame, CompanySummary, CompanyRole } from "./data";
 export type { CompanySort } from "./sort";
