@@ -2,11 +2,10 @@ import { parsePageParams, paginate } from "@/lib/http/pagination";
 import { cachedJson } from "@/lib/http/cachedJson";
 import { loadCompanies, toCompanySummary } from "./data";
 import type { CompanyRole, CompanySummary } from "./data";
+import { COMPANY_SORTS } from "./sort";
 
 export type { CompanyType, CompanyGame, CompanySummary, CompanyRole } from "./data";
-
-const COMPANY_SORTS = ["nameAsc", "nameDesc", "countDesc", "countAsc"] as const;
-export type CompanySort = (typeof COMPANY_SORTS)[number];
+export type { CompanySort } from "./sort";
 
 export type ResponseBody = {
     items: CompanySummary[];
