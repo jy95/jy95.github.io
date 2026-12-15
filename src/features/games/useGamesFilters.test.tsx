@@ -2,7 +2,7 @@ import { act, fireEvent, render, renderHook, screen } from '@testing-library/rea
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { echoTranslations } from '@/test/mocks/nextIntl';
 import SortSelect from './components/SortSelect';
-import { useGamesFilters } from './useGamesFilters';
+import { buildNextGamesFiltersQuery, useGamesFilters } from './useGamesFilters';
 
 const responsive = vi.hoisted(() => ({ mobile: false }));
 vi.mock('@mui/material/useMediaQuery', () => ({ default: () => responsive.mobile }));
@@ -31,6 +31,40 @@ function currentParams() {
 }
 
 describe('URL game filters', () => {
+    it('replaces the history entry for each title keystroke', () => {
+        const { result } = renderHook(useGamesFilters);
+
+        act(() => result.current.updateFilters({ title: 'M' }));
+        act(() => result.current.updateFilters({ title: 'Ma' }));
+        act(() => result.current.updateFilters({ title: 'Mario' }));
+
+        expect(navigation.replace).toHaveBeenCalledTimes(3);
+        expect(navigation.replace).toHaveBeenLastCalledWith('/fr/games?title=Mario', { scroll: false });
+        expect(navigation.push).not.toHaveBeenCalled();
+    });
+
+    it('pushes non-title filter changes into browser history', () => {
+        const { result } = renderHook(useGamesFilters);
+
+        act(() => result.current.updateFilters({ platform: 6 }));
+
+        expect(navigation.push).toHaveBeenCalledWith('/fr/games?platform=6', { scroll: false });
+        expect(navigation.replace).not.toHaveBeenCalled();
+    });
+
+    it('builds a query with updated filters and unrelated params intact', () => {
+        const query = buildNextGamesFiltersQuery(
+            'campaign=shared&title=Old&platform=6',
+            { title: 'Old', platform: 6 },
+            { title: 'New' },
+        );
+        const params = new URLSearchParams(query);
+
+        expect(params.get('campaign')).toBe('shared');
+        expect(params.get('title')).toBe('New');
+        expect(params.get('platform')).toBe('6');
+    });
+
     it('merges successive updates, keeps unrelated parameters, and clears filters', () => {
         navigation.href = '/fr/games?campaign=shared';
         const { result, rerender } = renderHook(useGamesFilters);
@@ -104,11 +138,43 @@ describe('URL game filters', () => {
         expect(result.current.filters.platform).toBe(9);
     });
 
+    it('clears pending requests on back and forward navigation', () => {
+        navigation.href = '/fr/games?platform=1';
+        navigation.push.mockImplementation(() => {});
+        const { result, rerender } = renderHook(useGamesFilters);
+        act(() => result.current.updateFilters({ platform: 6 }));
+        expect(result.current.filters.platform).toBe(6);
+
+        navigation.href = '/fr/games?platform=9';
+        rerender();
+        expect(result.current.filters.platform).toBe(9);
+
+        navigation.href = '/fr/games?platform=1';
+        rerender();
+        expect(result.current.filters.platform).toBe(1);
+        act(() => result.current.updateFilters({ genres: [2] }));
+        expect(currentParams().get('platform')).toBe('1');
+    });
+
     it('shows a pending filter before the router updates its search params', () => {
         navigation.replace.mockImplementation(() => {});
         const { result } = renderHook(useGamesFilters);
         act(() => result.current.updateFilters({ title: 'Mario' }));
         expect(result.current.filters.title).toBe('Mario');
+        expect(navigation.href).toBe('/fr/games');
+    });
+
+    it('keeps a controlled title input stable while the URL catches up', () => {
+        navigation.replace.mockImplementation(() => {});
+        function TitleInput() {
+            const { filters, updateFilters } = useGamesFilters();
+            return <input aria-label="title" value={filters.title ?? ''} onChange={event => updateFilters({ title: event.target.value })} />;
+        }
+
+        render(<TitleInput />);
+        fireEvent.change(screen.getByRole('textbox', { name: 'title' }), { target: { value: 'Mario' } });
+
+        expect(screen.getByRole('textbox', { name: 'title' })).toHaveValue('Mario');
         expect(navigation.href).toBe('/fr/games');
     });
 
