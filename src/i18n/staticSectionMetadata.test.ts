@@ -1,4 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { staticSectionMetadata } from './staticSectionMetadata';
 
 // Keep Next.js navigation outside jsdom; metadata only needs pathname generation.
@@ -27,6 +29,22 @@ const sections = [
 ] as const;
 
 describe('static section metadata', () => {
+    it('uses short descriptions for the verified Open Graph images', () => {
+        expect(readFileSync(join(process.cwd(), 'src/app/[locale]/games/opengraph-image.alt.txt'), 'utf8').trim())
+            .toBe('Three game-cover cards above a search bar.');
+        expect(readFileSync(join(process.cwd(), 'src/app/[locale]/planning/opengraph-image.alt.txt'), 'utf8').trim())
+            .toBe('Five game-cover cards along a timeline.');
+    });
+
+    it('uses the requested catalog descriptions in French and English', () => {
+        expect(staticSectionMetadata('fr', 'games').description)
+            .toBe('Filtrez les jeux du catalogue GamesPassionFR et consultez leurs fiches.');
+        expect(staticSectionMetadata('en', 'games').description)
+            .toBe("Filter the GamesPassionFR game catalog and explore each game's details.");
+        expect(staticSectionMetadata('fr', 'games').title).toBe('Catalogue de jeux vidéo');
+        expect(staticSectionMetadata('en', 'games').title).toBe('Video game catalog');
+    });
+
     for (const { section, en, fr } of sections) {
         it(`uses localized metadata for ${en}`, async () => {
             const english = staticSectionMetadata('en', section);
