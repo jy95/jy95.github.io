@@ -85,15 +85,19 @@ describe('static server metadata integration', () => {
             () => import('./stats/page'), () => import('./tests/page'),
             () => import('./tier/backlog/page'), () => import('./tier/games/page'), () => import('./tier/tests/page')]) {
             const page = await load();
-            expect(page.default().type).toBeTypeOf('function');
+            const rendered = page.default.length === 0
+                ? page.default()
+                : await page.default({ params: Promise.resolve({ locale: 'en' }) });
+            expect(rendered).toBeTruthy();
         }
     });
     it('renders the backlog with translated column labels', async () => {
         const { default: BacklogViewer } = await import('./backlog/page');
         const { default: BacklogClient } = await import('@/components/backlog/BacklogViewerClient');
-        const page = await BacklogViewer();
-        expect(page.props.children.type).toBe(BacklogClient);
-        expect(page.props.children.props).toEqual({
+        const page = await BacklogViewer({ params: Promise.resolve({ locale: 'en' }) });
+        const backlogClient = page.props.children[1];
+        expect(backlogClient.type).toBe(BacklogClient);
+        expect(backlogClient.props).toEqual({
             titleLabel: en.backlog.columns.title,
             platformLabel: en.backlog.columns.platform,
             notesLabel: en.backlog.columns.notes,

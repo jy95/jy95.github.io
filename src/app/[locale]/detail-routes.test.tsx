@@ -112,12 +112,13 @@ describe('catalog server route exports', () => {
         expect(metadata.alternates?.canonical).toBe('/en/games/dlcs/a%2Fb%3F%23');
         expect(metadata.openGraph).toMatchObject({ url: metadata.alternates?.canonical, locale: 'en', alternateLocale: ['fr'] });
     });
-    it('exports the client components directly, preserving promised parameters', () => {
+    it('renders the server wrappers and preserves promised client parameters', async () => {
         const params = Promise.resolve({ locale: 'en', id: '1' });
         for (const [page, client] of [[company.default, CompanyClient], [series.default, SeriesClient], [dlc.default, DlcClient], [game.default, GameClient]]) {
-            expect(page).toBe(client);
-            page({ params });
-            expect(client).toHaveBeenCalledWith({ params });
+            const rendered = await page({ params });
+            const children = rendered.props.children;
+            expect(children[1].type).toBe(client);
+            expect(await children[1].props.params).toEqual({ id: '1' });
         }
     });
     it('enumerates every runtime game source in source order', async () => {

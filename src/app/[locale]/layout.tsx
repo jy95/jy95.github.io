@@ -12,6 +12,7 @@ import { Analytics } from '@vercel/analytics/react';
 import {routing} from '@/i18n/routing';
 import {locale} from 'next/root-params';
 import { getSiteUrl } from '@/lib/siteUrl';
+import { JsonLd, graph, websiteNodes } from '@/lib/structuredData';
 
 // components
 import { Suspense } from 'react';
@@ -71,6 +72,7 @@ export default async function RootLayout(props: Props) {
   return (
     <html lang={resolvedLocale}>
       <body>
+        <JsonLd graph={graph(websiteNodes())} />
         <StoreProvider>
           <Suspense fallback={null}>
             <ThemeProvider lng={resolvedLocale}>
