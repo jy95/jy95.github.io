@@ -16,3 +16,9 @@ export function timeToSeconds(timeStr: string | undefined): number {
   const [h, m, s] = timeStr.split(':').map(Number);
   return h * 3600 + m * 60 + s;
 }
+
+export function toIso8601Duration(timeStr: string | undefined) : string | undefined {
+  if (!timeStr) return undefined;
+  const [hours = 0, minutes = 0, seconds = 0] = timeStr.split(":").map(Number)
+  return Temporal.Duration.from({ hours, minutes, seconds }).toString();
+}
