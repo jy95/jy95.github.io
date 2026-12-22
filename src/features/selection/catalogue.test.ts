@@ -1,7 +1,7 @@
 import { loadSelectionCatalogue } from './catalogue';
 import * as data from '@/lib/gamesData';
 
-import type { RawGame } from '@/domain/games';
+import type { RawPublishedGame } from '@/lib/gamesData';
 
 vi.mock('@/lib/gamesData', async original => ({ ...await original<typeof import('@/lib/gamesData')>(), loadPublishedGames: vi.fn(), loadDlcGroups: vi.fn(), loadPlanningGames: vi.fn(), loadBacklogGames: vi.fn() }));
 
@@ -15,7 +15,7 @@ beforeEach(() => {
 afterEach(() => vi.resetAllMocks());
 
 it('preserves category-specific collisions and deduplicates within each category', async () => {
-    const raw : RawGame = { videoId: '7', title: 'Published', platform: 1, genres: [] };
+    const raw : RawPublishedGame = { videoId: '7', title: 'Published', platform: 1, genres: [] };
     vi.mocked(data.loadPublishedGames).mockResolvedValue([raw, { ...raw, title: 'Duplicate' }]);
     vi.mocked(data.loadDlcGroups).mockResolvedValue([{ id: 'group', game_title: 'Group', dlcs: [{ ...raw, id: 1 }] }]);
     vi.mocked(data.loadPlanningGames).mockResolvedValue([raw]);
