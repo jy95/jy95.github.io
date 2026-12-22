@@ -16,3 +16,18 @@ export function timeToSeconds(timeStr: string | undefined): number {
   const [h, m, s] = timeStr.split(':').map(Number);
   return h * 3600 + m * 60 + s;
 }
+
+export function toIso8601Duration(timeStr: string | undefined) : string | undefined {
+  
+  if (!isMeaningfulDuration(timeStr)) {
+    return undefined;
+  }
+
+  const [hours, minutes, seconds] = timeStr.split(":").map(Number)
+  const duration = [[hours, "H"], [minutes, "M"], [seconds, "S"]]
+    .filter(([value]) => value !== 0)
+    .map(([value, unit]) => `${value}${unit}`)
+    .join("");
+
+  return `PT${duration}`;
+}

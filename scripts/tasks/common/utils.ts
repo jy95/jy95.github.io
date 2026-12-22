@@ -1,36 +1,4 @@
-import type { Platform, GameGenre, IdentifierKind, Folder } from "./types";
-
-const PLATFORMS_MAP = {
-    'PC': 1,
-    'GBA': 2,
-    'PSP': 3,
-    'PS1': 4,
-    'PS2': 5,
-    'PS3': 6,
-    'SCUMMVM': 7
-}
-const GENRES_MAP = {
-    'Action': 1,
-    'Adventure': 2,
-    'Arcade': 3,
-    'Board Games': 4,
-    'Card': 5,
-    'Casual': 6,
-    'Educational': 7,
-    'Family': 8,
-    'Fighting': 9,
-    'Indie': 10,
-    'MMORPG': 11,
-    'Platformer': 12,
-    'Puzzle': 13,
-    'RPG': 14,
-    'Racing': 15,
-    'Shooter': 16,
-    'Simulation': 17,
-    'Sports': 18,
-    'Strategy': 19,
-    'Misc': 20
-};
+import type { IdentifierKind, Folder } from "./types";
 
 const allowedFolders = new Set<Folder>([
   'covers',
@@ -39,21 +7,8 @@ const allowedFolders = new Set<Folder>([
   'companies'
 ]);
 
-// Converts a string value to its corresponding integer based on the provided mapping.
-function mapNameToInt<T extends string>(map: Record<T, number>, value: T): number {
-  return map[value] ?? 0;
-}
-
-export function platformToInt(platform: Platform) {
-    return mapNameToInt(PLATFORMS_MAP, platform);
-}
-
-export function genreToInt(genre: GameGenre) {
-    return mapNameToInt(GENRES_MAP, genre);
-}
-
 export function identifierKindToDatabaseField(identifierKind: IdentifierKind) {
-    return identifierKind.includes("Video") ? "videoId" : "playlistId";
+  return identifierKind.includes("Video") ? "videoId" : "playlistId";
 }
 
 // For the json parse reviver

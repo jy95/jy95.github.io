@@ -15,7 +15,7 @@ export type RawPayload = rawEntry[];
 
 export async function GET(request: Request) {
     const { searchParams } = new URL(request.url);
-    const gamesData = (await import("./tests.json")).default;
+    const gamesData = (await import("./tests.json")).default as RawPayload;
 
     const limit = parseInt(searchParams.get("limit") ?? "-1", 10);
     const offset = parseInt(searchParams.get("offset") ?? "0", 10);

@@ -1,4 +1,6 @@
 import type { CompanySummary } from "@/domain/companies/types";
+import type { PlatformId } from "../platforms"; 
+import type { GenreId } from "../genres";
 
 /**
  * Canonical game-domain types.
@@ -18,11 +20,11 @@ export type BasicEntry = {
     /** @description Title of the game, such as "Beyond Good & Evil" */
     title: string;
     /** @description Platform for that game */
-    platform: number;
+    platform: PlatformId;
     /** @description Duration of the walkthrough (e.g. "01:42:13") */
     duration?: string;
     /** @description Genres of the game */
-    genres: number[];
+    genres: GenreId[];
     /** @description When the game was released, such "2005-12-22" */
     releaseDate?: string;
     /** @description When to display the game public, such as "2021-12-22" */
@@ -76,9 +78,9 @@ export type CardGame = {
     /** @description Duration of the walkthrough (e.g. "01:42:13") */
     duration?: string;
     /** @description Platform for that game */
-    platform?: number;
+    platform?: PlatformId;
     /** @description Genres of the game */
-    genres?: number[];
+    genres?: GenreId[];
     /** @description When the game was released, such "2005-12-22" */
     releaseDate?: string;
     /** @description When to display the game public, such as "2021-12-22" */

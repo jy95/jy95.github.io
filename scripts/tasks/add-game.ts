@@ -1,4 +1,5 @@
-import { platformToInt, identifierKindToDatabaseField } from "./common/utils";
+import { platformToInt } from "@/domain/platforms";
+import { identifierKindToDatabaseField } from "./common/utils";
 import { syncGenres, syncSchedule, syncCompanies } from "./common/gameDbOperations";
 
 import type { Database } from "better-sqlite3";

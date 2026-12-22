@@ -1,4 +1,4 @@
-import { platformToInt } from "./common/utils";
+import { platformToInt } from "@/domain/platforms";
 
 // Types
 import type { Database } from "better-sqlite3";

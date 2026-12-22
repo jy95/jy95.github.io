@@ -1,3 +1,6 @@
+import type { Platform } from "@/domain/platforms";
+import type { GameGenre } from "@/domain/genres";
+
 export type TaskType =
   | "ADD_GAME"
   | "UPDATE_GAME"
@@ -18,30 +21,6 @@ export type TaskType =
 export type Folder = "covers" | "testscovers" | "backlogcovers" | "companies";
 
 export type IdentifierKind = 'Playlist' | 'Video';
-
-export type Platform = 'PC' | 'GBA' | 'PSP' | 'PS1' | 'PS2' | 'PS3' | 'SCUMMVM';
-
-export type GameGenre =
-  | 'Action'
-  | 'Adventure'
-  | 'Arcade'
-  | 'Board Games'
-  | 'Card'
-  | 'Casual'
-  | 'Educational'
-  | 'Family'
-  | 'Fighting'
-  | 'Indie'
-  | 'MMORPG'
-  | 'Platformer'
-  | 'Puzzle'
-  | 'RPG'
-  | 'Racing'
-  | 'Shooter'
-  | 'Simulation'
-  | 'Sports'
-  | 'Strategy'
-  | 'Misc';
 
 export type CompanyRole = "developer" | "publisher";
 

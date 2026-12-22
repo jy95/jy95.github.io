@@ -1,7 +1,10 @@
 import type { Database } from "better-sqlite3";
-import { genreToInt, parseMultilineList } from "./utils";
+import { parseMultilineList } from "./utils";
 
-import type { GameGenre, CompanyRole } from "../common/types";
+import { genreToInt } from "@/domain/genres";
+
+import type { GameGenre } from "@/domain/genres";
+import type { CompanyRole } from "../common/types";
 
 /** Synchronizes genres for a given game ID */
 export function syncGenres(db: Database, gameId: number | bigint, genres?: GameGenre[]) {

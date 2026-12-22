@@ -1,8 +1,9 @@
 import type { Database } from "better-sqlite3";
 import type { GamePayload } from "./common/types";
 
+import { platformToInt } from "@/domain/platforms";
 import { syncGenres, syncSchedule, syncCompanies } from "./common/gameDbOperations";
-import { platformToInt, identifierKindToDatabaseField } from "./common/utils";
+import { identifierKindToDatabaseField } from "./common/utils";
 
 type UpdatePayload = Partial<GamePayload> & { identifierValue: string; identifierKind: GamePayload['identifierKind'] };
 

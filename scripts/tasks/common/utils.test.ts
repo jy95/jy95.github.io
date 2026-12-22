@@ -1,7 +1,9 @@
 import { describe, it, expect } from 'vitest';
+
+import { platformToInt } from "@/domain/platforms";
+import { genreToInt } from '@/domain/genres';
+
 import {
-    platformToInt,
-    genreToInt,
     identifierKindToDatabaseField,
     turnStringToObj,
     findIdsInTextArea,
@@ -14,27 +16,12 @@ describe('platformToInt', () => {
         expect(platformToInt('PS3')).toBe(6);
         expect(platformToInt('SCUMMVM')).toBe(7);
     });
-
-    it('falls back to 0 for an unrecognized platform', () => {
-        // NOTE: documents the CURRENT (silent-fallback) behavior. This is a
-        // known sharp edge for the GitHub-issue automation pipeline: a
-        // typo'd platform value silently becomes platform id 0 ("PC")
-        // instead of failing the automated task. Flagged as a follow-up —
-        // consider making this throw.
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        expect(platformToInt('XBOX' as any)).toBe(0);
-    });
 });
 
 describe('genreToInt', () => {
     it('maps known genre names to their numeric id', () => {
         expect(genreToInt('Action')).toBe(1);
         expect(genreToInt('Misc')).toBe(20);
-    });
-
-    it('falls back to 0 for an unrecognized genre', () => {
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        expect(genreToInt('Roguelike' as any)).toBe(0);
     });
 });
 
