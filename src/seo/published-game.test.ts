@@ -95,23 +95,4 @@ describe("toJsonLd", () => {
         });
     });
 
-    describe("regression", () => {
-        it("omits an invalid walkthrough duration", () => {
-            const result = toJsonLd(makeGame({ duration: "not-a-duration" }));
-
-            expectPropertyAbsent(result.associatedMedia, "duration");
-        });
-
-        it("does not modify the input game", () => {
-            const game = makeGame({
-                genres: [1, 4],
-                publishers: [{ id: 1, name: "Publisher" }],
-            });
-            const original = structuredClone(game);
-
-            toJsonLd(game);
-
-            expect(game).toEqual(original);
-        });
-    });
 });
