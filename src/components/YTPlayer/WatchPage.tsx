@@ -1,5 +1,8 @@
 import { getTranslations } from 'next-intl/server';
 
+import { toJsonLd } from '@/seo/published-game';
+import JsonLd from '@/seo/JsonLd';
+import { resolveWatchContent } from './watchContent';
 import YTPlayer from '@/components/YTPlayer/Player';
 import RandomButton from '@/features/games/components/RandomButton';
 import type { Locale } from 'next-intl';
@@ -17,8 +20,13 @@ export async function watchStaticParams(type: YTUrlType) {
 
 export async function renderWatchPage({ params }: WatchPageProps, type: YTUrlType) {
     const { id } = await params;
-    const t = await getTranslations('gamesLibrary');
+    const [game, t] = await Promise.all([
+        resolveWatchContent(id, type),
+        getTranslations('gamesLibrary'),
+    ]);
+
     return <>
+        {game ? <JsonLd data={toJsonLd(game)} /> : null}
         <YTPlayer type={type} identifier={id} />
         <RandomButton label={t('randomButtonLabel')} />
     </>;
