@@ -1,4 +1,5 @@
-import { platformToInt, identifierKindToDatabaseField, applyIfPresent } from './common/utils';
+import { platformToInt } from "@/domain/platforms/utils";
+import { identifierKindToDatabaseField, applyIfPresent } from './common/utils';
 
 import type { Database } from 'better-sqlite3';
 import type { TestPayload } from './common/types';

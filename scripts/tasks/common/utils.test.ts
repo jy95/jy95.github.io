@@ -1,7 +1,9 @@
 import { describe, it, expect } from 'vitest';
+
+import { platformToInt } from "@/domain/platforms/utils";
+import { genreToInt } from '@/domain/genres';
+
 import {
-    platformToInt,
-    genreToInt,
     identifierKindToDatabaseField,
     turnStringToObj,
     findIdsInTextArea,
