@@ -1,5 +1,6 @@
 import { toIso8601Duration } from "@/domain/games/duration";
-
+import { intToPlatform } from "@/domain/platforms";
+import { intToGenre } from "@/domain/genres";
 import { getSiteUrl } from "@/lib/siteUrl";
 
 import type { GameDetailsResponse } from "@/domain/games/details";
@@ -14,12 +15,15 @@ function publishedGameJsonLd(entry: Extract<GameDetailsResponse, { source: "publ
 
     const game = entry.game;
     const thumbnailUrl = `${getSiteUrl()}${game.imagePath}`;
+    const platform = game.platform !== undefined ? intToPlatform(game.platform) : undefined;
+    const genres = game.genres?.map(intToGenre)
 
     return {
         "@context": "https://schema.org",
         "@type": "VideoGame",
         "@id": game.id,
         name: game.title,
+        gamePlatform: platform,
         thumbnailUrl: thumbnailUrl,
         publisher: mapToOrganization(game.publishers),
         author: mapToOrganization(game.developers),

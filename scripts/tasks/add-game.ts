@@ -1,4 +1,4 @@
-import { platformToInt } from "@/domain/platforms/utils";
+import { platformToInt } from "@/domain/platforms";
 import { identifierKindToDatabaseField } from "./common/utils";
 import { syncGenres, syncSchedule, syncCompanies } from "./common/gameDbOperations";
 

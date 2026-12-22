@@ -1,7 +1,7 @@
 import type { Database } from "better-sqlite3";
 import type { GamePayload } from "./common/types";
 
-import { platformToInt } from "@/domain/platforms/utils";
+import { platformToInt } from "@/domain/platforms";
 import { syncGenres, syncSchedule, syncCompanies } from "./common/gameDbOperations";
 import { identifierKindToDatabaseField } from "./common/utils";
 
