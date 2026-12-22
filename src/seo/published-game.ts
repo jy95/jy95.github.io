@@ -3,17 +3,11 @@ import { intToPlatform } from "@/domain/platforms";
 import { intToGenre } from "@/domain/genres";
 import { getSiteUrl } from "@/lib/siteUrl";
 
-import type { GameDetailsResponse } from "@/domain/games/details";
+import type { CardGame } from "@/domain/games";
 import type { CompanySummary } from "@/domain/companies/types";
 import type { VideoGame, Organization, WithContext } from "schema-dts";
 
-export function jsonLd(res: GameDetailsResponse) {
-
-}
-
-function publishedGameJsonLd(entry: Extract<GameDetailsResponse, { source: "published" }>): WithContext<VideoGame> {
-
-    const game = entry.game;
+export function toJsonLd(game: CardGame): WithContext<VideoGame> {
     const thumbnailUrl = `${getSiteUrl()}${game.imagePath}`;
     const platform = game.platform !== undefined ? intToPlatform(game.platform) : undefined;
     const genres = game.genres?.map(intToGenre) ?? undefined;
