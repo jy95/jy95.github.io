@@ -1,22 +1,18 @@
-export const PLATFORMS = {
-  PC: 1,
-  GBA: 2,
-  PSP: 3,
-  PS1: 4,
-  PS2: 5,
-  PS3: 6,
-  SCUMMVM: 7,
-} as const satisfies Record<string, number>;
+const PLATFORM_ENTRIES = [
+  ["PC", 1],
+  ["GBA", 2],
+  ["PSP", 3],
+  ["PS1", 4],
+  ["PS2", 5],
+  ["PS3", 6],
+  ["SCUMMVM", 7],
+] as const satisfies readonly (readonly [string, number])[];
 
-export type Platform = keyof typeof PLATFORMS;
-export type PlatformId = (typeof PLATFORMS)[Platform];
+export type Platform = (typeof PLATFORM_ENTRIES)[number][0];
+export type PlatformId = (typeof PLATFORM_ENTRIES)[number][1];
 
-export const REVERSED_PLATFORMS = {
-  1: "PC",
-  2: "GBA",
-  3: "PSP",
-  4: "PS1",
-  5: "PS2",
-  6: "PS3",
-  7: "SCUMMVM"
-} as const satisfies Record<PlatformId, Platform>;
+export const PLATFORMS = new Map<Platform, PlatformId>(PLATFORM_ENTRIES);
+
+export const REVERSED_PLATFORMS = new Map<PlatformId, Platform>(
+  PLATFORM_ENTRIES.map(([name, id]) => [id, name]),
+);
