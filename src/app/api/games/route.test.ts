@@ -42,18 +42,18 @@ const mockGames: MockGame[] = [
 ];
 
 const releasePeriodGames: MockGame[] = [
-  { title: "Period lower", platform: 20, genres: [1], releaseDate: "2000-01-01" },
-  { title: "Period middle", platform: 20, genres: [1], releaseDate: "2003-06-15" },
-  { title: "Period upper", platform: 20, genres: [1], releaseDate: "2005-12-31" },
-  { title: "Period before", platform: 20, genres: [1], releaseDate: "1999-12-31" },
-  { title: "Period after", platform: 20, genres: [1], releaseDate: "2006-01-01" },
-  { title: "Period absent", platform: 20, genres: [1] },
-  { title: "Period invalid", platform: 20, genres: [1], releaseDate: "invalid" },
-  { title: "Period overflow", platform: 20, genres: [1], releaseDate: "2001-02-29" },
-  { title: "Period empty", platform: 20, genres: [1], releaseDate: "" },
+  { title: "Period lower", platform: 1, genres: [1], releaseDate: "2000-01-01" },
+  { title: "Period middle", platform: 1, genres: [1], releaseDate: "2003-06-15" },
+  { title: "Period upper", platform: 1, genres: [1], releaseDate: "2005-12-31" },
+  { title: "Period before", platform: 1, genres: [1], releaseDate: "1999-12-31" },
+  { title: "Period after", platform: 1, genres: [1], releaseDate: "2006-01-01" },
+  { title: "Period absent", platform: 1, genres: [1] },
+  { title: "Period invalid", platform: 1, genres: [1], releaseDate: "invalid" },
+  { title: "Period overflow", platform: 1, genres: [1], releaseDate: "2001-02-29" },
+  { title: "Period empty", platform: 1, genres: [1], releaseDate: "" },
   { title: "Period other platform", platform: 21, genres: [1], releaseDate: "2002-01-01" },
-  { title: "Period other genre", platform: 20, genres: [2], releaseDate: "2002-01-01" },
-  { title: "ZZZZZZZZZZ", platform: 20, genres: [1], releaseDate: "2002-01-01" },
+  { title: "Period other genre", platform: 1, genres: [2], releaseDate: "2002-01-01" },
+  { title: "ZZZZZZZZZZ", platform: 1, genres: [1], releaseDate: "2002-01-01" },
 ];
 
 vi.mock("./games.json", () => ({ default: mockGames }));
@@ -413,7 +413,7 @@ describe("GET /api/games", () => {
 describe("release period API filtering", () => {
   const filters = {
     title: "Period",
-    platform: "20",
+    platform: "1",
     genres: ["1"],
     releaseDateFrom: "2000",
     releaseDateTo: "2005",
@@ -447,7 +447,7 @@ describe("release period API filtering", () => {
     ]);
     expectEvery(
       data.items,
-      game => game.platform === 20 && genresOf(game).includes(1),
+      game => game.platform === 1 && genresOf(game).includes(1),
       game => `${game.title}: platform=${game.platform}, genres=[${genresOf(game).join(", ")}]`,
     );
     expect(data.total_items).toBe(data.items.length);
@@ -475,17 +475,17 @@ describe("release period API filtering", () => {
     ]);
     expectEvery(
       data.items,
-      game => game.platform === 20 && genresOf(game).includes(1),
+      game => game.platform === 1 && genresOf(game).includes(1),
       game => `${game.title}: platform=${game.platform}, genres=[${genresOf(game).join(", ")}]`,
     );
   });
 
   it("does not exclude missing or invalid dates when no date filter is set", async () => {
-    const data = await getGames({ title: "Period", platform: "20" });
+    const data = await getGames({ title: "Period", platform: "1" });
     const titles = data.items.map(({ title }) => title);
 
     expectTitlesToInclude(titles, ["Period absent", "Period invalid"]);
-    expectEvery(data.items, game => game.platform === 20, game => `${game.title}: platform=${game.platform}`);
+    expectEvery(data.items, game => game.platform === 1, game => `${game.title}: platform=${game.platform}`);
     expect(data.total_items).toBeGreaterThanOrEqual(2);
   });
 });
