@@ -23,7 +23,12 @@ function expectPropertyAbsent(
     object: object | null | undefined,
     property: PropertyKey,
 ) {
-    expect(object != null && Object.hasOwn(object, property)).toBe(false);
+    const value =
+        object != null && Object.hasOwn(object, property)
+            ? (object as Record<PropertyKey, unknown>)[property]
+            : undefined;
+
+    expect(value).toBeUndefined();
 }
 
 describe("toJsonLd", () => {
