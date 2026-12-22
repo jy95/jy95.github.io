@@ -16,7 +16,7 @@ function publishedGameJsonLd(entry: Extract<GameDetailsResponse, { source: "publ
     const game = entry.game;
     const thumbnailUrl = `${getSiteUrl()}${game.imagePath}`;
     const platform = game.platform !== undefined ? intToPlatform(game.platform) : undefined;
-    const genres = game.genres?.map(intToGenre)
+    const genres = game.genres?.map(intToGenre) ?? undefined;
 
     return {
         "@context": "https://schema.org",
@@ -27,6 +27,7 @@ function publishedGameJsonLd(entry: Extract<GameDetailsResponse, { source: "publ
         thumbnailUrl: thumbnailUrl,
         publisher: mapToOrganization(game.publishers),
         author: mapToOrganization(game.developers),
+        genre: genres,
         datePublished: game.releaseDate,
         associatedMedia: {
             "@type": "VideoObject",
