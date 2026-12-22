@@ -18,7 +18,16 @@ export function timeToSeconds(timeStr: string | undefined): number {
 }
 
 export function toIso8601Duration(timeStr: string | undefined) : string | undefined {
-  if (!timeStr) return undefined;
-  const [hours = 0, minutes = 0, seconds = 0] = timeStr.split(":").map(Number)
-  return Temporal.Duration.from({ hours, minutes, seconds }).toString();
+  
+  if (!isMeaningfulDuration(timeStr)) {
+    return undefined;
+  }
+
+  const [hours, minutes, seconds] = timeStr.split(":").map(Number)
+  const duration = [[hours, "H"], [minutes, "M"], [seconds, "S"]]
+    .filter(([value]) => value !== 0)
+    .map(([value, unit]) => `${value}${unit}`)
+    .join("");
+
+  return `PT${duration}`;
 }

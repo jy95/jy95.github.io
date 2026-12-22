@@ -1,14 +1,4 @@
-import type { Platform, GameGenre, IdentifierKind, Folder } from "./types";
-
-enum PLATFORMS {
-  PC = 1,
-  GBA = 2,
-  PSP = 3,
-  PS1 = 4,
-  PS2 = 5,
-  PS3 = 6,
-  SCUMMVM = 7
-};
+import type { IdentifierKind, Folder } from "./types";
 
 enum GENRES {
   Action = 1,
@@ -41,22 +31,6 @@ const allowedFolders = new Set<Folder>([
   'backlogcovers',
   'companies'
 ]);
-
-export function platformToInt(platform: Platform) {
-  return PLATFORMS[platform];
-}
-
-export function genreToInt(genre: GenreStrings) {
-  return GENRES[genre];
-}
-
-export function intToPlatform(platform: number) : Platform {
-  return PLATFORMS[platform] as Platform;
-}
-
-export function intToGenre(genre: number) : GameGenre {
-  return GENRES[genre] as GameGenre;
-}
 
 export function identifierKindToDatabaseField(identifierKind: IdentifierKind) {
   return identifierKind.includes("Video") ? "videoId" : "playlistId";
