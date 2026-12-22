@@ -10,7 +10,7 @@ import type { VideoGame, Organization, WithContext } from "schema-dts";
 export function toJsonLd(game: CardGame): WithContext<VideoGame> {
     const thumbnailUrl = `${getSiteUrl()}${game.imagePath}`;
     const platform = game.platform !== undefined ? intToPlatform(game.platform) : undefined;
-    const genres = game.genres?.map(intToGenre) ?? undefined;
+    const genres = game.genres?.map(intToGenre).filter(s => s !== undefined) ?? undefined;
 
     return {
         "@context": "https://schema.org",
