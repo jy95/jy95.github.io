@@ -19,6 +19,13 @@ function makeGame(overrides: Partial<CardGame> = {}): CardGame {
     };
 }
 
+function expectPropertyAbsent(
+    object: object | null | undefined,
+    property: PropertyKey,
+) {
+    expect(object != null && Object.hasOwn(object, property)).toBe(false);
+}
+
 describe("toJsonLd", () => {
     describe("metadata mapping", () => {
         it("maps game metadata and company names", () => {
@@ -58,13 +65,13 @@ describe("toJsonLd", () => {
         it("omits undefined optional metadata", () => {
             const result = toJsonLd(makeGame());
 
-            expect(result).not.toHaveProperty("gamePlatform");
-            expect(result).not.toHaveProperty("genre");
-            expect(result).not.toHaveProperty("publisher");
-            expect(result).not.toHaveProperty("author");
-            expect(result).not.toHaveProperty("datePublished");
-            expect(result.associatedMedia).not.toHaveProperty("duration");
-            expect(result.associatedMedia).not.toHaveProperty("uploadDate");
+            expectPropertyAbsent(result, "gamePlatform");
+            expectPropertyAbsent(result, "genre");
+            expectPropertyAbsent(result, "publisher");
+            expectPropertyAbsent(result, "author");
+            expectPropertyAbsent(result, "datePublished");
+            expectPropertyAbsent(result.associatedMedia, "duration");
+            expectPropertyAbsent(result.associatedMedia, "uploadDate");
         });
 
         it.each([
@@ -76,7 +83,7 @@ describe("toJsonLd", () => {
             const media = toJsonLd(makeGame({ duration })).associatedMedia;
 
             if (expected === undefined) {
-                expect(media).not.toHaveProperty("duration");
+                expectPropertyAbsent(media, "duration");
             } else {
                 expect(media).toHaveProperty("duration", expected);
             }
@@ -84,11 +91,10 @@ describe("toJsonLd", () => {
     });
 
     describe("regression", () => {
-
         it("omits an invalid walkthrough duration", () => {
             const result = toJsonLd(makeGame({ duration: "not-a-duration" }));
 
-            expect(result.associatedMedia).not.toHaveProperty("duration");
+            expectPropertyAbsent(result.associatedMedia, "duration");
         });
 
         it("does not modify the input game", () => {
@@ -102,6 +108,5 @@ describe("toJsonLd", () => {
 
             expect(game).toEqual(original);
         });
-
     });
 });
