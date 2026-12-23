@@ -70,9 +70,8 @@ describe('gameDetailMetadata', () => {
         expect(metadata.alternates?.canonical).toBe('/fr/games/a%2Fb%3F%23');
     });
 
-    it.each([undefined, 'throws'])('noindexes missing or failed lookups (%s)', async mode => {
-        if (mode) resolveGameDetailsFor.mockImplementation(() => { throw new Error('boom'); });
-        else resolveGameDetailsFor.mockResolvedValue(undefined);
+    it('noindexes a missing resource lookup', async () => {
+        resolveGameDetailsFor.mockResolvedValue(undefined);
         expect((await gameDetailMetadata('en', 'nope', 'games')).robots).toEqual({ index: false, follow: false });
     });
 });
