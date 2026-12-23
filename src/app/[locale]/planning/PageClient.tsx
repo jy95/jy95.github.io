@@ -3,34 +3,19 @@
 // Hooks
 import { useTranslations } from "next-intl";
 
-// Redux
-import { useGetPlanningQuery } from "@/redux/services/planningAPI";
-
 // Components
-import QueryErrorState from '@/components/common/QueryErrorState';
-import { SuspenseBoundary } from '@/components/common/SuspenseBoundary';
 import { GameDataGrid } from '@/components/common/GameDataGrid';
 
 // columns
 import generateColumns from "@/components/planning/tableColumns";
+import type { PlanningEntry } from "@/domain/games/details";
 
-export default function PlanningViewer() {
-    return (
-        <SuspenseBoundary>
-            <PlanningViewerInner />
-        </SuspenseBoundary>
-    );
-}
+type Props = {
+    planning: PlanningEntry[];
+};
 
-function PlanningViewerInner() {
-
-    // Using a query hook automatically fetches data and returns query values
-    const { data, error, isLoading, refetch } = useGetPlanningQuery();
+export default function PlanningViewer({ planning }: Props) {
     const t = useTranslations("planning");
-
-    if (error) {
-        return <QueryErrorState onRetry={refetch} />;
-    }
 
     const columns = generateColumns({
         titleLabel: t("columns.title"),
@@ -45,16 +30,14 @@ function PlanningViewerInner() {
     });
 
     return (
-        <>
-            <GameDataGrid
-                rows={data ?? []}
-                columns={columns}
-                loading={isLoading}
-                sortModel={[{ field: 'availableAt', sort: 'asc' }]}
-                columnVisibilityModel={{ endAt: false }}
-                showVoteSection={false}
-                showRelatedGames
-            />
-        </>
+        <GameDataGrid
+            rows={planning}
+            columns={columns}
+            loading={false}
+            sortModel={[{ field: 'availableAt', sort: 'asc' }]}
+            columnVisibilityModel={{ endAt: false }}
+            showVoteSection={false}
+            showRelatedGames
+        />
     );
 }

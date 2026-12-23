@@ -10,7 +10,6 @@ const { seriesAPI } = await import('./seriesAPI');
 const { dlcsAPI } = await import('./dlcsAPI');
 const { statsAPI } = await import('./statsAPI');
 const { platformsAPI } = await import('./platformsAPI');
-const { planningAPI } = await import('./planningAPI');
 
 type AnyApi = {
     reducerPath: string;
@@ -66,13 +65,8 @@ describe('injected RTK Query endpoints', () => {
         expect(calledUrl(fetchMock).pathname).toBe('/api/platforms');
     });
 
-    it('planningAPI.getPlanning hits /api/planning', async () => {
-        await makeStore(planningAPI).dispatch(planningAPI.endpoints.getPlanning.initiate());
-        expect(calledUrl(fetchMock).pathname).toBe('/api/planning');
-    });
-
     it('all injected APIs share the same reducerPath and cache', () => {
-        const paths = [genresAPI, seriesAPI, dlcsAPI, statsAPI, platformsAPI, planningAPI].map(
+        const paths = [genresAPI, seriesAPI, dlcsAPI, statsAPI, platformsAPI].map(
             (api) => api.reducerPath
         );
         expect(new Set(paths).size).toBe(1);
