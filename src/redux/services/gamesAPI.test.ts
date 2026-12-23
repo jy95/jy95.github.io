@@ -22,6 +22,14 @@ function jsonResponse(body: unknown) {
     });
 }
 
+const emptyPage = {
+    items: [],
+    total_items: 0,
+    total_pages: 1,
+    pageSize: 12,
+    page: 1,
+};
+
 const publishedGame = {
     id: 'shared-id', title: 'Game', imagePath: '/covers/shared-id/cover.webp',
     url: 'https://www.youtube.com/watch?v=shared-id', url_type: 'VIDEO' as const,
