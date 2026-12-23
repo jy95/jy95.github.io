@@ -8,11 +8,10 @@ type GamesQueryArgs = {
     filters: GameFilters,
     pageSize: number,
 }
-type GameDetailsQueryArgs = { id: string; resource?: GameDetailsResource };
+type GameDetailsQueryArgs = { id: string; resource: GameDetailsResource };
 
 function gameDetailsUrl({ id, resource }: GameDetailsQueryArgs) {
     const encodedId = encodeURIComponent(id);
-    if (!resource) return `/games/${encodedId}`;
     switch (resource) {
         case "games": return `/games/detail/${encodedId}`;
         case "dlcs": return `/dlcs/items/${encodedId}`;
