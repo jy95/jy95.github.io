@@ -86,7 +86,7 @@ describe('generateJsonFiles script', () => {
         extractorMocks = {};
 
         for (const name of extractorNames) {
-            extractorMocks[name] = vi.fn(async (..._args: any[]) => {
+            extractorMocks[name] = vi.fn(async () => {
                 return;
             });
         }
