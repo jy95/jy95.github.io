@@ -17,7 +17,7 @@ export const routing = defineRouting({
     '/games/dlcs': '/games/dlcs',
     '/games/random': '/games/random',
     '/games/[id]': '/games/[id]',
-    '/games/dlcs/item/[id]': '/games/dlcs/item/[id]',
+    '/dlcs/[id]': '/dlcs/[id]',
     '/companies': '/companies',
     '/backlog/[id]': '/backlog/[id]',
     '/planning': '/planning',
