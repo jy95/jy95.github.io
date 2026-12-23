@@ -29,7 +29,7 @@ vi.mock('@/lib/gamesData', async importOriginal => ({
 }));
 vi.mock('@/lib/gameDetails', async importOriginal => ({
     ...await importOriginal<typeof import('@/lib/gameDetails')>(),
-    resolveGameDetails: data.resolve, resolveGameDetailsFor: data.resolveFor,
+    resolveGameDetailsFor: data.resolveFor,
 }));
 vi.mock('./companies/[id]/PageClient', () => ({ default: vi.fn(() => null) }));
 vi.mock('./games/series/[id]/PageClient', () => ({ default: vi.fn(() => null) }));
