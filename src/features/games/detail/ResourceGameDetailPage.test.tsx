@@ -41,7 +41,7 @@ function respond(request: Request) {
         return new Response(JSON.stringify([{ id: 1, name: 'PC' }]));
     }
     const endpoints: Record<GameDetailsResource, string> = {
-        games: '/api/games/detail/',
+        games: '/api/games/',
         dlcs: '/api/dlcs/items/',
         planning: '/api/planning/',
         backlog: '/api/backlog/',
