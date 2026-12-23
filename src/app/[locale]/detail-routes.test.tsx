@@ -79,8 +79,8 @@ describe('catalog server route exports', () => {
             }
             expect(metadata.openGraph?.images).toEqual([{ url: image, alt: 'Example' }]);
             expect(metadata.alternates).toEqual({
-                canonical: `/${locale}${path}`,
-                languages: { fr: `/fr${path}`, en: `/en${path}` },
+                canonical: locale === 'en' ? `/en${path}` : path,
+                languages: { fr: path, en: `/en${path}` },
                 types: { 'application/rss+xml': '/rss.xml', 'application/feed+json': '/feed.json' },
             });
         });
