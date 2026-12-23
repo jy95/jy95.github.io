@@ -60,7 +60,7 @@ describe('gamesAPI resource-specific game details', () => {
     });
 
     it('does not share cached detail results when IDs are identical across resources', async () => {
-        fetchMock.mockResolvedValue(jsonResponse(detailCases[0].response));
+        fetchMock.mockImplementation(() => jsonResponse(detailCases[0].response));
         const store = makeStore();
         for (const { resource } of detailCases) {
             await store.dispatch(gamesAPI.endpoints.getGameDetails.initiate({ id: 'shared-id', resource }));
