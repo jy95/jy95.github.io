@@ -14,7 +14,7 @@ export default async function proxy(request: NextRequest) {
   // On rafraîchit la session avant de faire quoi que ce soit d'autre.
   const authResponse = await updateSession(request);
   // On continue avec le middleware de next-intl pour gérer la langue.
-  const isGameDetail = /^\/(?:fr\/|en\/)?games\/detail\/[^/]+\/?$/.test(request.nextUrl.pathname);
+  const isGameDetail = isGameDetailPathname(request.nextUrl.pathname);
   const intlResponse = (isGameDetail ? gameDetailMiddleware : intlMiddleware)(request);
 
   // On synchronise les cookies de la session avec ceux de la réponse du middleware de next-intl.
