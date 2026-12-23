@@ -178,7 +178,7 @@ describe("resource-scoped game detail resolution", () => {
         }
     });
 
-    it.each(resources)("propagates %s loader failures", async (resource, loaderName) => {
+    it.each(resources)("propagates %s loader failures", async resource => {
         vi.spyOn(gamesData, loaders[resource]).mockRejectedValueOnce(new Error("Data unavailable"));
         await expect(resolveGameDetailsFor(resource, "unknown")).rejects.toThrow("Data unavailable");
     });
