@@ -21,7 +21,10 @@ const PAGE_PURPOSES: Readonly<Record<string, string>> = {
     "/video/:id": "Watch the YouTube video identified by id.",
     "/playlist/:id": "Watch the YouTube walkthrough playlist identified by id.",
     "/companies/:id": "View details & games associated with a specific company",
-    "/games/detail/:id": "View information associated to a game",
+    "/games/:id": "View details about a published game.",
+    "/dlcs/:id": "View details about an individual DLC walkthrough.",
+    "/planning/:id": "View details about a planned game.",
+    "/backlog/:id": "View details about a backlog candidate.",
     "/games/series/:id": "View games associated with a specific series.",
     "/games/dlcs/:id": "View downloadable-content walkthroughs associated with a specific parent game."
 };
