@@ -12,7 +12,7 @@ import { useGameDetails } from "@/features/games/detail/useGameDetails";
 
 type Props = {
     params: Promise<{ id: string }>;
-    resource?: GameDetailsResource;
+    resource: GameDetailsResource;
 };
 
 export default function ResourceGameDetailPage({ params, resource }: Props) {
