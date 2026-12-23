@@ -5,7 +5,7 @@ export function gameDetailPath(resource: SelectionCategory, id: string): string 
     const encodedId = encodeURIComponent(id);
     switch (resource) {
         case "games": return `/games/${encodedId}`;
-        case "dlcs": return `/games/dlcs/item/${encodedId}`;
+        case "dlcs": return `/dlcs/${encodedId}`;
         case "planning": return `/planning/${encodedId}`;
         case "backlog": return `/backlog/${encodedId}`;
     }
@@ -14,8 +14,12 @@ export function gameDetailPath(resource: SelectionCategory, id: string): string 
 export function gameDetailHref(category: SelectionCategory, id: string): Href {
     switch (category) {
         case "games": return { pathname: "/games/[id]", params: { id } };
-        case "dlcs": return { pathname: "/games/dlcs/item/[id]", params: { id } };
+        case "dlcs": return { pathname: "/dlcs/[id]", params: { id } };
         case "planning": return { pathname: "/planning/[id]", params: { id } };
         case "backlog": return { pathname: "/backlog/[id]", params: { id } };
     }
+}
+
+export function isGameDetailPathname(pathname: string): boolean {
+    return /^\/(?:fr\/|en\/)?(?:games|dlcs|planning|backlog)\/[^/]+\/?$/.test(pathname);
 }
