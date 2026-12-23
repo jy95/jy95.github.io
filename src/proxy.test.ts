@@ -30,7 +30,7 @@ vi.mock('next/server', () => {
         constructor() {
             this.cookies = makeCookieJar();
         }
-        static next(_init?: unknown) {
+        static next() {
             return new FakeNextResponse();
         }
     }
