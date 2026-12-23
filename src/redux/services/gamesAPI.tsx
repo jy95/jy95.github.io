@@ -13,7 +13,7 @@ type GameDetailsQueryArgs = { id: string; resource: GameDetailsResource };
 function gameDetailsUrl({ id, resource }: GameDetailsQueryArgs) {
     const encodedId = encodeURIComponent(id);
     switch (resource) {
-        case "games": return `/games/detail/${encodedId}`;
+        case "games": return `/games/${encodedId}`;
         case "dlcs": return `/dlcs/items/${encodedId}`;
         case "planning": return `/planning/${encodedId}`;
         case "backlog": return `/backlog/${encodedId}`;
