@@ -159,13 +159,20 @@ describe('catalog server route exports', () => {
             .toEqual({ robots: { index: false, follow: false } });
     });
 
+    const resourceLoaders = {
+        games: data.published,
+        dlcs: data.dlcs,
+        planning: data.planning,
+        backlog: data.backlog,
+    };
+
     it.each(resourceRoutes)('propagates %s static-generation loader failures', async (resource, route) => {
-        data[resource].mockRejectedValue(new Error('source unavailable'));
+        resourceLoaders[resource].mockRejectedValue(new Error('source unavailable'));
         await expect(route.generateStaticParams()).rejects.toThrow('source unavailable');
     });
 
     it.each(resourceRoutes)('returns no static params for an empty %s source', async (resource, route) => {
-        data[resource].mockResolvedValue([]);
+        resourceLoaders[resource].mockResolvedValue([]);
         expect(await route.generateStaticParams()).toEqual([]);
     });
 
