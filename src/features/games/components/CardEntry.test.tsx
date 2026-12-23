@@ -45,7 +45,7 @@ describe('CardEntry', () => {
     it('links DLC cards to their dedicated detail route', () => {
         render(<CardEntry game={baseGame} category="dlcs" />);
         expect(screen.getByRole('link', { name: 'View details for Some Game' }))
-            .toHaveAttribute('href', '/en/games/dlcs/item/abc123');
+            .toHaveAttribute('href', '/en/dlcs/abc123');
     });
 
     it.each([
