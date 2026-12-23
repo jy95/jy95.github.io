@@ -7,7 +7,7 @@ vi.mock('youtube-video-element/react', () => {
     return {
         default: (props: { controls?: boolean; src?: string; style?: Record<string, string> }) => {
             // Return a simple element that surfaces the props for assertions
-            // eslint-disable-next-line react/react-in-jsx-scope
+             
             return (
                 <div
                     data-testid="yt-el"
