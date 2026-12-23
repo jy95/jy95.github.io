@@ -26,7 +26,7 @@ describe('metadata copy', () => {
 
 describe('complete content metadata', () => {
     it.each(['fr', 'en'] as const)('keeps canonical and Open Graph URLs together (%s)', locale => {
-        const metadata = contentMetadata(locale, language => `/${language}/games/detail/a%2Fb`, 'Game', 'Description', '/covers/game.webp');
+        const metadata = contentMetadata(locale, language => `/${language}/games/a%2Fb`, 'Game', 'Description', '/covers/game.webp');
         expect(metadata.openGraph).toMatchObject({
             type: 'website', siteName: 'GamesPassionFR', title: 'Game', description: 'Description',
             url: metadata.alternates?.canonical, locale, alternateLocale: [locale === 'fr' ? 'en' : 'fr'],
