@@ -2,6 +2,7 @@ import createMiddleware from 'next-intl/middleware';
 import {routing} from './i18n/routing';
 import type { NextRequest } from "next/server";
 import { updateSession } from '@/lib/supabase/proxy';
+import { isGameDetailPathname } from '@/features/games/detail/routes';
 
 // https://nextjs.org/docs/app/building-your-application/routing/middleware#convention
 // Use the file middleware.ts (or .js) in the root of your project to define Middleware. For example, at the same level as pages or app, or inside src if applicable.
