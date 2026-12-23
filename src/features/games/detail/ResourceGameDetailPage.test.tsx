@@ -88,7 +88,7 @@ describe('canonical game detail page', () => {
         fireEvent.click(screen.getByRole('button', { name: locale === 'fr' ? 'Voir le jeu' : 'Watch the game' }));
         expect(push).toHaveBeenCalledWith({ pathname: '/playlist/[id]', params: { id: game.id } });
         expect(fetchMock).toHaveBeenCalledTimes(1);
-        expect(calledUrl(fetchMock).pathname).toBe(`/api/games/detail/${game.id}`);
+        expect(calledUrl(fetchMock).pathname).toBe(`/api/games/${game.id}`);
         expect(calledUrl(fetchMock).search).toBe('');
     });
 
@@ -161,7 +161,7 @@ describe('canonical game detail page', () => {
         await show(id, 'games');
         expect(await screen.findByRole('heading', { name: game.title })).toBeInTheDocument();
         expect(fetchMock).toHaveBeenCalledTimes(1);
-        expect(calledUrl(fetchMock).pathname).toBe(`/api/games/detail/${encodeURIComponent(id)}`);
+        expect(calledUrl(fetchMock).pathname).toBe(`/api/games/${encodeURIComponent(id)}`);
         expect(calledUrl(fetchMock).search).toBe('');
     });
 
