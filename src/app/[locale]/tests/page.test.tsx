@@ -12,8 +12,8 @@ import type { CardGame } from '@/domain/games';
 const pushMock = vi.fn();
 vi.mock('@/i18n/routing', () => ({
     useRouter: () => ({ push: pushMock }),
-    Link: ({ href, locale, ...props }: Omit<ComponentProps<'a'>, 'href'> & { href: { params: { id: string } }; locale: string }) =>
-        <a {...props} href={`/${locale}/games/detail/${href.params.id}`} />,
+    Link: ({ href, locale, ...props }: Omit<ComponentProps<'a'>, 'href'> & { href: { pathname: string; params: { id: string } }; locale: string }) =>
+        <a {...props} href={`/${locale}${href.pathname.replace('[id]', encodeURIComponent(href.params.id))}`} />,
 }));
 
 vi.mock('next/image', () => ({
