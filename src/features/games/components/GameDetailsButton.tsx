@@ -7,10 +7,12 @@ import Tooltip from "@mui/material/Tooltip";
 import InfoOutlinedIcon from "@mui/icons-material/InfoOutlined";
 
 import { Link } from '@/i18n/routing';
+import { gameDetailHref } from '@/features/games/detail/routes';
+import type { SelectionCategory } from '@/domain/selection/types';
 
-type Props = { id: string; title: string };
+type Props = { id: string; title: string; category: SelectionCategory };
 
-export default function GameDetailsButton({ id, title }: Props) {
+export default function GameDetailsButton({ id, title, category }: Props) {
     const locale = useLocale();
     const t = useTranslations("gameDetail");
     const label = t("details", { title });
@@ -20,7 +22,7 @@ export default function GameDetailsButton({ id, title }: Props) {
             <IconButton
                 component={Link}
                 locale={locale}
-                href={{ pathname: "/games/detail/[id]", params: { id } }}
+                href={gameDetailHref(category, id)}
                 aria-label={label}
                 onClick={(event) => event.stopPropagation()}
                 sx={{ bgcolor: 'background.paper', color: 'text.primary', '&:hover': { bgcolor: 'background.paper', color: 'primary.main' } }}

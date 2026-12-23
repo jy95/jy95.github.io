@@ -36,6 +36,7 @@ import { GET as getDlcs } from '../../dlcs/[id]/route';
 import { GET as getPlanning } from '../../planning/route';
 import { GET as getBacklog } from '../../backlog/route';
 import * as gamesData from '@/lib/gamesData';
+import { resolveGameDetailsFor } from '@/lib/gameDetails';
 
 afterEach(() => vi.restoreAllMocks());
 
@@ -51,6 +52,15 @@ async function details(id: string): Promise<GameDetailsResponse> {
 }
 
 describe('GET /api/games/[id]', () => {
+    it.each([
+        ['games', 'shared', { source: 'published', game: { title: 'Published playlist' } }],
+        ['dlcs', 'shared', { source: 'published', category: 'dlcs', game: { title: 'Overlapping DLC' } }],
+        ['planning', 'shared', { source: 'planning', game: { title: 'Overlapping planning' } }],
+        ['backlog', '42', { source: 'backlog', game: { title: 'Overlapping backlog' } }],
+    ] as const)('resolves %s IDs only within their requested resource', async (resource, id, expected) => {
+        expect(await resolveGameDetailsFor(resource, id)).toMatchObject(expected);
+    });
+
     it('returns only the matching published playlist with the canonical transformation', async () => {
         const data = await details('shared');
         expect(data.source).toBe('published');

@@ -47,7 +47,7 @@ describe('gamesAPI single-game details', () => {
     it.each(responses)('preserves the $source discriminated response with one request', async (response) => {
         fetchMock.mockResolvedValue(jsonResponse(response));
         const store = makeStore();
-        const result = await store.dispatch(gamesAPI.endpoints.getGameDetails.initiate(response.game.id));
+        const result = await store.dispatch(gamesAPI.endpoints.getGameDetails.initiate({ id: response.game.id }));
         expect(result.data).toEqual(response);
         expect(fetchMock).toHaveBeenCalledTimes(1);
         expect(calledUrl(fetchMock).pathname).toBe(`/api/games/${response.game.id}`);
@@ -59,7 +59,7 @@ describe('gamesAPI single-game details', () => {
         const id = 'id/with spaces?query#fragment%&é';
         fetchMock.mockResolvedValue(jsonResponse({ source: 'published', game: { ...publishedGame, id } }));
         const store = makeStore();
-        await store.dispatch(gamesAPI.endpoints.getGameDetails.initiate(id));
+        await store.dispatch(gamesAPI.endpoints.getGameDetails.initiate({ id }));
         expect(calledUrl(fetchMock).pathname).toBe(`/api/games/${encodeURIComponent(id)}`);
         expect(calledUrl(fetchMock).search).toBe('');
         store.dispatch(gamesAPI.util.resetApiState());
@@ -68,11 +68,38 @@ describe('gamesAPI single-game details', () => {
     it.each([404, 500])('preserves HTTP %s as an error instead of a successful empty result', async (status) => {
         fetchMock.mockResolvedValue(new Response('{}', { status }));
         const store = makeStore();
-        const result = await store.dispatch(gamesAPI.endpoints.getGameDetails.initiate('missing'));
+        const result = await store.dispatch(gamesAPI.endpoints.getGameDetails.initiate({ id: 'missing' }));
         expect(result.isError).toBe(true);
         expect(result.error).toMatchObject({ status });
         expect(result.data).toBeUndefined();
         store.dispatch(gamesAPI.util.resetApiState());
+    });
+
+    describe('gamesAPI resource-specific game details', () => {
+        beforeEach(() => fetchMock.mockReset());
+
+        it.each([
+            ['games', '/api/games/detail'],
+            ['dlcs', '/api/dlcs/items'],
+            ['planning', '/api/planning'],
+            ['backlog', '/api/backlog'],
+        ] as const)('requests the %s resource endpoint only', async (resource, endpoint) => {
+            fetchMock.mockResolvedValue(jsonResponse({ source: 'published', game: publishedGame }));
+            const store = makeStore();
+            await store.dispatch(gamesAPI.endpoints.getGameDetails.initiate({ id: publishedGame.id, resource }));
+            expect(calledUrl(fetchMock).pathname).toBe(`${endpoint}/${publishedGame.id}`);
+            store.dispatch(gamesAPI.util.resetApiState());
+        });
+
+        it('encodes IDs as one segment for every resource', async () => {
+            const id = 'id/with ?query#fragment';
+            fetchMock.mockResolvedValue(jsonResponse({ source: 'published', game: { ...publishedGame, id } }));
+            const store = makeStore();
+            await store.dispatch(gamesAPI.endpoints.getGameDetails.initiate({ id, resource: 'dlcs' }));
+            expect(calledUrl(fetchMock).pathname).toBe(`/api/dlcs/items/${encodeURIComponent(id)}`);
+            expect(calledUrl(fetchMock).search).toBe('');
+            store.dispatch(gamesAPI.util.resetApiState());
+        });
     });
 });
 

@@ -1,9 +1,10 @@
 "use client";
 
 import { useGetGameDetailsQuery } from "@/redux/services/gamesAPI";
+import type { GameDetailsResource } from "@/domain/games/details";
 
-export function useGameDetails(id: string) {
-    const query = useGetGameDetailsQuery(id);
+export function useGameDetails(id: string, resource?: GameDetailsResource) {
+    const query = useGetGameDetailsQuery({ id, resource });
 
     return {
         data: query.currentData,

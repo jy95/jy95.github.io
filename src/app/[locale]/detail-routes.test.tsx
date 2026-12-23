@@ -5,7 +5,7 @@ import fr from '../../../messages/fr.json';
 
 const data = vi.hoisted(() => ({
     companies: vi.fn(), series: vi.fn(), dlcs: vi.fn(),
-    published: vi.fn(), planning: vi.fn(), backlog: vi.fn(), resolve: vi.fn(),
+    published: vi.fn(), planning: vi.fn(), backlog: vi.fn(), resolve: vi.fn(), resolveFor: vi.fn(),
 }));
 vi.mock('@/i18n/routing', () => ({
     routing: { locales: ['fr', 'en'], defaultLocale: 'fr' },
@@ -28,7 +28,8 @@ vi.mock('@/lib/gamesData', async importOriginal => ({
     loadPlanningGames: data.planning, loadBacklogGames: data.backlog,
 }));
 vi.mock('@/lib/gameDetails', async importOriginal => ({
-    ...await importOriginal<typeof import('@/lib/gameDetails')>(), resolveGameDetails: data.resolve,
+    ...await importOriginal<typeof import('@/lib/gameDetails')>(),
+    resolveGameDetails: data.resolve, resolveGameDetailsFor: data.resolveFor,
 }));
 vi.mock('./companies/[id]/PageClient', () => ({ default: vi.fn(() => null) }));
 vi.mock('./games/series/[id]/PageClient', () => ({ default: vi.fn(() => null) }));
@@ -39,6 +40,10 @@ import * as company from './companies/[id]/page';
 import * as series from './games/series/[id]/page';
 import * as dlc from './games/dlcs/[id]/page';
 import * as game from './games/detail/[id]/page';
+import * as publishedGame from './games/[id]/page';
+import * as planningGame from './planning/[id]/page';
+import * as backlogGame from './backlog/[id]/page';
+import * as dlcGame from './games/dlcs/item/[id]/page';
 import CompanyClient from './companies/[id]/PageClient';
 import SeriesClient from './games/series/[id]/PageClient';
 import DlcClient from './games/dlcs/[id]/PageClient';
@@ -53,6 +58,7 @@ beforeEach(() => {
     data.planning.mockResolvedValue([{ playlistId: 'Planned' }, { videoId: 'PlannedVideo' }]);
     data.backlog.mockResolvedValue([{ id: 12 }, { id: 13 }]);
     data.resolve.mockResolvedValue({ source: 'published', game: { title: 'Example', imagePath: '/covers/1/cover.webp' } });
+    data.resolveFor.mockResolvedValue({ source: 'published', game: { title: 'Example', imagePath: '/covers/1/cover.webp' } });
 });
 
 const entities = [
@@ -136,8 +142,8 @@ describe('catalog server route exports', () => {
     it.each(['fr', 'en', 'de'])('preserves forced locale prefixes for game metadata (%s)', async locale => {
         const metadata = await game.generateMetadata({ params: Promise.resolve({ locale, id: 'a/b' }) });
         expect(data.resolve).toHaveBeenCalledWith('a/b');
-        expect(metadata.alternates?.canonical).toBe(`/${locale === 'en' ? 'en' : 'fr'}/games/detail/a%2Fb`);
-        expect(metadata.alternates?.languages).toEqual({ fr: '/fr/games/detail/a%2Fb', en: '/en/games/detail/a%2Fb' });
+        expect(metadata.alternates?.canonical).toBe(`/${locale === 'en' ? 'en' : 'fr'}/games/a%2Fb`);
+        expect(metadata.alternates?.languages).toEqual({ fr: '/fr/games/a%2Fb', en: '/en/games/a%2Fb' });
         expect(metadata.openGraph?.images).toEqual([{ url: '/covers/1/cover.webp', alt: 'Example' }]);
     });
     it.each(['missing', 'failure'])('noindexes game lookup %s without throwing not-found', async mode => {
@@ -153,6 +159,18 @@ describe('catalog server route exports', () => {
     it('returns no game parameters when all sources are empty', async () => {
         for (const loader of [data.published, data.dlcs, data.planning, data.backlog]) loader.mockResolvedValue([]);
         expect(await game.generateStaticParams()).toEqual([]);
+    });
+    it.each([
+        ['games', publishedGame, '/games/1', [{ id: 'Published' }, { id: 'Video' }]],
+        ['dlcs', dlcGame, '/games/dlcs/item/1', [{ id: 'DLC' }]],
+        ['planning', planningGame, '/planning/1', [{ id: 'Planned' }, { id: 'PlannedVideo' }]],
+        ['backlog', backlogGame, '/backlog/1', [{ id: '12' }, { id: '13' }]],
+    ] as const)('uses the dedicated %s resource for static params and metadata', async (resource, route, path, ids) => {
+        expect(await route.generateStaticParams()).toEqual(ids);
+        const metadata = await route.generateMetadata({ params: Promise.resolve({ locale: 'en', id: '1' }) });
+        expect(data.resolveFor).toHaveBeenCalledWith(resource, '1');
+        expect(metadata.alternates?.canonical).toBe(`/en${path}`);
+        expect(metadata.alternates?.languages).toEqual({ fr: `/fr${path}`, en: `/en${path}` });
     });
     it.each(entities)('handles empty entity sources for $path', async ({ entity, route }) => {
         const loader = entity === 'company' ? data.companies : entity === 'series' ? data.series : data.dlcs;

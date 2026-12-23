@@ -8,8 +8,8 @@ import { render as rtlRender, screen, fireEvent } from '@testing-library/react';
 const pushMock = vi.fn();
 vi.mock('@/i18n/routing', () => ({
     useRouter: () => ({ push: pushMock }),
-    Link: ({ href, locale, ...props }: Omit<ComponentProps<'a'>, 'href'> & { href: { params: { id: string } }; locale: string }) =>
-        <a {...props} href={`/${locale}/games/detail/${href.params.id}`} />,
+    Link: ({ href, locale, ...props }: Omit<ComponentProps<'a'>, 'href'> & { href: { pathname: string; params: { id: string } }; locale: string }) =>
+        <a {...props} href={`/${locale}${href.pathname.replace('[id]', encodeURIComponent(href.params.id))}`} />,
 }));
 
 vi.mock('next/image', () => ({
@@ -40,6 +40,12 @@ describe('CardEntry', () => {
     beforeEach(() => {
         pushMock.mockReset();
         window.localStorage.clear();
+    });
+
+    it('links DLC cards to their dedicated detail route', () => {
+        render(<CardEntry game={baseGame} category="dlcs" />);
+        expect(screen.getByRole('link', { name: 'View details for Some Game' }))
+            .toHaveAttribute('href', '/en/games/dlcs/item/abc123');
     });
 
     it.each([
@@ -86,7 +92,7 @@ describe('CardEntry', () => {
 
     it('shows details by default when selection is disabled', () => {
         render(<CardEntry game={baseGame} selectable={false} />);
-        expect(screen.getByRole('link', { name: 'View details for Some Game' })).toHaveAttribute('href', '/en/games/detail/abc123');
+        expect(screen.getByRole('link', { name: 'View details for Some Game' })).toHaveAttribute('href', '/en/games/abc123');
         expect(screen.queryByRole('button', { name: /my selection/ })).not.toBeInTheDocument();
     });
 
@@ -106,7 +112,7 @@ describe('CardEntry', () => {
         render(<div onClick={parentClick}><CardEntry game={baseGame} /></div>, locale);
         const label = locale === 'fr' ? 'Voir les détails de Some Game' : 'View details for Some Game';
         const link = screen.getByRole('link', { name: label });
-        expect(link).toHaveAttribute('href', `/${locale}/games/detail/abc123`);
+        expect(link).toHaveAttribute('href', `/${locale}/games/abc123`);
         expect(screen.getByRole('button', { name: 'Some Game Some Game' })).not.toContainElement(link);
         fireEvent.click(link);
         expect(pushMock).not.toHaveBeenCalled();

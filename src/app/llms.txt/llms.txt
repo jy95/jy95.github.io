@@ -23,7 +23,11 @@ GamesPassionFR is a bilingual French and English catalog for the GamesPassionFR 
 - /playlist/:id: Watch the YouTube walkthrough playlist identified by id.
 - /video/:id: Watch the YouTube video identified by id.
 - /companies/:id: View details & games associated with a specific company
-- /games/detail/:id: View information associated to a game
+- /games/:id: View details about a published game.
+- /games/dlcs/item/:id: View details about a DLC walkthrough.
+- /planning/:id: View details about an upcoming or recorded game.
+- /backlog/:id: View details about a backlog candidate.
+- /games/detail/:id: Legacy URL for game details; new links use resource-specific paths.
 - /games/series/:id: View games associated with a specific series.
 - /games/dlcs/:id: View downloadable-content walkthroughs associated with a specific parent game.
 
