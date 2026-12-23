@@ -79,8 +79,8 @@ describe('catalog server route exports', () => {
             }
             expect(metadata.openGraph?.images).toEqual([{ url: image, alt: 'Example' }]);
             expect(metadata.alternates).toEqual({
-                canonical: locale === 'en' ? `/en${path}` : path,
-                languages: { fr: path, en: `/en${path}` },
+                canonical: `/${locale}${path}`,
+                languages: { fr: `/fr${path}`, en: `/en${path}` },
                 types: { 'application/rss+xml': '/rss.xml', 'application/feed+json': '/feed.json' },
             });
         });
@@ -138,7 +138,7 @@ describe('catalog server route exports', () => {
         const metadata = await route.generateMetadata({ params });
         expect(data.resolveFor).toHaveBeenCalledWith(resource, '1');
         expect(metadata.alternates?.canonical).toBe(`/en${path}`);
-        expect(metadata.alternates?.languages).toEqual({ fr: path, en: `/en${path}` });
+        expect(metadata.alternates?.languages).toEqual({ fr: `/fr${path}`, en: `/en${path}` });
     });
 
     it('uses the YouTube playlist identity for static published, DLC and planning params', async () => {
