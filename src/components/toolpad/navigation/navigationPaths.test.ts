@@ -36,10 +36,7 @@ describe('navigation paths', () => {
     expect(selectedNavigationPath([...navigation].reverse(), '/tier/games/details')).toBe('/tier/games');
   });
 
-  it('does not broaden aliases to deeper routes', () => {
-    const navigation = [{ titleKey: 'gamesKey', path: '/games/detail' }] as const;
-    expect(selectedNavigationPath([...navigation], '/games/detail/abc')).toBeUndefined();
-    expect(selectedNavigationPath([...navigation], '/games/detail/abc/extra')).toBe('/games/detail');
+  it('does not broaden the parent-DLC alias to nested routes', () => {
     const dlcs = [{ titleKey: 'gamesKey', path: '/games/dlcs/abc' }] as const;
     expect(selectedNavigationPath([...dlcs], '/games/dlcs/abc')).toBeUndefined();
     expect(selectedNavigationPath([...dlcs], '/games/dlcs/abc/extra')).toBe('/games/dlcs/abc');
@@ -54,7 +51,8 @@ describe('navigation paths', () => {
     ['/games/dlcs/[id]', '/games/dlcs'], ['/games/dlcs/abc/', '/games/dlcs'],
     ['/games/dlcsextra', '/games'],
     ['/games/series', '/games/series'], ['/gamesbacklog', undefined],
-    ['/games/detail/abc', '/games'], ['/games/detail/[id]', '/games'],
+    ['/games/abc', '/games'], ['/games/[id]', '/games'],
+    ['/dlcs/abc', '/games/dlcs'], ['/dlcs/[id]', '/games/dlcs'],
     ['/video/abc', '/games'], ['/video/[id]', '/games'],
     ['/playlist/abc', '/games'], ['/playlist/[id]', '/games'],
     ['/companies/abc', '/companies'], ['/companies/[id]', '/companies'],
@@ -62,7 +60,7 @@ describe('navigation paths', () => {
     ['/tier/games/details', '/tier/games'], ['/tier', undefined],
     ['/unrelated', undefined], ['/tier/gamesextra', undefined],
     ['/games/seriesextra', '/games'],
-    ['/games/detail/abc/', '/games'], ['/video/abc/', '/games'],
+    ['/games/abc/', '/games'], ['/dlcs/abc/', '/games/dlcs'], ['/video/abc/', '/games'],
     ['/playlist/abc/', '/games'], ['/companies/abc/', '/companies'],
     ['/games/series/abc/', '/games/series'],
   ])('selects one leaf for %s', (pathname, expected) => {
