@@ -45,7 +45,7 @@ function CardEntry({
             actionsSlot={selectable || showDetails ? (item) => (
                 <>
                     {selectable && <SelectionButton id={item.id} category={category} title={item.title} />}
-                    {showDetails && <GameDetailsButton id={item.id} title={item.title} />}
+                    {showDetails && <GameDetailsButton id={item.id} title={item.title} category={category} />}
                 </>
             ) : undefined}
             overlaySlot={(item) => <GameCardOverlay game={item} />}

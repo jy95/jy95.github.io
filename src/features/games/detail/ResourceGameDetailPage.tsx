@@ -5,20 +5,28 @@ import CircularProgress from "@mui/material/CircularProgress";
 import { notFound } from "next/navigation";
 import { useRouter } from "@/i18n/routing";
 import { QueryBoundary } from "@/components/common/QueryBoundary";
-import { detailSections } from "@/domain/games/details";
+import { detailSections, type GameDetailsResource } from "@/domain/games/details";
 import GameDetailContent from "@/features/games/detail/GameDetailContent";
 import GameToolbar from "@/features/games/detail/GameToolbar";
 import { useGameDetails } from "@/features/games/detail/useGameDetails";
 
-export default function GameDetailPage({ params }: { params: Promise<{ id: string }> }) {
+type Props = {
+    params: Promise<{ id: string }>;
+    resource: GameDetailsResource;
+};
+
+export default function ResourceGameDetailPage({ params, resource }: Props) {
     const { id } = use(params);
-    const { data, error, isLoading, isMissing, refetch } = useGameDetails(id);
+    const { data, error, isLoading, isMissing, refetch } = useGameDetails(id, resource);
     const router = useRouter();
 
     if (isMissing) return notFound();
 
     function goBack() {
         if (window.history.length > 1) router.back();
+        else if (resource === "planning") router.replace("/planning");
+        else if (resource === "backlog") router.replace("/backlog");
+        else if (resource === "dlcs") router.replace("/games/dlcs");
         else router.replace("/games");
     }
 

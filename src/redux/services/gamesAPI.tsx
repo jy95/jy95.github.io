@@ -1,18 +1,29 @@
 import { normalizeGameFilters, filtersToSearchParams } from '@/lib/gamesFilterUtils';
 import type { ResponseBody as GamesResponse } from "@/app/api/games/route";
 import type { GameFilters } from "@/types/gamesFilters"
-import type { GameDetailsResponse } from "@/domain/games/details";
+import type { GameDetailsResource, GameDetailsResponse } from "@/domain/games/details";
 import { api } from "./api"
 
 type GamesQueryArgs = {
     filters: GameFilters,
     pageSize: number,
 }
+type GameDetailsQueryArgs = { id: string; resource: GameDetailsResource };
+
+function gameDetailsUrl({ id, resource }: GameDetailsQueryArgs) {
+    const encodedId = encodeURIComponent(id);
+    switch (resource) {
+        case "games": return `/games/${encodedId}`;
+        case "dlcs": return `/dlcs/items/${encodedId}`;
+        case "planning": return `/planning/${encodedId}`;
+        case "backlog": return `/backlog/${encodedId}`;
+    }
+}
 
 export const gamesAPI = api.injectEndpoints({
     endpoints: (builder) => ({
-        getGameDetails: builder.query<GameDetailsResponse, string>({
-            query: (id) => `/games/${encodeURIComponent(id)}`,
+        getGameDetails: builder.query<GameDetailsResponse, GameDetailsQueryArgs>({
+            query: gameDetailsUrl,
         }),
         getGames: builder.infiniteQuery<GamesResponse, GamesQueryArgs, number>({
             serializeQueryArgs: ({ queryArgs }) => ({

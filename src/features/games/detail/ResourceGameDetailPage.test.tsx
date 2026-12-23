@@ -4,11 +4,11 @@ import { Provider } from 'react-redux';
 import { NextIntlClientProvider } from 'next-intl';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { stubRtkFetch, calledUrl } from '@/test/mocks/rtkFetch';
-import en from '../../../../../../messages/en.json';
-import fr from '../../../../../../messages/fr.json';
+import en from '../../../../messages/en.json';
+import fr from '../../../../messages/fr.json';
 import { getSelectionSnapshot } from '@/features/selection/storage/store';
 import type { CardGame } from '@/domain/games';
-import type { BacklogEntry, GameDetailsResponse, PlanningEntry } from '@/domain/games/details';
+import type { BacklogEntry, GameDetailsResource, GameDetailsResponse, PlanningEntry } from '@/domain/games/details';
 
 const { back, replace, push, notFound } = vi.hoisted(() => ({
     back: vi.fn(), replace: vi.fn(), push: vi.fn(), notFound: vi.fn(),
@@ -21,7 +21,7 @@ vi.mock('@/features/games/components/RelatedGames', () => ({ default: ({ gameId 
 
 const fetchMock = stubRtkFetch();
 const { api } = await import('@/redux/services/api');
-const { default: GameDetailPage } = await import('./PageClient');
+const { default: GameDetailPage } = await import('@/features/games/detail/ResourceGameDetailPage');
 const game: CardGame = {
     id: 'PL123', title: 'Published game', imagePath: '/covers/PL123/cover.webp',
     url: 'https://www.youtube.com/playlist?list=PL123', url_type: 'PLAYLIST',
@@ -36,24 +36,35 @@ const backlog: BacklogEntry = { id: '42', title: 'Backlog game', imagePath: '/ba
 let store: ReturnType<typeof makeStore>;
 let failedStatus: number | undefined;
 function respond(request: Request) {
-    if (new URL(request.url).pathname === '/api/platforms') {
+    const pathname = new URL(request.url).pathname;
+    if (pathname === '/api/platforms') {
         return new Response(JSON.stringify([{ id: 1, name: 'PC' }]));
     }
-    const id = decodeURIComponent(new URL(request.url).pathname.slice('/api/games/'.length));
+    const endpoints: Record<GameDetailsResource, string> = {
+        games: '/api/games/',
+        dlcs: '/api/dlcs/items/',
+        planning: '/api/planning/',
+        backlog: '/api/backlog/',
+    };
+    const resource = (Object.keys(endpoints) as GameDetailsResource[]).find(key => pathname.startsWith(endpoints[key]));
+    if (!resource) return new Response('{}', { status: 404 });
+    const id = decodeURIComponent(pathname.slice(endpoints[resource].length));
     if (failedStatus) return new Response('{}', { status: failedStatus });
-    const dlc = dlcs.find((item) => item.id === id);
-    const data: GameDetailsResponse | undefined = id === game.id ? { source: 'published', game }
-        : dlc ? { source: 'published', category: 'dlcs', game: dlc }
-        : id === planned.id ? { source: 'planning', game: planned }
-        : id === backlog.id ? { source: 'backlog', game: backlog } : undefined;
+    const dlc = dlcs.find(item => item.id === id);
+    const data: GameDetailsResponse | undefined =
+        resource === 'games' && id === game.id ? { source: 'published', game }
+            : resource === 'dlcs' && dlc ? { source: 'published', category: 'dlcs', game: dlc }
+                : resource === 'planning' && id === planned.id ? { source: 'planning', game: planned }
+                    : resource === 'backlog' && id === backlog.id ? { source: 'backlog', game: backlog }
+                        : undefined;
     if (!data) return new Response('{}', { status: 404 });
     return new Response(JSON.stringify(data), { headers: { 'Content-Type': 'application/json' } });
 }
-async function show(id: string, locale: 'en' | 'fr' = 'en') {
+async function show(id: string, resource: GameDetailsResource, locale: 'en' | 'fr' = 'en') {
     const params = Promise.resolve({ id });
     await act(async () => {
         render(<Provider store={store}><NextIntlClientProvider locale={locale} messages={locale === 'fr' ? fr : en} timeZone="UTC">
-            <GameDetailPage params={params} />
+            <GameDetailPage params={params} resource={resource} />
         </NextIntlClientProvider></Provider>);
     });
 }
@@ -68,7 +79,7 @@ afterEach(() => { cleanup(); store.dispatch(api.util.resetApiState()); vi.restor
 
 describe('canonical game detail page', () => {
     it.each(['en', 'fr'] as const)('loads a published string ID directly with translated actions in %s', async (locale) => {
-        await show(game.id, locale);
+        await show(game.id, 'games', locale);
         expect(await screen.findByRole('heading', { name: game.title, level: 1 })).toBeInTheDocument();
         expect(screen.getByAltText(game.title)).toBeInTheDocument();
         expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
@@ -82,7 +93,7 @@ describe('canonical game detail page', () => {
     });
 
     it.each(dlcs)('loads DLC $id with one detail request and preserves its published watch action', async (dlc) => {
-        await show(dlc.id);
+        await show(dlc.id, 'dlcs');
         expect(await screen.findByRole('heading', { name: dlc.title, level: 1 })).toBeInTheDocument();
         expect(screen.getByAltText(dlc.title)).toHaveAttribute('src', dlc.imagePath);
         expect(screen.getByText(`Related:${dlc.id}`)).toBeInTheDocument();
@@ -99,37 +110,37 @@ describe('canonical game detail page', () => {
             expect(platformChip).not.toContainElement(screen.getByTestId('GamepadIcon'));
         }
         expect(fetchMock).toHaveBeenCalledTimes(dlc.platform !== undefined ? 2 : 1);
-        expect(calledUrl(fetchMock).pathname).toBe(`/api/games/${dlc.id}`);
+        expect(calledUrl(fetchMock).pathname).toBe(`/api/dlcs/items/${dlc.id}`);
         expect(calledUrl(fetchMock).search).toBe('');
         expect(notFound).not.toHaveBeenCalled();
     });
 
     it('resolves planning entries with one request and preserves related games', async () => {
-        await show(planned.id);
+        await show(planned.id, 'planning');
         expect(await screen.findByRole('heading', { name: planned.title })).toBeInTheDocument();
         expect(screen.queryByRole('button', { name: 'Watch the game' })).not.toBeInTheDocument();
         expect(screen.getByText(`Related:${planned.id}`)).toBeInTheDocument();
         expect(screen.queryByText(`Vote:${planned.id}`)).not.toBeInTheDocument();
         expect(fetchMock).toHaveBeenCalledTimes(1);
-        expect(calledUrl(fetchMock).pathname).toBe(`/api/games/${planned.id}`);
+        expect(calledUrl(fetchMock).pathname).toBe(`/api/planning/${planned.id}`);
     });
 
     it('does not offer watch for a planning source even when its date is in the past', async () => {
         fetchMock.mockImplementation(() => new Response(JSON.stringify({ source: 'planning', game: { ...planned, availableAt: '2020-01-01' } })));
-        await show(planned.id);
+        await show(planned.id, 'planning');
         expect(await screen.findByRole('heading', { name: planned.title })).toBeInTheDocument();
         expect(screen.queryByRole('button', { name: 'Watch the game' })).not.toBeInTheDocument();
     });
 
     it('resolves numeric-string backlog IDs and renders their durations and vote section', async () => {
-        await show(backlog.id);
+        await show(backlog.id, 'backlog');
         expect(await screen.findByRole('heading', { name: backlog.title })).toBeInTheDocument();
         expect(screen.getByText('10 hours')).toBeInTheDocument();
         expect(screen.getByText(`Vote:${backlog.id}`)).toBeInTheDocument();
         expect(screen.queryByText(`Related:${backlog.id}`)).not.toBeInTheDocument();
         expect(screen.queryByRole('button', { name: 'Watch the game' })).not.toBeInTheDocument();
         expect(fetchMock).toHaveBeenCalledTimes(1);
-        expect(calledUrl(fetchMock).pathname).toBe(`/api/games/${backlog.id}`);
+        expect(calledUrl(fetchMock).pathname).toBe(`/api/backlog/${backlog.id}`);
     });
 
     it.each([
@@ -139,7 +150,7 @@ describe('canonical game detail page', () => {
         [backlog.id, backlog.title, 'backlog'],
     ] as const)('selects %s (%s) in its resolved %s category', async (id, title, category) => {
         window.localStorage.clear();
-        await show(id);
+        await show(id, category);
         fireEvent.click(await screen.findByRole('button', { name: `Add ${title} to my selection` }));
         expect(getSelectionSnapshot().document[category]).toContain(id);
     });
@@ -147,7 +158,7 @@ describe('canonical game detail page', () => {
     it('encodes string IDs in the single detail request', async () => {
         const id = 'video/with ?query#fragment%';
         fetchMock.mockImplementation(() => new Response(JSON.stringify({ source: 'published', game: { ...game, id } })));
-        await show(id);
+        await show(id, 'games');
         expect(await screen.findByRole('heading', { name: game.title })).toBeInTheDocument();
         expect(fetchMock).toHaveBeenCalledTimes(1);
         expect(calledUrl(fetchMock).pathname).toBe(`/api/games/${encodeURIComponent(id)}`);
@@ -156,13 +167,13 @@ describe('canonical game detail page', () => {
 
     it('renders loading while a query is pending', async () => {
         fetchMock.mockImplementation(() => new Promise(() => {}));
-        await show(game.id);
+        await show(game.id, 'games');
         expect(screen.getByRole('progressbar')).toBeInTheDocument();
         expect(notFound).not.toHaveBeenCalled();
     });
 
     it('uses the existing not-found boundary for HTTP 404', async () => {
-        await show('unknown');
+        await show('unknown', 'games');
         await waitFor(() => expect(notFound).toHaveBeenCalled());
         expect(fetchMock).toHaveBeenCalledTimes(1);
         expect(screen.queryByRole('button', { name: en.common.errors.retry })).not.toBeInTheDocument();
@@ -170,19 +181,19 @@ describe('canonical game detail page', () => {
 
     it.each([400, 403, 500, 503])('shows a retryable error for HTTP %s instead of treating a failure as a missing game', async (status) => {
         failedStatus = status;
-        await show(backlog.id);
+        await show(backlog.id, 'backlog');
         const retry = await screen.findByRole('button', { name: en.common.errors.retry });
         expect(notFound).not.toHaveBeenCalled();
         failedStatus = undefined;
         fireEvent.click(retry);
         expect(await screen.findByRole('heading', { name: backlog.title })).toBeInTheDocument();
         expect(fetchMock).toHaveBeenCalledTimes(2);
-        expect(calledUrl(fetchMock, 1).pathname).toBe(`/api/games/${backlog.id}`);
+        expect(calledUrl(fetchMock, 1).pathname).toBe(`/api/backlog/${backlog.id}`);
     });
 
     it('allows retrying a network failure rather than showing not found', async () => {
         fetchMock.mockRejectedValue(new TypeError('Network unavailable'));
-        await show(game.id);
+        await show(game.id, 'games');
         const retry = await screen.findByRole('button', { name: en.common.errors.retry });
         expect(notFound).not.toHaveBeenCalled();
         fetchMock.mockImplementation(respond);
@@ -193,7 +204,7 @@ describe('canonical game detail page', () => {
 
     it('goes back using the existing router when browser history exists', async () => {
         vi.spyOn(window.history, 'length', 'get').mockReturnValue(2);
-        await show(game.id);
+        await show(game.id, 'games');
         fireEvent.click(await screen.findByRole('button', { name: 'Back' }));
         expect(back).toHaveBeenCalledOnce();
         expect(replace).not.toHaveBeenCalled();
@@ -201,7 +212,7 @@ describe('canonical game detail page', () => {
 
     it('returns a direct visitor without history to the games catalogue', async () => {
         vi.spyOn(window.history, 'length', 'get').mockReturnValue(1);
-        await show(game.id, 'fr');
+        await show(game.id, 'games', 'fr');
         fireEvent.click(await screen.findByRole('button', { name: 'Retour' }));
         expect(replace).toHaveBeenCalledWith('/games');
         expect(back).not.toHaveBeenCalled();

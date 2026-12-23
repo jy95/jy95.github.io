@@ -20,6 +20,7 @@ export type GameDetailsResponse =
     | { source: "backlog"; game: BacklogEntry };
 
 export type GameDetailsSource = GameDetailsResponse["source"];
+export type GameDetailsResource = "games" | "dlcs" | "planning" | "backlog";
 
 /** Single source of truth: backlog entries are voted on, everything else shows related games. */
 export const detailSections = (source: GameDetailsSource) => ({

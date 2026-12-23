@@ -5,7 +5,7 @@ import fr from '../../../messages/fr.json';
 
 const data = vi.hoisted(() => ({
     companies: vi.fn(), series: vi.fn(), dlcs: vi.fn(),
-    published: vi.fn(), planning: vi.fn(), backlog: vi.fn(), resolve: vi.fn(),
+    published: vi.fn(), planning: vi.fn(), backlog: vi.fn(), resolveFor: vi.fn(),
 }));
 vi.mock('@/i18n/routing', () => ({
     routing: { locales: ['fr', 'en'], defaultLocale: 'fr' },
@@ -28,21 +28,23 @@ vi.mock('@/lib/gamesData', async importOriginal => ({
     loadPlanningGames: data.planning, loadBacklogGames: data.backlog,
 }));
 vi.mock('@/lib/gameDetails', async importOriginal => ({
-    ...await importOriginal<typeof import('@/lib/gameDetails')>(), resolveGameDetails: data.resolve,
+    ...await importOriginal<typeof import('@/lib/gameDetails')>(),
+    resolveGameDetailsFor: data.resolveFor,
 }));
 vi.mock('./companies/[id]/PageClient', () => ({ default: vi.fn(() => null) }));
 vi.mock('./games/series/[id]/PageClient', () => ({ default: vi.fn(() => null) }));
 vi.mock('./games/dlcs/[id]/PageClient', () => ({ default: vi.fn(() => null) }));
-vi.mock('./games/detail/[id]/PageClient', () => ({ default: vi.fn(() => null) }));
 
 import * as company from './companies/[id]/page';
 import * as series from './games/series/[id]/page';
 import * as dlc from './games/dlcs/[id]/page';
-import * as game from './games/detail/[id]/page';
+import * as publishedGame from './games/[id]/page';
+import * as planningGame from './planning/[id]/page';
+import * as backlogGame from './backlog/[id]/page';
+import * as dlcGame from './dlcs/[id]/page';
 import CompanyClient from './companies/[id]/PageClient';
 import SeriesClient from './games/series/[id]/PageClient';
 import DlcClient from './games/dlcs/[id]/PageClient';
-import GameClient from './games/detail/[id]/PageClient';
 
 beforeEach(() => {
     vi.clearAllMocks();
@@ -52,7 +54,7 @@ beforeEach(() => {
     data.published.mockResolvedValue([{ playlistId: 'Published' }, { videoId: 'Video' }]);
     data.planning.mockResolvedValue([{ playlistId: 'Planned' }, { videoId: 'PlannedVideo' }]);
     data.backlog.mockResolvedValue([{ id: 12 }, { id: 13 }]);
-    data.resolve.mockResolvedValue({ source: 'published', game: { title: 'Example', imagePath: '/covers/1/cover.webp' } });
+    data.resolveFor.mockResolvedValue({ source: 'published', game: { title: 'Example', imagePath: '/covers/1/cover.webp' } });
 });
 
 const entities = [
@@ -112,48 +114,68 @@ describe('catalog server route exports', () => {
         expect(metadata.alternates?.canonical).toBe('/en/games/dlcs/a%2Fb%3F%23');
         expect(metadata.openGraph).toMatchObject({ url: metadata.alternates?.canonical, locale: 'en', alternateLocale: ['fr'] });
     });
-    it('exports the client components directly, preserving promised parameters', () => {
+    it('exports the catalog entity client components directly, preserving promised parameters', () => {
         const params = Promise.resolve({ locale: 'en', id: '1' });
-        for (const [page, client] of [[company.default, CompanyClient], [series.default, SeriesClient], [dlc.default, DlcClient], [game.default, GameClient]]) {
+        for (const [page, client] of [[company.default, CompanyClient], [series.default, SeriesClient], [dlc.default, DlcClient]]) {
             expect(page).toBe(client);
             page({ params });
             expect(client).toHaveBeenCalledWith({ params });
         }
     });
-    it('enumerates every runtime game source in source order', async () => {
-        expect(await game.generateStaticParams()).toEqual([
-            { id: 'Published' }, { id: 'Video' }, { id: 'DLC' }, { id: 'Planned' }, { id: 'PlannedVideo' }, { id: '12' }, { id: '13' },
-        ]);
+
+    const resourceRoutes = [
+        ['games', publishedGame, '/games/1', [{ id: 'Published' }, { id: 'Video' }]],
+        ['dlcs', dlcGame, '/dlcs/1', [{ id: 'DLC' }]],
+        ['planning', planningGame, '/planning/1', [{ id: 'Planned' }, { id: 'PlannedVideo' }]],
+        ['backlog', backlogGame, '/backlog/1', [{ id: '12' }, { id: '13' }]],
+    ] as const;
+
+    it.each(resourceRoutes)('uses the dedicated %s page, params and metadata', async (resource, route, path, ids) => {
+        expect(await route.generateStaticParams()).toEqual(ids);
+        const params = Promise.resolve({ locale: 'en', id: '1' });
+        expect(route.default({ params })).toMatchObject({ props: { params, resource } });
+
+        const metadata = await route.generateMetadata({ params });
+        expect(data.resolveFor).toHaveBeenCalledWith(resource, '1');
+        expect(metadata.alternates?.canonical).toBe(`/en${path}`);
+        expect(metadata.alternates?.languages).toEqual({ fr: `/fr${path}`, en: `/en${path}` });
     });
-    it('uses playlist identity when a source record also contains a video identifier', async () => {
+
+    it('uses the YouTube playlist identity for static published, DLC and planning params', async () => {
         data.published.mockResolvedValue([{ playlistId: 'Published', videoId: 'PublishedVideo' }]);
         data.dlcs.mockResolvedValue([{ id: 'parent', dlcs: [{ playlistId: 'DLC', videoId: 'DlcVideo' }] }]);
         data.planning.mockResolvedValue([{ playlistId: 'Planned', videoId: 'PlannedVideo' }]);
-        expect(await game.generateStaticParams()).toEqual([
-            { id: 'Published' }, { id: 'DLC' }, { id: 'Planned' }, { id: '12' }, { id: '13' },
-        ]);
+        expect(await publishedGame.generateStaticParams()).toEqual([{ id: 'Published' }]);
+        expect(await dlcGame.generateStaticParams()).toEqual([{ id: 'DLC' }]);
+        expect(await planningGame.generateStaticParams()).toEqual([{ id: 'Planned' }]);
     });
-    it.each(['fr', 'en', 'de'])('preserves forced locale prefixes for game metadata (%s)', async locale => {
-        const metadata = await game.generateMetadata({ params: Promise.resolve({ locale, id: 'a/b' }) });
-        expect(data.resolve).toHaveBeenCalledWith('a/b');
-        expect(metadata.alternates?.canonical).toBe(`/${locale === 'en' ? 'en' : 'fr'}/games/detail/a%2Fb`);
-        expect(metadata.alternates?.languages).toEqual({ fr: '/fr/games/detail/a%2Fb', en: '/en/games/detail/a%2Fb' });
-        expect(metadata.openGraph?.images).toEqual([{ url: '/covers/1/cover.webp', alt: 'Example' }]);
-    });
-    it.each(['missing', 'failure'])('noindexes game lookup %s without throwing not-found', async mode => {
-        if (mode === 'failure') data.resolve.mockRejectedValue(new Error('lookup failed'));
-        else data.resolve.mockResolvedValue(undefined);
-        expect(await game.generateMetadata({ params: Promise.resolve({ locale: 'en', id: '1' }) }))
+
+    it.each(resourceRoutes)('noindexes missing or unavailable %s details', async (resource, route) => {
+        data.resolveFor.mockResolvedValueOnce(undefined);
+        expect(await route.generateMetadata({ params: Promise.resolve({ locale: 'en', id: 'missing' }) }))
+            .toEqual({ robots: { index: false, follow: false } });
+        data.resolveFor.mockRejectedValueOnce(new Error('lookup failed'));
+        expect(await route.generateMetadata({ params: Promise.resolve({ locale: 'en', id: 'failure' }) }))
             .toEqual({ robots: { index: false, follow: false } });
     });
-    it('propagates static-generation loader failures rather than silently dropping IDs', async () => {
-        data.backlog.mockRejectedValue(new Error('catalog unavailable'));
-        await expect(game.generateStaticParams()).rejects.toThrow('catalog unavailable');
+
+    const resourceLoaders = {
+        games: data.published,
+        dlcs: data.dlcs,
+        planning: data.planning,
+        backlog: data.backlog,
+    };
+
+    it.each(resourceRoutes)('propagates %s static-generation loader failures', async (resource, route) => {
+        resourceLoaders[resource].mockRejectedValue(new Error('source unavailable'));
+        await expect(route.generateStaticParams()).rejects.toThrow('source unavailable');
     });
-    it('returns no game parameters when all sources are empty', async () => {
-        for (const loader of [data.published, data.dlcs, data.planning, data.backlog]) loader.mockResolvedValue([]);
-        expect(await game.generateStaticParams()).toEqual([]);
+
+    it.each(resourceRoutes)('returns no static params for an empty %s source', async (resource, route) => {
+        resourceLoaders[resource].mockResolvedValue([]);
+        expect(await route.generateStaticParams()).toEqual([]);
     });
+
     it.each(entities)('handles empty entity sources for $path', async ({ entity, route }) => {
         const loader = entity === 'company' ? data.companies : entity === 'series' ? data.series : data.dlcs;
         loader.mockResolvedValue([]);
@@ -164,9 +186,5 @@ describe('catalog server route exports', () => {
         await expect(route.generateStaticParams()).rejects.toThrow('entity unavailable');
         await expect(route.generateMetadata({ params: Promise.resolve({ locale: 'en', id: '1' }) }))
             .rejects.toThrow('entity unavailable');
-    });
-    it.each(['published', 'dlcs', 'planning', 'backlog'] as const)('propagates %s loader failures', async source => {
-        data[source].mockRejectedValue(new Error('source unavailable'));
-        await expect(game.generateStaticParams()).rejects.toThrow('source unavailable');
     });
 });

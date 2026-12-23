@@ -12,8 +12,8 @@ import type { CardGame } from '@/domain/games';
 const pushMock = vi.fn();
 vi.mock('@/i18n/routing', () => ({
     useRouter: () => ({ push: pushMock }),
-    Link: ({ href, locale, ...props }: Omit<ComponentProps<'a'>, 'href'> & { href: { params: { id: string } }; locale: string }) =>
-        <a {...props} href={`/${locale}/games/detail/${href.params.id}`} />,
+    Link: ({ href, locale, ...props }: Omit<ComponentProps<'a'>, 'href'> & { href: { pathname: string; params: { id: string } }; locale: string }) =>
+        <a {...props} href={`/${locale}${href.pathname.replace('[id]', encodeURIComponent(href.params.id))}`} />,
 }));
 
 vi.mock('next/image', () => ({
@@ -54,7 +54,7 @@ describe('CardGrid with real cards', () => {
                 expect(selectionButton).not.toBeInTheDocument();
             }
             if (showDetails) {
-                expect(detailsLink).toHaveAttribute('href', `/en/games/detail/${game.id}`);
+                expect(detailsLink).toHaveAttribute('href', `/en/games/${game.id}`);
             } else {
                 expect(detailsLink).not.toBeInTheDocument();
             }
@@ -64,7 +64,7 @@ describe('CardGrid with real cards', () => {
     it('shows the details link for every card by default', () => {
         render(<CardGrid items={games} size={{ xs: 12 }} selectable={false} />);
         for (const game of games) {
-            expect(screen.getByRole('link', { name: `View details for ${game.title}` })).toHaveAttribute('href', `/en/games/detail/${game.id}`);
+            expect(screen.getByRole('link', { name: `View details for ${game.title}` })).toHaveAttribute('href', `/en/games/${game.id}`);
         }
     });
 

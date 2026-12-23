@@ -11,7 +11,7 @@ const temporaryDirectories: string[] = [];
 const publicPaths = [
     "/", "/games", "/games/series", "/games/series/:id", "/games/dlcs", "/games/dlcs/:id", "/games/random", "/planning", "/backlog",
     "/tests", "/stats", "/tier", "/tier/games", "/tier/backlog", "/tier/tests", "/links",
-    "/video/:id", "/playlist/:id",
+    "/video/:id", "/playlist/:id", "/games/:id", "/dlcs/:id", "/planning/:id", "/backlog/:id",
 ];
 
 const data = (): LlmContextData => ({
@@ -57,6 +57,11 @@ describe("LLM context extractor", () => {
         expect(output).not.toContain(": undefined");
         expect(output).toContain("/games/series/:id: View games associated with a specific series.");
         expect(output).toContain("/games/dlcs/:id: View downloadable-content walkthroughs associated with a specific parent game.");
+        expect(output).toContain("/games/:id: View details about a published game.");
+        expect(output).toContain("/dlcs/:id: View details about an individual DLC walkthrough.");
+        expect(output).toContain("/planning/:id: View details about a planned game.");
+        expect(output).toContain("/backlog/:id: View details about a backlog candidate.");
+        expect(output).not.toContain("/games/detail/:id");
         const headings = ["## Site pages", "## Feeds", "## Guidance for assistants", "## Current catalog", "## Published games"];
         for (let index = 1; index < headings.length; index++) {
             expect(output.indexOf(headings[index - 1])).toBeLessThan(output.indexOf(headings[index]));
@@ -160,5 +165,10 @@ describe("LLM context extractor", () => {
         expect(output).not.toContain(": undefined");
         expect(output).toContain("/games/series/:id: View games associated with a specific series.");
         expect(output).toContain("/games/dlcs/:id: View downloadable-content walkthroughs associated with a specific parent game.");
+        expect(output).toContain("/games/:id: View details about a published game.");
+        expect(output).toContain("/dlcs/:id: View details about an individual DLC walkthrough.");
+        expect(output).toContain("/planning/:id: View details about a planned game.");
+        expect(output).toContain("/backlog/:id: View details about a backlog candidate.");
+        expect(output).not.toContain("/games/detail/:id");
     });
 });
