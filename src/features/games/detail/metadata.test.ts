@@ -46,7 +46,7 @@ describe('gameDetailMetadata', () => {
         resolveGameDetailsFor.mockResolvedValue(details);
         const { alternates } = await gameDetailMetadata('en', 'PL1', resource);
         expect(alternates?.canonical).toBe(`/en${path}`);
-        expect(alternates?.languages).toEqual({ fr: path, en: `/en${path}` });
+        expect(alternates?.languages).toEqual({ fr: `/fr${path}`, en: `/en${path}` });
         expect(alternates?.types).toEqual({
             'application/rss+xml': '/rss.xml', 'application/feed+json': '/feed.json',
         });
@@ -71,7 +71,7 @@ describe('gameDetailMetadata', () => {
     });
 
     it.each([undefined, 'throws'])('noindexes missing or failed lookups (%s)', async mode => {
-        if (mode) resolveGameDetailsFor.mockRejectedValue(new Error('boom'));
+        if (mode) resolveGameDetailsFor.mockImplementation(() => { throw new Error('boom'); });
         else resolveGameDetailsFor.mockResolvedValue(undefined);
         expect((await gameDetailMetadata('en', 'nope', 'games')).robots).toEqual({ index: false, follow: false });
     });
