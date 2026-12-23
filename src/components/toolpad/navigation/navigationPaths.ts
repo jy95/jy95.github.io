@@ -2,7 +2,6 @@ import type { Navigation, NavigationItem } from '../types';
 
 const ROUTE_ALIASES = [
   { pattern: /^\/games\/dlcs\/[^/]+\/?$/, path: '/games/dlcs' },
-  { pattern: /^\/games\/[^/]+\/?$/, path: '/games' },
   { pattern: /^\/dlcs\/[^/]+\/?$/, path: '/games/dlcs' },
   { pattern: /^\/(video|playlist)\/[^/]+\/?$/, path: '/games' },
   { pattern: /^\/companies\/[^/]+\/?$/, path: '/companies' },
