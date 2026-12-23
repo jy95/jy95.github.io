@@ -34,7 +34,6 @@ export const routing = defineRouting({
     '/playlist/[id]': '/playlist/[id]',
     '/video/[id]': '/video/[id]',
     '/companies/[id]': '/companies/[id]',
-    '/games/detail/[id]': '/games/detail/[id]',
     '/games/series/[id]': '/games/series/[id]',
     '/games/dlcs/[id]': '/games/dlcs/[id]',
   }
