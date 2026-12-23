@@ -17,7 +17,8 @@ vi.mock('next/navigation', () => ({ useSearchParams: () => new URLSearchParams(n
 vi.mock('@/i18n/routing', () => ({
     useRouter: () => navigation,
     getPathname: () => '/en/selection',
-    Link: ({ href, children, ...props }: { href: string | { params: { id: string } }; children: React.ReactNode }) => <a {...props} href={typeof href === 'string' ? href : `/games/detail/${href.params.id}`}>{children}</a>,
+    Link: ({ href, locale, children, ...props }: { href: string | { pathname: string; params: { id: string } }; locale?: string; children: React.ReactNode }) =>
+        <a {...props} href={typeof href === 'string' ? href : `/${locale ?? 'en'}${href.pathname.replace('[id]', encodeURIComponent(href.params.id))}`}>{children}</a>,
 }));
 vi.mock('@/features/games/detail/GameDetailContent', () => ({ default: () => <div>Detail content</div> }));
 const card = { id: 'same', title: 'Alpha', imagePath: '/cover.webp', url: 'https://youtube.com', url_type: 'VIDEO' as const };
