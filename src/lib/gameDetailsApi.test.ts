@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 const resolveGameDetailsFor = vi.hoisted(() => vi.fn());
 vi.mock("@/lib/gameDetails", () => ({ resolveGameDetailsFor }));
 
-import { GET as getGame } from "@/app/api/games/detail/[id]/route";
+import { GET as getGame } from "@/app/api/games/[id]/route";
 import { GET as getDlc } from "@/app/api/dlcs/items/[id]/route";
 import { GET as getPlanning } from "@/app/api/planning/[id]/route";
 import { GET as getBacklog } from "@/app/api/backlog/[id]/route";
