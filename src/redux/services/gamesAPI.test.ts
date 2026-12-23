@@ -39,7 +39,7 @@ const detailCases: {
     response: GameDetailsResponse;
     endpoint: string;
 }[] = [
-    { resource: 'games', response: { source: 'published', game: publishedGame }, endpoint: '/api/games/detail' },
+    { resource: 'games', response: { source: 'published', game: publishedGame }, endpoint: '/api/games' },
     { resource: 'dlcs', response: { source: 'published', category: 'dlcs', game: publishedGame }, endpoint: '/api/dlcs/items' },
     { resource: 'planning', response: { source: 'planning', game: { ...publishedGame, status: 'RECORDED' } }, endpoint: '/api/planning' },
     { resource: 'backlog', response: { source: 'backlog', game: { id: 'shared-id', title: 'Backlog', imagePath: '/backlogcovers/shared-id/cover.webp' } }, endpoint: '/api/backlog' },
@@ -67,7 +67,7 @@ describe('gamesAPI resource-specific game details', () => {
         }
         expect(fetchMock).toHaveBeenCalledTimes(4);
         expect(fetchMock.mock.calls.map((_, index) => calledUrl(fetchMock, index).pathname)).toEqual([
-            '/api/games/detail/shared-id', '/api/dlcs/items/shared-id',
+            '/api/games/shared-id', '/api/dlcs/items/shared-id',
             '/api/planning/shared-id', '/api/backlog/shared-id',
         ]);
         store.dispatch(gamesAPI.util.resetApiState());
