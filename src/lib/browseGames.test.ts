@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { browseGames, matchesGenres, matchesPlatform, matchesReleaseYear, searchGameTitles, type BrowsableGame } from './browseGames';
+import { browseGames, matchesGenres, matchesPlatform, matchesReleaseYear } from './browseGames';
 
 const games = [
     { id: 'a', title: 'Alpha Quest', platform: 0, genres: [1, 2], releaseDate: '2000-01-01', duration: '02:00:00' },
