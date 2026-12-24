@@ -1,5 +1,6 @@
 'use client';
 
+import type { ReactNode } from 'react';
 import { useTranslations } from 'next-intl';
 import CircularProgress from '@mui/material/CircularProgress';
 import Stack from '@mui/material/Stack';
@@ -33,7 +34,7 @@ export default function SelectionPage() {
         return <CircularProgress aria-label={commonTranslations('loading')} />;
     }
 
-    let selectionBody;
+    let selectionBody: ReactNode;
     const isSharedSelection = selectionState.status === 'error'
         || (selectionState.status === 'ready' && selectionState.shared);
 
