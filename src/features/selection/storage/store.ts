@@ -147,6 +147,10 @@ function removeSelectionId(
             return { ...selection, dlcs: selection.dlcs.filter(id => id !== selectionId) };
         case 'planning':
             return { ...selection, planning: selection.planning.filter(id => id !== selectionId) };
+        default: {
+            const unhandledCategory: never = category;
+            return unhandledCategory;
+        }
     }
 }
 
