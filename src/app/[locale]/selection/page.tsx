@@ -1,10 +1,8 @@
 import SelectionPageLoader from '@/features/selection/components/SelectionPageLoader';
 import { SuspenseBoundary } from '@/components/common/SuspenseBoundary';
-import { staticSectionMetadata } from '@/i18n/staticSectionMetadata';
+import { staticSectionMetadataFor } from '@/i18n/staticSectionMetadataFor';
 
-export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
-    return staticSectionMetadata((await params).locale, 'selection');
-}
+export const generateMetadata = staticSectionMetadataFor('selection');
 
 export default function Page() {
     return (

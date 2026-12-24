@@ -28,6 +28,15 @@ export async function entityDetailMetadata(args: {
 
 export type DetailPageProps = { params: Promise<{ locale: string; id: string }> };
 
+type EntityRouteSource<
+    Entry extends { id: string | number },
+    Summary extends { name: string; imagePath: string },
+> = {
+    load: () => Promise<readonly Entry[]>;
+    summarize: (entry: Entry) => Summary;
+    count: (summary: Summary) => number;
+};
+
 /** Catalog entity URLs follow the configured as-needed locale prefix. */
 export async function entityRouteMetadata<
     Entry extends { id: string | number },
@@ -35,11 +44,7 @@ export async function entityRouteMetadata<
 >(
     { params }: DetailPageProps,
     entity: Entity,
-    source: {
-        load: () => Promise<readonly Entry[]>;
-        summarize: (entry: Entry) => Summary;
-        count: (summary: Summary) => number;
-    },
+    source: EntityRouteSource<Entry, Summary>,
 ): Promise<Metadata> {
     const { locale, id } = await params;
     const pathname = entity === 'company' ? '/companies/[id]'
@@ -49,6 +54,16 @@ export async function entityRouteMetadata<
     return entityDetailMetadata({
         locale, entity,
         found: summary && { name: summary.name, imagePath: summary.imagePath, count: source.count(summary) },
-        pathnameFor: (language) => getPathname({ locale: language, href: { pathname, params: { id: encodeURIComponent(id) } } }),
+        pathnameFor: language => getPathname({ locale: language, href: { pathname, params: { id: encodeURIComponent(id) } } }),
     });
+}
+
+export function createEntityRoute<
+    Entry extends { id: string | number },
+    Summary extends { name: string; imagePath: string },
+>(entity: Entity, source: EntityRouteSource<Entry, Summary>) {
+    return {
+        generateStaticParams: async () => (await source.load()).map(entry => ({ id: String(entry.id) })),
+        generateMetadata: (props: DetailPageProps) => entityRouteMetadata(props, entity, source),
+    };
 }

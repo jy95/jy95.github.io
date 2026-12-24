@@ -10,18 +10,16 @@ import GroupsIcon from '@mui/icons-material/Groups';
 import TwitterIcon from '@mui/icons-material/Twitter';
 import GitHubIcon from '@mui/icons-material/GitHub';
 
-import { staticSectionMetadata } from '@/i18n/staticSectionMetadata';
+import { staticSectionMetadataFor } from '@/i18n/staticSectionMetadataFor';
 
 // Types
-import type { JSX } from 'react'
+import type { JSX } from 'react';
 
 // Links
-const LINKS : {
-    icon: JSX.Element,
-    // url to the website
-    path: string,
-    // Name of the website (universal name)
-    primary: string
+const LINKS: {
+    icon: JSX.Element;
+    path: string;
+    primary: string;
 }[] = [
     {
         primary: "Youtube",
@@ -43,15 +41,13 @@ const LINKS : {
         path: "https://github.com/jy95/jy95.github.io",
         icon: <GitHubIcon />
     }
-]
+];
 
 // Channel props
 const CHANNEL_NAME = "GamesPassionFR";
 const CHANNEL_ICON_URL = "https://yt3.googleusercontent.com/GucDvaNg4zIpDmSQPj2BkvgrMdHQxrelheCbwmK00G0k1IfHJuWJt5OVa6656uZ9G-G1BFmN=s160-c-k-c0x00ffffff-no-rj";
 
-export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
-    return staticSectionMetadata((await params).locale, 'links');
-}
+export const generateMetadata = staticSectionMetadataFor('links');
 
 export default function LinksViewer() {
     return (
@@ -69,7 +65,7 @@ export default function LinksViewer() {
                 {CHANNEL_NAME}
             </Typography>
 
-            {LINKS.map((link) => (
+            {LINKS.map(link => (
                 <Button
                     key={link.primary}
                     variant="contained"

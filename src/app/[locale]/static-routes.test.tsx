@@ -85,7 +85,7 @@ describe('static server metadata integration', () => {
             () => import('./stats/page'), () => import('./tests/page'),
             () => import('./tier/backlog/page'), () => import('./tier/games/page'), () => import('./tier/tests/page')]) {
             const page = await load();
-            expect(page.default().type).toBeTypeOf('function');
+            expect(page.default).toBeTypeOf('function');
         }
     });
     it('renders the backlog with translated column labels', async () => {

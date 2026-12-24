@@ -1,16 +1,7 @@
-import ResourceGameDetailPage from "@/features/games/detail/ResourceGameDetailPage";
-import { gameDetailResourceRouteMetadata } from "@/features/games/detail/metadata";
-import { gameDetailStaticParamsFor } from "@/lib/gameDetails";
-import type { DetailPageProps } from "@/features/catalog/metadata";
+import { createGameDetailRoute } from '@/features/games/detail/route';
 
-export function generateMetadata(props: DetailPageProps) {
-    return gameDetailResourceRouteMetadata(props, "dlcs");
-}
+const route = createGameDetailRoute('dlcs');
 
-export function generateStaticParams() {
-    return gameDetailStaticParamsFor("dlcs");
-}
-
-export default function DlcPage({ params }: DetailPageProps) {
-    return <ResourceGameDetailPage params={params} resource="dlcs" />;
-}
+export const generateMetadata = route.generateMetadata;
+export const generateStaticParams = route.generateStaticParams;
+export default route.Page;

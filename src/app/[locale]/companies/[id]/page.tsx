@@ -1,17 +1,12 @@
 import { loadCompanies, toCompanySummary } from '@/app/api/companies/data';
-import { entityRouteMetadata } from '@/features/catalog/metadata';
-import type { DetailPageProps } from '@/features/catalog/metadata';
+import { createEntityRoute } from '@/features/catalog/metadata';
 
+const route = createEntityRoute('company', {
+    load: loadCompanies,
+    summarize: entry => toCompanySummary(entry, 'all'),
+    count: summary => summary.gamesCount,
+});
+
+export const generateStaticParams = route.generateStaticParams;
+export const generateMetadata = route.generateMetadata;
 export { default } from './PageClient';
-
-export async function generateStaticParams() {
-    return (await loadCompanies()).map(entry => ({ id: String(entry.id) }));
-}
-
-export function generateMetadata(props: DetailPageProps) {
-    return entityRouteMetadata(props, 'company', {
-        load: loadCompanies,
-        summarize: entry => toCompanySummary(entry, 'all'),
-        count: summary => summary.gamesCount,
-    });
-}
