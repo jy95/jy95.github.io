@@ -157,7 +157,7 @@ it('rejects generation failure without browser API calls and recovers on retry',
   expectNoShareFeedback();
   await act(async () => { await expect(clickShare()).resolves.toBeUndefined(); });
   const url = new URL('/en/selection?entries=new', window.location.origin).toString();
-  expect(writeText).toHaveBeenCalledExactlyOnceWith(url);
+  expect(writeText).not.toHaveBeenCalled();
   expect(share).toHaveBeenCalledExactlyOnceWith({ title: messages.selection.title, url });
   expect(encode).toHaveBeenNthCalledWith(1, document);
   expect(encode).toHaveBeenNthCalledWith(2, document);
