@@ -1,189 +1,253 @@
-import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { NextIntlClientProvider } from 'next-intl';
 import messages from '../../../../../messages/en.json';
-import { SelectionActions } from './SelectionActions';
+import { emptySelection } from '@/domain/selection/operations';
 import * as sharing from '../../sharing/sharing';
 import * as store from '../../storage/store';
-import { emptySelection } from '@/domain/selection/operations';
+import { SelectionActions } from './SelectionActions';
 
-vi.mock('@/i18n/routing', () => ({ getPathname: () => '/en/selection', Link: ({ children, href }: { children: React.ReactNode; href: string }) => <a href={href}>{children}</a> }));
+vi.mock('@/i18n/routing', () => ({
+    getPathname: () => '/en/selection',
+    Link: ({ children, href }: { children: React.ReactNode; href: string }) => <a href={href}>{children}</a>,
+}));
 
-const document = { ...emptySelection(), games: ['visible', 'missing'], backlog: ['hidden'] };
-const clipboard = Object.getOwnPropertyDescriptor(navigator, 'clipboard');
-const nativeShare = Object.getOwnPropertyDescriptor(navigator, 'share');
-const canShare = Object.getOwnPropertyDescriptor(navigator, 'canShare');
+const selectionDocument = {
+    ...emptySelection(),
+    games: ['visible', 'missing'],
+    backlog: ['hidden'],
+};
+
+const originalClipboard = Object.getOwnPropertyDescriptor(navigator, 'clipboard');
+const originalNativeShare = Object.getOwnPropertyDescriptor(navigator, 'share');
 
 afterEach(() => {
-  cleanup();
-  vi.restoreAllMocks();
-  if (clipboard) Object.defineProperty(navigator, 'clipboard', clipboard);
-  else Reflect.deleteProperty(navigator, 'clipboard');
-  if (nativeShare) Object.defineProperty(navigator, 'share', nativeShare);
-  else Reflect.deleteProperty(navigator, 'share');
-  if (canShare) Object.defineProperty(navigator, 'canShare', canShare);
-  else Reflect.deleteProperty(navigator, 'canShare');
+    cleanup();
+    vi.restoreAllMocks();
+
+    if (originalClipboard) Object.defineProperty(navigator, 'clipboard', originalClipboard);
+    else Reflect.deleteProperty(navigator, 'clipboard');
+
+    if (originalNativeShare) Object.defineProperty(navigator, 'share', originalNativeShare);
+    else Reflect.deleteProperty(navigator, 'share');
 });
 
-function mount() {
-  render(<NextIntlClientProvider locale="en" messages={messages}><SelectionActions shared={false} document={document} personal={document} /></NextIntlClientProvider>);
+function renderSelectionActions() {
+    render(
+        <NextIntlClientProvider locale="en" messages={messages}>
+            <SelectionActions
+                shared={false}
+                document={selectionDocument}
+                personal={selectionDocument}
+            />
+        </NextIntlClientProvider>
+    );
 }
 
-function clickShare() {
-  fireEvent.click(screen.getByRole('button', { name: messages.selection.share }));
+function clickShareButton() {
+    fireEvent.click(screen.getByRole('button', { name: messages.selection.share }));
 }
 
-function expectNoShareFeedback() {
-  expect(screen.queryByRole('alert')).not.toBeInTheDocument();
-  expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
-  expect(screen.queryByText(messages.selection.copied)).not.toBeInTheDocument();
-  expect(screen.queryByText(messages.selection.compressionUnavailable)).not.toBeInTheDocument();
+function expectNoErrorFeedback() {
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(screen.queryByText(messages.selection.compressionUnavailable)).not.toBeInTheDocument();
 }
 
-it('uses the native share sheet without an unnecessary clipboard write', async () => {
-  const encode = vi.spyOn(sharing, 'encodeSelection').mockResolvedValue('encoded');
-  const share = vi.fn().mockResolvedValue(undefined);
-  const writeText = vi.fn().mockResolvedValue(undefined);
-  Object.defineProperty(navigator, 'share', { configurable: true, value: share });
-  Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText } });
-  mount();
+function expectedShareUrl(encodedEntries = 'encoded') {
+    return new URL(
+        `/en/selection?entries=${encodedEntries}`,
+        window.location.origin
+    ).toString();
+}
 
-  clickShare();
+it('writes to the clipboard and opens native sharing when both are available', async () => {
+    const encode = vi.spyOn(sharing, 'encodeSelection').mockResolvedValue('encoded');
+    const nativeShare = vi.fn().mockResolvedValue(undefined);
+    const writeText = vi.fn().mockResolvedValue(undefined);
 
-  const url = new URL('/en/selection?entries=encoded', window.location.origin).toString();
-  await waitFor(() => expect(share).toHaveBeenCalledExactlyOnceWith({ title: messages.selection.title, url }));
-  expect(encode).toHaveBeenCalledWith(document);
-  expect(writeText).not.toHaveBeenCalled();
-  expectNoShareFeedback();
+    Object.defineProperty(navigator, 'share', { configurable: true, value: nativeShare });
+    Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText } });
+    renderSelectionActions();
+
+    clickShareButton();
+
+    await waitFor(() => {
+        expect(writeText).toHaveBeenCalledExactlyOnceWith(expectedShareUrl());
+        expect(nativeShare).toHaveBeenCalledExactlyOnceWith({
+            title: messages.selection.title,
+            url: expectedShareUrl(),
+        });
+        expect(screen.getByText(messages.selection.copied)).toBeInTheDocument();
+    });
+
+    expect(encode).toHaveBeenCalledExactlyOnceWith(selectionDocument);
+    expectNoErrorFeedback();
 });
 
-it('copies the URL when native sharing is unavailable', async () => {
-  vi.spyOn(sharing, 'encodeSelection').mockResolvedValue('encoded');
-  let finishCopy: () => void = () => { throw new Error('Clipboard has not started'); };
-  const copying = new Promise<void>(resolve => { finishCopy = resolve; });
-  const writeText = vi.fn().mockReturnValue(copying);
-  Object.defineProperty(navigator, 'share', { configurable: true, value: undefined });
-  Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText } });
-  mount();
+it('still shares natively when clipboard access is unavailable', async () => {
+    vi.spyOn(sharing, 'encodeSelection').mockResolvedValue('encoded');
+    const nativeShare = vi.fn().mockResolvedValue(undefined);
 
-  clickShare();
+    Object.defineProperty(navigator, 'share', { configurable: true, value: nativeShare });
+    Object.defineProperty(navigator, 'clipboard', { configurable: true, value: undefined });
+    renderSelectionActions();
 
-  await waitFor(() => expect(writeText).toHaveBeenCalledExactlyOnceWith(new URL('/en/selection?entries=encoded', window.location.origin).toString()));
-  await act(async () => {
-    finishCopy();
-    await copying;
-  });
-  await waitFor(() => expect(screen.getByText(messages.selection.copied)).toBeInTheDocument());
+    clickShareButton();
+
+    await waitFor(() => {
+        expect(nativeShare).toHaveBeenCalledExactlyOnceWith({
+            title: messages.selection.title,
+            url: expectedShareUrl(),
+        });
+    });
+
+    expect(screen.queryByText(messages.selection.copied)).not.toBeInTheDocument();
+    expectNoErrorFeedback();
+});
+
+it('still shares natively when the clipboard rejects the write', async () => {
+    vi.spyOn(sharing, 'encodeSelection').mockResolvedValue('encoded');
+    const clipboardError = new Error('clipboard permission denied');
+    const writeText = vi.fn().mockRejectedValue(clipboardError);
+    const nativeShare = vi.fn().mockResolvedValue(undefined);
+
+    Object.defineProperty(navigator, 'share', { configurable: true, value: nativeShare });
+    Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText } });
+    renderSelectionActions();
+
+    clickShareButton();
+
+    await waitFor(() => {
+        expect(writeText).toHaveBeenCalledExactlyOnceWith(expectedShareUrl());
+        expect(nativeShare).toHaveBeenCalledExactlyOnceWith({
+            title: messages.selection.title,
+            url: expectedShareUrl(),
+        });
+    });
+
+    expect(screen.queryByText(messages.selection.copied)).not.toBeInTheDocument();
+    expectNoErrorFeedback();
+});
+
+it('keeps the copied confirmation when native sharing is unavailable', async () => {
+    vi.spyOn(sharing, 'encodeSelection').mockResolvedValue('encoded');
+    const writeText = vi.fn().mockResolvedValue(undefined);
+
+    Object.defineProperty(navigator, 'share', { configurable: true, value: undefined });
+    Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText } });
+    renderSelectionActions();
+
+    clickShareButton();
+
+    await waitFor(() => {
+        expect(writeText).toHaveBeenCalledExactlyOnceWith(expectedShareUrl());
+        expect(screen.getByText(messages.selection.copied)).toBeInTheDocument();
+    });
+
+    expectNoErrorFeedback();
 });
 
 it.each([
-  { error: new Error('share failed'), cancelled: false },
-  { error: new DOMException('cancelled', 'AbortError'), cancelled: true },
-])('handles native sharing failures and user cancellation', async ({ error, cancelled }) => {
-  vi.spyOn(sharing, 'encodeSelection').mockResolvedValue('encoded');
-  const share = vi.fn().mockRejectedValue(error);
-  const writeText = vi.fn().mockResolvedValue(undefined);
-  const log = vi.spyOn(console, 'error').mockImplementation(() => {});
-  Object.defineProperty(navigator, 'share', { configurable: true, value: share });
-  Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText } });
-  mount();
+    { error: new Error('share failed'), cancelled: false },
+    { error: new DOMException('cancelled', 'AbortError'), cancelled: true },
+])('handles native share failures and user cancellation', async ({ error, cancelled }) => {
+    vi.spyOn(sharing, 'encodeSelection').mockResolvedValue('encoded');
+    const nativeShare = vi.fn().mockRejectedValue(error);
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    const logError = vi.spyOn(console, 'error').mockImplementation(() => {});
 
-  clickShare();
+    Object.defineProperty(navigator, 'share', { configurable: true, value: nativeShare });
+    Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText } });
+    renderSelectionActions();
 
-  await waitFor(() => expect(share).toHaveBeenCalledExactlyOnceWith({
-    title: messages.selection.title,
-    url: new URL('/en/selection?entries=encoded', window.location.origin).toString(),
-  }));
-  if (cancelled) {
-    await waitFor(() => expectNoShareFeedback());
-    expect(log).not.toHaveBeenCalled();
-  } else {
-    await waitFor(() => expect(log).toHaveBeenCalledExactlyOnceWith('Failed to share selection:', error));
-  }
+    clickShareButton();
 
-  expect(writeText).not.toHaveBeenCalled();
-  expectNoShareFeedback();
+    await waitFor(() => {
+        expect(writeText).toHaveBeenCalledExactlyOnceWith(expectedShareUrl());
+        expect(nativeShare).toHaveBeenCalledExactlyOnceWith({
+            title: messages.selection.title,
+            url: expectedShareUrl(),
+        });
+        expect(screen.getByText(messages.selection.copied)).toBeInTheDocument();
+    });
+
+    if (cancelled) {
+        expect(logError).not.toHaveBeenCalled();
+    } else {
+        await waitFor(() => {
+            expect(logError).toHaveBeenCalledExactlyOnceWith('Failed to share selection:', error);
+        });
+    }
+
+    expectNoErrorFeedback();
 });
 
-it('skips unavailable clipboard and invokes native sharing', async () => {
-  vi.spyOn(sharing, 'encodeSelection').mockResolvedValue('encoded');
-  const share = vi.fn().mockResolvedValue(undefined);
-  Object.defineProperty(navigator, 'share', { configurable: true, value: share });
-  Object.defineProperty(navigator, 'clipboard', { configurable: true, value: undefined });
-  mount();
+it('reports encoding failures and remains usable for a later attempt', async () => {
+    const encodingError = new Error('encoding failed');
+    const encode = vi.spyOn(sharing, 'encodeSelection')
+        .mockRejectedValueOnce(encodingError)
+        .mockResolvedValueOnce('retry');
+    const nativeShare = vi.fn().mockResolvedValue(undefined);
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    const logError = vi.spyOn(console, 'error').mockImplementation(() => {});
 
-  clickShare();
+    Object.defineProperty(navigator, 'share', { configurable: true, value: nativeShare });
+    Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText } });
+    renderSelectionActions();
 
-  await waitFor(() => expect(share).toHaveBeenCalledExactlyOnceWith({
-    title: messages.selection.title,
-    url: new URL('/en/selection?entries=encoded', window.location.origin).toString(),
-  }));
-  expectNoShareFeedback();
-});
+    clickShareButton();
 
-it('reports clipboard failures when native sharing is unavailable', async () => {
-  vi.spyOn(sharing, 'encodeSelection').mockResolvedValue('encoded');
-  const error = new Error('denied');
-  const writeText = vi.fn().mockRejectedValue(error);
-  const share = vi.fn();
-  const log = vi.spyOn(console, 'error').mockImplementation(() => {});
-  Object.defineProperty(navigator, 'share', { configurable: true, value: undefined });
-  Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText } });
-  mount();
+    await waitFor(() => {
+        expect(logError).toHaveBeenCalledExactlyOnceWith('Failed to share selection:', encodingError);
+    });
+    expect(nativeShare).not.toHaveBeenCalled();
+    expect(writeText).not.toHaveBeenCalled();
 
-  clickShare();
+    clickShareButton();
 
-  await waitFor(() => expect(log).toHaveBeenCalledExactlyOnceWith('Failed to share selection:', error));
-  expect(writeText).toHaveBeenCalledExactlyOnceWith(new URL('/en/selection?entries=encoded', window.location.origin).toString());
-  expect(share).not.toHaveBeenCalled();
-  expectNoShareFeedback();
-});
+    await waitFor(() => {
+        expect(writeText).toHaveBeenCalledExactlyOnceWith(expectedShareUrl('retry'));
+        expect(nativeShare).toHaveBeenCalledExactlyOnceWith({
+            title: messages.selection.title,
+            url: expectedShareUrl('retry'),
+        });
+        expect(screen.getByText(messages.selection.copied)).toBeInTheDocument();
+    });
 
-it('rejects generation failure without browser API calls and recovers on retry', async () => {
-  const error = new Error('failed');
-  const encode = vi.spyOn(sharing, 'encodeSelection').mockRejectedValueOnce(error).mockResolvedValueOnce('new');
-  const share = vi.fn().mockResolvedValue(undefined);
-  const writeText = vi.fn().mockResolvedValue(undefined);
-  const log = vi.spyOn(console, 'error').mockImplementation(() => {});
-  Object.defineProperty(navigator, 'share', { configurable: true, value: share });
-  Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText } });
-  mount();
-
-  clickShare();
-
-  await waitFor(() => expect(log).toHaveBeenCalledExactlyOnceWith('Failed to share selection:', error));
-  expect(encode).toHaveBeenCalledOnce();
-  expect(share).not.toHaveBeenCalled();
-  expect(writeText).not.toHaveBeenCalled();
-  expectNoShareFeedback();
-
-  clickShare();
-
-  const url = new URL('/en/selection?entries=new', window.location.origin).toString();
-  await waitFor(() => expect(share).toHaveBeenCalledExactlyOnceWith({ title: messages.selection.title, url }));
-  expect(writeText).not.toHaveBeenCalled();
-  expect(encode).toHaveBeenNthCalledWith(1, document);
-  expect(encode).toHaveBeenNthCalledWith(2, document);
-  expectNoShareFeedback();
+    expect(encode).toHaveBeenNthCalledWith(1, selectionDocument);
+    expect(encode).toHaveBeenNthCalledWith(2, selectionDocument);
+    expectNoErrorFeedback();
 });
 
 it('requires clear confirmation and resets failed feedback on reopening', async () => {
-  const clear = vi.spyOn(store, 'clearSelection').mockReturnValue(false);
-  mount();
-  fireEvent.click(screen.getByRole('button', { name: messages.selection.clear }));
-  expect(clear).not.toHaveBeenCalled();
-  fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: messages.selection.clear }));
-  expect(within(screen.getByRole('dialog')).getByText(messages.selection.storageUnavailable)).toBeInTheDocument();
-  fireEvent.click(screen.getByRole('button', { name: messages.selection.cancel }));
-  await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
-  fireEvent.click(screen.getByRole('button', { name: messages.selection.clear }));
-  expect(screen.queryByText(messages.selection.storageUnavailable)).not.toBeInTheDocument();
-  clear.mockReturnValue(true);
-  fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: messages.selection.clear }));
-  await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+    const clearSelection = vi.spyOn(store, 'clearSelection').mockReturnValue(false);
+    renderSelectionActions();
+
+    fireEvent.click(screen.getByRole('button', { name: messages.selection.clear }));
+    expect(clearSelection).not.toHaveBeenCalled();
+
+    fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: messages.selection.clear }));
+    expect(within(screen.getByRole('dialog')).getByText(messages.selection.storageUnavailable)).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: messages.selection.cancel }));
+    await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+
+    fireEvent.click(screen.getByRole('button', { name: messages.selection.clear }));
+    expect(screen.queryByText(messages.selection.storageUnavailable)).not.toBeInTheDocument();
+
+    clearSelection.mockReturnValue(true);
+    fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: messages.selection.clear }));
+    await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
 });
 
-it.each([false, true])('shows exactly one recovery clear action only for personal selections (shared=%s)', shared => {
-  const empty = emptySelection();
-  render(<NextIntlClientProvider locale="en" messages={messages}><SelectionActions shared={shared} invalid document={empty} personal={empty} /></NextIntlClientProvider>);
-  expect(screen.queryAllByRole('button', { name: messages.selection.clear })).toHaveLength(shared ? 0 : 1);
+it.each([false, true])('shows recovery clear only for personal selections (shared=%s)', shared => {
+    const emptyDocument = emptySelection();
+
+    render(
+        <NextIntlClientProvider locale="en" messages={messages}>
+            <SelectionActions shared={shared} invalid document={emptyDocument} personal={emptyDocument} />
+        </NextIntlClientProvider>
+    );
+
+    expect(screen.queryAllByRole('button', { name: messages.selection.clear })).toHaveLength(shared ? 0 : 1);
 });
