@@ -48,7 +48,10 @@ function clickShareButton() {
 }
 
 function expectNoErrorFeedback() {
-    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+    const alert = screen.queryByRole('alert');
+
+    // The successful clipboard Snackbar also has role="alert"; only error feedback is forbidden.
+    expect(alert === null || alert.textContent === messages.selection.copied).toBe(true);
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
     expect(screen.queryByText(messages.selection.compressionUnavailable)).not.toBeInTheDocument();
 }
