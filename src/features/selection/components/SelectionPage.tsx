@@ -30,7 +30,8 @@ export default function SelectionPage() {
         skip: !shouldLoadEntries,
     });
 
-    if (selectionState.status === 'loading' || (shouldLoadEntries && selectionEntriesQuery.isLoading)) {
+    // isFetching also covers new query arguments after a previous successful result.
+    if (selectionState.status === 'loading' || (shouldLoadEntries && selectionEntriesQuery.isFetching)) {
         return <CircularProgress aria-label={commonTranslations('loading')} />;
     }
 
@@ -53,6 +54,10 @@ export default function SelectionPage() {
         selectionBody = (
             <SelectionContent
                 entries={selectionEntriesQuery.currentData ?? []}
+                lookupComplete={
+                    !shouldLoadEntries
+                    || (selectionEntriesQuery.isSuccess && selectionEntriesQuery.currentData !== undefined)
+                }
                 document={selectionState.document}
                 personal={selectionState.personal}
                 shared={selectionState.shared}
