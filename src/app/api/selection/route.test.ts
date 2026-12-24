@@ -44,6 +44,36 @@ describe('POST /api/selection', () => {
         expect(loadSelectionEntries).not.toHaveBeenCalled();
     });
 
+    it('rejects selections with too many identifiers before loading source data', async () => {
+        const oversizedDocument = {
+            ...document,
+            games: Array.from({ length: 5_001 }, (_, index) => String(index)),
+        };
+
+        const response = await POST(request(JSON.stringify(oversizedDocument)));
+
+        expect(response.status).toBe(413);
+        expect(await response.json()).toEqual({
+            error: 'Selection document exceeds the allowed limits',
+        });
+        expect(loadSelectionEntries).not.toHaveBeenCalled();
+    });
+
+    it('rejects identifiers that exceed the maximum supported length', async () => {
+        const oversizedDocument = {
+            ...document,
+            games: ['x'.repeat(257)],
+        };
+
+        const response = await POST(request(JSON.stringify(oversizedDocument)));
+
+        expect(response.status).toBe(413);
+        expect(await response.json()).toEqual({
+            error: 'Selection document exceeds the allowed limits',
+        });
+        expect(loadSelectionEntries).not.toHaveBeenCalled();
+    });
+
     it('propagates data-loading failures', async () => {
         vi.mocked(loadSelectionEntries).mockRejectedValue(new Error('catalogue failed'));
         await expect(POST(request(JSON.stringify(document)))).rejects.toThrow('catalogue failed');
