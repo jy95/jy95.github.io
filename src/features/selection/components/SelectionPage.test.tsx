@@ -155,8 +155,8 @@ it('cleans missing identifiers before filtering, sorting, pagination and sharing
     Object.defineProperty(navigator, 'share', { configurable: true, value: share });
     fireEvent.click(screen.getByRole('button', { name: messages.selection.share }));
     await waitFor(() => expect(share).toHaveBeenCalledOnce());
-    expect(writeText).not.toHaveBeenCalled();
     const url = new URL(share.mock.calls[0][0].url ?? '');
+    expect(writeText).toHaveBeenCalledExactlyOnceWith(url.toString());
     expect(await sharing.decodeSelection(url.searchParams.get('entries') ?? '')).toEqual(cleaned);
     expect(getSelectionSnapshot().document).toEqual(cleaned); expect(write).not.toHaveBeenCalled();
 }, 15000);
