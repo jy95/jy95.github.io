@@ -44,14 +44,18 @@ export function toggleSelectionId(
             return { ...selectionDocument, dlcs: toggleIdInList(selectionDocument.dlcs, selectionId) };
         case 'planning':
             return { ...selectionDocument, planning: toggleIdInList(selectionDocument.planning, selectionId) };
+        default: {
+            const unhandledCategory: never = category;
+            return unhandledCategory;
+        }
     }
 }
 
-export const isSelectionEmpty = (selection: SelectionDocument): boolean =>
-    selection.games.length === 0 &&
-    selection.backlog.length === 0 &&
-    selection.dlcs.length === 0 &&
-    selection.planning.length === 0;
+export const isSelectionEmpty = (selectionDocument: SelectionDocument): boolean =>
+    selectionDocument.games.length === 0 &&
+    selectionDocument.backlog.length === 0 &&
+    selectionDocument.dlcs.length === 0 &&
+    selectionDocument.planning.length === 0;
 
 /** Reports whether an imported selection contains at least one ID not saved personally. */
 export const hasNewSelectionIds = (
