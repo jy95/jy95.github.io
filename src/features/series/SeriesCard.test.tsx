@@ -53,7 +53,7 @@ describe('SeriesCard', () => {
         render(<SeriesCard series={baseCompany} />);
         fireEvent.click(screen.getByRole('button'));
         expect(pushMock).toHaveBeenCalledWith({
-            pathname: '/games/series/[id]',
+            pathname: '/series/[id]',
             params: { id: '1' },
         });
     });

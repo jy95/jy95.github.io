@@ -54,7 +54,7 @@ describe('DlcCard', () => {
         render(<DlcCard group={parentGame} />);
         fireEvent.click(screen.getByRole('button'));
         expect(pushMock).toHaveBeenCalledWith({
-            pathname: '/games/dlcs/[id]',
+            pathname: '/games/[id]/dlcs',
             params: { id: 'parent-id' },
         });
     });

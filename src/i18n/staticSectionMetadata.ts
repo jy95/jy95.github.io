@@ -10,7 +10,7 @@ type Section = keyof typeof enMessages.pageMetadata;
 const sectionPaths = {
     backlog: '/backlog', companies: '/companies', links: '/links', tier: '/tier',
     tierGames: '/tier/games', tierBacklog: '/tier/backlog', tierTests: '/tier/tests',
-    dlcs: '/games/dlcs', series: '/games/series', games: '/games', planning: '/planning',
+    dlcs: '/dlcs', series: '/series', games: '/games', planning: '/planning',
     tests: '/tests', stats: '/stats', selection: '/selection',
 } as const;
 

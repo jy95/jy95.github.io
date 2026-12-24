@@ -1,8 +1,8 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { echoTranslations } from '@/test/mocks/nextIntl';
-import en from '../../../../../messages/en.json';
-import fr from '../../../../../messages/fr.json';
+import en from '../../../../messages/en.json';
+import fr from '../../../../messages/fr.json';
 
 vi.mock('next-intl', () => echoTranslations());
 const responsive = vi.hoisted(() => ({ mobile: false }));

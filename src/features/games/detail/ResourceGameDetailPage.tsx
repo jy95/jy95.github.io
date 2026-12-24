@@ -26,7 +26,7 @@ export default function ResourceGameDetailPage({ params, resource }: Props) {
         if (window.history.length > 1) router.back();
         else if (resource === "planning") router.replace("/planning");
         else if (resource === "backlog") router.replace("/backlog");
-        else if (resource === "dlcs") router.replace("/games/dlcs");
+        else if (resource === "dlcs") router.replace("/dlcs");
         else router.replace("/games");
     }
 

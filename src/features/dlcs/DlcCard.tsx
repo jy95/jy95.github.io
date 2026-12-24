@@ -10,5 +10,5 @@ export default function DlcCard({ group }: { group: DlcSummary }) {
     const router = useRouter();
     return <CatalogEntityCard item={{ ...group, title: group.name, gamesCount: group.dlcsCount }} objectFit="cover"
         countLabel={t("dlcsCount", { count: group.dlcsCount })}
-        onNavigate={item => router.push({ pathname: "/games/dlcs/[id]", params: { id: item.id } })} />;
+        onNavigate={item => router.push({ pathname: "/games/[id]/dlcs", params: { id: item.id } })} />;
 }

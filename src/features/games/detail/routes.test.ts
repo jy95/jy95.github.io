@@ -29,10 +29,11 @@ describe("game detail routes", () => {
     });
 
     it.each([
-        "/", "/games", "/games/series", "/games/dlcs", "/games/random",
+        "/", "/games", "/series", "/dlcs", "/games/random",
+        "/series/123", "/games/123/dlcs", "/games/123/dlcs/extra",
         "/games/series/123", "/games/dlcs/123", "/games/dlcs/item/123",
-        "/games/detail/123", "/dlcs", "/planning", "/backlog",
-        "/games/123/nested", "/en/games/series", "/fr/video/123",
+        "/games/detail/123", "/planning", "/backlog",
+        "/games/123/nested", "/en/series", "/fr/video/123",
     ])("does not mistake a catalogue or legacy path for a detail page: %s", pathname => {
         expect(isGameDetailPathname(pathname)).toBe(false);
     });

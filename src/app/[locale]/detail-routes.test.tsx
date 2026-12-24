@@ -32,19 +32,19 @@ vi.mock('@/lib/gameDetails', async importOriginal => ({
     resolveGameDetailsFor: data.resolveFor,
 }));
 vi.mock('./companies/[id]/PageClient', () => ({ default: vi.fn(() => null) }));
-vi.mock('./games/series/[id]/PageClient', () => ({ default: vi.fn(() => null) }));
-vi.mock('./games/dlcs/[id]/PageClient', () => ({ default: vi.fn(() => null) }));
+vi.mock('./series/[id]/PageClient', () => ({ default: vi.fn(() => null) }));
+vi.mock('./games/[id]/dlcs/PageClient', () => ({ default: vi.fn(() => null) }));
 
 import * as company from './companies/[id]/page';
-import * as series from './games/series/[id]/page';
-import * as dlc from './games/dlcs/[id]/page';
+import * as series from './series/[id]/page';
+import * as dlc from './games/[id]/dlcs/page';
 import * as publishedGame from './games/[id]/page';
 import * as planningGame from './planning/[id]/page';
 import * as backlogGame from './backlog/[id]/page';
 import * as dlcGame from './dlcs/[id]/page';
 import CompanyClient from './companies/[id]/PageClient';
-import SeriesClient from './games/series/[id]/PageClient';
-import DlcClient from './games/dlcs/[id]/PageClient';
+import SeriesClient from './series/[id]/PageClient';
+import DlcClient from './games/[id]/dlcs/PageClient';
 
 beforeEach(() => {
     vi.clearAllMocks();
@@ -59,8 +59,8 @@ beforeEach(() => {
 
 const entities = [
     { entity: 'company', route: company, path: '/companies/1', image: '/companies/1/cover.webp', english: 'Example: 1 game developed or published in the GamesPassionFR catalog.' },
-    { entity: 'series', route: series, path: '/games/series/1', image: '/seriescovers/1/cover.webp', english: 'Example: 1 game from this video game series in the GamesPassionFR catalog.' },
-    { entity: 'dlc', route: dlc, path: '/games/dlcs/1', image: '/covers/1/cover.webp', english: 'Example: 1 DLC in the GamesPassionFR catalog.' },
+    { entity: 'series', route: series, path: '/series/1', image: '/seriescovers/1/cover.webp', english: 'Example: 1 game from this video game series in the GamesPassionFR catalog.' },
+    { entity: 'dlc', route: dlc, path: '/games/1/dlcs', image: '/covers/1/cover.webp', english: 'Example: 1 DLC in the GamesPassionFR catalog.' },
 ] as const;
 
 describe('catalog server route exports', () => {
@@ -111,7 +111,7 @@ describe('catalog server route exports', () => {
     it('encodes catalog identifiers without changing record lookup', async () => {
         data.dlcs.mockResolvedValue([{ id: 'a/b?#', game_title: 'Example', dlcs: [] }]);
         const metadata = await dlc.generateMetadata({ params: Promise.resolve({ locale: 'en', id: 'a/b?#' }) });
-        expect(metadata.alternates?.canonical).toBe('/en/games/dlcs/a%2Fb%3F%23');
+        expect(metadata.alternates?.canonical).toBe('/en/games/a%2Fb%3F%23/dlcs');
         expect(metadata.openGraph).toMatchObject({ url: metadata.alternates?.canonical, locale: 'en', alternateLocale: ['fr'] });
     });
     it('exports the catalog entity client components directly, preserving promised parameters', () => {

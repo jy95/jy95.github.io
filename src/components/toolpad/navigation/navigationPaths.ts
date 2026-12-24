@@ -1,11 +1,11 @@
 import type { Navigation, NavigationItem } from '../types';
 
 const ROUTE_ALIASES = [
-  { pattern: /^\/games\/dlcs\/[^/]+\/?$/, path: '/games/dlcs' },
-  { pattern: /^\/dlcs\/[^/]+\/?$/, path: '/games/dlcs' },
+  { pattern: /^\/games\/[^/]+\/dlcs\/?$/, path: '/dlcs' },
+  { pattern: /^\/dlcs\/[^/]+\/?$/, path: '/dlcs' },
   { pattern: /^\/(video|playlist)\/[^/]+\/?$/, path: '/games' },
   { pattern: /^\/companies\/[^/]+\/?$/, path: '/companies' },
-  { pattern: /^\/games\/series\/[^/]+\/?$/, path: '/games/series' },
+  { pattern: /^\/series\/[^/]+\/?$/, path: '/series' },
 ];
 
 export function resolveNavigationPath(item: NavigationItem, parentPath = ''): string {
