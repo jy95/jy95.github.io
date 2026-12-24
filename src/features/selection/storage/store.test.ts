@@ -110,6 +110,27 @@ it('batches missing pairs against latest storage while preserving categories and
     expect(store.getSelectionSnapshot().document).toEqual(expected);
 });
 
+
+it('does not apply missing-ID cleanup after the personal selection changes', () => {
+    store.addSelection({ ...emptySelection(), games: ['ghost', 'saved'] });
+    const documentUsedForLookup = store.getSelectionSnapshot().document;
+
+    // Simulate another user action (or another tab) updating storage while the lookup is pending.
+    expect(store.addSelection({ ...emptySelection(), games: ['new'] })).toBe(true);
+    const latestDocument = { ...emptySelection(), games: ['ghost', 'saved', 'new'] };
+    expect(store.getSelectionSnapshot().document).toEqual(latestDocument);
+
+    expect(
+        store.removeSelections(
+            [{ category: 'games', selectionId: 'ghost' }],
+            documentUsedForLookup
+        )
+    ).toBe(true);
+
+    expect(store.getSelectionSnapshot().document).toEqual(latestDocument);
+    expect(JSON.parse(localStorage.getItem(store.SELECTION_STORAGE_KEY)!)).toEqual(latestDocument);
+});
+
 it('keeps snapshots stable for empty or already removed missing pairs', () => {
     store.addSelection({ ...emptySelection(), games: ['saved'] });
     const saved = store.getSelectionSnapshot();
