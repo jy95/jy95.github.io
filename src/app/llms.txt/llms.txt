@@ -10,8 +10,13 @@ GamesPassionFR is a bilingual French and English catalog for the GamesPassionFR 
 - /series: Browse published games grouped by series.
 - /dlcs: Browse published downloadable-content walkthroughs.
 - /games/random: Open a randomly selected published game.
+- /games/:id: View details about a published game.
+- /games/:id/dlcs: View downloadable-content walkthroughs associated with a specific parent game.
+- /dlcs/:id: View details about an individual DLC walkthrough.
 - /companies: Browse video game developers and publishers featured in the catalog
+- /backlog/:id: View details about a backlog candidate.
 - /planning: See games planned for future publication.
+- /planning/:id: View details about a planned game.
 - /backlog: Browse games being considered for future walkthroughs.
 - /tests: Browse game tests and reviews.
 - /stats: View statistics about the published catalog.
@@ -23,12 +28,7 @@ GamesPassionFR is a bilingual French and English catalog for the GamesPassionFR 
 - /playlist/:id: Watch the YouTube walkthrough playlist identified by id.
 - /video/:id: Watch the YouTube video identified by id.
 - /companies/:id: View details & games associated with a specific company
-- /games/:id: View details about a published game.
-- /dlcs/:id: View details about an individual DLC walkthrough.
-- /planning/:id: View details about an upcoming or recorded game.
-- /backlog/:id: View details about a backlog candidate.
 - /series/:id: View games associated with a specific series.
-- /games/:id/dlcs: View downloadable-content walkthroughs associated with a specific parent game.
 
 ## Feeds
 
