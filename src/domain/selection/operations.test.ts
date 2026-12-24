@@ -1,29 +1,52 @@
-import { emptySelection, mergeSelections, toggleId, hasNewIds, isEmpty } from './operations';
+import { emptySelection, mergeSelections, toggleId, hasNewSelectionIds, isEmpty } from './operations';
 import { isSelectionDocument } from './validation';
 
-it('adds through merge, deduplicates per category and leaves inputs unchanged', () => {
-    const personal = { ...emptySelection(), games: ['same', 'saved'] };
-    const incoming = { ...emptySelection(), games: ['same', 'new', 'new'], backlog: ['same', 'missing'] };
-    const before = structuredClone([personal, incoming]);
-    expect(mergeSelections(personal, incoming)).toEqual({ ...emptySelection(), games: ['same', 'saved', 'new'], backlog: ['same', 'missing'] });
-    expect([personal, incoming]).toEqual(before);
-    expect(hasNewIds(incoming, personal)).toBe(true);
+it('merges personal and imported IDs without duplicates or mutations', () => {
+    const personalSelection = { ...emptySelection(), games: ['same', 'saved'] };
+    const importedSelection = {
+        ...emptySelection(),
+        games: ['same', 'new', 'new'],
+        backlog: ['same', 'missing'],
+    };
+    const originalDocuments = structuredClone([personalSelection, importedSelection]);
+
+    expect(mergeSelections(personalSelection, importedSelection)).toEqual({
+        ...emptySelection(),
+        games: ['same', 'saved', 'new'],
+        backlog: ['same', 'missing'],
+    });
+    expect([personalSelection, importedSelection]).toEqual(originalDocuments);
+    expect(hasNewSelectionIds(importedSelection, personalSelection)).toBe(true);
     expect(isEmpty(emptySelection())).toBe(true);
 });
 
-it('toggles categories independently without mutating input', () => {
-    const original = { ...emptySelection(), games: ['same'], backlog: ['same'] };
-    const before = structuredClone(original);
-    expect(toggleId(original, 'games', 'same')).toEqual({ ...original, games: [] });
-    const added = toggleId(original, 'games', 'new');
-    expect(added.games).toEqual(['same', 'new']);
-    expect(toggleId(added, 'games', 'new')).toEqual(original);
-    expect(original).toEqual(before);
+it('toggles IDs in a single category without mutating the document', () => {
+    const originalSelection = { ...emptySelection(), games: ['same'], backlog: ['same'] };
+    const originalDocument = structuredClone(originalSelection);
+
+    expect(toggleId(originalSelection, 'games', 'same')).toEqual({
+        ...originalSelection,
+        games: [],
+    });
+
+    const selectionWithNewId = toggleId(originalSelection, 'games', 'new');
+    expect(selectionWithNewId.games).toEqual(['same', 'new']);
+    expect(toggleId(selectionWithNewId, 'games', 'new')).toEqual(originalSelection);
+    expect(originalSelection).toEqual(originalDocument);
 });
 
-it.each([null, [], {}, { games: [] }, { ...emptySelection(), games: [1] }, { ...emptySelection(), extra: [] }, { ...emptySelection(), dlcs: 'bad' }])('rejects invalid document %j', value => {
+it.each([
+    null,
+    [],
+    {},
+    { games: [] },
+    { ...emptySelection(), games: [1] },
+    { ...emptySelection(), extra: [] },
+    { ...emptySelection(), dlcs: 'bad' },
+])('rejects invalid selection documents: %j', value => {
     expect(isSelectionDocument(value)).toBe(false);
 });
-it('accepts a complete document containing missing identifiers', () => {
+
+it('accepts a complete document containing IDs that are not in the catalogue', () => {
     expect(isSelectionDocument({ ...emptySelection(), games: ['missing'] })).toBe(true);
 });
