@@ -9,6 +9,7 @@ import type { SelectionDocument, SelectionEntry } from '@/domain/selection/types
 
 type SelectionContentProps = {
     entries: SelectionEntry[];
+    lookupComplete: boolean;
     document: SelectionDocument;
     personal: SelectionDocument;
     shared: boolean;
@@ -18,6 +19,7 @@ type SelectionContentProps = {
 
 export function SelectionContent({
     entries: selectionEntries,
+    lookupComplete: isSelectionLookupComplete,
     document: selectionDocument,
     personal: personalSelection,
     shared: isSharedSelection,
@@ -34,10 +36,15 @@ export function SelectionContent({
     useEffect(() => {
         // Only repair personal selections; opening someone else's shared URL must not change storage.
         // Wait until storage is accessible, and skip the write entirely when nothing is missing.
-        if (!isSharedSelection && isStorageAvailable && resolvedSelection.missing.length > 0) {
+        if (
+            isSelectionLookupComplete
+            && !isSharedSelection
+            && isStorageAvailable
+            && resolvedSelection.missing.length > 0
+        ) {
             removeSelections(resolvedSelection.missing);
         }
-    }, [resolvedSelection.missing, isSharedSelection, isStorageAvailable]);
+    }, [resolvedSelection.missing, isSelectionLookupComplete, isSharedSelection, isStorageAvailable]);
 
     function closeSelectedDetail() {
         setSelectedDetail(null);
