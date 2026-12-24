@@ -77,7 +77,7 @@ describe('POST /api/selection', () => {
     it('rejects request bodies larger than the configured byte limit', async () => {
         const oversizedDocument = {
             ...document,
-            games: ['x'.repeat(2 * 1024 * 1024)],
+            games: ['x'.repeat(4 * 1024 * 1024)],
         };
 
         const response = await POST(request(JSON.stringify(oversizedDocument)));
