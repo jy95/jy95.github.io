@@ -84,6 +84,48 @@ it('skips the selection API entirely when there are no selected identifiers', as
     expect(options).toEqual({ skip: true });
 });
 
+it('keeps a selection saved by the previous version when the user edits and reloads the page', async () => {
+    // This is the exact storage key and four-array JSON shape used before this refactor.
+    const legacyStorageKey = 'gamespassionfr.selection.v1';
+    const legacySelection = {
+        games: ['same'],
+        backlog: ['same'],
+        dlcs: ['same'],
+        planning: ['same'],
+    };
+    const originalStoredValue = JSON.stringify(legacySelection);
+    localStorage.setItem(legacyStorageKey, originalStoredValue);
+
+    const firstVisit = mount();
+    for (const title of ['Alpha', 'Waiting', 'Expansion', 'Upcoming']) {
+        await screen.findByRole('img', { name: title });
+    }
+
+    expect(localStorage.getItem(legacyStorageKey)).toBe(originalStoredValue);
+
+    // Removing one item must preserve the other categories from the older document.
+    fireEvent.click(screen.getByRole('button', { name: 'Remove Alpha from my selection' }));
+
+    const updatedLegacySelection = {
+        games: [],
+        backlog: ['same'],
+        dlcs: ['same'],
+        planning: ['same'],
+    };
+    await waitFor(() => {
+        expect(JSON.parse(localStorage.getItem(legacyStorageKey)!)).toEqual(updatedLegacySelection);
+    });
+
+    firstVisit.unmount();
+    mount();
+
+    for (const title of ['Waiting', 'Expansion', 'Upcoming']) {
+        await screen.findByRole('img', { name: title });
+    }
+    expect(screen.queryByRole('img', { name: 'Alpha' })).not.toBeInTheDocument();
+    expect(JSON.parse(localStorage.getItem(legacyStorageKey)!)).toEqual(updatedLegacySelection);
+});
+
 it('does not delete IDs while a request for the updated selection is pending', async () => {
     const initialSelection = { ...emptySelection(), games: ['same'] };
     localStorage.setItem(SELECTION_STORAGE_KEY, JSON.stringify(initialSelection));
