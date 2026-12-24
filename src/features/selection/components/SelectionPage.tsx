@@ -37,6 +37,8 @@ export default function SelectionPage() {
     }
 
     let selectionBody;
+    const isSharedSelection = selectionState.status === 'error'
+        || (selectionState.status === 'ready' && selectionState.shared);
 
     if (selectionState.status === 'error') {
         selectionBody = (
@@ -64,7 +66,7 @@ export default function SelectionPage() {
 
     return (
         <Stack spacing={2}>
-            <SelectionHeader shared={selectionState.status === 'ready' && selectionState.shared} />
+            <SelectionHeader shared={isSharedSelection} />
             {selectionBody}
         </Stack>
     );
