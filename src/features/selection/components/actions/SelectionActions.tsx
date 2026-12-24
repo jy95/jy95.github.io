@@ -1,7 +1,7 @@
 'use client';
 
 import Stack from '@mui/material/Stack';
-import { isEmpty } from '@/domain/selection/operations';
+import { isSelectionEmpty } from '@/domain/selection/operations';
 import type { SelectionDocument } from '@/domain/selection/types';
 import { ClearSelectionAction } from './ClearSelectionAction';
 import { ImportSelectionAction } from './ImportSelectionAction';
@@ -19,8 +19,8 @@ export function SelectionActions({ shared, invalid = false, document, personal }
   return (
     <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: 'wrap' }}>
       {shared && <ImportSelectionAction document={document} personal={personal} />}
-      {!shared && (invalid || !isEmpty(personal)) && <ClearSelectionAction />}
-      {!isEmpty(document) && <ShareSelectionAction document={document} />}
+      {!shared && (invalid || !isSelectionEmpty(personal)) && <ClearSelectionAction />}
+      {!isSelectionEmpty(document) && <ShareSelectionAction document={document} />}
     </Stack>
   );
 }
