@@ -51,7 +51,7 @@ export function ShareSelectionAction({ document: selectionDocument }: ShareSelec
 
         try {
             // Always attempt both channels; an unsupported optional API simply does nothing.
-            await navigator?.share({ title: t('title'), url });
+            await navigator?.share?.({ title: t('title'), url });
         } catch (error) {
             // Dismissing the native share sheet is an intentional user action.
             if (isShareCancelled(error)) return;
