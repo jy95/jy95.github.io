@@ -32,8 +32,10 @@ export function SelectionContent({
     );
 
     useEffect(() => {
-        if (!shared) removeSelections(resolved.missing);
-    }, [resolved.missing, shared]);
+        if (!shared && storageAvailable && resolved.missing.length > 0) {
+            removeSelections(resolved.missing);
+        }
+    }, [resolved.missing, shared, storageAvailable]);
 
     return (
         <>

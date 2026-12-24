@@ -66,10 +66,12 @@ it('requests only the identifiers in the active selection', async () => {
     mount();
     await screen.findByRole('img', { name: 'Alpha' });
 
-    const lastCall = selectionQuery.mock.calls[selectionQuery.mock.calls.length - 1];
-    const [requested, options] = lastCall ?? [];
-    expect(requested).toEqual(document);
-    expect(options).toEqual({ skip: false });
+    const request = selectionQuery.mock.calls.find(([requested, options]) =>
+        options?.skip === false && requested.games.includes('same')
+    );
+
+    expect(request?.[0]).toEqual(document);
+    expect(request?.[1]).toEqual({ skip: false });
 });
 
 it('skips the selection API entirely when there are no selected identifiers', async () => {

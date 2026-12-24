@@ -20,6 +20,9 @@ type ShareSelectionActionProps = {
   document: SelectionDocument;
 };
 
+const isAbortError = (error: unknown) =>
+  typeof error === 'object' && error !== null && 'name' in error && error.name === 'AbortError';
+
 export function ShareSelectionAction({ document }: ShareSelectionActionProps) {
   const t = useTranslations('selection');
   const locale = useLocale();
@@ -42,7 +45,7 @@ export function ShareSelectionAction({ document }: ShareSelectionActionProps) {
       setCopied(true);
     } catch (error) {
       // Closing the native share sheet is an intentional user action.
-      if (error instanceof Error && error.name === 'AbortError') return;
+      if (isAbortError(error)) return;
       throw error;
     }
   }
