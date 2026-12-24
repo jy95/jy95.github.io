@@ -30,8 +30,17 @@ export default function SelectionPage() {
         skip: !shouldLoadEntries,
     });
 
-    // isFetching also covers new query arguments after a previous successful result.
-    if (selectionState.status === 'loading' || (shouldLoadEntries && selectionEntriesQuery.isFetching)) {
+    // currentData belongs to the active query argument; data may still belong to the previous selection.
+    const hasCurrentSelectionEntries = !shouldLoadEntries
+        || selectionEntriesQuery.currentData !== undefined;
+
+    if (
+        selectionState.status === 'loading'
+        || (shouldLoadEntries && (
+            selectionEntriesQuery.isFetching
+            || (!hasCurrentSelectionEntries && !selectionEntriesQuery.isError)
+        ))
+    ) {
         return <CircularProgress aria-label={commonTranslations('loading')} />;
     }
 
@@ -55,8 +64,7 @@ export default function SelectionPage() {
             <SelectionContent
                 entries={selectionEntriesQuery.currentData ?? []}
                 lookupComplete={
-                    !shouldLoadEntries
-                    || (selectionEntriesQuery.isSuccess && selectionEntriesQuery.currentData !== undefined)
+                    hasCurrentSelectionEntries
                 }
                 document={selectionState.document}
                 personal={selectionState.personal}
