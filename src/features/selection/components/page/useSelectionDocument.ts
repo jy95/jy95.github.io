@@ -7,8 +7,8 @@ import { useSharedSelection } from '@/features/selection/sharing/useSharedSelect
  * a valid shared URL takes precedence over the visitor's personal selection.
  */
 export function useSelectionDocument() {
-    const searchParams = useSearchParams();
-    const sharedSelectionState = useSharedSelection(searchParams.get('entries'));
+    const selectionSearchParams = useSearchParams();
+    const sharedSelectionState = useSharedSelection(selectionSearchParams.get('entries'));
     const personalSelection = usePersonalSelection();
 
     if (!personalSelection.hydrated || sharedSelectionState.status === 'loading') {
