@@ -15,25 +15,28 @@ type ImportSelectionActionProps = {
     personal: SelectionDocument;
 };
 
-export function ImportSelectionAction({ document, personal }: ImportSelectionActionProps) {
+export function ImportSelectionAction({
+    document: importedSelection,
+    personal: personalSelection,
+}: ImportSelectionActionProps) {
     const [importFailed, setImportFailed] = useState(false);
-    const translate = useTranslations('selection');
-    const hasNewEntries = hasNewSelectionIds(document, personal);
+    const t = useTranslations('selection');
+    const hasNewEntries = hasNewSelectionIds(importedSelection, personalSelection);
 
     function handleImport() {
-        setImportFailed(!addSelection(document));
+        setImportFailed(!addSelection(importedSelection));
     }
 
     return (
         <>
-            {importFailed && <Alert severity="error">{translate('storageUnavailable')}</Alert>}
-            {!isSelectionEmpty(document) && (
+            {importFailed && <Alert severity="error">{t('storageUnavailable')}</Alert>}
+            {!isSelectionEmpty(importedSelection) && (
                 <Button variant="contained" disabled={!hasNewEntries} onClick={handleImport}>
-                    {translate(hasNewEntries ? 'import' : 'imported')}
+                    {t(hasNewEntries ? 'import' : 'imported')}
                 </Button>
             )}
             <Button component={Link} href="/selection">
-                {translate('openOwn')}
+                {t('openOwn')}
             </Button>
         </>
     );
