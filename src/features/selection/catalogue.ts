@@ -58,25 +58,25 @@ function selectRequestedEntries<T>(
  * Source files are still category-sized JSON datasets; this avoids loading unrelated
  * categories and avoids converting unrelated records into selection entries.
  */
-export async function loadSelectionEntries(selection: SelectionDocument): Promise<SelectionEntry[]> {
+export async function loadSelectionEntries(selectionDocument: SelectionDocument): Promise<SelectionEntry[]> {
     const [publishedGames, dlcGroups, planningGames, backlogGames] = await Promise.all([
-        loadCategoryWhenSelected(selection.games, loadPublishedGames),
-        loadCategoryWhenSelected(selection.dlcs, loadDlcGroups),
-        loadCategoryWhenSelected(selection.planning, loadPlanningGames),
-        loadCategoryWhenSelected(selection.backlog, loadBacklogGames),
+        loadCategoryWhenSelected(selectionDocument.games, loadPublishedGames),
+        loadCategoryWhenSelected(selectionDocument.dlcs, loadDlcGroups),
+        loadCategoryWhenSelected(selectionDocument.planning, loadPlanningGames),
+        loadCategoryWhenSelected(selectionDocument.backlog, loadBacklogGames),
     ]);
 
     const dlcGames = dlcGroups.flatMap(group => group.dlcs);
 
     return [
         ...selectRequestedEntries(
-            selection.games,
+            selectionDocument.games,
             publishedGames,
             rawGame => extractGameCardProps(rawGame).id,
             createPublishedSelectionEntry('games')
         ),
         ...selectRequestedEntries(
-            selection.backlog,
+            selectionDocument.backlog,
             backlogGames,
             backlogGame => backlogGame.id.toString(),
             backlogGame => {
@@ -85,13 +85,13 @@ export async function loadSelectionEntries(selection: SelectionDocument): Promis
             }
         ),
         ...selectRequestedEntries(
-            selection.dlcs,
+            selectionDocument.dlcs,
             dlcGames,
             rawGame => extractGameCardProps(rawGame).id,
             createPublishedSelectionEntry('dlcs')
         ),
         ...selectRequestedEntries(
-            selection.planning,
+            selectionDocument.planning,
             planningGames,
             rawGame => extractGameCardProps(rawGame).id,
             rawGame => {
