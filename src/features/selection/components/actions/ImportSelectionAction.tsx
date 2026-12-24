@@ -6,7 +6,7 @@ import { useTranslations } from 'next-intl';
 import Button from '@mui/material/Button';
 import { Link } from '@/i18n/routing';
 
-import { hasNewSelectionIds, isEmpty } from '@/domain/selection/operations';
+import { hasNewSelectionIds, isSelectionEmpty } from '@/domain/selection/operations';
 import { addSelection } from '@/features/selection/storage/store';
 import type { SelectionDocument } from '@/domain/selection/types';
 
@@ -27,7 +27,7 @@ export function ImportSelectionAction({ document, personal }: ImportSelectionAct
     return (
         <>
             {importFailed && <Alert severity="error">{translate('storageUnavailable')}</Alert>}
-            {!isEmpty(document) && (
+            {!isSelectionEmpty(document) && (
                 <Button variant="contained" disabled={!hasNewEntries} onClick={handleImport}>
                     {translate(hasNewEntries ? 'import' : 'imported')}
                 </Button>
