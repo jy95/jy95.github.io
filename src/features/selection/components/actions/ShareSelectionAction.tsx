@@ -29,7 +29,6 @@ export function ShareSelectionAction({ document }: ShareSelectionActionProps) {
   const [copied, setCopied] = useState(false);
 
   async function share() {
-
     const selectionUrl = new URL(getPathname({ locale, href: '/selection' }), window.location.origin);
     selectionUrl.search = new URLSearchParams({ entries: await encodeSelection(document) }).toString();
     const url = selectionUrl.toString();
@@ -50,10 +49,14 @@ export function ShareSelectionAction({ document }: ShareSelectionActionProps) {
     }
   }
 
+  function handleShare() {
+    void share();
+  }
+
   return (
     <>
-      <Button onClick={share} startIcon={<ShareIcon />}>{t('share')}</Button>
-      <Snackbar open={copied} autoHideDuration={3000} onClose={() => setCopied(false)} message={t('copied')} />
+      <Button onClick={handleShare} startIcon={<ShareIcon />}>{t('share')}</Button>
+      <Snackbar open={copied} autoHideDuration={3000} onClose={() => { setCopied(false); }} message={t('copied')} />
     </>
   );
 }
