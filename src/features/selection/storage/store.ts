@@ -92,7 +92,10 @@ export function subscribeSelection(subscriber: () => void) {
 
 export const getSelectionSnapshot = () => currentSnapshot;
 
-/** Replaces invalid stored data only for an explicit reset such as clearing the selection. */
+/**
+ * Re-reads storage before every write so a tab does not overwrite a newer selection.
+ * Invalid data can only be replaced by an explicit reset such as clearing the selection.
+ */
 function updateSelectionDocument(
     updateDocument: (currentDocument: SelectionDocument) => SelectionDocument,
     allowInvalidReset = false
@@ -133,6 +136,7 @@ export const addSelection = (importedSelection: SelectionDocument) =>
 
 export const clearSelection = () => updateSelectionDocument(emptySelection, true);
 
+// Keep category updates explicit instead of assigning through an untrusted object key.
 function removeSelectionId(
     selection: SelectionDocument,
     category: SelectionCategory,
