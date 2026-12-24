@@ -1,4 +1,4 @@
-import { emptySelection, mergeSelections, toggleId, hasNewSelectionIds, isEmpty } from './operations';
+import { emptySelection, mergeSelections, toggleId, hasNewSelectionIds, isSelectionEmpty } from './operations';
 import { isSelectionDocument } from './validation';
 
 it('merges personal and imported IDs without duplicates or mutations', () => {
@@ -17,7 +17,7 @@ it('merges personal and imported IDs without duplicates or mutations', () => {
     });
     expect([personalSelection, importedSelection]).toEqual(originalDocuments);
     expect(hasNewSelectionIds(importedSelection, personalSelection)).toBe(true);
-    expect(isEmpty(emptySelection())).toBe(true);
+    expect(isSelectionEmpty(emptySelection())).toBe(true);
 });
 
 it('toggles IDs in a single category without mutating the document', () => {
