@@ -1,5 +1,5 @@
 import { isSelectionDocument } from '@/domain/selection/validation';
-import { emptySelection, mergeSelections, toggleId } from '@/domain/selection/operations';
+import { emptySelection, mergeSelections, toggleSelectionId } from '@/domain/selection/operations';
 import type { SelectionCategory, SelectionDocument, SelectionIdentifier } from '@/domain/selection/types';
 import { readSelection, writeSelection, SELECTION_STORAGE_KEY } from './persistence';
 
@@ -125,7 +125,7 @@ type SelectionCategoryItem = {
 };
 
 export const toggleSelection = ({ id, category }: SelectionCategoryItem) =>
-    updateSelectionDocument(currentDocument => toggleId(currentDocument, category, id));
+    updateSelectionDocument(currentDocument => toggleSelectionId(currentDocument, category, id));
 
 export const addSelection = (importedSelection: SelectionDocument) =>
     isSelectionDocument(importedSelection)
