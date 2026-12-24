@@ -17,27 +17,27 @@ type SelectionContentProps = {
 };
 
 export function SelectionContent({
-    entries,
-    document,
-    personal,
-    shared,
-    storageAvailable,
-    invalid,
+    entries: selectionEntries,
+    document: selectionDocument,
+    personal: personalSelection,
+    shared: isSharedSelection,
+    storageAvailable: isStorageAvailable,
+    invalid: hasInvalidSelection,
 }: SelectionContentProps) {
     const [selectedDetail, setSelectedDetail] = useState<SelectionEntry | null>(null);
 
     const resolvedSelection = useMemo(
-        () => resolveSelection(entries, document),
-        [entries, document]
+        () => resolveSelection(selectionEntries, selectionDocument),
+        [selectionEntries, selectionDocument]
     );
 
     useEffect(() => {
         // Only repair personal selections; opening someone else's shared URL must not change storage.
         // Wait until storage is accessible, and skip the write entirely when nothing is missing.
-        if (!shared && storageAvailable && resolvedSelection.missing.length > 0) {
+        if (!isSharedSelection && isStorageAvailable && resolvedSelection.missing.length > 0) {
             removeSelections(resolvedSelection.missing);
         }
-    }, [resolvedSelection.missing, shared, storageAvailable]);
+    }, [resolvedSelection.missing, isSharedSelection, isStorageAvailable]);
 
     function closeSelectedDetail() {
         setSelectedDetail(null);
@@ -46,28 +46,28 @@ export function SelectionContent({
     return (
         <>
             <SelectionNotices
-                storageAvailable={storageAvailable}
-                invalid={invalid}
+                storageAvailable={isStorageAvailable}
+                invalid={hasInvalidSelection}
                 count={resolvedSelection.entries.length}
-                shared={shared}
+                shared={isSharedSelection}
             />
 
             <SelectionActions
-                invalid={invalid}
-                shared={shared}
-                document={document}
-                personal={personal}
+                invalid={hasInvalidSelection}
+                shared={isSharedSelection}
+                document={selectionDocument}
+                personal={personalSelection}
             />
 
             <SelectionGrid
                 entries={resolvedSelection.entries}
-                shared={shared}
+                shared={isSharedSelection}
                 onDetail={setSelectedDetail}
             />
 
             <SelectionDetail
                 detail={selectedDetail}
-                shared={shared}
+                shared={isSharedSelection}
                 onClose={closeSelectedDetail}
             />
         </>
