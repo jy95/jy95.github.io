@@ -78,14 +78,26 @@ it('synchronizes supported storage events and ignores unrelated storage', () => 
 it('batches missing pairs against latest storage while preserving categories and new entries', () => {
     store.addSelection({ ...emptySelection(), games: ['ghost'], dlcs: ['ghost'] });
     localStorage.setItem(store.SELECTION_STORAGE_KEY, JSON.stringify({
-        ...emptySelection(), games: ['ghost', 'new'], dlcs: ['ghost'], backlog: ['missing', 'saved'],
+        ...emptySelection(),
+        games: ['ghost', 'new'],
+        dlcs: ['ghost', 'keep'],
+        backlog: ['missing', 'saved'],
+        planning: ['missing', 'saved-plan'],
     }));
     expect(store.removeSelections([
         { category: 'games', selectionId: 'ghost' },
         { category: 'games', selectionId: 'ghost' },
+        { category: 'dlcs', selectionId: 'ghost' },
         { category: 'backlog', selectionId: 'missing' },
+        { category: 'planning', selectionId: 'missing' },
     ])).toBe(true);
-    const expected = { ...emptySelection(), games: ['new'], dlcs: ['ghost'], backlog: ['saved'] };
+    const expected = {
+        ...emptySelection(),
+        games: ['new'],
+        dlcs: ['keep'],
+        backlog: ['saved'],
+        planning: ['saved-plan'],
+    };
     expect(store.getSelectionSnapshot().document).toEqual(expected);
     expect(JSON.parse(localStorage.getItem(store.SELECTION_STORAGE_KEY)!)).toEqual(expected);
     expect(store.removeSelections([{ category: 'games', selectionId: 'ghost' }, { category: 'backlog', selectionId: 'missing' }])).toBe(true);
