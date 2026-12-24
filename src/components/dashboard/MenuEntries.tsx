@@ -25,8 +25,8 @@ export default function NavigationMenu(): Navigation {
     return [
         { kind: "group", id: "browse", titleKey: "sections.browse", icon: <SportsEsportsIcon />, children: [
             { path: "/games", icon: <SportsEsportsIcon />, titleKey: "gamesKey", hintKey: "hints.games" },
-            { path: "/games/series", icon: <ListIcon />, titleKey: "gamesTabs.list", hintKey: "hints.series" },
-            { path: "/games/dlcs", icon: <ExtensionIcon />, titleKey: "gamesTabs.dlc", hintKey: "hints.dlc" },
+            { path: "/series", icon: <ListIcon />, titleKey: "gamesTabs.list", hintKey: "hints.series" },
+            { path: "/dlcs", icon: <ExtensionIcon />, titleKey: "gamesTabs.dlc", hintKey: "hints.dlc" },
             { path: "/companies", icon: <BusinessIcon />, titleKey: "gamesTabs.companies", hintKey: "hints.companies" },
             { path: "/games/random", icon: <CasinoIcon />, titleKey: "gamesTabs.random", hintKey: "hints.random" },
             { path: "/tests", icon: <ScienceIcon />, titleKey: "testsKey", hintKey: "hints.tests" },

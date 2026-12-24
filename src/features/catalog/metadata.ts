@@ -43,7 +43,7 @@ export async function entityRouteMetadata<
 ): Promise<Metadata> {
     const { locale, id } = await params;
     const pathname = entity === 'company' ? '/companies/[id]'
-        : entity === 'series' ? '/games/series/[id]' : '/games/dlcs/[id]';
+        : entity === 'series' ? '/series/[id]' : '/games/[id]/dlcs';
     const entry = (await source.load()).find(entry => String(entry.id) === id);
     const summary = entry === undefined ? undefined : source.summarize(entry);
     return entityDetailMetadata({

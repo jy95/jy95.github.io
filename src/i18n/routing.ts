@@ -13,10 +13,11 @@ export const routing = defineRouting({
     '/': '/',
     '/games': '/games',
     '/selection': '/selection',
-    '/games/series': '/games/series',
-    '/games/dlcs': '/games/dlcs',
+    '/series': '/series',
+    '/dlcs': '/dlcs',
     '/games/random': '/games/random',
     '/games/[id]': '/games/[id]',
+    '/games/[id]/dlcs': '/games/[id]/dlcs',
     '/dlcs/[id]': '/dlcs/[id]',
     '/companies': '/companies',
     '/backlog/[id]': '/backlog/[id]',
@@ -34,8 +35,7 @@ export const routing = defineRouting({
     '/playlist/[id]': '/playlist/[id]',
     '/video/[id]': '/video/[id]',
     '/companies/[id]': '/companies/[id]',
-    '/games/series/[id]': '/games/series/[id]',
-    '/games/dlcs/[id]': '/games/dlcs/[id]',
+    '/series/[id]': '/series/[id]',
   }
 });
  
