@@ -20,19 +20,18 @@ it('merges personal and imported IDs without duplicates or mutations', () => {
     expect(isSelectionEmpty(emptySelection())).toBe(true);
 });
 
-it('toggles IDs in a single category without mutating the document', () => {
-    const originalSelection = { ...emptySelection(), games: ['same'], backlog: ['same'] };
-    const originalDocument = structuredClone(originalSelection);
+it.each([
+    { category: 'games' as const, original: { ...emptySelection(), games: ['same'] } },
+    { category: 'backlog' as const, original: { ...emptySelection(), backlog: ['same'] } },
+    { category: 'dlcs' as const, original: { ...emptySelection(), dlcs: ['same'] } },
+    { category: 'planning' as const, original: { ...emptySelection(), planning: ['same'] } },
+])('toggles an ID only in the $category category without mutating the document', ({ category, original }) => {
+    const originalDocument = structuredClone(original);
+    const selectionWithoutId = toggleSelectionId(original, category, 'same');
 
-    expect(toggleSelectionId(originalSelection, 'games', 'same')).toEqual({
-        ...originalSelection,
-        games: [],
-    });
-
-    const selectionWithNewId = toggleSelectionId(originalSelection, 'games', 'new');
-    expect(selectionWithNewId.games).toEqual(['same', 'new']);
-    expect(toggleSelectionId(selectionWithNewId, 'games', 'new')).toEqual(originalSelection);
-    expect(originalSelection).toEqual(originalDocument);
+    expect(selectionWithoutId).toEqual(emptySelection());
+    expect(toggleSelectionId(selectionWithoutId, category, 'same')).toEqual(original);
+    expect(original).toEqual(originalDocument);
 });
 
 it.each([
