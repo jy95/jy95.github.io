@@ -1,9 +1,18 @@
-import { encodeSelection, decodeSelection } from './sharing';
-import { toBase64Url } from './encoding';
-import { compress } from './compression';
+import { encodeSelection, decodeSelection, toBase64Url, compress } from './sharing';
 import { emptySelection } from '@/domain/selection/operations';
 
 afterEach(() => vi.restoreAllMocks());
+
+it('keeps decoding the existing shared selection URL unchanged', async () => {
+    const expected = {
+        games: ['PLRfhDHeBTBJ6FTJ2LSrdL4MaFM1Pl5nfo', 'PLRfhDHeBTBJ4VxR6N3cG5Jaasb3ovntPQ', 'L7R_LBBOPEk', 'PLRfhDHeBTBJ6RBqsJ0WYOOaL5wohZTbxw', 'PLRfhDHeBTBJ53yF5vIimEuhh4JbBQF5l4', 'PLRfhDHeBTBJ6POjMkqqeCliq5jrCWagcg', 'PLRfhDHeBTBJ7gvlHCEXz7XFPkHVTCZpao', 'PLRfhDHeBTBJ4s03iZ1UDggaenmv_YDqzE', 'AVwWGO0Zocs'],
+        backlog: ['207', '136'],
+        dlcs: ['mu3quLXf9qI', 'PLRfhDHeBTBJ7U7XHzOSTBvaVkkd0dOAE8', 'eLrB7e_YZVY', 'xIauiKHhmyc'],
+        planning: ['PLRfhDHeBTBJ5KDoHmDZpEkos5dgvTwHR-', 'PLRfhDHeBTBJ62ZYUUxF6M2NyjpoRN_CEB'],
+    };
+    expect(await decodeSelection('ZZHbboJQEEX_ZZ5pguCBtm8eLiKiIAIKjTFHwANyEykXbfrvjX0rfZ2s2ZlZ-wsoKeIG3j_AMuxzImsxdrAuqI7OGdtbZExXRF1NrByV5wqYP9DUG2xhzYdzpBPSnPiqKz-tDTBgiPbRwNi0lGy0Iti4bnR255smMVBfJYFzGvoRhPi7irpFWihtkkz1E96oKJ-OkyzzssrqOpbytEaXm7QjNKQjSKRdrknK_iHuVSvTPEcKruTfGw3Lp8HElSklcVl0R1-uHwowMPP63dxkgyps4MDAiYRZXtGnKo4VgYEJLzznUR7--itavm6N_fmtXozPcMW99jC3Du6Il2URG5kz5RUYiI0bFuOjH3g-MDAsSJsutaS4h8_ca07KMi3puBu0lCutkIOrklUNimjn9Jr9MtbDBb7rDqqw4tb3y7Wy10dJwXD4_gE')).toEqual(expected);
+});
+
 it('round trips all categories and missing identifiers without storage writes', async () => {
     const write = vi.spyOn(Storage.prototype, 'setItem');
     const document = { games: ['missing'], backlog: ['same'], planning: ['same'], dlcs: ['ghost'] };

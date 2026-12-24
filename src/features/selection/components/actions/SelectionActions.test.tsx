@@ -60,34 +60,23 @@ function expectNoShareFeedback() {
   expect(screen.queryByText(messages.selection.copied)).not.toBeInTheDocument();
   expect(screen.queryByText(messages.selection.compressionUnavailable)).not.toBeInTheDocument();
 }
-it.each(['unavailable', 'false', 'true'])('copies before native sharing regardless of canShare=%s', async availability => {
-  const capability = vi.fn().mockReturnValue(availability === 'true');
-  Object.defineProperty(navigator, 'canShare', { configurable: true, value: availability === 'unavailable' ? undefined : capability });
+it('uses the native share sheet without an unnecessary clipboard write', async () => {
   const encode = vi.spyOn(sharing, 'encodeSelection').mockResolvedValue('encoded');
-  let finishCopy: () => void = () => { throw new Error('Clipboard has not started'); };
-  const copying = new Promise<void>(resolve => { finishCopy = resolve; });
   const share = vi.fn().mockResolvedValue(undefined);
-  const writeText = vi.fn().mockReturnValue(copying);
+  const writeText = vi.fn().mockResolvedValue(undefined);
   Object.defineProperty(navigator, 'share', { configurable: true, value: share });
   Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText } });
   mount(true);
-  const button = screen.getByRole('button', { name: messages.selection.share });
-  const completion = clickShare();
+
+  await act(async () => { await expect(clickShare()).resolves.toBeUndefined(); });
+
   const url = new URL('/en/selection?entries=encoded', window.location.origin).toString();
-  await waitFor(() => expect(writeText).toHaveBeenCalledExactlyOnceWith(url));
   expect(encode).toHaveBeenCalledWith(document);
-  expect(share).not.toHaveBeenCalled();
-  expect(button).toBeEnabled();
-  expect(button).toHaveTextContent(messages.selection.share);
-  expect(button.tagName).toBe('BUTTON');
-  expect(within(button).getByTestId('ShareIcon')).toBeInTheDocument();
-  expect(screen.queryByRole('progressbar')).not.toBeInTheDocument();
-  await act(async () => { finishCopy(); await completion; });
   expect(share).toHaveBeenCalledExactlyOnceWith({ title: messages.selection.title, url });
-  expect(capability).not.toHaveBeenCalled();
+  expect(writeText).not.toHaveBeenCalled();
   expectNoShareFeedback();
 });
-it('copies before rejecting with TypeError when native sharing is unavailable', async () => {
+it('copies the URL when native sharing is unavailable', async () => {
   vi.spyOn(sharing, 'encodeSelection').mockResolvedValue('encoded');
   let finishCopy: () => void = () => { throw new Error('Clipboard has not started'); };
   const copying = new Promise<void>(resolve => { finishCopy = resolve; });
@@ -96,27 +85,35 @@ it('copies before rejecting with TypeError when native sharing is unavailable', 
   Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText } });
   mount(true);
   const completion = clickShare();
-  const settled = vi.fn();
-  void completion.then(settled, settled);
+
   await waitFor(() => expect(writeText).toHaveBeenCalledExactlyOnceWith(new URL('/en/selection?entries=encoded', window.location.origin).toString()));
-  expect(settled).not.toHaveBeenCalled();
   await act(async () => {
     finishCopy();
-    await expect(completion).rejects.toBeInstanceOf(TypeError);
+    await expect(completion).resolves.toBeUndefined();
   });
   expectNoShareFeedback();
 });
-it.each([new Error('share failed'), new DOMException('cancelled', 'AbortError')])('rejects native sharing failure %s after copying', async error => {
+it.each([
+  { error: new Error('share failed'), cancelled: false },
+  { error: new DOMException('cancelled', 'AbortError'), cancelled: true },
+])('handles native sharing failures and user cancellation', async ({ error, cancelled }) => {
   vi.spyOn(sharing, 'encodeSelection').mockResolvedValue('encoded');
   const share = vi.fn().mockRejectedValue(error);
   const writeText = vi.fn().mockResolvedValue(undefined);
   Object.defineProperty(navigator, 'share', { configurable: true, value: share });
   Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText } });
   mount(true);
-  await act(async () => { await expect(clickShare()).rejects.toBe(error); });
-  expect(writeText).toHaveBeenCalledOnce();
-  expect(share).toHaveBeenCalledExactlyOnceWith({ title: messages.selection.title, url: writeText.mock.calls[0][0] });
-  expect(writeText.mock.invocationCallOrder[0]).toBeLessThan(share.mock.invocationCallOrder[0]);
+
+  await act(async () => {
+    if (cancelled) await expect(clickShare()).resolves.toBeUndefined();
+    else await expect(clickShare()).rejects.toBe(error);
+  });
+
+  expect(writeText).not.toHaveBeenCalled();
+  expect(share).toHaveBeenCalledExactlyOnceWith({
+    title: messages.selection.title,
+    url: new URL('/en/selection?entries=encoded', window.location.origin).toString(),
+  });
   expectNoShareFeedback();
 });
 it('skips unavailable clipboard and invokes native sharing', async () => {
@@ -132,12 +129,12 @@ it('skips unavailable clipboard and invokes native sharing', async () => {
   });
   expectNoShareFeedback();
 });
-it.each([false, true])('rejects clipboard failure without invoking native sharing (available=%s)', async available => {
+it('reports clipboard failures when native sharing is unavailable', async () => {
   vi.spyOn(sharing, 'encodeSelection').mockResolvedValue('encoded');
   const error = new Error('denied');
   const writeText = vi.fn().mockRejectedValue(error);
-  const share = vi.fn().mockResolvedValue(undefined);
-  Object.defineProperty(navigator, 'share', { configurable: true, value: available ? share : undefined });
+  const share = vi.fn();
+  Object.defineProperty(navigator, 'share', { configurable: true, value: undefined });
   Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText } });
   mount(true);
   await act(async () => { await expect(clickShare()).rejects.toBe(error); });

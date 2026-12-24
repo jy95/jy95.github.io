@@ -32,7 +32,8 @@ vi.mock('./tests/PageClient', () => ({ default: vi.fn() }));
 vi.mock('./tier/backlog/PageClient', () => ({ default: vi.fn() }));
 vi.mock('./tier/games/PageClient', () => ({ default: vi.fn() }));
 vi.mock('./tier/tests/PageClient', () => ({ default: vi.fn() }));
-vi.mock('@/features/selection/components/SelectionPageLoader', () => ({ default: vi.fn() }));
+vi.mock('@/features/selection/components/SelectionPage', () => ({ default: vi.fn() }));
+vi.mock('@/features/selection/catalogue', () => ({ loadSelectionCatalogue: vi.fn().mockResolvedValue([]) }));
 
 import { generateStaticParams, generateMetadata } from './layout';
 import { staticSectionMetadata } from '@/i18n/staticSectionMetadata';
@@ -101,10 +102,12 @@ describe('static server metadata integration', () => {
             votesLabel: en.backlog.columns.votes,
         });
     });
-    it('renders selection inside its suspense boundary', async () => {
+    it('renders the server-loaded catalogue inside its suspense boundary', async () => {
         const { default: Selection } = await import('./selection/page');
-        const { default: SelectionLoader } = await import('@/features/selection/components/SelectionPageLoader');
-        expect(Selection().props.children.type).toBe(SelectionLoader);
+        const { default: SelectionClient } = await import('@/features/selection/components/SelectionPage');
+        const page = await Selection();
+        expect(page.props.children.type).toBe(SelectionClient);
+        expect(page.props.children.props.catalogue).toEqual([]);
     });
     it('redirects the tier index through the localized helper', async () => {
         const { default: Tier } = await import('./tier/page');

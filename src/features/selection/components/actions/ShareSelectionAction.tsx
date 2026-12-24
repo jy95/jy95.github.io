@@ -28,11 +28,18 @@ export function ShareSelectionAction({ document }: ShareSelectionActionProps) {
     selectionUrl.search = new URLSearchParams({ entries: await encodeSelection(document) }).toString();
     const url = selectionUrl.toString();
 
-    // Set up result in clipboard
-    await navigator.clipboard?.writeText(url);
+    try {
+      if (navigator.share) {
+        await navigator.share({ title: t('title'), url });
+        return;
+      }
 
-    // Use device sharing feature
-    await navigator?.share({ title: t('title'), url });
+      await navigator.clipboard?.writeText(url);
+    } catch (error) {
+      // Closing the native share sheet is an intentional user action.
+      if (error instanceof Error && error.name === 'AbortError') return;
+      throw error;
+    }
   }
 
   return <Button onClick={share} startIcon={<ShareIcon />}>{t('share')}</Button>;

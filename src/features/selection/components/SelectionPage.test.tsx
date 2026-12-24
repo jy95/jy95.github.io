@@ -3,15 +3,12 @@ import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testi
 import { NextIntlClientProvider } from 'next-intl';
 import messages from '../../../../messages/en.json';
 import SelectionPage from './SelectionPage';
-import SelectionPageLoader from './SelectionPageLoader';
 import SelectionButton from './SelectionButton';
 import * as sharing from '../sharing/sharing';
 import { emptySelection } from '@/domain/selection/operations';
 import { SELECTION_STORAGE_KEY, getSelectionSnapshot } from '../storage/store';
 import type { SelectionEntry } from '@/domain/selection/types';
 
-const query = vi.hoisted(() => vi.fn());
-vi.mock('@/redux/services/selectionAPI', () => ({ useGetSelectionCatalogueQuery: query }));
 const navigation = vi.hoisted(() => ({ query: '', push: vi.fn(), replace: vi.fn() }));
 vi.mock('next/navigation', () => ({ useSearchParams: () => new URLSearchParams(navigation.query), usePathname: () => '/selection', useRouter: () => navigation }));
 vi.mock('@/i18n/routing', () => ({
@@ -221,19 +218,6 @@ it('synchronizes personal cards with catalogue selection controls', () => {
     expect(screen.getByRole('button', { name: 'Add Catalogue Alpha to my selection' })).toHaveAttribute('aria-pressed', 'false');
     fireEvent.click(screen.getByRole('button', { name: 'Add Catalogue Alpha to my selection' }));
     expect(screen.getByRole('button', { name: 'Remove Alpha from my selection' })).toHaveAttribute('aria-pressed', 'true');
-});
-
-it.each([
-    { isLoading: true },
-    { isLoading: false, error: { status: 500 }, data: [] },
-])('does not clean personal storage before successful catalogue loading: %j', state => {
-    const document = { ...emptySelection(), games: ['ghost'] };
-    localStorage.setItem(SELECTION_STORAGE_KEY, JSON.stringify(document));
-    const write = vi.spyOn(Storage.prototype, 'setItem');
-    query.mockReturnValue(state);
-    render(<NextIntlClientProvider locale="en" messages={messages}><SelectionPageLoader /></NextIntlClientProvider>);
-    expect(write).not.toHaveBeenCalled();
-    expect(JSON.parse(localStorage.getItem(SELECTION_STORAGE_KEY)!)).toEqual(document);
 });
 
 it('safely repeats cleanup during StrictMode effect setup', () => {
