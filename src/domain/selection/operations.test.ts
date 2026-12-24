@@ -17,7 +17,9 @@ it('merges personal and imported IDs without duplicates or mutations', () => {
     });
     expect([personalSelection, importedSelection]).toEqual(originalDocuments);
     expect(hasNewSelectionIds(importedSelection, personalSelection)).toBe(true);
+    expect(hasNewSelectionIds(personalSelection, personalSelection)).toBe(false);
     expect(isSelectionEmpty(emptySelection())).toBe(true);
+    expect(isSelectionEmpty(personalSelection)).toBe(false);
 });
 
 it.each([
