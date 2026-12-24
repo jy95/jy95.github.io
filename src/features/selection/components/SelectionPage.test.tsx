@@ -84,6 +84,49 @@ it('skips the selection API entirely when there are no selected identifiers', as
     expect(options).toEqual({ skip: true });
 });
 
+it('does not delete IDs while a request for the updated selection is pending', async () => {
+    const initialSelection = { ...emptySelection(), games: ['same'] };
+    localStorage.setItem(SELECTION_STORAGE_KEY, JSON.stringify(initialSelection));
+
+    selectionQuery.mockImplementation((requested: SelectionDocument) => {
+        if (requested.games.includes('new')) {
+            return {
+                currentData: undefined,
+                isLoading: false,
+                isFetching: true,
+                isSuccess: false,
+                isError: false,
+                refetch: vi.fn(),
+            };
+        }
+
+        return {
+            currentData: catalogue.filter(entry => requested[entry.category].includes(entry.selectionId)),
+            isLoading: false,
+            isFetching: false,
+            isSuccess: true,
+            isError: false,
+            refetch: vi.fn(),
+        };
+    });
+
+    mount();
+    await screen.findByRole('img', { name: 'Alpha' });
+
+    render(
+        <NextIntlClientProvider locale="en" messages={messages}>
+            <SelectionButton id="new" category="games" title="New game" />
+        </NextIntlClientProvider>
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'Add New game to my selection' }));
+
+    await screen.findByRole('progressbar');
+
+    const updatedSelection = { ...emptySelection(), games: ['same', 'new'] };
+    expect(getSelectionSnapshot().document).toEqual(updatedSelection);
+    expect(JSON.parse(localStorage.getItem(SELECTION_STORAGE_KEY)!)).toEqual(updatedSelection);
+});
+
 it('keeps invalid shared links from displaying or sharing personal selection', async () => {
     localStorage.setItem(SELECTION_STORAGE_KEY, JSON.stringify({ ...emptySelection(), games: ['same'] }));
     navigation.query = 'entries=!!!';
