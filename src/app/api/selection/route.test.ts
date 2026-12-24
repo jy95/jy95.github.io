@@ -47,7 +47,7 @@ describe('POST /api/selection', () => {
     it('rejects selections with too many identifiers before loading source data', async () => {
         const oversizedDocument = {
             ...document,
-            games: Array.from({ length: 5_001 }, (_, index) => String(index)),
+            games: Array.from({ length: 50_001 }, (_, index) => String(index)),
         };
 
         const response = await POST(request(JSON.stringify(oversizedDocument)));
@@ -63,6 +63,21 @@ describe('POST /api/selection', () => {
         const oversizedDocument = {
             ...document,
             games: ['x'.repeat(257)],
+        };
+
+        const response = await POST(request(JSON.stringify(oversizedDocument)));
+
+        expect(response.status).toBe(413);
+        expect(await response.json()).toEqual({
+            error: 'Selection document exceeds the allowed limits',
+        });
+        expect(loadSelectionEntries).not.toHaveBeenCalled();
+    });
+
+    it('rejects request bodies larger than the configured byte limit', async () => {
+        const oversizedDocument = {
+            ...document,
+            games: ['x'.repeat(2 * 1024 * 1024)],
         };
 
         const response = await POST(request(JSON.stringify(oversizedDocument)));
