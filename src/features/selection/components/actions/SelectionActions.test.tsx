@@ -91,7 +91,7 @@ it('copies the URL when native sharing is unavailable', async () => {
     finishCopy();
     await expect(completion).resolves.toBeUndefined();
   });
-  expectNoShareFeedback();
+  expect(screen.getByText(messages.selection.copied)).toBeInTheDocument();
 });
 it.each([
   { error: new Error('share failed'), cancelled: false },

@@ -1,10 +1,12 @@
 'use client';
 
 // Hooks
+import { useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 
 // MUI
 import Button from '@mui/material/Button';
+import Snackbar from '@mui/material/Snackbar';
 import ShareIcon from '@mui/icons-material/Share';
 
 // Custom
@@ -21,6 +23,7 @@ type ShareSelectionActionProps = {
 export function ShareSelectionAction({ document }: ShareSelectionActionProps) {
   const t = useTranslations('selection');
   const locale = useLocale();
+  const [copied, setCopied] = useState(false);
 
   async function share() {
 
@@ -34,7 +37,9 @@ export function ShareSelectionAction({ document }: ShareSelectionActionProps) {
         return;
       }
 
-      await navigator.clipboard?.writeText(url);
+      if (!navigator.clipboard) return;
+      await navigator.clipboard.writeText(url);
+      setCopied(true);
     } catch (error) {
       // Closing the native share sheet is an intentional user action.
       if (error instanceof Error && error.name === 'AbortError') return;
@@ -42,5 +47,10 @@ export function ShareSelectionAction({ document }: ShareSelectionActionProps) {
     }
   }
 
-  return <Button onClick={share} startIcon={<ShareIcon />}>{t('share')}</Button>;
+  return (
+    <>
+      <Button onClick={share} startIcon={<ShareIcon />}>{t('share')}</Button>
+      <Snackbar open={copied} autoHideDuration={3000} onClose={() => setCopied(false)} message={t('copied')} />
+    </>
+  );
 }
