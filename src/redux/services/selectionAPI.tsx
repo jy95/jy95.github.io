@@ -4,10 +4,10 @@ import { api } from './api';
 export const selectionAPI = api.injectEndpoints({
     endpoints: builder => ({
         getSelectionEntries: builder.query<SelectionEntry[], SelectionDocument>({
-            query: document => ({
+            query: selectionDocument => ({
                 url: '/selection',
                 method: 'POST',
-                body: document,
+                body: selectionDocument,
             }),
         }),
     }),
