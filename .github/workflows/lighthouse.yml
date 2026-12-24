@@ -60,7 +60,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       # Subpaths to investigate
-      SUBPATHS: "/games,/games/series,/games/dlcs,/planning,/backlog,/tests,/stats,/links"
+      SUBPATHS: "/games,/series,/dlcs,/planning,/backlog,/tests,/stats,/links"
     outputs:
       url_list: ${{ steps.construct_url_list.outputs.url_list }}
     steps:

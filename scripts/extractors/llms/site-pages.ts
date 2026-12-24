@@ -5,8 +5,8 @@ const PAGE_PURPOSES: Readonly<Record<string, string>> = {
     "/": "Browse the catalog homepage and featured gaming content.",
     "/games": "Browse all published games and walkthroughs.",
     "/selection": "Keep a personal selection of games, DLCs, planned games and backlog items in the browser, and share it through a link.",
-    "/games/series": "Browse published games grouped by series.",
-    "/games/dlcs": "Browse published downloadable-content walkthroughs.",
+    "/series": "Browse published games grouped by series.",
+    "/dlcs": "Browse published downloadable-content walkthroughs.",
     "/games/random": "Open a randomly selected published game.",
     "/planning": "See games planned for future publication.",
     "/backlog": "Browse games being considered for future walkthroughs.",
@@ -25,8 +25,8 @@ const PAGE_PURPOSES: Readonly<Record<string, string>> = {
     "/dlcs/:id": "View details about an individual DLC walkthrough.",
     "/planning/:id": "View details about a planned game.",
     "/backlog/:id": "View details about a backlog candidate.",
-    "/games/series/:id": "View games associated with a specific series.",
-    "/games/dlcs/:id": "View downloadable-content walkthroughs associated with a specific parent game."
+    "/series/:id": "View games associated with a specific series.",
+    "/games/:id/dlcs": "View downloadable-content walkthroughs associated with a specific parent game."
 };
 
 export function buildStaticPaths(): string[] {

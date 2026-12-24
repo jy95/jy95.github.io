@@ -9,7 +9,7 @@ import {buildLlmContext, extractAndSaveLlmContext, type LlmContextData} from "./
 
 const temporaryDirectories: string[] = [];
 const publicPaths = [
-    "/", "/games", "/games/series", "/games/series/:id", "/games/dlcs", "/games/dlcs/:id", "/games/random", "/planning", "/backlog",
+    "/", "/games", "/series", "/series/:id", "/dlcs", "/games/:id/dlcs", "/games/random", "/planning", "/backlog",
     "/tests", "/stats", "/tier", "/tier/games", "/tier/backlog", "/tier/tests", "/links",
     "/video/:id", "/playlist/:id", "/games/:id", "/dlcs/:id", "/planning/:id", "/backlog/:id",
 ];
@@ -55,8 +55,10 @@ describe("LLM context extractor", () => {
 
         for (const path of publicPaths) expect(output).toContain(`- ${path}:`);
         expect(output).not.toContain(": undefined");
-        expect(output).toContain("/games/series/:id: View games associated with a specific series.");
-        expect(output).toContain("/games/dlcs/:id: View downloadable-content walkthroughs associated with a specific parent game.");
+        expect(output).toContain("/series/:id: View games associated with a specific series.");
+        expect(output).toContain("/games/:id/dlcs: View downloadable-content walkthroughs associated with a specific parent game.");
+        expect(output).not.toContain("/games/series");
+        expect(output).not.toContain("/games/dlcs");
         expect(output).toContain("/games/:id: View details about a published game.");
         expect(output).toContain("/dlcs/:id: View details about an individual DLC walkthrough.");
         expect(output).toContain("/planning/:id: View details about a planned game.");
