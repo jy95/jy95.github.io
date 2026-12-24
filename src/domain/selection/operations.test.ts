@@ -1,4 +1,4 @@
-import { emptySelection, mergeSelections, toggleId, hasNewSelectionIds, isSelectionEmpty } from './operations';
+import { emptySelection, mergeSelections, toggleSelectionId, hasNewSelectionIds, isSelectionEmpty } from './operations';
 import { isSelectionDocument } from './validation';
 
 it('merges personal and imported IDs without duplicates or mutations', () => {
@@ -24,14 +24,14 @@ it('toggles IDs in a single category without mutating the document', () => {
     const originalSelection = { ...emptySelection(), games: ['same'], backlog: ['same'] };
     const originalDocument = structuredClone(originalSelection);
 
-    expect(toggleId(originalSelection, 'games', 'same')).toEqual({
+    expect(toggleSelectionId(originalSelection, 'games', 'same')).toEqual({
         ...originalSelection,
         games: [],
     });
 
-    const selectionWithNewId = toggleId(originalSelection, 'games', 'new');
+    const selectionWithNewId = toggleSelectionId(originalSelection, 'games', 'new');
     expect(selectionWithNewId.games).toEqual(['same', 'new']);
-    expect(toggleId(selectionWithNewId, 'games', 'new')).toEqual(originalSelection);
+    expect(toggleSelectionId(selectionWithNewId, 'games', 'new')).toEqual(originalSelection);
     expect(originalSelection).toEqual(originalDocument);
 });
 
