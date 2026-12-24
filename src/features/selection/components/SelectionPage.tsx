@@ -3,8 +3,9 @@
 import { useTranslations } from 'next-intl';
 import CircularProgress from '@mui/material/CircularProgress';
 import Stack from '@mui/material/Stack';
+
 import QueryErrorState from '@/components/common/QueryErrorState';
-import { isEmpty, emptySelection } from '@/domain/selection/operations';
+import { emptySelection, isEmpty } from '@/domain/selection/operations';
 import { useGetSelectionEntriesQuery } from '@/redux/services/selectionAPI';
 import { SelectionHeader } from './page/SelectionHeader';
 import { SelectionContent } from './page/SelectionContent';
@@ -14,40 +15,57 @@ import { useSelectionDocument } from './page/useSelectionDocument';
 const EMPTY_SELECTION = emptySelection();
 
 export default function SelectionPage() {
-    const common = useTranslations('common');
-    const selection = useSelectionDocument();
-    const document = selection.status === 'ready' ? selection.document : EMPTY_SELECTION;
-    const hasEntries = !isEmpty(document);
-    const entriesQuery = useGetSelectionEntriesQuery(document, {
-        skip: selection.status !== 'ready' || !hasEntries,
+    const commonTranslations = useTranslations('common');
+    const selectionState = useSelectionDocument();
+
+    const selectedDocument = selectionState.status === 'ready'
+        ? selectionState.document
+        : EMPTY_SELECTION;
+    const hasSelectedEntries = !isEmpty(selectedDocument);
+
+    // Empty and unresolved selections should not trigger a catalogue request.
+    const shouldLoadEntries = selectionState.status === 'ready' && hasSelectedEntries;
+    const selectionEntriesQuery = useGetSelectionEntriesQuery(selectedDocument, {
+        skip: !shouldLoadEntries,
     });
 
-    if (selection.status === 'loading' || (hasEntries && entriesQuery.isLoading)) {
-        return <CircularProgress aria-label={common('loading')} />;
+    const isLoading = selectionState.status === 'loading'
+        || (shouldLoadEntries && selectionEntriesQuery.isLoading);
+
+    if (isLoading) {
+        return <CircularProgress aria-label={commonTranslations('loading')} />;
+    }
+
+    let selectionBody;
+
+    if (selectionState.status === 'error') {
+        selectionBody = (
+            <SelectionNotices
+                storageAvailable={selectionState.storageAvailable}
+                invalid
+                count={0}
+                shared
+            />
+        );
+    } else if (selectionEntriesQuery.isError) {
+        selectionBody = <QueryErrorState onRetry={selectionEntriesQuery.refetch} />;
+    } else {
+        selectionBody = (
+            <SelectionContent
+                entries={selectionEntriesQuery.currentData ?? []}
+                document={selectionState.document}
+                personal={selectionState.personal}
+                shared={selectionState.shared}
+                storageAvailable={selectionState.storageAvailable}
+                invalid={selectionState.invalid}
+            />
+        );
     }
 
     return (
         <Stack spacing={2}>
-            <SelectionHeader shared={selection.shared} />
-            {selection.status === 'error' ? (
-                <SelectionNotices
-                    storageAvailable={selection.storageAvailable}
-                    invalid
-                    count={0}
-                    shared
-                />
-            ) : entriesQuery.isError ? (
-                <QueryErrorState onRetry={entriesQuery.refetch} />
-            ) : (
-                <SelectionContent
-                    entries={entriesQuery.currentData ?? []}
-                    document={selection.document}
-                    personal={selection.personal}
-                    shared={selection.shared}
-                    storageAvailable={selection.storageAvailable}
-                    invalid={selection.invalid}
-                />
-            )}
+            <SelectionHeader shared={selectionState.status === 'ready' && selectionState.shared} />
+            {selectionBody}
         </Stack>
     );
 }
