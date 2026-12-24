@@ -29,10 +29,7 @@ export default function SelectionPage() {
         skip: !shouldLoadEntries,
     });
 
-    const isLoading = selectionState.status === 'loading'
-        || (shouldLoadEntries && selectionEntriesQuery.isLoading);
-
-    if (isLoading) {
+    if (selectionState.status === 'loading' || (shouldLoadEntries && selectionEntriesQuery.isLoading)) {
         return <CircularProgress aria-label={commonTranslations('loading')} />;
     }
 
