@@ -6,7 +6,7 @@ import { AppContext } from './provider/useAppContext';
 import DashboardNavigation from './DashboardNavigation';
 import type { NavigationItem } from './types';
 
-vi.mock('@/i18n/routing', () => ({ usePathname: () => '/games/series/example' }));
+vi.mock('@/i18n/routing', () => ({ usePathname: () => '/series/example' }));
 vi.mock('./navigation/NavigationGroup', () => ({
   default: function NavigationGroup({ item, selectedPath }: { item: NavigationItem; selectedPath: string | null }) {
     const [open, setOpen] = useState(false);
@@ -20,7 +20,7 @@ describe('DashboardNavigation', () => {
   it('shares the longest matching destination across the full tree', () => {
     render(<AppContext.Provider value={{ navigation: NavigationMenu(), drawerOpen: true }}><DashboardNavigation /></AppContext.Provider>);
     for (const entry of screen.getAllByRole('button')) {
-      expect(entry).toHaveAttribute('data-selected-path', '/games/series');
+      expect(entry).toHaveAttribute('data-selected-path', '/series');
     }
   });
 

@@ -17,13 +17,19 @@ describe('i18n routing config', () => {
         expect(routing.localePrefix).toBe('as-needed');
     });
 
-    it('defines resource-specific detail paths without the legacy route', () => {
-        expect(routing.pathnames).toHaveProperty('/games/[id]');
+    it('registers the standardized series and DLC routes without their former paths', () => {
+        expect(routing.pathnames).toHaveProperty('/series');
+        expect(routing.pathnames).toHaveProperty('/series/[id]');
+        expect(routing.pathnames).toHaveProperty('/dlcs');
+        expect(routing.pathnames).toHaveProperty('/games/[id]/dlcs');
         expect(routing.pathnames).toHaveProperty('/dlcs/[id]');
+        expect(routing.pathnames).toHaveProperty('/games/[id]');
         expect(routing.pathnames).toHaveProperty('/planning/[id]');
         expect(routing.pathnames).toHaveProperty('/backlog/[id]');
-        expect(routing.pathnames).not.toHaveProperty('/games/detail/[id]');
-        expect(routing.pathnames).not.toHaveProperty('/games/dlcs/item/[id]');
+        expect(routing.pathnames).not.toHaveProperty('/games/series');
+        expect(routing.pathnames).not.toHaveProperty('/games/series/[id]');
+        expect(routing.pathnames).not.toHaveProperty('/games/dlcs');
+        expect(routing.pathnames).not.toHaveProperty('/games/dlcs/[id]');
         expect(Object.keys(routing.pathnames)).not.toHaveLength(0);
     });
 });

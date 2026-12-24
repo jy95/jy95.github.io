@@ -23,8 +23,8 @@ vi.mock('@/components/backlog/BacklogViewerClient', () => ({ default: vi.fn() })
 vi.mock('@/i18n/localizedRedirect', () => ({ redirectToLocalizedPath: vi.fn() }));
 vi.mock('./companies/PageClient', () => ({ default: vi.fn() }));
 vi.mock('./games/PageClient', () => ({ default: vi.fn() }));
-vi.mock('./games/dlcs/PageClient', () => ({ default: vi.fn() }));
-vi.mock('./games/series/PageClient', () => ({ default: vi.fn() }));
+vi.mock('./dlcs/PageClient', () => ({ default: vi.fn() }));
+vi.mock('./series/PageClient', () => ({ default: vi.fn() }));
 vi.mock('./games/random/PageClient', () => ({ default: vi.fn() }));
 vi.mock('./planning/PageClient', () => ({ default: vi.fn() }));
 vi.mock('./stats/PageClient', () => ({ default: vi.fn() }));
@@ -42,8 +42,8 @@ const routes = [
     ['backlog', () => import('./backlog/page')],
     ['companies', () => import('./companies/page')],
     ['games', () => import('./games/page')],
-    ['dlcs', () => import('./games/dlcs/page')],
-    ['series', () => import('./games/series/page')],
+    ['dlcs', () => import('./dlcs/page')],
+    ['series', () => import('./series/page')],
     ['planning', () => import('./planning/page')],
     ['stats', () => import('./stats/page')],
     ['tests', () => import('./tests/page')],
@@ -80,7 +80,7 @@ describe('static server metadata integration', () => {
     });
     it('renders the server wrappers with their corresponding client components', async () => {
         for (const load of [() => import('./companies/page'), () => import('./games/page'),
-            () => import('./games/dlcs/page'), () => import('./games/series/page'),
+            () => import('./dlcs/page'), () => import('./series/page'),
             () => import('./games/random/page'), () => import('./planning/page'),
             () => import('./stats/page'), () => import('./tests/page'),
             () => import('./tier/backlog/page'), () => import('./tier/games/page'), () => import('./tier/tests/page')]) {

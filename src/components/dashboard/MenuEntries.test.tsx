@@ -11,7 +11,7 @@ import NavigationMenu from './MenuEntries';
 import PersonalSelectionBadge from './PersonalSelectionBadge';
 
 const childPaths = [
-    ['/games', '/games/series', '/games/dlcs', '/companies', '/games/random', '/tests'],
+    ['/games', '/series', '/dlcs', '/companies', '/games/random', '/tests'],
     ['/planning', '/backlog'],
     ['/selection'],
     ['/tier/games', '/tier/backlog', '/tier/tests'],

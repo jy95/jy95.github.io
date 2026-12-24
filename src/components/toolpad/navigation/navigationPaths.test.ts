@@ -36,10 +36,12 @@ describe('navigation paths', () => {
     expect(selectedNavigationPath([...navigation].reverse(), '/tier/games/details')).toBe('/tier/games');
   });
 
-  it('does not broaden the parent-DLC alias to nested routes', () => {
-    const dlcs = [{ titleKey: 'gamesKey', path: '/games/dlcs/abc' }] as const;
-    expect(selectedNavigationPath([...dlcs], '/games/dlcs/abc')).toBeUndefined();
-    expect(selectedNavigationPath([...dlcs], '/games/dlcs/abc/extra')).toBe('/games/dlcs/abc');
+  it('maps series and parent-DLC details to their catalog pages only at the exact route depth', () => {
+    const series = [{ titleKey: 'gamesKey', path: '/series' }] as const;
+    const dlcs = [{ titleKey: 'gamesKey', path: '/dlcs' }] as const;
+    expect(selectedNavigationPath([...series], '/series/abc')).toBe('/series');
+    expect(selectedNavigationPath([...dlcs], '/games/abc/dlcs')).toBe('/dlcs');
+    expect(selectedNavigationPath([...dlcs], '/games/abc/dlcs/extra')).toBeUndefined();
   });
 
   it('prefers absolute paths and joins relative segments', () => {
@@ -47,22 +49,23 @@ describe('navigation paths', () => {
     expect(resolveNavigationPath({ titleKey: 'gamesKey', segment: 'games' }, '/tier')).toBe('/tier/games');
   });
   it.each([
-    ['/games/dlcs', '/games/dlcs'], ['/games/dlcs/abc', '/games/dlcs'],
-    ['/games/dlcs/[id]', '/games/dlcs'], ['/games/dlcs/abc/', '/games/dlcs'],
-    ['/games/dlcsextra', '/games'],
-    ['/games/series', '/games/series'], ['/gamesbacklog', undefined],
+    ['/dlcs', '/dlcs'], ['/dlcs/abc', '/dlcs'],
+    ['/dlcs/[id]', '/dlcs'], ['/dlcs/abc/', '/dlcs'],
+    ['/games/abc/dlcs', '/dlcs'], ['/games/abc/dlcs/', '/dlcs'],
+    ['/games/dlcs/abc', '/games'], ['/games/dlcs/[id]', '/games'],
+    ['/games/dlcs/abc/', '/games'], ['/games/dlcsextra', '/games'],
+    ['/series', '/series'], ['/series/abc', '/series'],
+    ['/series/[id]', '/series'], ['/series/abc/', '/series'],
+    ['/seriesextra', undefined], ['/gamesbacklog', undefined],
     ['/games/abc', '/games'], ['/games/[id]', '/games'],
-    ['/dlcs/abc', '/games/dlcs'], ['/dlcs/[id]', '/games/dlcs'],
     ['/video/abc', '/games'], ['/video/[id]', '/games'],
     ['/playlist/abc', '/games'], ['/playlist/[id]', '/games'],
     ['/companies/abc', '/companies'], ['/companies/[id]', '/companies'],
-    ['/games/series/abc', '/games/series'], ['/games/series/[id]', '/games/series'],
+    ['/games/series/abc', '/games'], ['/games/series/[id]', '/games'],
     ['/tier/games/details', '/tier/games'], ['/tier', undefined],
     ['/unrelated', undefined], ['/tier/gamesextra', undefined],
-    ['/games/seriesextra', '/games'],
-    ['/games/abc/', '/games'], ['/dlcs/abc/', '/games/dlcs'], ['/video/abc/', '/games'],
+    ['/games/abc/', '/games'], ['/video/abc/', '/games'],
     ['/playlist/abc/', '/games'], ['/companies/abc/', '/companies'],
-    ['/games/series/abc/', '/games/series'],
   ])('selects one leaf for %s', (pathname, expected) => {
     expect(selectedNavigationPath(NavigationMenu(), pathname)).toBe(expected);
   });
