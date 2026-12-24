@@ -47,7 +47,7 @@ export function toggleId(
     }
 }
 
-export const isEmpty = (selection: SelectionDocument): boolean =>
+export const isSelectionEmpty = (selection: SelectionDocument): boolean =>
     selection.games.length === 0 &&
     selection.backlog.length === 0 &&
     selection.dlcs.length === 0 &&
