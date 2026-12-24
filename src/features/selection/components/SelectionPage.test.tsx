@@ -126,6 +126,34 @@ it('keeps a selection saved by the previous version when the user edits and relo
     expect(JSON.parse(localStorage.getItem(legacyStorageKey)!)).toEqual(updatedLegacySelection);
 });
 
+it('keeps saved IDs when the active catalogue request fails and offers a retry', async () => {
+    const savedSelection = { ...emptySelection(), games: ['same', 'ghost'] };
+    const originalStorageValue = JSON.stringify(savedSelection);
+    localStorage.setItem(SELECTION_STORAGE_KEY, originalStorageValue);
+    const retryRequest = vi.fn();
+
+    selectionQuery.mockReturnValue({
+        currentData: undefined,
+        isLoading: false,
+        isFetching: false,
+        isSuccess: false,
+        isError: true,
+        refetch: retryRequest,
+    });
+
+    mount();
+
+    expect(await screen.findByText(messages.common.errors.generic)).toBeInTheDocument();
+    expect(screen.queryByRole('img', { name: 'Alpha' })).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: messages.common.errors.retry })).toBeInTheDocument();
+    expect(localStorage.getItem(SELECTION_STORAGE_KEY)).toBe(originalStorageValue);
+    expect(getSelectionSnapshot().document).toEqual(savedSelection);
+
+    fireEvent.click(screen.getByRole('button', { name: messages.common.errors.retry }));
+    expect(retryRequest).toHaveBeenCalledOnce();
+    expect(localStorage.getItem(SELECTION_STORAGE_KEY)).toBe(originalStorageValue);
+});
+
 it('does not delete IDs while a request for the updated selection is pending', async () => {
     const initialSelection = { ...emptySelection(), games: ['same'] };
     localStorage.setItem(SELECTION_STORAGE_KEY, JSON.stringify(initialSelection));
