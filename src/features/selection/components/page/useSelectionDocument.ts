@@ -2,27 +2,35 @@ import { useSearchParams } from 'next/navigation';
 import { usePersonalSelection } from '@/features/selection/storage/hooks';
 import { useSharedSelection } from '@/features/selection/sharing/useSharedSelection';
 
-/** Selects document authority before catalogue resolution or display filtering. */
+/**
+ * Chooses the source document before catalogue loading:
+ * a valid shared URL takes precedence over the visitor's personal selection.
+ */
 export function useSelectionDocument() {
     const searchParams = useSearchParams();
-    const sharedState = useSharedSelection(searchParams.get('entries'));
-    const personal = usePersonalSelection();
+    const sharedSelectionState = useSharedSelection(searchParams.get('entries'));
+    const personalSelection = usePersonalSelection();
 
-    if (!personal.hydrated || sharedState.status === 'loading') {
+    if (!personalSelection.hydrated || sharedSelectionState.status === 'loading') {
         return { status: 'loading' } as const;
     }
 
-    if (sharedState.status === 'error') {
-        return { status: 'error', shared: true, storageAvailable: personal.storageAvailable } as const;
+    if (sharedSelectionState.status === 'error') {
+        return {
+            status: 'error',
+            shared: true,
+            storageAvailable: personalSelection.storageAvailable,
+        } as const;
     }
 
-    const shared = sharedState.status === 'ready';
+    const isSharedSelection = sharedSelectionState.status === 'ready';
+
     return {
         status: 'ready',
-        document: shared ? sharedState.document : personal.document,
-        personal: personal.document,
-        shared,
-        storageAvailable: personal.storageAvailable,
-        invalid: !shared && personal.invalid,
+        document: isSharedSelection ? sharedSelectionState.document : personalSelection.document,
+        personal: personalSelection.document,
+        shared: isSharedSelection,
+        storageAvailable: personalSelection.storageAvailable,
+        invalid: !isSharedSelection && personalSelection.invalid,
     } as const;
 }
