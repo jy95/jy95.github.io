@@ -5,7 +5,7 @@ import CircularProgress from '@mui/material/CircularProgress';
 import Stack from '@mui/material/Stack';
 
 import QueryErrorState from '@/components/common/QueryErrorState';
-import { emptySelection, isEmpty } from '@/domain/selection/operations';
+import { emptySelection, isSelectionEmpty } from '@/domain/selection/operations';
 import { useGetSelectionEntriesQuery } from '@/redux/services/selectionAPI';
 import { SelectionHeader } from './page/SelectionHeader';
 import { SelectionContent } from './page/SelectionContent';
@@ -21,7 +21,7 @@ export default function SelectionPage() {
     const selectedDocument = selectionState.status === 'ready'
         ? selectionState.document
         : EMPTY_SELECTION;
-    const hasSelectedEntries = !isEmpty(selectedDocument);
+    const hasSelectedEntries = !isSelectionEmpty(selectedDocument);
 
     // Empty and unresolved selections should not trigger a catalogue request.
     const shouldLoadEntries = selectionState.status === 'ready' && hasSelectedEntries;
