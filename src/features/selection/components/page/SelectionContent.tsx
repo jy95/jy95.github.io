@@ -24,25 +24,31 @@ export function SelectionContent({
     storageAvailable,
     invalid,
 }: SelectionContentProps) {
-    const [detail, setDetail] = useState<SelectionEntry | null>(null);
+    const [selectedDetail, setSelectedDetail] = useState<SelectionEntry | null>(null);
 
-    const resolved = useMemo(
+    const resolvedSelection = useMemo(
         () => resolveSelection(entries, document),
         [entries, document]
     );
 
     useEffect(() => {
-        if (!shared && storageAvailable && resolved.missing.length > 0) {
-            removeSelections(resolved.missing);
+        // Only repair personal selections; opening someone else's shared URL must not change storage.
+        // Wait until storage is accessible, and skip the write entirely when nothing is missing.
+        if (!shared && storageAvailable && resolvedSelection.missing.length > 0) {
+            removeSelections(resolvedSelection.missing);
         }
-    }, [resolved.missing, shared, storageAvailable]);
+    }, [resolvedSelection.missing, shared, storageAvailable]);
+
+    function closeSelectedDetail() {
+        setSelectedDetail(null);
+    }
 
     return (
         <>
             <SelectionNotices
                 storageAvailable={storageAvailable}
                 invalid={invalid}
-                count={resolved.entries.length}
+                count={resolvedSelection.entries.length}
                 shared={shared}
             />
 
@@ -54,15 +60,15 @@ export function SelectionContent({
             />
 
             <SelectionGrid
-                entries={resolved.entries}
+                entries={resolvedSelection.entries}
                 shared={shared}
-                onDetail={setDetail}
+                onDetail={setSelectedDetail}
             />
 
             <SelectionDetail
-                detail={detail}
+                detail={selectedDetail}
                 shared={shared}
-                onClose={() => setDetail(null)}
+                onClose={closeSelectedDetail}
             />
         </>
     );
