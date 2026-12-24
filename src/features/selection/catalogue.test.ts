@@ -47,6 +47,19 @@ it('returns only requested IDs in document order and keeps category collisions i
     expect(entries[0].game.title).toBe('Published');
 });
 
+it('converts only requested records from a selected category', async () => {
+    const selected: RawPublishedGame = { videoId: '7', title: 'Selected', platform: 1, genres: [] };
+    const other: RawPublishedGame = { videoId: '8', title: 'Not selected', platform: 1, genres: [] };
+    const convert = vi.spyOn(data, 'toPublishedGame');
+    vi.mocked(data.loadPublishedGames).mockResolvedValue([other, selected]);
+
+    const entries = await loadSelectionEntries({ ...emptySelection(), games: ['7'] });
+
+    expect(entries).toHaveLength(1);
+    expect(entries[0].selectionId).toBe('7');
+    expect(convert).toHaveBeenCalledExactlyOnceWith(selected);
+});
+
 it('does not load category data that the selection does not use', async () => {
     const document = { ...emptySelection(), games: ['7'] };
     const raw: RawPublishedGame = { videoId: '7', title: 'Published', platform: 1, genres: [] };

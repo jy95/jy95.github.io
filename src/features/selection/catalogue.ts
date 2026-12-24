@@ -1,4 +1,5 @@
 import { loadBacklogGames, loadDlcGroups, loadPlanningGames, loadPublishedGames, toBacklogEntry, toPlanningEntry, toPublishedGame } from '@/lib/gamesData';
+import { extractGameCardProps } from '@/domain/games';
 import type { RawGame } from '@/domain/games';
 import type { SelectionDocument, SelectionEntry } from '@/domain/selection/types';
 
@@ -17,13 +18,15 @@ async function loadWhenSelected<T>(
 function selectEntries<T>(
     ids: readonly string[],
     source: readonly T[],
+    getId: (item: T) => string,
     createEntry: (item: T) => SelectionEntry
 ): SelectionEntry[] {
+    const requested = new Set(ids);
     const byId = new Map<string, SelectionEntry>();
 
     for (const item of source) {
-        const entry = createEntry(item);
-        if (!byId.has(entry.selectionId)) byId.set(entry.selectionId, entry);
+        const id = getId(item);
+        if (requested.has(id) && !byId.has(id)) byId.set(id, createEntry(item));
     }
 
     return ids.flatMap(id => {
@@ -42,13 +45,13 @@ export async function loadSelectionEntries(document: SelectionDocument): Promise
     ]);
 
     return [
-        ...selectEntries(document.games, games, publishedEntry('games')),
-        ...selectEntries(document.backlog, backlog, raw => {
+        ...selectEntries(document.games, games, raw => extractGameCardProps(raw).id, publishedEntry('games')),
+        ...selectEntries(document.backlog, backlog, raw => raw.id.toString(), raw => {
             const game = toBacklogEntry(raw);
             return { source: 'backlog', category: 'backlog', game, selectionId: game.id };
         }),
-        ...selectEntries(document.dlcs, dlcGroups.flatMap(group => group.dlcs), publishedEntry('dlcs')),
-        ...selectEntries(document.planning, planning, raw => {
+        ...selectEntries(document.dlcs, dlcGroups.flatMap(group => group.dlcs), raw => extractGameCardProps(raw).id, publishedEntry('dlcs')),
+        ...selectEntries(document.planning, planning, raw => extractGameCardProps(raw).id, raw => {
             const game = toPlanningEntry(raw);
             return { source: 'planning', category: 'planning', game, selectionId: game.id };
         }),
