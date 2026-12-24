@@ -44,6 +44,8 @@ beforeEach(() => {
     selectionQuery.mockImplementation((document: SelectionDocument) => ({
         currentData: queryEntries.filter(entry => document[entry.category].includes(entry.selectionId)),
         isLoading: false,
+        isFetching: false,
+        isSuccess: true,
         isError: false,
         refetch: vi.fn(),
     }));
