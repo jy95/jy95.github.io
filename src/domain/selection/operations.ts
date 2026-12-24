@@ -22,28 +22,28 @@ export const mergeSelections = (
     planning: uniqueIds([...personalSelection.planning, ...importedSelection.planning]),
 });
 
-function toggleSelectionId(selectionIds: string[], selectionId: string): string[] {
+function toggleIdInList(selectionIds: string[], selectionId: string): string[] {
     return selectionIds.includes(selectionId)
         ? selectionIds.filter(currentId => currentId !== selectionId)
         : [...selectionIds, selectionId];
 }
 
 /** Toggles one ID in one category without mutating the original selection document. */
-export function toggleId(
-    selection: SelectionDocument,
+export function toggleSelectionId(
+    selectionDocument: SelectionDocument,
     category: SelectionCategory,
     selectionId: string
 ): SelectionDocument {
     // Keep these assignments explicit: the category keys are part of the shared-document format.
     switch (category) {
         case 'games':
-            return { ...selection, games: toggleSelectionId(selection.games, selectionId) };
+            return { ...selectionDocument, games: toggleIdInList(selectionDocument.games, selectionId) };
         case 'backlog':
-            return { ...selection, backlog: toggleSelectionId(selection.backlog, selectionId) };
+            return { ...selectionDocument, backlog: toggleIdInList(selectionDocument.backlog, selectionId) };
         case 'dlcs':
-            return { ...selection, dlcs: toggleSelectionId(selection.dlcs, selectionId) };
+            return { ...selectionDocument, dlcs: toggleIdInList(selectionDocument.dlcs, selectionId) };
         case 'planning':
-            return { ...selection, planning: toggleSelectionId(selection.planning, selectionId) };
+            return { ...selectionDocument, planning: toggleIdInList(selectionDocument.planning, selectionId) };
     }
 }
 
