@@ -165,12 +165,14 @@ describe("LLM context extractor", () => {
         expect(output).toContain("- [Alpha](https://www.youtube.com/playlist?list=playlist-a)");
         for (const path of publicPaths) expect(output).toContain(`- ${path}:`);
         expect(output).not.toContain(": undefined");
-        expect(output).toContain("/games/series/:id: View games associated with a specific series.");
-        expect(output).toContain("/games/dlcs/:id: View downloadable-content walkthroughs associated with a specific parent game.");
+        expect(output).toContain("/series/:id: View games associated with a specific series.");
+        expect(output).toContain("/games/:id/dlcs: View downloadable-content walkthroughs associated with a specific parent game.");
         expect(output).toContain("/games/:id: View details about a published game.");
         expect(output).toContain("/dlcs/:id: View details about an individual DLC walkthrough.");
         expect(output).toContain("/planning/:id: View details about a planned game.");
         expect(output).toContain("/backlog/:id: View details about a backlog candidate.");
+        expect(output).not.toContain("/games/series");
+        expect(output).not.toContain("/games/dlcs");
         expect(output).not.toContain("/games/detail/:id");
     });
 });
