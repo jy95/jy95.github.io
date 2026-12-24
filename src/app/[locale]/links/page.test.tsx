@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 
-vi.mock('@/i18n/staticSectionMetadata', () => ({ staticSectionMetadata: vi.fn() }));
+vi.mock('@/i18n/staticSectionMetadataFor', () => ({ staticSectionMetadataFor: vi.fn(() => vi.fn()) }));
 
 import LinksViewer from './page';
 

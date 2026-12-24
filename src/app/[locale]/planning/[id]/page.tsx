@@ -1,16 +1,7 @@
-import ResourceGameDetailPage from "@/features/games/detail/ResourceGameDetailPage";
-import { gameDetailResourceRouteMetadata } from "@/features/games/detail/metadata";
-import { gameDetailStaticParamsFor } from "@/lib/gameDetails";
-import type { DetailPageProps } from "@/features/catalog/metadata";
+import { createGameDetailRoute } from '@/features/games/detail/route';
 
-export function generateMetadata(props: DetailPageProps) {
-    return gameDetailResourceRouteMetadata(props, "planning");
-}
+const route = createGameDetailRoute('planning');
 
-export function generateStaticParams() {
-    return gameDetailStaticParamsFor("planning");
-}
-
-export default function PlanningGamePage({ params }: DetailPageProps) {
-    return <ResourceGameDetailPage params={params} resource="planning" />;
-}
+export const generateMetadata = route.generateMetadata;
+export const generateStaticParams = route.generateStaticParams;
+export default route.Page;

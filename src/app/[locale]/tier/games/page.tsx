@@ -1,10 +1,4 @@
-import { staticSectionMetadata } from '@/i18n/staticSectionMetadata';
-import PageClient from './PageClient';
+import { staticSectionMetadataFor } from '@/i18n/staticSectionMetadataFor';
 
-export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
-    return staticSectionMetadata((await params).locale, 'tierGames');
-}
-
-export default function Page() {
-    return <PageClient />;
-}
+export const generateMetadata = staticSectionMetadataFor('tierGames');
+export { default } from './PageClient';

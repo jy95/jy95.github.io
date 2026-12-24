@@ -1,16 +1,7 @@
-import ResourceGameDetailPage from "@/features/games/detail/ResourceGameDetailPage";
-import { gameDetailResourceRouteMetadata } from "@/features/games/detail/metadata";
-import { gameDetailStaticParamsFor } from "@/lib/gameDetails";
-import type { DetailPageProps } from "@/features/catalog/metadata";
+import { createGameDetailRoute } from '@/features/games/detail/route';
 
-export function generateMetadata(props: DetailPageProps) {
-    return gameDetailResourceRouteMetadata(props, "backlog");
-}
+const route = createGameDetailRoute('backlog');
 
-export function generateStaticParams() {
-    return gameDetailStaticParamsFor("backlog");
-}
-
-export default function BacklogGamePage({ params }: DetailPageProps) {
-    return <ResourceGameDetailPage params={params} resource="backlog" />;
-}
+export const generateMetadata = route.generateMetadata;
+export const generateStaticParams = route.generateStaticParams;
+export default route.Page;

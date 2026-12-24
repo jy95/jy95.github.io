@@ -3,6 +3,8 @@ import { createTranslator } from 'next-intl';
 import en from '../../../messages/en.json';
 import fr from '../../../messages/fr.json';
 
+const localeMock = vi.hoisted(() => vi.fn(async () => 'fr'));
+
 vi.mock('@/i18n/routing', () => ({
     routing: { locales: ['fr', 'en'], defaultLocale: 'fr' },
     getPathname: ({ locale, href }: { locale: string; href: string }) => `${locale === 'en' ? '/en' : ''}${href}`,
@@ -14,7 +16,7 @@ vi.mock('next-intl/server', () => ({
         return createTranslator({ locale, messages: locale === 'en' ? en : fr, namespace });
     },
 }));
-vi.mock('next/root-params', () => ({ locale: async () => 'fr' }));
+vi.mock('next/root-params', () => ({ locale: localeMock }));
 vi.mock('@/providers/ThemeProvider', () => ({ ThemeProvider: vi.fn() }));
 vi.mock('@/providers/StoreProvider', () => ({ default: vi.fn() }));
 vi.mock('@/components/dashboard/DashboardAppProvider', () => ({ default: vi.fn() }));
@@ -67,16 +69,16 @@ describe('static server metadata integration', () => {
     });
     for (const [section, load] of routes) {
         it.each(['fr', 'en', 'de'])(`exports localized metadata from the ${section} page (%s)`, async locale => {
+            localeMock.mockResolvedValue(locale);
             const page = await load();
-            expect(await page.generateMetadata({ params: Promise.resolve({ locale }) }))
-                .toEqual(staticSectionMetadata(locale, section));
+            expect(await page.generateMetadata()).toEqual(staticSectionMetadata(locale, section));
             expect(page).not.toHaveProperty('generateStaticParams');
         });
     }
     it('gives the random page its own canonical URL', async () => {
+        localeMock.mockResolvedValue('en');
         const page = await import('./games/random/page');
-        expect(await page.generateMetadata({ params: Promise.resolve({ locale: 'en' }) }))
-            .toEqual(staticSectionMetadata('en', 'games', '/games/random'));
+        expect(await page.generateMetadata()).toEqual(staticSectionMetadata('en', 'games', '/games/random'));
     });
     it('renders the server wrappers with their corresponding client components', async () => {
         for (const load of [() => import('./companies/page'), () => import('./games/page'),
@@ -85,7 +87,7 @@ describe('static server metadata integration', () => {
             () => import('./stats/page'), () => import('./tests/page'),
             () => import('./tier/backlog/page'), () => import('./tier/games/page'), () => import('./tier/tests/page')]) {
             const page = await load();
-            expect(page.default().type).toBeTypeOf('function');
+            expect(page.default).toBeTypeOf('function');
         }
     });
     it('renders the backlog with translated column labels', async () => {

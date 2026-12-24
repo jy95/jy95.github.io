@@ -1,17 +1,12 @@
 import { loadDlcGroups, toDlcSummary } from '@/app/api/dlcs/data';
-import { entityRouteMetadata } from '@/features/catalog/metadata';
-import type { DetailPageProps } from '@/features/catalog/metadata';
+import { createEntityRoute } from '@/features/catalog/metadata';
 
+const route = createEntityRoute('dlc', {
+    load: loadDlcGroups,
+    summarize: toDlcSummary,
+    count: summary => summary.dlcsCount,
+});
+
+export const generateStaticParams = route.generateStaticParams;
+export const generateMetadata = route.generateMetadata;
 export { default } from './PageClient';
-
-export async function generateStaticParams() {
-    return (await loadDlcGroups()).map(entry => ({ id: String(entry.id) }));
-}
-
-export function generateMetadata(props: DetailPageProps) {
-    return entityRouteMetadata(props, 'dlc', {
-        load: loadDlcGroups,
-        summarize: toDlcSummary,
-        count: summary => summary.dlcsCount,
-    });
-}
