@@ -77,7 +77,7 @@ export async function loadSelectionEntries(selection: SelectionDocument): Promis
         ),
         ...selectRequestedEntries(
             selection.backlog,
-            backlogGame => backlogGame,
+            backlogGames,
             backlogGame => backlogGame.id.toString(),
             backlogGame => {
                 const game = toBacklogEntry(backlogGame);
