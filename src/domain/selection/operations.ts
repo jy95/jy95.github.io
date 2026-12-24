@@ -1,53 +1,64 @@
 import type { SelectionCategory, SelectionDocument } from './types';
 
-export const unique = (ids: string[]): string[] => [...new Set(ids)];
+/** Removes duplicate IDs without changing their first-seen order. */
+const uniqueIds = (selectionIds: string[]): string[] => [...new Set(selectionIds)];
 
-export const buildSelection = (
-  ids: (category: SelectionCategory) => string[]
+/** Creates a document with every category present, including when it has no entries. */
+export const emptySelection = (): SelectionDocument => ({
+    games: [],
+    backlog: [],
+    dlcs: [],
+    planning: [],
+});
+
+/** Merges personal and imported selections, preserving category order and removing duplicates. */
+export const mergeSelections = (
+    personalSelection: SelectionDocument,
+    importedSelection: SelectionDocument
 ): SelectionDocument => ({
-  games: ids('games'),
-  backlog: ids('backlog'),
-  dlcs: ids('dlcs'),
-  planning: ids('planning'),
+    games: uniqueIds([...personalSelection.games, ...importedSelection.games]),
+    backlog: uniqueIds([...personalSelection.backlog, ...importedSelection.backlog]),
+    dlcs: uniqueIds([...personalSelection.dlcs, ...importedSelection.dlcs]),
+    planning: uniqueIds([...personalSelection.planning, ...importedSelection.planning]),
 });
 
-export const emptySelection = (): SelectionDocument => buildSelection(() => []);
-
-export const mergeSelections = (a: SelectionDocument, b: SelectionDocument): SelectionDocument => ({
-  games: unique([...a.games, ...b.games]),
-  backlog: unique([...a.backlog, ...b.backlog]),
-  dlcs: unique([...a.dlcs, ...b.dlcs]),
-  planning: unique([...a.planning, ...b.planning]),
-});
-
-const toggle = (ids: string[], id: string): string[] =>
-  ids.includes(id) ? ids.filter(value => value !== id) : [...ids, id];
-
-export function toggleId(
-  document: SelectionDocument,
-  category: SelectionCategory,
-  id: string
-): SelectionDocument {
-  switch (category) {
-    case 'games':
-      return { ...document, games: toggle(document.games, id) };
-    case 'backlog':
-      return { ...document, backlog: toggle(document.backlog, id) };
-    case 'dlcs':
-      return { ...document, dlcs: toggle(document.dlcs, id) };
-    case 'planning':
-      return { ...document, planning: toggle(document.planning, id) };
-  }
+function toggleSelectionId(selectionIds: string[], selectionId: string): string[] {
+    return selectionIds.includes(selectionId)
+        ? selectionIds.filter(currentId => currentId !== selectionId)
+        : [...selectionIds, selectionId];
 }
 
-export const isEmpty = (document: SelectionDocument): boolean =>
-  document.games.length === 0 &&
-  document.backlog.length === 0 &&
-  document.dlcs.length === 0 &&
-  document.planning.length === 0;
+/** Toggles one ID in one category without mutating the original selection document. */
+export function toggleId(
+    selection: SelectionDocument,
+    category: SelectionCategory,
+    selectionId: string
+): SelectionDocument {
+    // Keep these assignments explicit: the category keys are part of the shared-document format.
+    switch (category) {
+        case 'games':
+            return { ...selection, games: toggleSelectionId(selection.games, selectionId) };
+        case 'backlog':
+            return { ...selection, backlog: toggleSelectionId(selection.backlog, selectionId) };
+        case 'dlcs':
+            return { ...selection, dlcs: toggleSelectionId(selection.dlcs, selectionId) };
+        case 'planning':
+            return { ...selection, planning: toggleSelectionId(selection.planning, selectionId) };
+    }
+}
 
-export const hasNewIds = (incoming: SelectionDocument, personal: SelectionDocument): boolean =>
-  incoming.games.some(id => !personal.games.includes(id)) ||
-  incoming.backlog.some(id => !personal.backlog.includes(id)) ||
-  incoming.dlcs.some(id => !personal.dlcs.includes(id)) ||
-  incoming.planning.some(id => !personal.planning.includes(id));
+export const isEmpty = (selection: SelectionDocument): boolean =>
+    selection.games.length === 0 &&
+    selection.backlog.length === 0 &&
+    selection.dlcs.length === 0 &&
+    selection.planning.length === 0;
+
+/** Reports whether an imported selection contains at least one ID not saved personally. */
+export const hasNewSelectionIds = (
+    importedSelection: SelectionDocument,
+    personalSelection: SelectionDocument
+): boolean =>
+    importedSelection.games.some(selectionId => !personalSelection.games.includes(selectionId)) ||
+    importedSelection.backlog.some(selectionId => !personalSelection.backlog.includes(selectionId)) ||
+    importedSelection.dlcs.some(selectionId => !personalSelection.dlcs.includes(selectionId)) ||
+    importedSelection.planning.some(selectionId => !personalSelection.planning.includes(selectionId));
