@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 import { isSelectionDocument } from '@/domain/selection/validation';
 import { loadSelectionEntries } from '@/features/selection/catalogue';
 
-const MAX_REQUEST_BYTES = 2 * 1024 * 1024;
+const MAX_REQUEST_BYTES = 4 * 1024 * 1024;
 const MAX_SELECTION_IDS = 50_000;
 const MAX_SELECTION_ID_LENGTH = 256;
 
