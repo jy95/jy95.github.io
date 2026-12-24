@@ -35,16 +35,16 @@ export function SelectionContent({
 
     useEffect(() => {
         // Only repair personal selections; opening someone else's shared URL must not change storage.
-        // Wait until storage is accessible, and skip the write entirely when nothing is missing.
+        // Wait for the active document's lookup, and skip cleanup if storage or document state changed.
         if (
             isSelectionLookupComplete
             && !isSharedSelection
             && isStorageAvailable
             && resolvedSelection.missing.length > 0
         ) {
-            removeSelections(resolvedSelection.missing);
+            removeSelections(resolvedSelection.missing, selectionDocument);
         }
-    }, [resolvedSelection.missing, isSelectionLookupComplete, isSharedSelection, isStorageAvailable]);
+    }, [resolvedSelection.missing, selectionDocument, isSelectionLookupComplete, isSharedSelection, isStorageAvailable]);
 
     function closeSelectedDetail() {
         setSelectedDetail(null);
