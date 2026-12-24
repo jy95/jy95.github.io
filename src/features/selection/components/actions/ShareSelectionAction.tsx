@@ -50,7 +50,9 @@ export function ShareSelectionAction({ document }: ShareSelectionActionProps) {
   }
 
   function handleShare() {
-    void share();
+    void share().catch(error => {
+      console.error('Failed to share selection:', error);
+    });
   }
 
   return (
