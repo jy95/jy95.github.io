@@ -1,4 +1,3 @@
-import { SELECTION_CATEGORIES } from './categories';
 import type { SelectionCategory, SelectionDocument } from './types';
 
 export const unique = (ids: string[]): string[] => [...new Set(ids)];
