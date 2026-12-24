@@ -210,11 +210,19 @@ describe('canonical game detail page', () => {
         expect(replace).not.toHaveBeenCalled();
     });
 
-    it('returns a direct visitor without history to the games catalogue', async () => {
+    it('returns a direct visitor without history to the matching catalogue', async () => {
         vi.spyOn(window.history, 'length', 'get').mockReturnValue(1);
         await show(game.id, 'games', 'fr');
         fireEvent.click(await screen.findByRole('button', { name: 'Retour' }));
         expect(replace).toHaveBeenCalledWith('/games');
+        expect(back).not.toHaveBeenCalled();
+    });
+
+    it('returns an individual DLC detail visitor without history to the DLC catalogue', async () => {
+        vi.spyOn(window.history, 'length', 'get').mockReturnValue(1);
+        await show(dlcs[0].id, 'dlcs', 'fr');
+        fireEvent.click(await screen.findByRole('button', { name: 'Retour' }));
+        expect(replace).toHaveBeenCalledWith('/dlcs');
         expect(back).not.toHaveBeenCalled();
     });
 });
