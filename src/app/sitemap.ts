@@ -6,7 +6,7 @@ import type { MetadataRoute } from 'next';
 
 type pathnames = typeof routing.pathnames;
 type AvailableRoutes = keyof pathnames;
-type StaticRoute = Exclude<AvailableRoutes, `${string}[${string}]`>;
+type StaticRoute = Exclude<AvailableRoutes, `${string}[${string}]${string}`>;
 
 // Routes to exclude, SEO doesn't like redirects
 const EXCLUDED_ROUTES: AvailableRoutes[] = [
@@ -15,7 +15,7 @@ const EXCLUDED_ROUTES: AvailableRoutes[] = [
 
 const host = getSiteUrl();
 
-function isStaticPath(path: AvailableRoutes): path is Exclude<AvailableRoutes, `${string}[${string}]`> {
+function isStaticPath(path: AvailableRoutes): path is StaticRoute {
   // 1. Check if route isn't dynamic (ex: [id])
   const isDynamic = /\[.+\]/.test(path);
 
