@@ -98,10 +98,15 @@ export const getSelectionSnapshot = () => currentSnapshot;
  */
 function updateSelectionDocument(
     updateDocument: (currentDocument: SelectionDocument) => SelectionDocument,
-    allowInvalidReset = false
+    allowInvalidReset = false,
+    expectedDocument?: SelectionDocument
 ): boolean {
     if (!refreshSelectionFromStorage()) return false;
     if (currentSnapshot.invalid && !allowInvalidReset) return false;
+
+    // A lookup may finish after another tab or action has changed the selection.
+    // In that case its missing IDs are stale evidence, so leave the newer document untouched.
+    if (expectedDocument && currentSnapshot.document !== expectedDocument) return true;
 
     const updatedDocument = updateDocument(currentSnapshot.document);
 
@@ -158,11 +163,18 @@ function removeSelectionId(
     }
 }
 
-/** Removes all supplied category/ID pairs with one write to the latest stored document. */
-export const removeSelections = (items: readonly SelectionIdentifier[]) =>
-    updateSelectionDocument(currentDocument =>
-        items.reduce(
-            (selection, item) => removeSelectionId(selection, item.category, item.selectionId),
-            currentDocument
-        )
-    );
+/**
+ * Removes missing IDs with one write, but only if the stored document is still the
+ * exact document that was resolved against the catalogue.
+ */
+export const removeSelections = (
+    items: readonly SelectionIdentifier[],
+    expectedDocument: SelectionDocument
+) => updateSelectionDocument(
+    currentDocument => items.reduce(
+        (selection, item) => removeSelectionId(selection, item.category, item.selectionId),
+        currentDocument
+    ),
+    false,
+    expectedDocument
+);
