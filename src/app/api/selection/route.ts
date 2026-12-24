@@ -14,6 +14,52 @@ const OVERSIZED_SELECTION_RESPONSE = {
     error: 'Selection document exceeds the allowed limits',
 };
 
+type RequestBodyResult =
+    | { status: 'ok'; text: string }
+    | { status: 'invalid' }
+    | { status: 'too-large' };
+
+/** Reads the body incrementally so an oversized request is stopped before full buffering. */
+async function readRequestBody(request: Request): Promise<RequestBodyResult> {
+    const reader = request.body?.getReader();
+    if (!reader) return { status: 'invalid' };
+
+    const chunks: Uint8Array[] = [];
+    let totalBytes = 0;
+
+    try {
+        while (true) {
+            const { done, value } = await reader.read();
+            if (done) break;
+
+            totalBytes += value.byteLength;
+            if (totalBytes > MAX_REQUEST_BYTES) {
+                await reader.cancel();
+                return { status: 'too-large' };
+            }
+
+            chunks.push(value);
+        }
+
+        const bodyBytes = new Uint8Array(totalBytes);
+        let offset = 0;
+
+        for (const chunk of chunks) {
+            bodyBytes.set(chunk, offset);
+            offset += chunk.byteLength;
+        }
+
+        return {
+            status: 'ok',
+            text: new TextDecoder('utf-8', { fatal: true }).decode(bodyBytes),
+        };
+    } catch {
+        return { status: 'invalid' };
+    } finally {
+        reader.releaseLock();
+    }
+}
+
 function exceedsSelectionLimits(selectionDocument: {
     games: string[];
     backlog: string[];
@@ -38,21 +84,18 @@ export async function POST(request: Request) {
         return NextResponse.json(OVERSIZED_SELECTION_RESPONSE, { status: 413 });
     }
 
-    // The request body is untrusted: validate its size and complete shape before loading data.
-    let requestBody: string;
-    try {
-        requestBody = await request.text();
-    } catch {
-        return NextResponse.json(INVALID_SELECTION_RESPONSE, { status: 400 });
-    }
-
-    if (new TextEncoder().encode(requestBody).byteLength > MAX_REQUEST_BYTES) {
+    // Validate request size and document shape before touching catalogue data.
+    const bodyResult = await readRequestBody(request);
+    if (bodyResult.status === 'too-large') {
         return NextResponse.json(OVERSIZED_SELECTION_RESPONSE, { status: 413 });
+    }
+    if (bodyResult.status === 'invalid') {
+        return NextResponse.json(INVALID_SELECTION_RESPONSE, { status: 400 });
     }
 
     let parsedBody: unknown;
     try {
-        parsedBody = JSON.parse(requestBody);
+        parsedBody = JSON.parse(bodyResult.text);
     } catch {
         return NextResponse.json(INVALID_SELECTION_RESPONSE, { status: 400 });
     }
