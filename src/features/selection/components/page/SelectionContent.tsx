@@ -8,7 +8,7 @@ import { SelectionDetail } from './SelectionDetail';
 import type { SelectionDocument, SelectionEntry } from '@/domain/selection/types';
 
 type SelectionContentProps = {
-    catalogue: SelectionEntry[];
+    entries: SelectionEntry[];
     document: SelectionDocument;
     personal: SelectionDocument;
     shared: boolean;
@@ -17,7 +17,7 @@ type SelectionContentProps = {
 };
 
 export function SelectionContent({
-    catalogue,
+    entries,
     document,
     personal,
     shared,
@@ -27,17 +27,13 @@ export function SelectionContent({
     const [detail, setDetail] = useState<SelectionEntry | null>(null);
 
     const resolved = useMemo(
-        () => resolveSelection(catalogue, document),
-        [catalogue, document]
+        () => resolveSelection(entries, document),
+        [entries, document]
     );
 
-    const missing = resolved.missing;
-
-    // This component mounts after hydration and successful catalogue loading.
     useEffect(() => {
-        if (shared) return;
-        removeSelections(missing);
-    }, [missing, shared]);
+        if (!shared) removeSelections(resolved.missing);
+    }, [resolved.missing, shared]);
 
     return (
         <>
@@ -69,4 +65,3 @@ export function SelectionContent({
         </>
     );
 }
-

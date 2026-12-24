@@ -1,30 +1,51 @@
 import { describe, it, expect, vi } from 'vitest';
-import type { SelectionEntry } from '@/domain/selection/types';
+import type { SelectionDocument, SelectionEntry } from '@/domain/selection/types';
 
-const catalogue: SelectionEntry[] = [{
-    selectionId: '42', category: 'backlog', source: 'backlog',
+const document: SelectionDocument = { games: [], backlog: ['42'], dlcs: [], planning: [] };
+const entries: SelectionEntry[] = [{
+    selectionId: '42',
+    category: 'backlog',
+    source: 'backlog',
     game: { id: '42', title: 'Waiting', imagePath: '/cover.webp' },
 }];
 
 vi.mock('@/features/selection/catalogue', () => ({
-    loadSelectionCatalogue: vi.fn(),
+    loadSelectionEntries: vi.fn(),
 }));
 
-import { loadSelectionCatalogue } from '@/features/selection/catalogue';
-import { GET } from './route';
+import { loadSelectionEntries } from '@/features/selection/catalogue';
+import { POST } from './route';
 
 afterEach(() => vi.resetAllMocks());
 
-describe('GET /api/selection', () => {
-    it('returns the catalogue with a long-lived Cache-Control header', async () => {
-        vi.mocked(loadSelectionCatalogue).mockResolvedValue(catalogue);
-        const res = await GET();
-        expect(await res.json()).toEqual(catalogue);
-        expect(res.headers.get('Cache-Control')).toContain('max-age=86400');
+const request = (body: string) => new Request('http://localhost/api/selection', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body,
+});
+
+describe('POST /api/selection', () => {
+    it('returns only the requested entries', async () => {
+        vi.mocked(loadSelectionEntries).mockResolvedValue(entries);
+
+        const response = await POST(request(JSON.stringify(document)));
+
+        expect(response.status).toBe(200);
+        expect(await response.json()).toEqual(entries);
+        expect(loadSelectionEntries).toHaveBeenCalledExactlyOnceWith(document);
+        expect(response.headers.get('Cache-Control')).toBeNull();
     });
 
-    it('propagates catalogue loading failures', async () => {
-        vi.mocked(loadSelectionCatalogue).mockRejectedValue(new Error('catalogue failed'));
-        await expect(GET()).rejects.toThrow('catalogue failed');
+    it.each(['{', JSON.stringify({}), JSON.stringify({ ...document, games: [42] })])('rejects invalid selection documents: %s', async body => {
+        const response = await POST(request(body));
+
+        expect(response.status).toBe(400);
+        expect(await response.json()).toEqual({ error: 'Invalid selection document' });
+        expect(loadSelectionEntries).not.toHaveBeenCalled();
+    });
+
+    it('propagates data-loading failures', async () => {
+        vi.mocked(loadSelectionEntries).mockRejectedValue(new Error('catalogue failed'));
+        await expect(POST(request(JSON.stringify(document)))).rejects.toThrow('catalogue failed');
     });
 });

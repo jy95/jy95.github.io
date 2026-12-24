@@ -10,6 +10,7 @@ const eslintConfig = [...nextCoreWebVitals, ...nextTypescript, {
     'src/app/api/selection/route.ts',
     'src/app/[[]locale]/selection/page.tsx',
     'src/app/[[]locale]/tier/backlog/page.tsx',
+    'src/redux/services/selectionAPI.tsx',
   ],
   ignores: ['**/*.test.{ts,tsx}'],
   rules: { complexity: ['error', { max: 8 }] },

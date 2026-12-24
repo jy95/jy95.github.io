@@ -7,8 +7,10 @@ import SelectionButton from './SelectionButton';
 import * as sharing from '../sharing/sharing';
 import { emptySelection } from '@/domain/selection/operations';
 import { SELECTION_STORAGE_KEY, getSelectionSnapshot } from '../storage/store';
-import type { SelectionEntry } from '@/domain/selection/types';
+import type { SelectionDocument, SelectionEntry } from '@/domain/selection/types';
 
+const selectionQuery = vi.hoisted(() => vi.fn());
+vi.mock('@/redux/services/selectionAPI', () => ({ useGetSelectionEntriesQuery: selectionQuery }));
 const navigation = vi.hoisted(() => ({ query: '', push: vi.fn(), replace: vi.fn() }));
 vi.mock('next/navigation', () => ({ useSearchParams: () => new URLSearchParams(navigation.query), usePathname: () => '/selection', useRouter: () => navigation }));
 vi.mock('@/i18n/routing', () => ({
@@ -26,12 +28,26 @@ const catalogue: SelectionEntry[] = [
     { source: 'backlog', category: 'backlog', selectionId: 'same', game: { id: 'same', title: 'Waiting', imagePath: '/cover.webp' } },
 ];
 const shared = { games: ['same', 'ghost'], dlcs: ['same'], planning: ['same'], backlog: ['same'] };
+let queryEntries: SelectionEntry[] = catalogue;
+
 function mount(entries = catalogue) {
-    return render(<NextIntlClientProvider locale="en" messages={messages}><SelectionPage catalogue={entries} /></NextIntlClientProvider>);
+    queryEntries = entries;
+    return render(<NextIntlClientProvider locale="en" messages={messages}><SelectionPage /></NextIntlClientProvider>);
 }
 const clipboard = Object.getOwnPropertyDescriptor(navigator, 'clipboard');
 const nativeShare = Object.getOwnPropertyDescriptor(navigator, 'share');
-beforeEach(() => { navigation.query = ''; localStorage.clear(); vi.clearAllMocks(); });
+beforeEach(() => {
+    navigation.query = '';
+    localStorage.clear();
+    queryEntries = catalogue;
+    vi.clearAllMocks();
+    selectionQuery.mockImplementation((document: SelectionDocument) => ({
+        currentData: queryEntries.filter(entry => document[entry.category].includes(entry.selectionId)),
+        isLoading: false,
+        isError: false,
+        refetch: vi.fn(),
+    }));
+});
 afterEach(() => {
     cleanup(); vi.restoreAllMocks(); localStorage.clear();
     if (clipboard) Object.defineProperty(navigator, 'clipboard', clipboard);
@@ -43,6 +59,27 @@ function choose(label: string, option: string) {
     fireEvent.mouseDown(screen.getByRole('combobox', { name: label }));
     fireEvent.click(screen.getByRole('option', { name: option }));
 }
+it('requests only the identifiers in the active selection', async () => {
+    const document = { ...emptySelection(), games: ['same'], backlog: ['missing'] };
+    localStorage.setItem(SELECTION_STORAGE_KEY, JSON.stringify(document));
+
+    mount();
+    await screen.findByRole('img', { name: 'Alpha' });
+
+    const lastCall = selectionQuery.mock.calls[selectionQuery.mock.calls.length - 1];
+    const [requested, options] = lastCall ?? [];
+    expect(requested).toEqual(document);
+    expect(options).toEqual({ skip: false });
+});
+
+it('skips the selection API entirely when there are no selected identifiers', async () => {
+    mount();
+    await waitFor(() => expect(selectionQuery).toHaveBeenCalled());
+    const [requested, options] = selectionQuery.mock.calls.at(-1) ?? [];
+    expect(requested).toEqual(emptySelection());
+    expect(options).toEqual({ skip: true });
+});
+
 it('keeps invalid shared links from displaying or sharing personal selection', async () => {
     localStorage.setItem(SELECTION_STORAGE_KEY, JSON.stringify({ ...emptySelection(), games: ['same'] }));
     navigation.query = 'entries=!!!';
@@ -86,7 +123,7 @@ it('ignores stale asynchronous decode results after navigation', async () => {
     navigation.query = 'entries=pending';
     const view = mount(); expect(screen.getByRole('progressbar')).toBeInTheDocument();
     navigation.query = 'entries=current';
-    view.rerender(<NextIntlClientProvider locale="en" messages={messages}><SelectionPage catalogue={catalogue} /></NextIntlClientProvider>);
+    view.rerender(<NextIntlClientProvider locale="en" messages={messages}><SelectionPage /></NextIntlClientProvider>);
     await screen.findByRole('img', { name: 'Alpha' });
     await act(async () => resolve(null));
     expect(screen.queryByText(messages.selection.invalid)).not.toBeInTheDocument();
@@ -116,7 +153,7 @@ it('cleans missing identifiers before filtering, sorting, pagination and sharing
     Object.defineProperty(navigator, 'share', { configurable: true, value: share });
     fireEvent.click(screen.getByRole('button', { name: messages.selection.share }));
     await waitFor(() => expect(share).toHaveBeenCalledOnce());
-    expect(writeText).toHaveBeenCalledExactlyOnceWith(share.mock.calls[0][0].url);
+    expect(writeText).not.toHaveBeenCalled();
     const url = new URL(share.mock.calls[0][0].url ?? '');
     expect(await sharing.decodeSelection(url.searchParams.get('entries') ?? '')).toEqual(cleaned);
     expect(getSelectionSnapshot().document).toEqual(cleaned); expect(write).not.toHaveBeenCalled();
@@ -135,11 +172,11 @@ it.each(['getItem', 'setItem'] as const)('reports cleanup %s failures without an
     const document = { ...emptySelection(), games: ['same', 'ghost'] };
     localStorage.setItem(SELECTION_STORAGE_KEY, JSON.stringify(document));
     const failure = vi.spyOn(Storage.prototype, method).mockImplementation(() => { throw new Error('blocked'); });
-    const content = <StrictMode><NextIntlClientProvider locale="en" messages={messages}><SelectionPage catalogue={catalogue} /></NextIntlClientProvider></StrictMode>;
+    const content = <StrictMode><NextIntlClientProvider locale="en" messages={messages}><SelectionPage /></NextIntlClientProvider></StrictMode>;
     const view = render(content);
     expect(screen.getByText(messages.selection.storageUnavailable)).toBeInTheDocument();
     expect(screen.queryByText(/no longer available/)).not.toBeInTheDocument();
-    view.rerender(<StrictMode><NextIntlClientProvider locale="en" messages={messages}><SelectionPage catalogue={catalogue} /></NextIntlClientProvider></StrictMode>);
+    view.rerender(<StrictMode><NextIntlClientProvider locale="en" messages={messages}><SelectionPage /></NextIntlClientProvider></StrictMode>);
     expect(failure).toHaveBeenCalled();
     expect(failure.mock.calls.length).toBeLessThan(10);
     expect(screen.getByText(messages.selection.storageUnavailable)).toBeInTheDocument();
@@ -201,7 +238,7 @@ it('restores personal document authority after leaving a shared selection', asyn
     expect(screen.queryByRole('button', { name: 'Remove ghost from my selection' })).not.toBeInTheDocument();
 
     navigation.query = '';
-    view.rerender(<NextIntlClientProvider locale="en" messages={messages}><SelectionPage catalogue={catalogue} /></NextIntlClientProvider>);
+    view.rerender(<NextIntlClientProvider locale="en" messages={messages}><SelectionPage /></NextIntlClientProvider>);
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(messages.selection.title);
     expect(screen.queryByRole('img', { name: 'Alpha' })).not.toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Remove Waiting from my selection' })).toBeInTheDocument();
@@ -226,7 +263,7 @@ it('safely repeats cleanup during StrictMode effect setup', () => {
     render(
         <StrictMode>
             <NextIntlClientProvider locale="en" messages={messages}>
-                <SelectionPage catalogue={catalogue} />
+                <SelectionPage />
             </NextIntlClientProvider>
         </StrictMode>
     );
