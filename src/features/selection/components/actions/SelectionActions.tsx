@@ -8,19 +8,30 @@ import { ImportSelectionAction } from './ImportSelectionAction';
 import { ShareSelectionAction } from './ShareSelectionAction';
 
 type SelectionActionsProps = {
-  shared: boolean;
-  invalid?: boolean;
-  document: SelectionDocument;
-  personal: SelectionDocument;
+    shared: boolean;
+    invalid?: boolean;
+    document: SelectionDocument;
+    personal: SelectionDocument;
 };
 
-/** `document` is the full displayed selection, so sharing ignores display filters. */
-export function SelectionActions({ shared, invalid = false, document, personal }: SelectionActionsProps) {
-  return (
-    <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: 'wrap' }}>
-      {shared && <ImportSelectionAction document={document} personal={personal} />}
-      {!shared && (invalid || !isSelectionEmpty(personal)) && <ClearSelectionAction />}
-      {!isSelectionEmpty(document) && <ShareSelectionAction document={document} />}
-    </Stack>
-  );
+/** The shared document is passed in full, so sharing is independent of visible filters. */
+export function SelectionActions({
+    shared: isSharedSelection,
+    invalid = false,
+    document: selectionDocument,
+    personal: personalSelection,
+}: SelectionActionsProps) {
+    return (
+        <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: 'wrap' }}>
+            {isSharedSelection && (
+                <ImportSelectionAction document={selectionDocument} personal={personalSelection} />
+            )}
+            {!isSharedSelection && (invalid || !isSelectionEmpty(personalSelection)) && (
+                <ClearSelectionAction />
+            )}
+            {!isSelectionEmpty(selectionDocument) && (
+                <ShareSelectionAction document={selectionDocument} />
+            )}
+        </Stack>
+    );
 }
