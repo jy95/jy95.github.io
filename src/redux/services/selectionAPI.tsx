@@ -3,8 +3,6 @@ import { SELECTION_CATEGORIES } from '@/domain/selection/categories';
 import type { SelectionCategory, SelectionDocument, SelectionEntry, SelectionFileData } from '@/domain/selection/types';
 import { api } from './api';
 
-const MAX_CONCURRENT_REQUESTS = 8;
-
 type SelectionIdentifier = {
     category: SelectionCategory;
     selectionId: string;
@@ -34,7 +32,7 @@ function getSelectionUrl({ category, selectionId }: SelectionIdentifier): string
     return `/selection-data/${category}/${encodeURIComponent(selectionId)}.json`;
 }
 
-function getSelectionSource(category: SelectionCategory): SelectionEntry['source'] {
+function getSelectionSource(category: SelectionCategory): Exclude<SelectionEntry['source'], 'missing'> {
     if (category === 'backlog') return 'backlog';
     if (category === 'planning') return 'planning';
     return 'published';
@@ -43,52 +41,52 @@ function getSelectionSource(category: SelectionCategory): SelectionEntry['source
 async function fetchSelectionEntry(
     identifier: SelectionIdentifier,
     signal: AbortSignal
-): Promise<SelectionEntry | undefined | FetchBaseQueryError> {
-    try {
-        const response = await fetch(getSelectionUrl(identifier), { signal });
+): Promise<SelectionEntry | undefined> {
+    const response = await fetch(getSelectionUrl(identifier), { signal });
 
-        if (response.status === 404) return undefined;
-        if (!response.ok) {
-            return { status: response.status, data: await response.text() };
-        }
-
-        const game = await response.json() as SelectionFileData[typeof identifier.category];
-
-        return {
-            source: getSelectionSource(identifier.category),
-            category: identifier.category,
-            selectionId: identifier.selectionId,
-            game,
-        } as SelectionEntry;
-    } catch (error: unknown) {
-        return {
-            status: 'FETCH_ERROR',
-            error: error instanceof Error ? error.message : 'Unknown fetch error',
-        };
+    if (response.status === 404) return undefined;
+    if (!response.ok) {
+        throw { status: response.status, data: await response.text() } satisfies FetchBaseQueryError;
     }
+
+    const game = await response.json() as SelectionFileData[typeof identifier.category];
+
+    return {
+        source: getSelectionSource(identifier.category),
+        category: identifier.category,
+        selectionId: identifier.selectionId,
+        game,
+    } as SelectionEntry;
 }
 
-/** Fetches every selected item separately while limiting simultaneous requests. */
+function toFetchError(reason: unknown): FetchBaseQueryError {
+    if (typeof reason === 'object' && reason !== null && 'status' in reason) {
+        return reason as FetchBaseQueryError;
+    }
+
+    return {
+        status: 'FETCH_ERROR',
+        error: reason instanceof Error ? reason.message : 'Unknown fetch error',
+    };
+}
+
+/** Fetches every selected item separately and lets the browser manage request concurrency. */
 export async function fetchSelectionEntries(
     document: SelectionDocument,
     { signal }: Pick<BaseQueryApi, 'signal'>
 ): Promise<{ data: SelectionEntry[] } | { error: FetchBaseQueryError }> {
-    const identifiers = getSelectionIdentifiers(document);
-    const entries: SelectionEntry[] = [];
-    let failure: FetchBaseQueryError | undefined;
+    const results = await Promise.allSettled(
+        getSelectionIdentifiers(document).map(identifier => fetchSelectionEntry(identifier, signal))
+    );
 
-    for (let index = 0; index < identifiers.length; index += MAX_CONCURRENT_REQUESTS) {
-        const batch = identifiers.slice(index, index + MAX_CONCURRENT_REQUESTS);
-        const results = await Promise.all(batch.map(identifier => fetchSelectionEntry(identifier, signal)));
+    const failure = results.find((result): result is PromiseRejectedResult => result.status === 'rejected');
+    if (failure) return { error: toFetchError(failure.reason) };
 
-        failure ??= results.find(
-            (result): result is FetchBaseQueryError => result !== undefined && !('source' in result)
-        );
-
-        entries.push(...results.filter((result): result is SelectionEntry => result !== undefined));
-    }
-
-    return failure ? { error: failure } : { data: entries };
+    return {
+        data: results
+            .filter((result): result is PromiseFulfilledResult<SelectionEntry | undefined> => result.status === 'fulfilled')
+            .flatMap(result => result.value === undefined ? [] : [result.value]),
+    };
 }
 
 export const selectionAPI = api.injectEndpoints({
