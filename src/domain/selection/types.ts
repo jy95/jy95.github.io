@@ -4,6 +4,7 @@ import type { SelectionCategory } from './categories';
 
 export type { SelectionCategory, SelectionKind } from './categories';
 export type SelectionDocument = Record<SelectionCategory, string[]>;
+export type SelectionIdentifier = { category: SelectionCategory; selectionId: string };
 
 /** Data stored in each static selection JSON file, keyed by its category. */
 export type SelectionFileData = {
