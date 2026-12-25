@@ -141,25 +141,24 @@ export const addSelection = (importedSelection: SelectionDocument) =>
 
 export const clearSelection = () => updateSelectionDocument(emptySelection, true);
 
+type SelectionIdRemover = (
+    selection: SelectionDocument,
+    selectionId: string
+) => SelectionDocument;
+
+const selectionIdRemovers = new Map<SelectionCategory, SelectionIdRemover>([
+    ['games', (selection, id) => ({ ...selection, games: selection.games.filter(currentId => currentId !== id) })],
+    ['dlcs', (selection, id) => ({ ...selection, dlcs: selection.dlcs.filter(currentId => currentId !== id) })],
+    ['planning', (selection, id) => ({ ...selection, planning: selection.planning.filter(currentId => currentId !== id) })],
+    ['backlog', (selection, id) => ({ ...selection, backlog: selection.backlog.filter(currentId => currentId !== id) })],
+]);
+
 function removeSelectionId(
     selection: SelectionDocument,
     category: SelectionCategory,
     selectionId: string
 ): SelectionDocument {
-    switch (category) {
-        case 'games':
-            return { ...selection, games: selection.games.filter(id => id !== selectionId) };
-        case 'dlcs':
-            return { ...selection, dlcs: selection.dlcs.filter(id => id !== selectionId) };
-        case 'planning':
-            return { ...selection, planning: selection.planning.filter(id => id !== selectionId) };
-        case 'backlog':
-            return { ...selection, backlog: selection.backlog.filter(id => id !== selectionId) };
-        default: {
-            const unhandledCategory: never = category;
-            return unhandledCategory;
-        }
-    }
+    return selectionIdRemovers.get(category)!(selection, selectionId);
 }
 
 /**
