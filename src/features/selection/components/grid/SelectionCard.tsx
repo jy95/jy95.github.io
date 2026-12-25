@@ -18,6 +18,7 @@ type SelectionCardProps = {
 };
 
 export function SelectionCard({ entry, onDetail, selectable = true }: SelectionCardProps) {
+  const t = useTranslations('selection');
   const badge = <SelectionKindBadge category={entry.category} />;
 
   if (entry.source === 'missing') {
@@ -26,7 +27,7 @@ export function SelectionCard({ entry, onDetail, selectable = true }: SelectionC
         <CardContent sx={{ flexGrow: 1 }}>
           <Stack spacing={1}>
             {badge}
-            <Typography variant="subtitle1">{useTranslations('selection')('unavailable.title')}</Typography>
+            <Typography variant="subtitle1">{t('unavailable.title')}</Typography>
             <Typography variant="caption" color="text.secondary" sx={{ overflowWrap: 'anywhere' }}>
               {entry.selectionId}
             </Typography>
