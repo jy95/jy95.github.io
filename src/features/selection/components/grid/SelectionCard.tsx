@@ -33,7 +33,7 @@ export function SelectionCard({ entry, onDetail, selectable = true }: SelectionC
             </Typography>
           </Stack>
         </CardContent>
-        <Stack direction="row" justifyContent="flex-end" sx={{ p: 1, pt: 0 }}>
+        <Stack direction="row" sx={{ p: 1, pt: 0, justifyContent: 'flex-end' }}>
           {selectable && (
             <SelectionButton
               id={entry.selectionId}
