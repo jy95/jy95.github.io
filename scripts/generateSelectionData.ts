@@ -3,14 +3,15 @@ import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { buildCardGame } from "../src/domain/games";
-import type { RawGame } from "../src/domain/games/types";
+import type { RawGame, CardGame } from "../src/domain/games/types";
 import { COVER_PATHS } from "../src/domain/games/coverPaths";
 import type { BacklogEntry, PlanningEntry } from "../src/domain/games/details";
-import type { SelectionEntry } from "../src/domain/selection/types";
+import type { SelectionCategory } from "../src/domain/selection/categories";
 
 type RawPublishedGame = RawGame & { genres: number[] };
 type StoredDlcGroup = { dlcs: (RawGame & { id: number })[] };
 type StoredBacklogEntry = Omit<BacklogEntry, "id" | "imagePath"> & { id: number };
+type SelectionGame = CardGame | PlanningEntry | BacklogEntry;
 
 type GeneratorPaths = {
     games: string;
@@ -19,41 +20,40 @@ type GeneratorPaths = {
     planning: string;
 };
 
-function createPublishedEntry(rawGame: RawGame, category: "games" | "dlcs"): SelectionEntry {
-    const game = buildCardGame(rawGame, COVER_PATHS.games);
-    return { source: "published", category, game, selectionId: game.id };
+function createPublishedGame(rawGame: RawGame): CardGame {
+    return buildCardGame(rawGame, COVER_PATHS.games);
 }
 
-function createPlanningEntry(rawGame: RawGame): SelectionEntry {
-    const game: PlanningEntry = {
-        ...buildCardGame(rawGame, COVER_PATHS.games),
+function createPlanningGame(rawGame: RawGame): PlanningEntry {
+    return {
+        ...createPublishedGame(rawGame),
         status: Object.hasOwn(rawGame, "endAt") ? "RECORDED" : "PENDING",
     };
-
-    return { source: "planning", game, selectionId: game.id, category: "planning" };
 }
 
-function createBacklogEntry(rawGame: StoredBacklogEntry): SelectionEntry {
-    const game: BacklogEntry = {
+function createBacklogGame(rawGame: StoredBacklogEntry): BacklogEntry {
+    return {
         ...rawGame,
         id: String(rawGame.id),
         imagePath: `${COVER_PATHS.backlog}/${rawGame.id}/cover.webp`,
     };
-
-    return { source: "backlog", game, selectionId: game.id, category: "backlog" };
 }
 
 async function readJson<T>(path: string): Promise<T> {
     return JSON.parse(await readFile(path, "utf-8")) as T;
 }
 
-async function writeEntry(outputDirectory: string, entry: SelectionEntry): Promise<void> {
-    const categoryDirectory = resolve(outputDirectory, entry.category);
+async function writeEntry(
+    outputDirectory: string,
+    category: SelectionCategory,
+    game: SelectionGame
+): Promise<void> {
+    const categoryDirectory = resolve(outputDirectory, category);
     await mkdir(categoryDirectory, { recursive: true });
 
     await writeFile(
-        resolve(categoryDirectory, `${encodeURIComponent(entry.selectionId)}.json`),
-        `${JSON.stringify(entry)}\n`,
+        resolve(categoryDirectory, `${encodeURIComponent(game.id)}.json`),
+        `${JSON.stringify(game)}\n`,
         "utf-8"
     );
 }
@@ -73,20 +73,23 @@ export async function generateSelectionData(
         readJson<RawGame[]>(paths.planning),
     ]);
 
-    const entries: SelectionEntry[] = [
-        ...games.map(game => createPublishedEntry(game, "games")),
-        ...backlog.map(createBacklogEntry),
-        ...dlcGroups.flatMap(group => group.dlcs.map(dlc => createPublishedEntry(dlc, "dlcs"))),
-        ...planning.map(createPlanningEntry),
+    const entries: { category: SelectionCategory; game: SelectionGame }[] = [
+        ...games.map(game => ({ category: "games" as const, game: createPublishedGame(game) })),
+        ...backlog.map(game => ({ category: "backlog" as const, game: createBacklogGame(game) })),
+        ...dlcGroups.flatMap(group => group.dlcs.map(dlc => ({
+            category: "dlcs" as const,
+            game: createPublishedGame(dlc),
+        }))),
+        ...planning.map(game => ({ category: "planning" as const, game: createPlanningGame(game) })),
     ];
 
     const writtenIds = new Set<string>();
     for (const entry of entries) {
-        const key = `${entry.category}/${entry.selectionId}`;
+        const key = `${entry.category}/${entry.game.id}`;
         if (writtenIds.has(key)) continue;
 
         writtenIds.add(key);
-        await writeEntry(outputDirectory, entry);
+        await writeEntry(outputDirectory, entry.category, entry.game);
     }
 
     console.log(`Generated ${writtenIds.size} selection entries in ${outputDirectory}`);
