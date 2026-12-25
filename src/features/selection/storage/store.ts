@@ -146,10 +146,20 @@ function removeSelectionId(
     category: SelectionCategory,
     selectionId: string
 ): SelectionDocument {
-    return {
-        ...selection,
-        [category]: selection[category].filter(id => id !== selectionId),
-    };
+    switch (category) {
+        case 'games':
+            return { ...selection, games: selection.games.filter(id => id !== selectionId) };
+        case 'dlcs':
+            return { ...selection, dlcs: selection.dlcs.filter(id => id !== selectionId) };
+        case 'planning':
+            return { ...selection, planning: selection.planning.filter(id => id !== selectionId) };
+        case 'backlog':
+            return { ...selection, backlog: selection.backlog.filter(id => id !== selectionId) };
+        default: {
+            const unhandledCategory: never = category;
+            return unhandledCategory;
+        }
+    }
 }
 
 /**
