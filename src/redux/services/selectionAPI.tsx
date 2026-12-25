@@ -39,7 +39,7 @@ function getSelectionIdentifiers(document: SelectionDocument): SelectionIdentifi
 }
 
 function getSelectionUrl({ category, selectionId }: SelectionIdentifier): string {
-    return `/selection-data/${category}/${encodeURIComponent(selectionId)}.json`;
+    return `/catalog-data/${category}/${encodeURIComponent(selectionId)}.json`;
 }
 
 function getSelectionSource(category: SelectionCategory): Exclude<SelectionEntry['source'], 'missing'> {
