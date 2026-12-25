@@ -37,7 +37,10 @@ describe('resolveSelection', () => {
     ];
     const document = { games: [], dlcs: [], backlog: ['same'], planning: ['same'] };
     const before = structuredClone(document);
-    expect(resolveSelection(entries, document)).toEqual({ entries, missing: [] });
+    const resolved = resolveSelection(entries, document);
+    expect(resolved.entries).toEqual(entries);
+    expect(resolved.displayEntries).toEqual(entries);
+    expect(resolved.missing).toEqual([]);
     expect(document).toEqual(before);
  });
 
