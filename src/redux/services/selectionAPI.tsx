@@ -8,6 +8,16 @@ type SelectionIdentifier = {
     selectionId: string;
 };
 
+class SelectionFetchError extends Error {
+    constructor(
+        readonly status: number,
+        readonly data: string
+    ) {
+        super(`Selection request failed with status ${status}`);
+        this.name = 'SelectionFetchError';
+    }
+}
+
 function getCategoryIdentifiers(
     document: SelectionDocument,
     category: SelectionCategory
@@ -46,7 +56,7 @@ async function fetchSelectionEntry(
 
     if (response.status === 404) return undefined;
     if (!response.ok) {
-        throw { status: response.status, data: await response.text() } satisfies FetchBaseQueryError;
+        throw new SelectionFetchError(response.status, await response.text());
     }
 
     const game = await response.json() as SelectionFileData[typeof identifier.category];
@@ -60,8 +70,8 @@ async function fetchSelectionEntry(
 }
 
 function toFetchError(reason: unknown): FetchBaseQueryError {
-    if (typeof reason === 'object' && reason !== null && 'status' in reason) {
-        return reason as FetchBaseQueryError;
+    if (reason instanceof SelectionFetchError) {
+        return { status: reason.status, data: reason.data };
     }
 
     return {
