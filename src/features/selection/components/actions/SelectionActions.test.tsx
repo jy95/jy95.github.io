@@ -232,6 +232,15 @@ it('requires clear confirmation and resets failed feedback on reopening', async 
     await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
 });
 
+it('closes the clear confirmation dialog when Escape is pressed', async () => {
+    renderSelectionActions();
+
+    fireEvent.click(screen.getByRole('button', { name: messages.selection.clear }));
+    fireEvent.keyDown(screen.getByRole('dialog'), { key: 'Escape' });
+
+    await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+});
+
 it.each([false, true])('shows recovery clear only for personal selections (shared=%s)', shared => {
     const emptyDocument = emptySelection();
 
