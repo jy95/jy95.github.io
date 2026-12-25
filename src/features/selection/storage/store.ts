@@ -146,19 +146,21 @@ type SelectionIdRemover = (
     selectionId: string
 ) => SelectionDocument;
 
-const selectionIdRemovers: Record<SelectionCategory, SelectionIdRemover> = {
-    games: (selection, id) => ({ ...selection, games: selection.games.filter(currentId => currentId !== id) }),
-    dlcs: (selection, id) => ({ ...selection, dlcs: selection.dlcs.filter(currentId => currentId !== id) }),
-    planning: (selection, id) => ({ ...selection, planning: selection.planning.filter(currentId => currentId !== id) }),
-    backlog: (selection, id) => ({ ...selection, backlog: selection.backlog.filter(currentId => currentId !== id) }),
-};
+const selectionIdRemovers: readonly [SelectionCategory, SelectionIdRemover][] = [
+    ['games', (selection, id) => ({ ...selection, games: selection.games.filter(currentId => currentId !== id) })],
+    ['dlcs', (selection, id) => ({ ...selection, dlcs: selection.dlcs.filter(currentId => currentId !== id) })],
+    ['planning', (selection, id) => ({ ...selection, planning: selection.planning.filter(currentId => currentId !== id) })],
+    ['backlog', (selection, id) => ({ ...selection, backlog: selection.backlog.filter(currentId => currentId !== id) })],
+];
 
 function removeSelectionId(
     selection: SelectionDocument,
     category: SelectionCategory,
     selectionId: string
 ): SelectionDocument {
-    return selectionIdRemovers[category](selection, selectionId);
+    const remover = selectionIdRemovers.find(([currentCategory]) => currentCategory === category);
+
+    return remover ? remover[1](selection, selectionId) : selection;
 }
 
 /**
