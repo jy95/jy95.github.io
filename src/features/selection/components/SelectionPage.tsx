@@ -63,9 +63,6 @@ export default function SelectionPage() {
         selectionBody = (
             <SelectionContent
                 entries={selectionEntriesQuery.currentData ?? []}
-                lookupComplete={
-                    hasCurrentSelectionEntries
-                }
                 document={selectionState.document}
                 personal={selectionState.personal}
                 shared={selectionState.shared}
