@@ -89,7 +89,7 @@ export async function generateCatalogData(
         await writeEntry(outputDirectory, entry.category, entry.game);
     }
 
-    console.log(`Generated ${writtenIds.size} selection entries in ${outputDirectory}`);
+    console.log(`Generated ${writtenIds.size} catalogue entries in ${outputDirectory}`);
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
