@@ -6,9 +6,10 @@ import { browseGames } from '@/lib/browseGames';
 import { SelectionResults } from './SelectionResults';
 import { SelectionEmptyState } from './SelectionEmptyState';
 import { SelectionFilters } from './SelectionFilters';
+import { SelectionCards } from './SelectionCards';
 
 // Types
-import type { SelectionKind, SelectionEntry } from "@/domain/selection/types";
+import type { SelectionKind, SelectionEntry, SelectionGameEntry, MissingSelectionEntry } from '@/domain/selection/types';
 
 type SelectionGridProps = {
   entries: SelectionEntry[];
@@ -16,14 +17,19 @@ type SelectionGridProps = {
   onDetail: (entry: SelectionEntry) => void;
 };
 
-/** Pure presentation: kind, catalogue filters, sort and paging never touch the stored selection. */
+/** Catalogue filters apply to available games; unavailable IDs remain visible until removed. */
 export function SelectionGrid({ entries, shared, onDetail }: SelectionGridProps) {
   const { filters, updateFilters } = useGamesFilters();
   const [kind, setKind] = useState<SelectionKind>('all');
 
+  const { availableEntries, missingEntries } = useMemo(() => ({
+    availableEntries: entries.filter((entry): entry is SelectionGameEntry => entry.source !== 'missing'),
+    missingEntries: entries.filter((entry): entry is MissingSelectionEntry => entry.source === 'missing'),
+  }), [entries]);
+
   const browsable = useMemo(
-    () => entries.map(entry => ({ ...entry.game, entry })),
-    [entries]
+    () => availableEntries.map(entry => ({ ...entry.game, entry })),
+    [availableEntries]
   );
 
   const shown = useMemo(() => {
@@ -43,7 +49,12 @@ export function SelectionGrid({ entries, shared, onDetail }: SelectionGridProps)
         filters={filters}
         onFiltersChange={updateFilters}
       />
-      <SelectionResults entries={shown} shared={shared} onDetail={onDetail} />
+      {missingEntries.length > 0 && (
+        <SelectionCards entries={missingEntries} selectable={!shared} onDetail={onDetail} />
+      )}
+      {availableEntries.length > 0 && (
+        <SelectionResults entries={shown} shared={shared} onDetail={onDetail} />
+      )}
     </>
   );
 }
