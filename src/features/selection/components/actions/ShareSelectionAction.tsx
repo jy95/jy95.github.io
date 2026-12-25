@@ -1,9 +1,7 @@
 'use client';
 
-import { useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import Button from '@mui/material/Button';
-import Snackbar from '@mui/material/Snackbar';
 import ShareIcon from '@mui/icons-material/Share';
 
 import { getPathname } from '@/i18n/routing';
@@ -24,7 +22,6 @@ function isShareCancelled(error: unknown): boolean {
 export function ShareSelectionAction({ document: selectionDocument }: ShareSelectionActionProps) {
     const t = useTranslations('selection');
     const locale = useLocale();
-    const [copied, setCopied] = useState(false);
 
     async function shareSelection() {
         const encodedEntries = await encodeSelection(selectionDocument);
@@ -37,17 +34,12 @@ export function ShareSelectionAction({ document: selectionDocument }: ShareSelec
         selectionUrl.searchParams.set('entries', encodedEntries);
         const url = selectionUrl.toString();
 
-        let copiedToClipboard = false;
-
         try {
-            // Attempt clipboard first. If the browser denies permission, still try native sharing.
+            // Clipboard is best-effort; native sharing should still work without it.
             await navigator.clipboard?.writeText(url);
-            copiedToClipboard = typeof navigator.clipboard?.writeText === 'function';
         } catch {
             // Clipboard permissions vary by browser; Web Share may still be available.
         }
-
-        if (copiedToClipboard) setCopied(true);
 
         try {
             // Always attempt both channels; an unsupported optional API simply does nothing.
@@ -67,16 +59,8 @@ export function ShareSelectionAction({ document: selectionDocument }: ShareSelec
     }
 
     return (
-        <>
-            <Button onClick={handleShare} startIcon={<ShareIcon />}>
-                {t('share')}
-            </Button>
-            <Snackbar
-                open={copied}
-                autoHideDuration={3000}
-                onClose={() => { setCopied(false); }}
-                message={t('copied')}
-            />
-        </>
+        <Button onClick={handleShare} startIcon={<ShareIcon />}>
+            {t('share')}
+        </Button>
     );
 }
