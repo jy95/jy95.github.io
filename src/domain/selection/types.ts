@@ -14,8 +14,16 @@ export type SelectionFileData = {
     planning: PlanningEntry;
 };
 
-/** Application model reconstructed from the file path and its JSON content. */
-export type SelectionEntry =
+export type SelectionGameEntry =
     | { source: 'published'; category: 'games' | 'dlcs'; selectionId: string; game: CardGame }
     | { source: 'planning'; category: 'planning'; selectionId: string; game: PlanningEntry }
     | { source: 'backlog'; category: 'backlog'; selectionId: string; game: BacklogEntry };
+
+/** An unavailable identifier remains visible so it can be removed explicitly. */
+export type MissingSelectionEntry = {
+    source: 'missing';
+    category: SelectionCategory;
+    selectionId: string;
+};
+
+export type SelectionEntry = SelectionGameEntry | MissingSelectionEntry;
