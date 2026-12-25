@@ -12,7 +12,7 @@ import { SelectionHeader } from './page/SelectionHeader';
 import { SelectionNotices } from './page/SelectionNotices';
 import { useSelectionDocument } from './page/useSelectionDocument';
 
-type SelectionState = ReturnType<typeof useSelectionDocument>;
+type SelectionState = Exclude<ReturnType<typeof useSelectionDocument>, { status: 'loading' }>;
 type SelectionEntriesQuery = ReturnType<typeof useGetSelectionEntriesQuery>;
 
 function SelectionBody({
