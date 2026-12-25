@@ -1,5 +1,6 @@
-import { emptySelection } from '@/domain/selection/operations';
 import { useSearchParams } from 'next/navigation';
+
+import { emptySelection } from '@/domain/selection/operations';
 import { usePersonalSelection } from '@/features/selection/storage/hooks';
 import { useSharedSelection } from '@/features/selection/sharing/useSharedSelection';
 
