@@ -1,6 +1,7 @@
 import { getTranslations } from 'next-intl/server';
 
 import { getPathname } from '@/i18n/routing';
+import type { Href } from '@/i18n/routing';
 import { contentMetadata, resolveLocale } from '@/i18n/metadata';
 
 import type { Metadata } from 'next';
@@ -8,10 +9,10 @@ import type { Locale } from 'next-intl';
 
 type Entity = 'company' | 'series' | 'dlc';
 
-const entityPaths: readonly { entity: Entity; pathname: string }[] = [
-    { entity: 'company', pathname: '/companies/[id]' },
-    { entity: 'series', pathname: '/series/[id]' },
-    { entity: 'dlc', pathname: '/games/[id]/dlcs' },
+const entityPathBuilders: readonly [Entity, (id: string) => Href][] = [
+    ['company', id => ({ pathname: '/companies/[id]', params: { id } })],
+    ['series', id => ({ pathname: '/series/[id]', params: { id } })],
+    ['dlc', id => ({ pathname: '/games/[id]/dlcs', params: { id } })],
 ];
 
 export type EntityFound = { name: string; count: number; imagePath: string };
@@ -53,15 +54,16 @@ export async function entityRouteMetadata<
     source: EntityRouteSource<Entry, Summary>,
 ): Promise<Metadata> {
     const { locale, id } = await params;
-    const pathname = entityPaths.find(route => route.entity === entity)?.pathname;
+    const route = entityPathBuilders.find(([currentEntity]) => currentEntity === entity);
 
-    if (!pathname) throw new Error(`Unknown catalog entity: ${entity}`);
+    if (!route) throw new Error(`Unknown catalog entity: ${entity}`);
+    const href = route[1](encodeURIComponent(id));
     const entry = (await source.load()).find(entry => String(entry.id) === id);
     const summary = entry === undefined ? undefined : source.summarize(entry);
     return entityDetailMetadata({
         locale, entity,
         found: summary && { name: summary.name, imagePath: summary.imagePath, count: source.count(summary) },
-        pathnameFor: language => getPathname({ locale: language, href: { pathname, params: { id: encodeURIComponent(id) } } }),
+        pathnameFor: language => getPathname({ locale: language, href }),
     });
 }
 
