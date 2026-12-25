@@ -1,6 +1,9 @@
+import { emptySelection } from '@/domain/selection/operations';
 import { useSearchParams } from 'next/navigation';
 import { usePersonalSelection } from '@/features/selection/storage/hooks';
 import { useSharedSelection } from '@/features/selection/sharing/useSharedSelection';
+
+const EMPTY_SELECTION = emptySelection();
 
 /**
  * Chooses the source document before catalogue loading:
@@ -12,12 +15,13 @@ export function useSelectionDocument() {
     const personalSelection = usePersonalSelection();
 
     if (!personalSelection.hydrated || sharedSelectionState.status === 'loading') {
-        return { status: 'loading' } as const;
+        return { status: 'loading', document: EMPTY_SELECTION, shared: false } as const;
     }
 
     if (sharedSelectionState.status === 'error') {
         return {
             status: 'error',
+            document: EMPTY_SELECTION,
             shared: true,
             storageAvailable: personalSelection.storageAvailable,
         } as const;
