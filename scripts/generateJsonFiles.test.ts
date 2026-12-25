@@ -53,7 +53,7 @@ describe('generateJsonFiles script', () => {
             'src/app/api/tier-lists/tests/tests.json',
         ],
         extractAndSaveRelatedGames: [
-            'src/app/api/related-games/related-games.json',
+            'public/related-games',
         ],
         extractAndSaveLlmContext: ['src/app/llms.txt/llms.txt'],
         extractAndSaveCompanies: ['src/app/api/companies/companies.json']

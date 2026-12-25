@@ -50,7 +50,7 @@ const FILES = {
     "TIER_LIST_CATEGORIES": resolve(__dirname, '..', 'src/app/api/tier-lists/categories/categories.json'),
     "TIER_LIST_GAMES_FUTURE": resolve(__dirname, '..', 'src/app/api/tier-lists/games/future-games.json'),
     "TIER_LIST_TESTS": resolve(__dirname, '..', 'src/app/api/tier-lists/tests/tests.json'),
-    "RELATED_GAMES": resolve(__dirname, '..', 'src/app/api/related-games/related-games.json'),
+    "RELATED_GAMES": resolve(__dirname, '..', 'public/related-games'),
     "LLMS": resolve(__dirname, '..', 'src/app/llms.txt/llms.txt'),
     "COMPANIES": resolve(__dirname, '..', 'src/app/api/companies/companies.json'),
     "CATALOG_DATA": resolve(__dirname, '..', 'public/catalog-data')

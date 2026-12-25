@@ -1,7 +1,7 @@
 import { tmpdir } from 'node:os';
 import { resolve } from 'node:path';
 import { randomUUID } from 'node:crypto';
-import { unlinkSync, existsSync } from 'node:fs';
+import { rmSync, existsSync } from 'node:fs';
 
 /**
  * Gives every extractor test its own throwaway output path under the OS
@@ -16,7 +16,7 @@ export function tempOutputPath(name: string, extension = 'json'): { path: string
         cleanup: () => {
             if (existsSync(path)) {
                 try {
-                    unlinkSync(path);
+                    rmSync(path, { recursive: true, force: true });
                 } catch {
                     // Ignore — matches the tolerant cleanup style of testDbHelper.ts
                 }
