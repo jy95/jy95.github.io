@@ -141,26 +141,22 @@ export const addSelection = (importedSelection: SelectionDocument) =>
 
 export const clearSelection = () => updateSelectionDocument(emptySelection, true);
 
-type SelectionIdRemover = (
-    selection: SelectionDocument,
-    selectionId: string
-) => SelectionDocument;
-
-const selectionIdRemovers: readonly [SelectionCategory, SelectionIdRemover][] = [
-    ['games', (selection, id) => ({ ...selection, games: selection.games.filter(currentId => currentId !== id) })],
-    ['dlcs', (selection, id) => ({ ...selection, dlcs: selection.dlcs.filter(currentId => currentId !== id) })],
-    ['planning', (selection, id) => ({ ...selection, planning: selection.planning.filter(currentId => currentId !== id) })],
-    ['backlog', (selection, id) => ({ ...selection, backlog: selection.backlog.filter(currentId => currentId !== id) })],
-];
-
 function removeSelectionId(
     selection: SelectionDocument,
     category: SelectionCategory,
     selectionId: string
 ): SelectionDocument {
-    const remover = selectionIdRemovers.find(([currentCategory]) => currentCategory === category);
+    if (category === 'games') {
+        return { ...selection, games: selection.games.filter(id => id !== selectionId) };
+    }
+    if (category === 'dlcs') {
+        return { ...selection, dlcs: selection.dlcs.filter(id => id !== selectionId) };
+    }
+    if (category === 'planning') {
+        return { ...selection, planning: selection.planning.filter(id => id !== selectionId) };
+    }
 
-    return remover ? remover[1](selection, selectionId) : selection;
+    return { ...selection, backlog: selection.backlog.filter(id => id !== selectionId) };
 }
 
 /**
