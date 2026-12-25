@@ -3,13 +3,12 @@ import AppsIcon from '@mui/icons-material/Apps';
 import GamesFilters from '@/app/[locale]/games/_client/GamesFilters';
 import ResponsiveSelect from '@/components/common/ResponsiveSelect';
 
-import { SELECTION_CATEGORIES } from '@/domain/selection/categories';
-import { isSelectionKind } from '@/domain/selection/categories';
+import { isSelectionKind, SELECTION_CATEGORIES } from '@/domain/selection/categories';
 import { SelectionKindIcon } from '../SelectionKindBadge';
 
 // Types
 import type { GameFilters } from '@/types/gamesFilters';
-import type { SelectionKind } from "@/domain/selection/types";
+import type { SelectionKind } from '@/domain/selection/types';
 
 function KindFilter({
   kind,
