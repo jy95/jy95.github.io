@@ -1,1 +1,30 @@
-{"id":"PLRfhDHeBTBJ4eY43198z6eTzy3qoO_7am","title":"Shrek 2","playlistId":"PLRfhDHeBTBJ4eY43198z6eTzy3qoO_7am","releaseDate":"2004-06-18","duration":"03:52:28","platform":5,"genres":[12,2],"developers":[{"id":452,"name":"Luxoflux"}],"publishers":[{"id":63,"name":"Activision"}],"availableAt":"2027-05-05","endAt":"2027-05-28","url":"https://www.youtube.com/playlist?list=PLRfhDHeBTBJ4eY43198z6eTzy3qoO_7am","url_type":"PLAYLIST","imagePath":"/covers/PLRfhDHeBTBJ4eY43198z6eTzy3qoO_7am/cover.webp","status":"RECORDED"}
+{
+	"id": "PLRfhDHeBTBJ4eY43198z6eTzy3qoO_7am",
+	"title": "Shrek 2",
+	"playlistId": "PLRfhDHeBTBJ4eY43198z6eTzy3qoO_7am",
+	"releaseDate": "2004-06-18",
+	"duration": "03:52:28",
+	"platform": 5,
+	"genres": [
+		12,
+		2
+	],
+	"developers": [
+		{
+			"id": 452,
+			"name": "Luxoflux"
+		}
+	],
+	"publishers": [
+		{
+			"id": 63,
+			"name": "Activision"
+		}
+	],
+	"availableAt": "2027-05-05",
+	"endAt": "2027-05-28",
+	"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ4eY43198z6eTzy3qoO_7am",
+	"url_type": "PLAYLIST",
+	"imagePath": "/covers/PLRfhDHeBTBJ4eY43198z6eTzy3qoO_7am/cover.webp",
+	"status": "RECORDED"
+}

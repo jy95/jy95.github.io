@@ -1,1 +1,29 @@
-{"id":"PLRfhDHeBTBJ5VLwcplFFMaHjd5eKC4p2A","title":"Spy Fox : Operation Ozone","playlistId":"PLRfhDHeBTBJ5VLwcplFFMaHjd5eKC4p2A","releaseDate":"2001-03-30","duration":"01:09:17","platform":7,"genres":[1,2,7,6],"developers":[{"id":273,"name":"Humongous"}],"publishers":[{"id":113,"name":"Infogrames"}],"url":"https://www.youtube.com/playlist?list=PLRfhDHeBTBJ5VLwcplFFMaHjd5eKC4p2A","url_type":"PLAYLIST","imagePath":"/covers/PLRfhDHeBTBJ5VLwcplFFMaHjd5eKC4p2A/cover.webp"}
+{
+	"id": "PLRfhDHeBTBJ5VLwcplFFMaHjd5eKC4p2A",
+	"title": "Spy Fox : Operation Ozone",
+	"playlistId": "PLRfhDHeBTBJ5VLwcplFFMaHjd5eKC4p2A",
+	"releaseDate": "2001-03-30",
+	"duration": "01:09:17",
+	"platform": 7,
+	"genres": [
+		1,
+		2,
+		7,
+		6
+	],
+	"developers": [
+		{
+			"id": 273,
+			"name": "Humongous"
+		}
+	],
+	"publishers": [
+		{
+			"id": 113,
+			"name": "Infogrames"
+		}
+	],
+	"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ5VLwcplFFMaHjd5eKC4p2A",
+	"url_type": "PLAYLIST",
+	"imagePath": "/covers/PLRfhDHeBTBJ5VLwcplFFMaHjd5eKC4p2A/cover.webp"
+}

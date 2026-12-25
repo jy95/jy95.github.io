@@ -1,1 +1,28 @@
-{"id":"PLRfhDHeBTBJ6RBqsJ0WYOOaL5wohZTbxw","title":"Batman Arkham City","playlistId":"PLRfhDHeBTBJ6RBqsJ0WYOOaL5wohZTbxw","releaseDate":"2011-10-20","duration":"06:47:41","platform":1,"genres":[1,2,12],"developers":[{"id":26,"name":"Rocksteady Studios"}],"publishers":[{"id":27,"name":"WB Games"}],"url":"https://www.youtube.com/playlist?list=PLRfhDHeBTBJ6RBqsJ0WYOOaL5wohZTbxw","url_type":"PLAYLIST","imagePath":"/covers/PLRfhDHeBTBJ6RBqsJ0WYOOaL5wohZTbxw/cover.webp"}
+{
+	"id": "PLRfhDHeBTBJ6RBqsJ0WYOOaL5wohZTbxw",
+	"title": "Batman Arkham City",
+	"playlistId": "PLRfhDHeBTBJ6RBqsJ0WYOOaL5wohZTbxw",
+	"releaseDate": "2011-10-20",
+	"duration": "06:47:41",
+	"platform": 1,
+	"genres": [
+		1,
+		2,
+		12
+	],
+	"developers": [
+		{
+			"id": 26,
+			"name": "Rocksteady Studios"
+		}
+	],
+	"publishers": [
+		{
+			"id": 27,
+			"name": "WB Games"
+		}
+	],
+	"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ6RBqsJ0WYOOaL5wohZTbxw",
+	"url_type": "PLAYLIST",
+	"imagePath": "/covers/PLRfhDHeBTBJ6RBqsJ0WYOOaL5wohZTbxw/cover.webp"
+}

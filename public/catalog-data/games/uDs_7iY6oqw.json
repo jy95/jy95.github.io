@@ -1,1 +1,26 @@
-{"id":"uDs_7iY6oqw","title":"Danny Fantôme : L'Ultime Ennemi","videoId":"uDs_7iY6oqw","releaseDate":"2006-05-26","duration":"00:52:53","platform":2,"genres":[9],"developers":[{"id":74,"name":"Altron"}],"publishers":[{"id":4,"name":"THQ"}],"url":"https://www.youtube.com/watch?v=uDs_7iY6oqw","url_type":"VIDEO","imagePath":"/covers/uDs_7iY6oqw/cover.webp"}
+{
+	"id": "uDs_7iY6oqw",
+	"title": "Danny Fantôme : L'Ultime Ennemi",
+	"videoId": "uDs_7iY6oqw",
+	"releaseDate": "2006-05-26",
+	"duration": "00:52:53",
+	"platform": 2,
+	"genres": [
+		9
+	],
+	"developers": [
+		{
+			"id": 74,
+			"name": "Altron"
+		}
+	],
+	"publishers": [
+		{
+			"id": 4,
+			"name": "THQ"
+		}
+	],
+	"url": "https://www.youtube.com/watch?v=uDs_7iY6oqw",
+	"url_type": "VIDEO",
+	"imagePath": "/covers/uDs_7iY6oqw/cover.webp"
+}

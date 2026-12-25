@@ -1,1 +1,35 @@
-{"id":"Qsq_q65MwhU","title":"Pyjama Sam : Héros du Goûter","videoId":"Qsq_q65MwhU","releaseDate":"2000-11-22","duration":"01:07:54","platform":7,"genres":[2,7],"developers":[{"id":273,"name":"Humongous"}],"publishers":[{"id":14,"name":"Atari"},{"id":273,"name":"Humongous"},{"id":113,"name":"Infogrames"}],"url":"https://www.youtube.com/watch?v=Qsq_q65MwhU","url_type":"VIDEO","imagePath":"/covers/Qsq_q65MwhU/cover.webp"}
+{
+	"id": "Qsq_q65MwhU",
+	"title": "Pyjama Sam : Héros du Goûter",
+	"videoId": "Qsq_q65MwhU",
+	"releaseDate": "2000-11-22",
+	"duration": "01:07:54",
+	"platform": 7,
+	"genres": [
+		2,
+		7
+	],
+	"developers": [
+		{
+			"id": 273,
+			"name": "Humongous"
+		}
+	],
+	"publishers": [
+		{
+			"id": 14,
+			"name": "Atari"
+		},
+		{
+			"id": 273,
+			"name": "Humongous"
+		},
+		{
+			"id": 113,
+			"name": "Infogrames"
+		}
+	],
+	"url": "https://www.youtube.com/watch?v=Qsq_q65MwhU",
+	"url_type": "VIDEO",
+	"imagePath": "/covers/Qsq_q65MwhU/cover.webp"
+}

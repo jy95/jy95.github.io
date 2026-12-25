@@ -1,1 +1,26 @@
-{"id":"PLRfhDHeBTBJ5QMoekvhUMtxdWRNHEMAbD","title":"Dr. Fetus' Mean Meat Machine","playlistId":"PLRfhDHeBTBJ5QMoekvhUMtxdWRNHEMAbD","releaseDate":"2023-06-22","duration":"05:28:02","platform":1,"genres":[13],"developers":[{"id":106,"name":"Headup"}],"publishers":[{"id":106,"name":"Headup"}],"url":"https://www.youtube.com/playlist?list=PLRfhDHeBTBJ5QMoekvhUMtxdWRNHEMAbD","url_type":"PLAYLIST","imagePath":"/covers/PLRfhDHeBTBJ5QMoekvhUMtxdWRNHEMAbD/cover.webp"}
+{
+	"id": "PLRfhDHeBTBJ5QMoekvhUMtxdWRNHEMAbD",
+	"title": "Dr. Fetus' Mean Meat Machine",
+	"playlistId": "PLRfhDHeBTBJ5QMoekvhUMtxdWRNHEMAbD",
+	"releaseDate": "2023-06-22",
+	"duration": "05:28:02",
+	"platform": 1,
+	"genres": [
+		13
+	],
+	"developers": [
+		{
+			"id": 106,
+			"name": "Headup"
+		}
+	],
+	"publishers": [
+		{
+			"id": 106,
+			"name": "Headup"
+		}
+	],
+	"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ5QMoekvhUMtxdWRNHEMAbD",
+	"url_type": "PLAYLIST",
+	"imagePath": "/covers/PLRfhDHeBTBJ5QMoekvhUMtxdWRNHEMAbD/cover.webp"
+}

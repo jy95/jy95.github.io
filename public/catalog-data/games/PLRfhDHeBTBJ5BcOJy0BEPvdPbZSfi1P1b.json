@@ -1,1 +1,27 @@
-{"id":"PLRfhDHeBTBJ5BcOJy0BEPvdPbZSfi1P1b","title":"Saints Row The Third","playlistId":"PLRfhDHeBTBJ5BcOJy0BEPvdPbZSfi1P1b","releaseDate":"2011-11-15","duration":"13:53:03","platform":1,"genres":[1,16],"developers":[{"id":229,"name":"Volition"}],"publishers":[{"id":4,"name":"THQ"}],"url":"https://www.youtube.com/playlist?list=PLRfhDHeBTBJ5BcOJy0BEPvdPbZSfi1P1b","url_type":"PLAYLIST","imagePath":"/covers/PLRfhDHeBTBJ5BcOJy0BEPvdPbZSfi1P1b/cover.webp"}
+{
+	"id": "PLRfhDHeBTBJ5BcOJy0BEPvdPbZSfi1P1b",
+	"title": "Saints Row The Third",
+	"playlistId": "PLRfhDHeBTBJ5BcOJy0BEPvdPbZSfi1P1b",
+	"releaseDate": "2011-11-15",
+	"duration": "13:53:03",
+	"platform": 1,
+	"genres": [
+		1,
+		16
+	],
+	"developers": [
+		{
+			"id": 229,
+			"name": "Volition"
+		}
+	],
+	"publishers": [
+		{
+			"id": 4,
+			"name": "THQ"
+		}
+	],
+	"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ5BcOJy0BEPvdPbZSfi1P1b",
+	"url_type": "PLAYLIST",
+	"imagePath": "/covers/PLRfhDHeBTBJ5BcOJy0BEPvdPbZSfi1P1b/cover.webp"
+}

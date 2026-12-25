@@ -1,1 +1,29 @@
-{"id":"PLRfhDHeBTBJ42kEksYsYPnAHmS_7V8525","title":"Spy fox : Opération Milkshake","playlistId":"PLRfhDHeBTBJ42kEksYsYPnAHmS_7V8525","releaseDate":"1997-09-02","duration":"01:17:20","platform":7,"genres":[1,2,7,6],"developers":[{"id":273,"name":"Humongous"}],"publishers":[{"id":273,"name":"Humongous"}],"url":"https://www.youtube.com/playlist?list=PLRfhDHeBTBJ42kEksYsYPnAHmS_7V8525","url_type":"PLAYLIST","imagePath":"/covers/PLRfhDHeBTBJ42kEksYsYPnAHmS_7V8525/cover.webp"}
+{
+	"id": "PLRfhDHeBTBJ42kEksYsYPnAHmS_7V8525",
+	"title": "Spy fox : Opération Milkshake",
+	"playlistId": "PLRfhDHeBTBJ42kEksYsYPnAHmS_7V8525",
+	"releaseDate": "1997-09-02",
+	"duration": "01:17:20",
+	"platform": 7,
+	"genres": [
+		1,
+		2,
+		7,
+		6
+	],
+	"developers": [
+		{
+			"id": 273,
+			"name": "Humongous"
+		}
+	],
+	"publishers": [
+		{
+			"id": 273,
+			"name": "Humongous"
+		}
+	],
+	"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ42kEksYsYPnAHmS_7V8525",
+	"url_type": "PLAYLIST",
+	"imagePath": "/covers/PLRfhDHeBTBJ42kEksYsYPnAHmS_7V8525/cover.webp"
+}

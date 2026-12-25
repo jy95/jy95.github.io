@@ -1,1 +1,29 @@
-{"id":"PLRfhDHeBTBJ5zbvsI2J07gjhb9G-XbRRN","title":"F.E.A.R. 2 : Project Origin","playlistId":"PLRfhDHeBTBJ5zbvsI2J07gjhb9G-XbRRN","releaseDate":"2009-02-13","duration":"05:55:33","platform":6,"genres":[16],"developers":[{"id":456,"name":"Monolith Productions"}],"publishers":[{"id":27,"name":"WB Games"}],"availableAt":"2027-09-20","endAt":"2027-10-20","url":"https://www.youtube.com/playlist?list=PLRfhDHeBTBJ5zbvsI2J07gjhb9G-XbRRN","url_type":"PLAYLIST","imagePath":"/covers/PLRfhDHeBTBJ5zbvsI2J07gjhb9G-XbRRN/cover.webp","status":"RECORDED"}
+{
+	"id": "PLRfhDHeBTBJ5zbvsI2J07gjhb9G-XbRRN",
+	"title": "F.E.A.R. 2 : Project Origin",
+	"playlistId": "PLRfhDHeBTBJ5zbvsI2J07gjhb9G-XbRRN",
+	"releaseDate": "2009-02-13",
+	"duration": "05:55:33",
+	"platform": 6,
+	"genres": [
+		16
+	],
+	"developers": [
+		{
+			"id": 456,
+			"name": "Monolith Productions"
+		}
+	],
+	"publishers": [
+		{
+			"id": 27,
+			"name": "WB Games"
+		}
+	],
+	"availableAt": "2027-09-20",
+	"endAt": "2027-10-20",
+	"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ5zbvsI2J07gjhb9G-XbRRN",
+	"url_type": "PLAYLIST",
+	"imagePath": "/covers/PLRfhDHeBTBJ5zbvsI2J07gjhb9G-XbRRN/cover.webp",
+	"status": "RECORDED"
+}

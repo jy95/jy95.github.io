@@ -1,1 +1,27 @@
-{"id":"Drz_YdmE-yQ","title":"Worms Ultimate Mayhem","videoId":"Drz_YdmE-yQ","releaseDate":"2012-02-15","duration":"03:43:44","platform":6,"genres":[1,19],"developers":[{"id":149,"name":"Team17"}],"publishers":[{"id":149,"name":"Team17"}],"url":"https://www.youtube.com/watch?v=Drz_YdmE-yQ","url_type":"VIDEO","imagePath":"/covers/Drz_YdmE-yQ/cover.webp"}
+{
+	"id": "Drz_YdmE-yQ",
+	"title": "Worms Ultimate Mayhem",
+	"videoId": "Drz_YdmE-yQ",
+	"releaseDate": "2012-02-15",
+	"duration": "03:43:44",
+	"platform": 6,
+	"genres": [
+		1,
+		19
+	],
+	"developers": [
+		{
+			"id": 149,
+			"name": "Team17"
+		}
+	],
+	"publishers": [
+		{
+			"id": 149,
+			"name": "Team17"
+		}
+	],
+	"url": "https://www.youtube.com/watch?v=Drz_YdmE-yQ",
+	"url_type": "VIDEO",
+	"imagePath": "/covers/Drz_YdmE-yQ/cover.webp"
+}

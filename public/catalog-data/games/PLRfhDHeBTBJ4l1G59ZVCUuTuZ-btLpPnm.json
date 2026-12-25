@@ -1,1 +1,27 @@
-{"id":"PLRfhDHeBTBJ4l1G59ZVCUuTuZ-btLpPnm","title":"Bully : Scholarship Edition","playlistId":"PLRfhDHeBTBJ4l1G59ZVCUuTuZ-btLpPnm","releaseDate":"2008-10-31","duration":"11:38:17","platform":1,"genres":[1,2],"developers":[{"id":51,"name":"Rockstar New England"}],"publishers":[{"id":52,"name":"Rockstar Games"}],"url":"https://www.youtube.com/playlist?list=PLRfhDHeBTBJ4l1G59ZVCUuTuZ-btLpPnm","url_type":"PLAYLIST","imagePath":"/covers/PLRfhDHeBTBJ4l1G59ZVCUuTuZ-btLpPnm/cover.webp"}
+{
+	"id": "PLRfhDHeBTBJ4l1G59ZVCUuTuZ-btLpPnm",
+	"title": "Bully : Scholarship Edition",
+	"playlistId": "PLRfhDHeBTBJ4l1G59ZVCUuTuZ-btLpPnm",
+	"releaseDate": "2008-10-31",
+	"duration": "11:38:17",
+	"platform": 1,
+	"genres": [
+		1,
+		2
+	],
+	"developers": [
+		{
+			"id": 51,
+			"name": "Rockstar New England"
+		}
+	],
+	"publishers": [
+		{
+			"id": 52,
+			"name": "Rockstar Games"
+		}
+	],
+	"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ4l1G59ZVCUuTuZ-btLpPnm",
+	"url_type": "PLAYLIST",
+	"imagePath": "/covers/PLRfhDHeBTBJ4l1G59ZVCUuTuZ-btLpPnm/cover.webp"
+}

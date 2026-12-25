@@ -1,1 +1,31 @@
-{"id":"PLRfhDHeBTBJ5m5_crztm7tu7HwJiRpLSl","title":"La Planète au Trésor","playlistId":"PLRfhDHeBTBJ5m5_crztm7tu7HwJiRpLSl","releaseDate":"2013-02-13","duration":"04:54:34","platform":6,"genres":[1,12],"developers":[{"id":166,"name":"Bizarre Creations"}],"publishers":[{"id":8,"name":"Disney Interactive"},{"id":83,"name":"Sony Computer Entertainment"}],"url":"https://www.youtube.com/playlist?list=PLRfhDHeBTBJ5m5_crztm7tu7HwJiRpLSl","url_type":"PLAYLIST","imagePath":"/covers/PLRfhDHeBTBJ5m5_crztm7tu7HwJiRpLSl/cover.webp"}
+{
+	"id": "PLRfhDHeBTBJ5m5_crztm7tu7HwJiRpLSl",
+	"title": "La Planète au Trésor",
+	"playlistId": "PLRfhDHeBTBJ5m5_crztm7tu7HwJiRpLSl",
+	"releaseDate": "2013-02-13",
+	"duration": "04:54:34",
+	"platform": 6,
+	"genres": [
+		1,
+		12
+	],
+	"developers": [
+		{
+			"id": 166,
+			"name": "Bizarre Creations"
+		}
+	],
+	"publishers": [
+		{
+			"id": 8,
+			"name": "Disney Interactive"
+		},
+		{
+			"id": 83,
+			"name": "Sony Computer Entertainment"
+		}
+	],
+	"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ5m5_crztm7tu7HwJiRpLSl",
+	"url_type": "PLAYLIST",
+	"imagePath": "/covers/PLRfhDHeBTBJ5m5_crztm7tu7HwJiRpLSl/cover.webp"
+}

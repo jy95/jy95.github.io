@@ -1,1 +1,27 @@
-{"id":"PLRfhDHeBTBJ558YL4-DGi1B8jrQhM3uWa","title":"Marc Eckō's Getting Up: Contents Under Pressure","playlistId":"PLRfhDHeBTBJ558YL4-DGi1B8jrQhM3uWa","releaseDate":"2006-06-17","duration":"07:26:19","platform":5,"genres":[1,2],"developers":[{"id":72,"name":"The Collective"}],"publishers":[{"id":14,"name":"Atari"}],"url":"https://www.youtube.com/playlist?list=PLRfhDHeBTBJ558YL4-DGi1B8jrQhM3uWa","url_type":"PLAYLIST","imagePath":"/covers/PLRfhDHeBTBJ558YL4-DGi1B8jrQhM3uWa/cover.webp"}
+{
+	"id": "PLRfhDHeBTBJ558YL4-DGi1B8jrQhM3uWa",
+	"title": "Marc Eckō's Getting Up: Contents Under Pressure",
+	"playlistId": "PLRfhDHeBTBJ558YL4-DGi1B8jrQhM3uWa",
+	"releaseDate": "2006-06-17",
+	"duration": "07:26:19",
+	"platform": 5,
+	"genres": [
+		1,
+		2
+	],
+	"developers": [
+		{
+			"id": 72,
+			"name": "The Collective"
+		}
+	],
+	"publishers": [
+		{
+			"id": 14,
+			"name": "Atari"
+		}
+	],
+	"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ558YL4-DGi1B8jrQhM3uWa",
+	"url_type": "PLAYLIST",
+	"imagePath": "/covers/PLRfhDHeBTBJ558YL4-DGi1B8jrQhM3uWa/cover.webp"
+}

@@ -1,1 +1,29 @@
-{"id":"PLRfhDHeBTBJ67w1KXTXw5Da_taWmFUQCk","title":"Ratchet & Clank : QForce","playlistId":"PLRfhDHeBTBJ67w1KXTXw5Da_taWmFUQCk","releaseDate":"2012-11-28","duration":"02:44:35","platform":6,"genres":[1,2,12,16],"developers":[{"id":157,"name":"Insomniac Games"}],"publishers":[{"id":83,"name":"Sony Computer Entertainment"}],"url":"https://www.youtube.com/playlist?list=PLRfhDHeBTBJ67w1KXTXw5Da_taWmFUQCk","url_type":"PLAYLIST","imagePath":"/covers/PLRfhDHeBTBJ67w1KXTXw5Da_taWmFUQCk/cover.webp"}
+{
+	"id": "PLRfhDHeBTBJ67w1KXTXw5Da_taWmFUQCk",
+	"title": "Ratchet & Clank : QForce",
+	"playlistId": "PLRfhDHeBTBJ67w1KXTXw5Da_taWmFUQCk",
+	"releaseDate": "2012-11-28",
+	"duration": "02:44:35",
+	"platform": 6,
+	"genres": [
+		1,
+		2,
+		12,
+		16
+	],
+	"developers": [
+		{
+			"id": 157,
+			"name": "Insomniac Games"
+		}
+	],
+	"publishers": [
+		{
+			"id": 83,
+			"name": "Sony Computer Entertainment"
+		}
+	],
+	"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ67w1KXTXw5Da_taWmFUQCk",
+	"url_type": "PLAYLIST",
+	"imagePath": "/covers/PLRfhDHeBTBJ67w1KXTXw5Da_taWmFUQCk/cover.webp"
+}

@@ -1,1 +1,27 @@
-{"id":"PLRfhDHeBTBJ6PHLRDp5qi_ZCfVy-Lg8OO","title":"DuckTales Remastered","playlistId":"PLRfhDHeBTBJ6PHLRDp5qi_ZCfVy-Lg8OO","releaseDate":"2013-08-14","duration":"02:34:47","platform":6,"genres":[1,12],"developers":[{"id":116,"name":"WayForward Technologies"}],"publishers":[{"id":22,"name":"Capcom"}],"url":"https://www.youtube.com/playlist?list=PLRfhDHeBTBJ6PHLRDp5qi_ZCfVy-Lg8OO","url_type":"PLAYLIST","imagePath":"/covers/PLRfhDHeBTBJ6PHLRDp5qi_ZCfVy-Lg8OO/cover.webp"}
+{
+	"id": "PLRfhDHeBTBJ6PHLRDp5qi_ZCfVy-Lg8OO",
+	"title": "DuckTales Remastered",
+	"playlistId": "PLRfhDHeBTBJ6PHLRDp5qi_ZCfVy-Lg8OO",
+	"releaseDate": "2013-08-14",
+	"duration": "02:34:47",
+	"platform": 6,
+	"genres": [
+		1,
+		12
+	],
+	"developers": [
+		{
+			"id": 116,
+			"name": "WayForward Technologies"
+		}
+	],
+	"publishers": [
+		{
+			"id": 22,
+			"name": "Capcom"
+		}
+	],
+	"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ6PHLRDp5qi_ZCfVy-Lg8OO",
+	"url_type": "PLAYLIST",
+	"imagePath": "/covers/PLRfhDHeBTBJ6PHLRDp5qi_ZCfVy-Lg8OO/cover.webp"
+}

@@ -1,1 +1,27 @@
-{"id":"PLRfhDHeBTBJ7FqF_Z2hOQZE4JP7CmvSdO","title":"God of War III","playlistId":"PLRfhDHeBTBJ7FqF_Z2hOQZE4JP7CmvSdO","releaseDate":"2010-03-19","duration":"06:46:19","platform":6,"genres":[1,2],"developers":[{"id":124,"name":"Santa Monica Studio"}],"publishers":[{"id":83,"name":"Sony Computer Entertainment"}],"url":"https://www.youtube.com/playlist?list=PLRfhDHeBTBJ7FqF_Z2hOQZE4JP7CmvSdO","url_type":"PLAYLIST","imagePath":"/covers/PLRfhDHeBTBJ7FqF_Z2hOQZE4JP7CmvSdO/cover.webp"}
+{
+	"id": "PLRfhDHeBTBJ7FqF_Z2hOQZE4JP7CmvSdO",
+	"title": "God of War III",
+	"playlistId": "PLRfhDHeBTBJ7FqF_Z2hOQZE4JP7CmvSdO",
+	"releaseDate": "2010-03-19",
+	"duration": "06:46:19",
+	"platform": 6,
+	"genres": [
+		1,
+		2
+	],
+	"developers": [
+		{
+			"id": 124,
+			"name": "Santa Monica Studio"
+		}
+	],
+	"publishers": [
+		{
+			"id": 83,
+			"name": "Sony Computer Entertainment"
+		}
+	],
+	"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ7FqF_Z2hOQZE4JP7CmvSdO",
+	"url_type": "PLAYLIST",
+	"imagePath": "/covers/PLRfhDHeBTBJ7FqF_Z2hOQZE4JP7CmvSdO/cover.webp"
+}

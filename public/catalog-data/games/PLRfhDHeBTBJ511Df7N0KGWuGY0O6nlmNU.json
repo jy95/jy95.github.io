@@ -1,1 +1,28 @@
-{"id":"PLRfhDHeBTBJ511Df7N0KGWuGY0O6nlmNU","title":"TMNT 2007 (GBA)","playlistId":"PLRfhDHeBTBJ511Df7N0KGWuGY0O6nlmNU","releaseDate":"2007-03-23","duration":"01:10:46","platform":2,"genres":[1,2,12],"developers":[{"id":32,"name":"Ubisoft Montréal"}],"publishers":[{"id":33,"name":"Ubisoft"}],"url":"https://www.youtube.com/playlist?list=PLRfhDHeBTBJ511Df7N0KGWuGY0O6nlmNU","url_type":"PLAYLIST","imagePath":"/covers/PLRfhDHeBTBJ511Df7N0KGWuGY0O6nlmNU/cover.webp"}
+{
+	"id": "PLRfhDHeBTBJ511Df7N0KGWuGY0O6nlmNU",
+	"title": "TMNT 2007 (GBA)",
+	"playlistId": "PLRfhDHeBTBJ511Df7N0KGWuGY0O6nlmNU",
+	"releaseDate": "2007-03-23",
+	"duration": "01:10:46",
+	"platform": 2,
+	"genres": [
+		1,
+		2,
+		12
+	],
+	"developers": [
+		{
+			"id": 32,
+			"name": "Ubisoft Montréal"
+		}
+	],
+	"publishers": [
+		{
+			"id": 33,
+			"name": "Ubisoft"
+		}
+	],
+	"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ511Df7N0KGWuGY0O6nlmNU",
+	"url_type": "PLAYLIST",
+	"imagePath": "/covers/PLRfhDHeBTBJ511Df7N0KGWuGY0O6nlmNU/cover.webp"
+}

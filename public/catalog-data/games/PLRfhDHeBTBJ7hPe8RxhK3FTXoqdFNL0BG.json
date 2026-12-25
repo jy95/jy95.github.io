@@ -1,1 +1,28 @@
-{"id":"PLRfhDHeBTBJ7hPe8RxhK3FTXoqdFNL0BG","title":"Astérix & Obélix XXL","playlistId":"PLRfhDHeBTBJ7hPe8RxhK3FTXoqdFNL0BG","releaseDate":"2003-11-21","duration":"06:21:55","platform":5,"genres":[1,2,12],"developers":[{"id":13,"name":"Étranges Libellules"}],"publishers":[{"id":14,"name":"Atari"}],"url":"https://www.youtube.com/playlist?list=PLRfhDHeBTBJ7hPe8RxhK3FTXoqdFNL0BG","url_type":"PLAYLIST","imagePath":"/covers/PLRfhDHeBTBJ7hPe8RxhK3FTXoqdFNL0BG/cover.webp"}
+{
+	"id": "PLRfhDHeBTBJ7hPe8RxhK3FTXoqdFNL0BG",
+	"title": "Astérix & Obélix XXL",
+	"playlistId": "PLRfhDHeBTBJ7hPe8RxhK3FTXoqdFNL0BG",
+	"releaseDate": "2003-11-21",
+	"duration": "06:21:55",
+	"platform": 5,
+	"genres": [
+		1,
+		2,
+		12
+	],
+	"developers": [
+		{
+			"id": 13,
+			"name": "Étranges Libellules"
+		}
+	],
+	"publishers": [
+		{
+			"id": 14,
+			"name": "Atari"
+		}
+	],
+	"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ7hPe8RxhK3FTXoqdFNL0BG",
+	"url_type": "PLAYLIST",
+	"imagePath": "/covers/PLRfhDHeBTBJ7hPe8RxhK3FTXoqdFNL0BG/cover.webp"
+}

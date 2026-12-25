@@ -1,1 +1,29 @@
-{"id":"PLRfhDHeBTBJ5YBw47XwARehnyP6bhSpuJ","title":"Sonic Adventure DX: Director's Cut","playlistId":"PLRfhDHeBTBJ5YBw47XwARehnyP6bhSpuJ","releaseDate":"2004-02-06","duration":"06:25:57","platform":1,"genres":[1,2,12,14],"developers":[{"id":237,"name":"Sonic Team"}],"publishers":[{"id":154,"name":"Sega"}],"url":"https://www.youtube.com/playlist?list=PLRfhDHeBTBJ5YBw47XwARehnyP6bhSpuJ","url_type":"PLAYLIST","imagePath":"/covers/PLRfhDHeBTBJ5YBw47XwARehnyP6bhSpuJ/cover.webp"}
+{
+	"id": "PLRfhDHeBTBJ5YBw47XwARehnyP6bhSpuJ",
+	"title": "Sonic Adventure DX: Director's Cut",
+	"playlistId": "PLRfhDHeBTBJ5YBw47XwARehnyP6bhSpuJ",
+	"releaseDate": "2004-02-06",
+	"duration": "06:25:57",
+	"platform": 1,
+	"genres": [
+		1,
+		2,
+		12,
+		14
+	],
+	"developers": [
+		{
+			"id": 237,
+			"name": "Sonic Team"
+		}
+	],
+	"publishers": [
+		{
+			"id": 154,
+			"name": "Sega"
+		}
+	],
+	"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ5YBw47XwARehnyP6bhSpuJ",
+	"url_type": "PLAYLIST",
+	"imagePath": "/covers/PLRfhDHeBTBJ5YBw47XwARehnyP6bhSpuJ/cover.webp"
+}

@@ -1,1 +1,27 @@
-{"id":"PLRfhDHeBTBJ5PxtGm8Pwm7PNMhPVhIugR","title":"Destroy All Humans! En route vers Paname !","playlistId":"PLRfhDHeBTBJ5PxtGm8Pwm7PNMhPVhIugR","releaseDate":"2009-02-13","duration":"06:44:54","platform":6,"genres":[16,2],"developers":[{"id":97,"name":"Sandblast Games"}],"publishers":[{"id":4,"name":"THQ"}],"url":"https://www.youtube.com/playlist?list=PLRfhDHeBTBJ5PxtGm8Pwm7PNMhPVhIugR","url_type":"PLAYLIST","imagePath":"/covers/PLRfhDHeBTBJ5PxtGm8Pwm7PNMhPVhIugR/cover.webp"}
+{
+	"id": "PLRfhDHeBTBJ5PxtGm8Pwm7PNMhPVhIugR",
+	"title": "Destroy All Humans! En route vers Paname !",
+	"playlistId": "PLRfhDHeBTBJ5PxtGm8Pwm7PNMhPVhIugR",
+	"releaseDate": "2009-02-13",
+	"duration": "06:44:54",
+	"platform": 6,
+	"genres": [
+		16,
+		2
+	],
+	"developers": [
+		{
+			"id": 97,
+			"name": "Sandblast Games"
+		}
+	],
+	"publishers": [
+		{
+			"id": 4,
+			"name": "THQ"
+		}
+	],
+	"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ5PxtGm8Pwm7PNMhPVhIugR",
+	"url_type": "PLAYLIST",
+	"imagePath": "/covers/PLRfhDHeBTBJ5PxtGm8Pwm7PNMhPVhIugR/cover.webp"
+}

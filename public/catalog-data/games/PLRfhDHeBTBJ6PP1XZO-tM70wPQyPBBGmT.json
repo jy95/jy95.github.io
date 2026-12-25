@@ -1,1 +1,27 @@
-{"id":"PLRfhDHeBTBJ6PP1XZO-tM70wPQyPBBGmT","title":"South Park - Le baton de la vérité","playlistId":"PLRfhDHeBTBJ6PP1XZO-tM70wPQyPBBGmT","releaseDate":"2014-03-06","duration":"09:16:21","platform":1,"genres":[2,14],"developers":[{"id":289,"name":"Obsidian Entertainment"}],"publishers":[{"id":33,"name":"Ubisoft"}],"url":"https://www.youtube.com/playlist?list=PLRfhDHeBTBJ6PP1XZO-tM70wPQyPBBGmT","url_type":"PLAYLIST","imagePath":"/covers/PLRfhDHeBTBJ6PP1XZO-tM70wPQyPBBGmT/cover.webp"}
+{
+	"id": "PLRfhDHeBTBJ6PP1XZO-tM70wPQyPBBGmT",
+	"title": "South Park - Le baton de la vérité",
+	"playlistId": "PLRfhDHeBTBJ6PP1XZO-tM70wPQyPBBGmT",
+	"releaseDate": "2014-03-06",
+	"duration": "09:16:21",
+	"platform": 1,
+	"genres": [
+		2,
+		14
+	],
+	"developers": [
+		{
+			"id": 289,
+			"name": "Obsidian Entertainment"
+		}
+	],
+	"publishers": [
+		{
+			"id": 33,
+			"name": "Ubisoft"
+		}
+	],
+	"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ6PP1XZO-tM70wPQyPBBGmT",
+	"url_type": "PLAYLIST",
+	"imagePath": "/covers/PLRfhDHeBTBJ6PP1XZO-tM70wPQyPBBGmT/cover.webp"
+}

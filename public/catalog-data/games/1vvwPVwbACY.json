@@ -1,1 +1,27 @@
-{"id":"1vvwPVwbACY","title":"Yu-Gi-Oh! Reshef le Destructeur","videoId":"1vvwPVwbACY","releaseDate":"2004-08-13","duration":"05:04:19","platform":2,"genres":[14,5],"developers":[{"id":60,"name":"KONAMI"}],"publishers":[{"id":60,"name":"KONAMI"}],"url":"https://www.youtube.com/watch?v=1vvwPVwbACY","url_type":"VIDEO","imagePath":"/covers/1vvwPVwbACY/cover.webp"}
+{
+	"id": "1vvwPVwbACY",
+	"title": "Yu-Gi-Oh! Reshef le Destructeur",
+	"videoId": "1vvwPVwbACY",
+	"releaseDate": "2004-08-13",
+	"duration": "05:04:19",
+	"platform": 2,
+	"genres": [
+		14,
+		5
+	],
+	"developers": [
+		{
+			"id": 60,
+			"name": "KONAMI"
+		}
+	],
+	"publishers": [
+		{
+			"id": 60,
+			"name": "KONAMI"
+		}
+	],
+	"url": "https://www.youtube.com/watch?v=1vvwPVwbACY",
+	"url_type": "VIDEO",
+	"imagePath": "/covers/1vvwPVwbACY/cover.webp"
+}

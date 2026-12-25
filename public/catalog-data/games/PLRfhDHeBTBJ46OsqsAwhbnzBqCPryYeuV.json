@@ -1,1 +1,27 @@
-{"id":"PLRfhDHeBTBJ46OsqsAwhbnzBqCPryYeuV","title":"WET","playlistId":"PLRfhDHeBTBJ46OsqsAwhbnzBqCPryYeuV","releaseDate":"2009-09-18","duration":"04:12:24","platform":6,"genres":[1,2],"developers":[{"id":151,"name":"Artificial Mind & Movement"}],"publishers":[{"id":103,"name":"Bethesda Softworks"}],"url":"https://www.youtube.com/playlist?list=PLRfhDHeBTBJ46OsqsAwhbnzBqCPryYeuV","url_type":"PLAYLIST","imagePath":"/covers/PLRfhDHeBTBJ46OsqsAwhbnzBqCPryYeuV/cover.webp"}
+{
+	"id": "PLRfhDHeBTBJ46OsqsAwhbnzBqCPryYeuV",
+	"title": "WET",
+	"playlistId": "PLRfhDHeBTBJ46OsqsAwhbnzBqCPryYeuV",
+	"releaseDate": "2009-09-18",
+	"duration": "04:12:24",
+	"platform": 6,
+	"genres": [
+		1,
+		2
+	],
+	"developers": [
+		{
+			"id": 151,
+			"name": "Artificial Mind & Movement"
+		}
+	],
+	"publishers": [
+		{
+			"id": 103,
+			"name": "Bethesda Softworks"
+		}
+	],
+	"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ46OsqsAwhbnzBqCPryYeuV",
+	"url_type": "PLAYLIST",
+	"imagePath": "/covers/PLRfhDHeBTBJ46OsqsAwhbnzBqCPryYeuV/cover.webp"
+}

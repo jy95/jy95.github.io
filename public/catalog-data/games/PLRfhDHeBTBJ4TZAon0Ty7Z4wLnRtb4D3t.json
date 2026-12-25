@@ -1,1 +1,27 @@
-{"id":"PLRfhDHeBTBJ4TZAon0Ty7Z4wLnRtb4D3t","title":"The Warriors","playlistId":"PLRfhDHeBTBJ4TZAon0Ty7Z4wLnRtb4D3t","releaseDate":"2013-03-20","duration":"06:11:20","platform":6,"genres":[1,2],"developers":[{"id":368,"name":"Rockstar Toronto"}],"publishers":[{"id":52,"name":"Rockstar Games"}],"url":"https://www.youtube.com/playlist?list=PLRfhDHeBTBJ4TZAon0Ty7Z4wLnRtb4D3t","url_type":"PLAYLIST","imagePath":"/covers/PLRfhDHeBTBJ4TZAon0Ty7Z4wLnRtb4D3t/cover.webp"}
+{
+	"id": "PLRfhDHeBTBJ4TZAon0Ty7Z4wLnRtb4D3t",
+	"title": "The Warriors",
+	"playlistId": "PLRfhDHeBTBJ4TZAon0Ty7Z4wLnRtb4D3t",
+	"releaseDate": "2013-03-20",
+	"duration": "06:11:20",
+	"platform": 6,
+	"genres": [
+		1,
+		2
+	],
+	"developers": [
+		{
+			"id": 368,
+			"name": "Rockstar Toronto"
+		}
+	],
+	"publishers": [
+		{
+			"id": 52,
+			"name": "Rockstar Games"
+		}
+	],
+	"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ4TZAon0Ty7Z4wLnRtb4D3t",
+	"url_type": "PLAYLIST",
+	"imagePath": "/covers/PLRfhDHeBTBJ4TZAon0Ty7Z4wLnRtb4D3t/cover.webp"
+}

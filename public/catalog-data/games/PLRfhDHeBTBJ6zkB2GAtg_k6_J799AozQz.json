@@ -1,1 +1,28 @@
-{"id":"PLRfhDHeBTBJ6zkB2GAtg_k6_J799AozQz","title":"Dragon Ball Z : Buu's Fury","playlistId":"PLRfhDHeBTBJ6zkB2GAtg_k6_J799AozQz","releaseDate":"2004-09-14","duration":"04:36:11","platform":2,"genres":[1,2,14],"developers":[{"id":110,"name":"Webfoot Technologies"}],"publishers":[{"id":14,"name":"Atari"}],"url":"https://www.youtube.com/playlist?list=PLRfhDHeBTBJ6zkB2GAtg_k6_J799AozQz","url_type":"PLAYLIST","imagePath":"/covers/PLRfhDHeBTBJ6zkB2GAtg_k6_J799AozQz/cover.webp"}
+{
+	"id": "PLRfhDHeBTBJ6zkB2GAtg_k6_J799AozQz",
+	"title": "Dragon Ball Z : Buu's Fury",
+	"playlistId": "PLRfhDHeBTBJ6zkB2GAtg_k6_J799AozQz",
+	"releaseDate": "2004-09-14",
+	"duration": "04:36:11",
+	"platform": 2,
+	"genres": [
+		1,
+		2,
+		14
+	],
+	"developers": [
+		{
+			"id": 110,
+			"name": "Webfoot Technologies"
+		}
+	],
+	"publishers": [
+		{
+			"id": 14,
+			"name": "Atari"
+		}
+	],
+	"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ6zkB2GAtg_k6_J799AozQz",
+	"url_type": "PLAYLIST",
+	"imagePath": "/covers/PLRfhDHeBTBJ6zkB2GAtg_k6_J799AozQz/cover.webp"
+}

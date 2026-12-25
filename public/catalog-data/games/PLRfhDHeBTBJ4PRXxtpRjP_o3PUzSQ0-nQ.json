@@ -1,1 +1,27 @@
-{"id":"PLRfhDHeBTBJ4PRXxtpRjP_o3PUzSQ0-nQ","title":"Psychonauts 2","playlistId":"PLRfhDHeBTBJ4PRXxtpRjP_o3PUzSQ0-nQ","releaseDate":"2021-08-25","duration":"10:59:44","platform":1,"genres":[1,12],"developers":[{"id":188,"name":"Double Fine Productions"}],"publishers":[{"id":191,"name":"Xbox Game Studios"}],"url":"https://www.youtube.com/playlist?list=PLRfhDHeBTBJ4PRXxtpRjP_o3PUzSQ0-nQ","url_type":"PLAYLIST","imagePath":"/covers/PLRfhDHeBTBJ4PRXxtpRjP_o3PUzSQ0-nQ/cover.webp"}
+{
+	"id": "PLRfhDHeBTBJ4PRXxtpRjP_o3PUzSQ0-nQ",
+	"title": "Psychonauts 2",
+	"playlistId": "PLRfhDHeBTBJ4PRXxtpRjP_o3PUzSQ0-nQ",
+	"releaseDate": "2021-08-25",
+	"duration": "10:59:44",
+	"platform": 1,
+	"genres": [
+		1,
+		12
+	],
+	"developers": [
+		{
+			"id": 188,
+			"name": "Double Fine Productions"
+		}
+	],
+	"publishers": [
+		{
+			"id": 191,
+			"name": "Xbox Game Studios"
+		}
+	],
+	"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ4PRXxtpRjP_o3PUzSQ0-nQ",
+	"url_type": "PLAYLIST",
+	"imagePath": "/covers/PLRfhDHeBTBJ4PRXxtpRjP_o3PUzSQ0-nQ/cover.webp"
+}

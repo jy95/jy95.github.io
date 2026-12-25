@@ -1,1 +1,32 @@
-{"id":"aK8LL8r1s0Q","title":"Marine Malice 3 : Le Mystère du coquillage volé","videoId":"aK8LL8r1s0Q","releaseDate":"1998-03-06","duration":"00:43:19","platform":7,"genres":[1,2,6,7],"developers":[{"id":273,"name":"Humongous"}],"publishers":[{"id":273,"name":"Humongous"}],"availableAt":"2028-02-11","endAt":"2028-02-11","url":"https://www.youtube.com/watch?v=aK8LL8r1s0Q","url_type":"VIDEO","imagePath":"/covers/aK8LL8r1s0Q/cover.webp","status":"RECORDED"}
+{
+	"id": "aK8LL8r1s0Q",
+	"title": "Marine Malice 3 : Le Mystère du coquillage volé",
+	"videoId": "aK8LL8r1s0Q",
+	"releaseDate": "1998-03-06",
+	"duration": "00:43:19",
+	"platform": 7,
+	"genres": [
+		1,
+		2,
+		6,
+		7
+	],
+	"developers": [
+		{
+			"id": 273,
+			"name": "Humongous"
+		}
+	],
+	"publishers": [
+		{
+			"id": 273,
+			"name": "Humongous"
+		}
+	],
+	"availableAt": "2028-02-11",
+	"endAt": "2028-02-11",
+	"url": "https://www.youtube.com/watch?v=aK8LL8r1s0Q",
+	"url_type": "VIDEO",
+	"imagePath": "/covers/aK8LL8r1s0Q/cover.webp",
+	"status": "RECORDED"
+}

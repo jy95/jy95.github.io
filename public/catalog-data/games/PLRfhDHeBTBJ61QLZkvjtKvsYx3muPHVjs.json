@@ -1,1 +1,28 @@
-{"id":"PLRfhDHeBTBJ61QLZkvjtKvsYx3muPHVjs","title":"Darksiders I","playlistId":"PLRfhDHeBTBJ61QLZkvjtKvsYx3muPHVjs","releaseDate":"2010-09-24","duration":"11:59:57","platform":1,"genres":[1,2,14],"developers":[{"id":78,"name":"Vigil Games"}],"publishers":[{"id":4,"name":"THQ"}],"url":"https://www.youtube.com/playlist?list=PLRfhDHeBTBJ61QLZkvjtKvsYx3muPHVjs","url_type":"PLAYLIST","imagePath":"/covers/PLRfhDHeBTBJ61QLZkvjtKvsYx3muPHVjs/cover.webp"}
+{
+	"id": "PLRfhDHeBTBJ61QLZkvjtKvsYx3muPHVjs",
+	"title": "Darksiders I",
+	"playlistId": "PLRfhDHeBTBJ61QLZkvjtKvsYx3muPHVjs",
+	"releaseDate": "2010-09-24",
+	"duration": "11:59:57",
+	"platform": 1,
+	"genres": [
+		1,
+		2,
+		14
+	],
+	"developers": [
+		{
+			"id": 78,
+			"name": "Vigil Games"
+		}
+	],
+	"publishers": [
+		{
+			"id": 4,
+			"name": "THQ"
+		}
+	],
+	"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ61QLZkvjtKvsYx3muPHVjs",
+	"url_type": "PLAYLIST",
+	"imagePath": "/covers/PLRfhDHeBTBJ61QLZkvjtKvsYx3muPHVjs/cover.webp"
+}

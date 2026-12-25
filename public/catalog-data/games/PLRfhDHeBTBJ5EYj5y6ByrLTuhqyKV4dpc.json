@@ -1,1 +1,27 @@
-{"id":"PLRfhDHeBTBJ5EYj5y6ByrLTuhqyKV4dpc","title":"God of War I HD","playlistId":"PLRfhDHeBTBJ5EYj5y6ByrLTuhqyKV4dpc","releaseDate":"2010-11-03","duration":"06:48:04","platform":6,"genres":[1,2],"developers":[{"id":124,"name":"Santa Monica Studio"}],"publishers":[{"id":83,"name":"Sony Computer Entertainment"}],"url":"https://www.youtube.com/playlist?list=PLRfhDHeBTBJ5EYj5y6ByrLTuhqyKV4dpc","url_type":"PLAYLIST","imagePath":"/covers/PLRfhDHeBTBJ5EYj5y6ByrLTuhqyKV4dpc/cover.webp"}
+{
+	"id": "PLRfhDHeBTBJ5EYj5y6ByrLTuhqyKV4dpc",
+	"title": "God of War I HD",
+	"playlistId": "PLRfhDHeBTBJ5EYj5y6ByrLTuhqyKV4dpc",
+	"releaseDate": "2010-11-03",
+	"duration": "06:48:04",
+	"platform": 6,
+	"genres": [
+		1,
+		2
+	],
+	"developers": [
+		{
+			"id": 124,
+			"name": "Santa Monica Studio"
+		}
+	],
+	"publishers": [
+		{
+			"id": 83,
+			"name": "Sony Computer Entertainment"
+		}
+	],
+	"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ5EYj5y6ByrLTuhqyKV4dpc",
+	"url_type": "PLAYLIST",
+	"imagePath": "/covers/PLRfhDHeBTBJ5EYj5y6ByrLTuhqyKV4dpc/cover.webp"
+}

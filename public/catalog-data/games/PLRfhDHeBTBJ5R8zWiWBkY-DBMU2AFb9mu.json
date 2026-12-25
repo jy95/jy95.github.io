@@ -1,1 +1,33 @@
-{"id":"PLRfhDHeBTBJ5R8zWiWBkY-DBMU2AFb9mu","title":"Ratchet & Clank 2","playlistId":"PLRfhDHeBTBJ5R8zWiWBkY-DBMU2AFb9mu","releaseDate":"2012-06-27","duration":"07:48:33","platform":6,"genres":[1,2,12,16],"developers":[{"id":158,"name":"Idol Minds"},{"id":157,"name":"Insomniac Games"}],"publishers":[{"id":83,"name":"Sony Computer Entertainment"}],"url":"https://www.youtube.com/playlist?list=PLRfhDHeBTBJ5R8zWiWBkY-DBMU2AFb9mu","url_type":"PLAYLIST","imagePath":"/covers/PLRfhDHeBTBJ5R8zWiWBkY-DBMU2AFb9mu/cover.webp"}
+{
+	"id": "PLRfhDHeBTBJ5R8zWiWBkY-DBMU2AFb9mu",
+	"title": "Ratchet & Clank 2",
+	"playlistId": "PLRfhDHeBTBJ5R8zWiWBkY-DBMU2AFb9mu",
+	"releaseDate": "2012-06-27",
+	"duration": "07:48:33",
+	"platform": 6,
+	"genres": [
+		1,
+		2,
+		12,
+		16
+	],
+	"developers": [
+		{
+			"id": 158,
+			"name": "Idol Minds"
+		},
+		{
+			"id": 157,
+			"name": "Insomniac Games"
+		}
+	],
+	"publishers": [
+		{
+			"id": 83,
+			"name": "Sony Computer Entertainment"
+		}
+	],
+	"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ5R8zWiWBkY-DBMU2AFb9mu",
+	"url_type": "PLAYLIST",
+	"imagePath": "/covers/PLRfhDHeBTBJ5R8zWiWBkY-DBMU2AFb9mu/cover.webp"
+}

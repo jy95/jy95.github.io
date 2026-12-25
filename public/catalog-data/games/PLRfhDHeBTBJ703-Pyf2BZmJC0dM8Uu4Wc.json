@@ -1,1 +1,28 @@
-{"id":"PLRfhDHeBTBJ703-Pyf2BZmJC0dM8Uu4Wc","title":"Rayman Origins","playlistId":"PLRfhDHeBTBJ703-Pyf2BZmJC0dM8Uu4Wc","releaseDate":"2011-11-24","duration":"04:40:15","platform":1,"genres":[1,2,12],"developers":[{"id":44,"name":"Ubisoft Montpellier"}],"publishers":[{"id":33,"name":"Ubisoft"}],"url":"https://www.youtube.com/playlist?list=PLRfhDHeBTBJ703-Pyf2BZmJC0dM8Uu4Wc","url_type":"PLAYLIST","imagePath":"/covers/PLRfhDHeBTBJ703-Pyf2BZmJC0dM8Uu4Wc/cover.webp"}
+{
+	"id": "PLRfhDHeBTBJ703-Pyf2BZmJC0dM8Uu4Wc",
+	"title": "Rayman Origins",
+	"playlistId": "PLRfhDHeBTBJ703-Pyf2BZmJC0dM8Uu4Wc",
+	"releaseDate": "2011-11-24",
+	"duration": "04:40:15",
+	"platform": 1,
+	"genres": [
+		1,
+		2,
+		12
+	],
+	"developers": [
+		{
+			"id": 44,
+			"name": "Ubisoft Montpellier"
+		}
+	],
+	"publishers": [
+		{
+			"id": 33,
+			"name": "Ubisoft"
+		}
+	],
+	"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ703-Pyf2BZmJC0dM8Uu4Wc",
+	"url_type": "PLAYLIST",
+	"imagePath": "/covers/PLRfhDHeBTBJ703-Pyf2BZmJC0dM8Uu4Wc/cover.webp"
+}

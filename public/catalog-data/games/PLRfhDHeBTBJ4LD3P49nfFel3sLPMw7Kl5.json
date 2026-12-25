@@ -1,1 +1,28 @@
-{"id":"PLRfhDHeBTBJ4LD3P49nfFel3sLPMw7Kl5","title":"Da Vinci Code","playlistId":"PLRfhDHeBTBJ4LD3P49nfFel3sLPMw7Kl5","releaseDate":"2006-05-19","duration":"05:49:40","platform":5,"genres":[1,2,13],"developers":[{"id":72,"name":"The Collective"}],"publishers":[{"id":73,"name":"2K Games"}],"url":"https://www.youtube.com/playlist?list=PLRfhDHeBTBJ4LD3P49nfFel3sLPMw7Kl5","url_type":"PLAYLIST","imagePath":"/covers/PLRfhDHeBTBJ4LD3P49nfFel3sLPMw7Kl5/cover.webp"}
+{
+	"id": "PLRfhDHeBTBJ4LD3P49nfFel3sLPMw7Kl5",
+	"title": "Da Vinci Code",
+	"playlistId": "PLRfhDHeBTBJ4LD3P49nfFel3sLPMw7Kl5",
+	"releaseDate": "2006-05-19",
+	"duration": "05:49:40",
+	"platform": 5,
+	"genres": [
+		1,
+		2,
+		13
+	],
+	"developers": [
+		{
+			"id": 72,
+			"name": "The Collective"
+		}
+	],
+	"publishers": [
+		{
+			"id": 73,
+			"name": "2K Games"
+		}
+	],
+	"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ4LD3P49nfFel3sLPMw7Kl5",
+	"url_type": "PLAYLIST",
+	"imagePath": "/covers/PLRfhDHeBTBJ4LD3P49nfFel3sLPMw7Kl5/cover.webp"
+}

@@ -1,1 +1,28 @@
-{"id":"lYIH7XkENSw","title":"Prince of Persia : Les sables oubliés","videoId":"lYIH7XkENSw","releaseDate":"2010-04-20","duration":"03:23:14","platform":3,"genres":[1,2,12],"developers":[{"id":184,"name":"Ubisoft Québec"}],"publishers":[{"id":33,"name":"Ubisoft"}],"url":"https://www.youtube.com/watch?v=lYIH7XkENSw","url_type":"VIDEO","imagePath":"/covers/lYIH7XkENSw/cover.webp"}
+{
+	"id": "lYIH7XkENSw",
+	"title": "Prince of Persia : Les sables oubliés",
+	"videoId": "lYIH7XkENSw",
+	"releaseDate": "2010-04-20",
+	"duration": "03:23:14",
+	"platform": 3,
+	"genres": [
+		1,
+		2,
+		12
+	],
+	"developers": [
+		{
+			"id": 184,
+			"name": "Ubisoft Québec"
+		}
+	],
+	"publishers": [
+		{
+			"id": 33,
+			"name": "Ubisoft"
+		}
+	],
+	"url": "https://www.youtube.com/watch?v=lYIH7XkENSw",
+	"url_type": "VIDEO",
+	"imagePath": "/covers/lYIH7XkENSw/cover.webp"
+}

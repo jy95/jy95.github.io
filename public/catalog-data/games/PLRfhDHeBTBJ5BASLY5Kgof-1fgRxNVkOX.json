@@ -1,1 +1,27 @@
-{"id":"PLRfhDHeBTBJ5BASLY5Kgof-1fgRxNVkOX","title":"God of War: Chains of Olympus HD","playlistId":"PLRfhDHeBTBJ5BASLY5Kgof-1fgRxNVkOX","releaseDate":"2011-09-13","duration":"03:20:24","platform":6,"genres":[1,2],"developers":[{"id":82,"name":"Ready at Dawn Studios"}],"publishers":[{"id":83,"name":"Sony Computer Entertainment"}],"url":"https://www.youtube.com/playlist?list=PLRfhDHeBTBJ5BASLY5Kgof-1fgRxNVkOX","url_type":"PLAYLIST","imagePath":"/covers/PLRfhDHeBTBJ5BASLY5Kgof-1fgRxNVkOX/cover.webp"}
+{
+	"id": "PLRfhDHeBTBJ5BASLY5Kgof-1fgRxNVkOX",
+	"title": "God of War: Chains of Olympus HD",
+	"playlistId": "PLRfhDHeBTBJ5BASLY5Kgof-1fgRxNVkOX",
+	"releaseDate": "2011-09-13",
+	"duration": "03:20:24",
+	"platform": 6,
+	"genres": [
+		1,
+		2
+	],
+	"developers": [
+		{
+			"id": 82,
+			"name": "Ready at Dawn Studios"
+		}
+	],
+	"publishers": [
+		{
+			"id": 83,
+			"name": "Sony Computer Entertainment"
+		}
+	],
+	"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ5BASLY5Kgof-1fgRxNVkOX",
+	"url_type": "PLAYLIST",
+	"imagePath": "/covers/PLRfhDHeBTBJ5BASLY5Kgof-1fgRxNVkOX/cover.webp"
+}

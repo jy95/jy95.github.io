@@ -1,1 +1,29 @@
-{"id":"PLRfhDHeBTBJ4uA4ArliLWDLuJgaykBcIY","title":"Ratchet & Clank : Opération Destruction","playlistId":"PLRfhDHeBTBJ4uA4ArliLWDLuJgaykBcIY","releaseDate":"2007-11-14","duration":"06:49:19","platform":6,"genres":[12,16,2,1],"developers":[{"id":157,"name":"Insomniac Games"}],"publishers":[{"id":83,"name":"Sony Computer Entertainment"}],"url":"https://www.youtube.com/playlist?list=PLRfhDHeBTBJ4uA4ArliLWDLuJgaykBcIY","url_type":"PLAYLIST","imagePath":"/covers/PLRfhDHeBTBJ4uA4ArliLWDLuJgaykBcIY/cover.webp"}
+{
+	"id": "PLRfhDHeBTBJ4uA4ArliLWDLuJgaykBcIY",
+	"title": "Ratchet & Clank : Opération Destruction",
+	"playlistId": "PLRfhDHeBTBJ4uA4ArliLWDLuJgaykBcIY",
+	"releaseDate": "2007-11-14",
+	"duration": "06:49:19",
+	"platform": 6,
+	"genres": [
+		12,
+		16,
+		2,
+		1
+	],
+	"developers": [
+		{
+			"id": 157,
+			"name": "Insomniac Games"
+		}
+	],
+	"publishers": [
+		{
+			"id": 83,
+			"name": "Sony Computer Entertainment"
+		}
+	],
+	"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ4uA4ArliLWDLuJgaykBcIY",
+	"url_type": "PLAYLIST",
+	"imagePath": "/covers/PLRfhDHeBTBJ4uA4ArliLWDLuJgaykBcIY/cover.webp"
+}

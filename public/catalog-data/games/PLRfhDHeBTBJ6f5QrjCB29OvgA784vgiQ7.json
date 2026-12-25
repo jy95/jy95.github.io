@@ -1,1 +1,26 @@
-{"id":"PLRfhDHeBTBJ6f5QrjCB29OvgA784vgiQ7","title":"Operation Flashpoint : Red River","playlistId":"PLRfhDHeBTBJ6f5QrjCB29OvgA784vgiQ7","releaseDate":"2011-04-21","duration":"10:25:18","platform":6,"genres":[16],"developers":[{"id":320,"name":"Codemasters"}],"publishers":[{"id":320,"name":"Codemasters"}],"url":"https://www.youtube.com/playlist?list=PLRfhDHeBTBJ6f5QrjCB29OvgA784vgiQ7","url_type":"PLAYLIST","imagePath":"/covers/PLRfhDHeBTBJ6f5QrjCB29OvgA784vgiQ7/cover.webp"}
+{
+	"id": "PLRfhDHeBTBJ6f5QrjCB29OvgA784vgiQ7",
+	"title": "Operation Flashpoint : Red River",
+	"playlistId": "PLRfhDHeBTBJ6f5QrjCB29OvgA784vgiQ7",
+	"releaseDate": "2011-04-21",
+	"duration": "10:25:18",
+	"platform": 6,
+	"genres": [
+		16
+	],
+	"developers": [
+		{
+			"id": 320,
+			"name": "Codemasters"
+		}
+	],
+	"publishers": [
+		{
+			"id": 320,
+			"name": "Codemasters"
+		}
+	],
+	"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ6f5QrjCB29OvgA784vgiQ7",
+	"url_type": "PLAYLIST",
+	"imagePath": "/covers/PLRfhDHeBTBJ6f5QrjCB29OvgA784vgiQ7/cover.webp"
+}

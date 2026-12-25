@@ -1,1 +1,31 @@
-{"id":"PLRfhDHeBTBJ56EHMyvxX6iBKldqvxJHqz","title":"Batman: Arkham Origins","playlistId":"PLRfhDHeBTBJ56EHMyvxX6iBKldqvxJHqz","releaseDate":"2013-10-25","duration":"06:48:06","platform":1,"genres":[1,2],"developers":[{"id":37,"name":"Iron Galaxy Studios"},{"id":39,"name":"WB Games Montréal"}],"publishers":[{"id":27,"name":"WB Games"}],"url":"https://www.youtube.com/playlist?list=PLRfhDHeBTBJ56EHMyvxX6iBKldqvxJHqz","url_type":"PLAYLIST","imagePath":"/covers/PLRfhDHeBTBJ56EHMyvxX6iBKldqvxJHqz/cover.webp"}
+{
+	"id": "PLRfhDHeBTBJ56EHMyvxX6iBKldqvxJHqz",
+	"title": "Batman: Arkham Origins",
+	"playlistId": "PLRfhDHeBTBJ56EHMyvxX6iBKldqvxJHqz",
+	"releaseDate": "2013-10-25",
+	"duration": "06:48:06",
+	"platform": 1,
+	"genres": [
+		1,
+		2
+	],
+	"developers": [
+		{
+			"id": 37,
+			"name": "Iron Galaxy Studios"
+		},
+		{
+			"id": 39,
+			"name": "WB Games Montréal"
+		}
+	],
+	"publishers": [
+		{
+			"id": 27,
+			"name": "WB Games"
+		}
+	],
+	"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ56EHMyvxX6iBKldqvxJHqz",
+	"url_type": "PLAYLIST",
+	"imagePath": "/covers/PLRfhDHeBTBJ56EHMyvxX6iBKldqvxJHqz/cover.webp"
+}

@@ -1,1 +1,29 @@
-{"id":"PLRfhDHeBTBJ4cSitG0GgcyOxbL54oqvgo","title":"Ratchet & Clank : Quest for Booty","playlistId":"PLRfhDHeBTBJ4cSitG0GgcyOxbL54oqvgo","releaseDate":"2008-08-21","duration":"01:48:22","platform":6,"genres":[1,2,12,16],"developers":[{"id":157,"name":"Insomniac Games"}],"publishers":[{"id":83,"name":"Sony Computer Entertainment"}],"url":"https://www.youtube.com/playlist?list=PLRfhDHeBTBJ4cSitG0GgcyOxbL54oqvgo","url_type":"PLAYLIST","imagePath":"/covers/PLRfhDHeBTBJ4cSitG0GgcyOxbL54oqvgo/cover.webp"}
+{
+	"id": "PLRfhDHeBTBJ4cSitG0GgcyOxbL54oqvgo",
+	"title": "Ratchet & Clank : Quest for Booty",
+	"playlistId": "PLRfhDHeBTBJ4cSitG0GgcyOxbL54oqvgo",
+	"releaseDate": "2008-08-21",
+	"duration": "01:48:22",
+	"platform": 6,
+	"genres": [
+		1,
+		2,
+		12,
+		16
+	],
+	"developers": [
+		{
+			"id": 157,
+			"name": "Insomniac Games"
+		}
+	],
+	"publishers": [
+		{
+			"id": 83,
+			"name": "Sony Computer Entertainment"
+		}
+	],
+	"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ4cSitG0GgcyOxbL54oqvgo",
+	"url_type": "PLAYLIST",
+	"imagePath": "/covers/PLRfhDHeBTBJ4cSitG0GgcyOxbL54oqvgo/cover.webp"
+}

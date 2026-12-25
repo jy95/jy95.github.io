@@ -1,1 +1,29 @@
-{"id":"PLRfhDHeBTBJ7aXxD52b-jsEk7WzKzsdy0","title":"Dishonored","playlistId":"PLRfhDHeBTBJ7aXxD52b-jsEk7WzKzsdy0","releaseDate":"2012-10-12","duration":"05:25:12","platform":6,"genres":[1,2,16,14],"developers":[{"id":102,"name":"Arkane Studios"}],"publishers":[{"id":103,"name":"Bethesda Softworks"}],"url":"https://www.youtube.com/playlist?list=PLRfhDHeBTBJ7aXxD52b-jsEk7WzKzsdy0","url_type":"PLAYLIST","imagePath":"/covers/PLRfhDHeBTBJ7aXxD52b-jsEk7WzKzsdy0/cover.webp"}
+{
+	"id": "PLRfhDHeBTBJ7aXxD52b-jsEk7WzKzsdy0",
+	"title": "Dishonored",
+	"playlistId": "PLRfhDHeBTBJ7aXxD52b-jsEk7WzKzsdy0",
+	"releaseDate": "2012-10-12",
+	"duration": "05:25:12",
+	"platform": 6,
+	"genres": [
+		1,
+		2,
+		16,
+		14
+	],
+	"developers": [
+		{
+			"id": 102,
+			"name": "Arkane Studios"
+		}
+	],
+	"publishers": [
+		{
+			"id": 103,
+			"name": "Bethesda Softworks"
+		}
+	],
+	"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ7aXxD52b-jsEk7WzKzsdy0",
+	"url_type": "PLAYLIST",
+	"imagePath": "/covers/PLRfhDHeBTBJ7aXxD52b-jsEk7WzKzsdy0/cover.webp"
+}

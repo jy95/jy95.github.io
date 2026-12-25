@@ -1,1 +1,28 @@
-{"id":"PLRfhDHeBTBJ6AGIBxZa5zvykgQBKSHzd5","title":"Crash Bandicoot 4: It's About Time","playlistId":"PLRfhDHeBTBJ6AGIBxZa5zvykgQBKSHzd5","releaseDate":"2021-03-26","duration":"05:34:31","platform":1,"genres":[1,2,12],"developers":[{"id":70,"name":"Toys for Bob"}],"publishers":[{"id":63,"name":"Activision"}],"url":"https://www.youtube.com/playlist?list=PLRfhDHeBTBJ6AGIBxZa5zvykgQBKSHzd5","url_type":"PLAYLIST","imagePath":"/covers/PLRfhDHeBTBJ6AGIBxZa5zvykgQBKSHzd5/cover.webp"}
+{
+	"id": "PLRfhDHeBTBJ6AGIBxZa5zvykgQBKSHzd5",
+	"title": "Crash Bandicoot 4: It's About Time",
+	"playlistId": "PLRfhDHeBTBJ6AGIBxZa5zvykgQBKSHzd5",
+	"releaseDate": "2021-03-26",
+	"duration": "05:34:31",
+	"platform": 1,
+	"genres": [
+		1,
+		2,
+		12
+	],
+	"developers": [
+		{
+			"id": 70,
+			"name": "Toys for Bob"
+		}
+	],
+	"publishers": [
+		{
+			"id": 63,
+			"name": "Activision"
+		}
+	],
+	"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ6AGIBxZa5zvykgQBKSHzd5",
+	"url_type": "PLAYLIST",
+	"imagePath": "/covers/PLRfhDHeBTBJ6AGIBxZa5zvykgQBKSHzd5/cover.webp"
+}

@@ -1,1 +1,28 @@
-{"id":"PLRfhDHeBTBJ5x3Al4O71diHmivHNIRn2B","title":"Chicken Invaders 5 - Cluck of the dark side","playlistId":"PLRfhDHeBTBJ5x3Al4O71diHmivHNIRn2B","releaseDate":"2015-03-13","duration":"02:13:36","platform":1,"genres":[1,6,10],"developers":[{"id":53,"name":"InterAction studios"}],"publishers":[{"id":53,"name":"InterAction studios"}],"url":"https://www.youtube.com/playlist?list=PLRfhDHeBTBJ5x3Al4O71diHmivHNIRn2B","url_type":"PLAYLIST","imagePath":"/covers/PLRfhDHeBTBJ5x3Al4O71diHmivHNIRn2B/cover.webp"}
+{
+	"id": "PLRfhDHeBTBJ5x3Al4O71diHmivHNIRn2B",
+	"title": "Chicken Invaders 5 - Cluck of the dark side",
+	"playlistId": "PLRfhDHeBTBJ5x3Al4O71diHmivHNIRn2B",
+	"releaseDate": "2015-03-13",
+	"duration": "02:13:36",
+	"platform": 1,
+	"genres": [
+		1,
+		6,
+		10
+	],
+	"developers": [
+		{
+			"id": 53,
+			"name": "InterAction studios"
+		}
+	],
+	"publishers": [
+		{
+			"id": 53,
+			"name": "InterAction studios"
+		}
+	],
+	"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ5x3Al4O71diHmivHNIRn2B",
+	"url_type": "PLAYLIST",
+	"imagePath": "/covers/PLRfhDHeBTBJ5x3Al4O71diHmivHNIRn2B/cover.webp"
+}

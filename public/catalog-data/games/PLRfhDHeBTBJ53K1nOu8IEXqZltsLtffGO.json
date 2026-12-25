@@ -1,1 +1,28 @@
-{"id":"PLRfhDHeBTBJ53K1nOu8IEXqZltsLtffGO","title":"Prince of Persia : Les Sables du temps","playlistId":"PLRfhDHeBTBJ53K1nOu8IEXqZltsLtffGO","releaseDate":"2010-11-17","duration":"05:01:34","platform":6,"genres":[1,2,12],"developers":[{"id":32,"name":"Ubisoft Montréal"}],"publishers":[{"id":33,"name":"Ubisoft"}],"url":"https://www.youtube.com/playlist?list=PLRfhDHeBTBJ53K1nOu8IEXqZltsLtffGO","url_type":"PLAYLIST","imagePath":"/covers/PLRfhDHeBTBJ53K1nOu8IEXqZltsLtffGO/cover.webp"}
+{
+	"id": "PLRfhDHeBTBJ53K1nOu8IEXqZltsLtffGO",
+	"title": "Prince of Persia : Les Sables du temps",
+	"playlistId": "PLRfhDHeBTBJ53K1nOu8IEXqZltsLtffGO",
+	"releaseDate": "2010-11-17",
+	"duration": "05:01:34",
+	"platform": 6,
+	"genres": [
+		1,
+		2,
+		12
+	],
+	"developers": [
+		{
+			"id": 32,
+			"name": "Ubisoft Montréal"
+		}
+	],
+	"publishers": [
+		{
+			"id": 33,
+			"name": "Ubisoft"
+		}
+	],
+	"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ53K1nOu8IEXqZltsLtffGO",
+	"url_type": "PLAYLIST",
+	"imagePath": "/covers/PLRfhDHeBTBJ53K1nOu8IEXqZltsLtffGO/cover.webp"
+}

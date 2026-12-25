@@ -1,1 +1,29 @@
-{"id":"PLRfhDHeBTBJ5l6LcIoNR1rUTAaGp8WPDf","title":"Ratchet & Clank Nexus","playlistId":"PLRfhDHeBTBJ5l6LcIoNR1rUTAaGp8WPDf","releaseDate":"2008-08-21","duration":"03:39:10","platform":6,"genres":[1,2,12,16],"developers":[{"id":157,"name":"Insomniac Games"}],"publishers":[{"id":83,"name":"Sony Computer Entertainment"}],"url":"https://www.youtube.com/playlist?list=PLRfhDHeBTBJ5l6LcIoNR1rUTAaGp8WPDf","url_type":"PLAYLIST","imagePath":"/covers/PLRfhDHeBTBJ5l6LcIoNR1rUTAaGp8WPDf/cover.webp"}
+{
+	"id": "PLRfhDHeBTBJ5l6LcIoNR1rUTAaGp8WPDf",
+	"title": "Ratchet & Clank Nexus",
+	"playlistId": "PLRfhDHeBTBJ5l6LcIoNR1rUTAaGp8WPDf",
+	"releaseDate": "2008-08-21",
+	"duration": "03:39:10",
+	"platform": 6,
+	"genres": [
+		1,
+		2,
+		12,
+		16
+	],
+	"developers": [
+		{
+			"id": 157,
+			"name": "Insomniac Games"
+		}
+	],
+	"publishers": [
+		{
+			"id": 83,
+			"name": "Sony Computer Entertainment"
+		}
+	],
+	"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ5l6LcIoNR1rUTAaGp8WPDf",
+	"url_type": "PLAYLIST",
+	"imagePath": "/covers/PLRfhDHeBTBJ5l6LcIoNR1rUTAaGp8WPDf/cover.webp"
+}

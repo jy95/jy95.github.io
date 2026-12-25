@@ -1,1 +1,29 @@
-{"id":"PLRfhDHeBTBJ5ysRbqhFaSSapvvuEVOu7M","title":"Ratchet & Clank : A Crack in Time","playlistId":"PLRfhDHeBTBJ5ysRbqhFaSSapvvuEVOu7M","releaseDate":"2009-11-04","duration":"05:45:00","platform":6,"genres":[1,2,12,16],"developers":[{"id":157,"name":"Insomniac Games"}],"publishers":[{"id":83,"name":"Sony Computer Entertainment"}],"url":"https://www.youtube.com/playlist?list=PLRfhDHeBTBJ5ysRbqhFaSSapvvuEVOu7M","url_type":"PLAYLIST","imagePath":"/covers/PLRfhDHeBTBJ5ysRbqhFaSSapvvuEVOu7M/cover.webp"}
+{
+	"id": "PLRfhDHeBTBJ5ysRbqhFaSSapvvuEVOu7M",
+	"title": "Ratchet & Clank : A Crack in Time",
+	"playlistId": "PLRfhDHeBTBJ5ysRbqhFaSSapvvuEVOu7M",
+	"releaseDate": "2009-11-04",
+	"duration": "05:45:00",
+	"platform": 6,
+	"genres": [
+		1,
+		2,
+		12,
+		16
+	],
+	"developers": [
+		{
+			"id": 157,
+			"name": "Insomniac Games"
+		}
+	],
+	"publishers": [
+		{
+			"id": 83,
+			"name": "Sony Computer Entertainment"
+		}
+	],
+	"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ5ysRbqhFaSSapvvuEVOu7M",
+	"url_type": "PLAYLIST",
+	"imagePath": "/covers/PLRfhDHeBTBJ5ysRbqhFaSSapvvuEVOu7M/cover.webp"
+}

@@ -1,1 +1,28 @@
-{"id":"IOog6QKck6o","title":"Harry Potter et le Prisonnier d'Azkaban","videoId":"IOog6QKck6o","releaseDate":"2004-06-04","duration":"03:01:32","platform":1,"genres":[1,2,12],"developers":[{"id":299,"name":"KnowWonder"}],"publishers":[{"id":50,"name":"Electronic Arts"}],"url":"https://www.youtube.com/watch?v=IOog6QKck6o","url_type":"VIDEO","imagePath":"/covers/IOog6QKck6o/cover.webp"}
+{
+	"id": "IOog6QKck6o",
+	"title": "Harry Potter et le Prisonnier d'Azkaban",
+	"videoId": "IOog6QKck6o",
+	"releaseDate": "2004-06-04",
+	"duration": "03:01:32",
+	"platform": 1,
+	"genres": [
+		1,
+		2,
+		12
+	],
+	"developers": [
+		{
+			"id": 299,
+			"name": "KnowWonder"
+		}
+	],
+	"publishers": [
+		{
+			"id": 50,
+			"name": "Electronic Arts"
+		}
+	],
+	"url": "https://www.youtube.com/watch?v=IOog6QKck6o",
+	"url_type": "VIDEO",
+	"imagePath": "/covers/IOog6QKck6o/cover.webp"
+}

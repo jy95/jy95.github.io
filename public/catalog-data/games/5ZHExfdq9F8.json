@@ -1,1 +1,27 @@
-{"id":"5ZHExfdq9F8","title":"Dragon Ball : Advanced Adventure","videoId":"5ZHExfdq9F8","releaseDate":"2005-06-17","duration":"01:50:53","platform":2,"genres":[1,12],"developers":[{"id":108,"name":"Dimps"}],"publishers":[{"id":14,"name":"Atari"}],"url":"https://www.youtube.com/watch?v=5ZHExfdq9F8","url_type":"VIDEO","imagePath":"/covers/5ZHExfdq9F8/cover.webp"}
+{
+	"id": "5ZHExfdq9F8",
+	"title": "Dragon Ball : Advanced Adventure",
+	"videoId": "5ZHExfdq9F8",
+	"releaseDate": "2005-06-17",
+	"duration": "01:50:53",
+	"platform": 2,
+	"genres": [
+		1,
+		12
+	],
+	"developers": [
+		{
+			"id": 108,
+			"name": "Dimps"
+		}
+	],
+	"publishers": [
+		{
+			"id": 14,
+			"name": "Atari"
+		}
+	],
+	"url": "https://www.youtube.com/watch?v=5ZHExfdq9F8",
+	"url_type": "VIDEO",
+	"imagePath": "/covers/5ZHExfdq9F8/cover.webp"
+}

@@ -1,1 +1,28 @@
-{"id":"PLRfhDHeBTBJ5QvrTXXZ64vl8sRngbgkDv","title":"Jak and Daxter: The Precursor Legacy","playlistId":"PLRfhDHeBTBJ5QvrTXXZ64vl8sRngbgkDv","releaseDate":"2012-03-21","duration":"05:07:21","platform":6,"genres":[1,2,12],"developers":[{"id":356,"name":"Naughty Dog"}],"publishers":[{"id":83,"name":"Sony Computer Entertainment"}],"url":"https://www.youtube.com/playlist?list=PLRfhDHeBTBJ5QvrTXXZ64vl8sRngbgkDv","url_type":"PLAYLIST","imagePath":"/covers/PLRfhDHeBTBJ5QvrTXXZ64vl8sRngbgkDv/cover.webp"}
+{
+	"id": "PLRfhDHeBTBJ5QvrTXXZ64vl8sRngbgkDv",
+	"title": "Jak and Daxter: The Precursor Legacy",
+	"playlistId": "PLRfhDHeBTBJ5QvrTXXZ64vl8sRngbgkDv",
+	"releaseDate": "2012-03-21",
+	"duration": "05:07:21",
+	"platform": 6,
+	"genres": [
+		1,
+		2,
+		12
+	],
+	"developers": [
+		{
+			"id": 356,
+			"name": "Naughty Dog"
+		}
+	],
+	"publishers": [
+		{
+			"id": 83,
+			"name": "Sony Computer Entertainment"
+		}
+	],
+	"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ5QvrTXXZ64vl8sRngbgkDv",
+	"url_type": "PLAYLIST",
+	"imagePath": "/covers/PLRfhDHeBTBJ5QvrTXXZ64vl8sRngbgkDv/cover.webp"
+}

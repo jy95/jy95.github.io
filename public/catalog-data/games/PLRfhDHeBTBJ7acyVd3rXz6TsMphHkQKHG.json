@@ -1,1 +1,27 @@
-{"id":"PLRfhDHeBTBJ7acyVd3rXz6TsMphHkQKHG","title":"Batman The Enemy Within","playlistId":"PLRfhDHeBTBJ7acyVd3rXz6TsMphHkQKHG","releaseDate":"2017-08-08","duration":"08:10:21","platform":1,"genres":[1,2],"developers":[{"id":28,"name":"Telltale Games"}],"publishers":[{"id":28,"name":"Telltale Games"}],"url":"https://www.youtube.com/playlist?list=PLRfhDHeBTBJ7acyVd3rXz6TsMphHkQKHG","url_type":"PLAYLIST","imagePath":"/covers/PLRfhDHeBTBJ7acyVd3rXz6TsMphHkQKHG/cover.webp"}
+{
+	"id": "PLRfhDHeBTBJ7acyVd3rXz6TsMphHkQKHG",
+	"title": "Batman The Enemy Within",
+	"playlistId": "PLRfhDHeBTBJ7acyVd3rXz6TsMphHkQKHG",
+	"releaseDate": "2017-08-08",
+	"duration": "08:10:21",
+	"platform": 1,
+	"genres": [
+		1,
+		2
+	],
+	"developers": [
+		{
+			"id": 28,
+			"name": "Telltale Games"
+		}
+	],
+	"publishers": [
+		{
+			"id": 28,
+			"name": "Telltale Games"
+		}
+	],
+	"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ7acyVd3rXz6TsMphHkQKHG",
+	"url_type": "PLAYLIST",
+	"imagePath": "/covers/PLRfhDHeBTBJ7acyVd3rXz6TsMphHkQKHG/cover.webp"
+}

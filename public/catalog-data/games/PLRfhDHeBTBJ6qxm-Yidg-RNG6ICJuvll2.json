@@ -1,1 +1,27 @@
-{"id":"PLRfhDHeBTBJ6qxm-Yidg-RNG6ICJuvll2","title":"Max Payne 3","playlistId":"PLRfhDHeBTBJ6qxm-Yidg-RNG6ICJuvll2","releaseDate":"2012-05-18","duration":"07:01:05","platform":1,"genres":[1,16],"developers":[{"id":329,"name":"Rockstar Studios"}],"publishers":[{"id":52,"name":"Rockstar Games"}],"url":"https://www.youtube.com/playlist?list=PLRfhDHeBTBJ6qxm-Yidg-RNG6ICJuvll2","url_type":"PLAYLIST","imagePath":"/covers/PLRfhDHeBTBJ6qxm-Yidg-RNG6ICJuvll2/cover.webp"}
+{
+	"id": "PLRfhDHeBTBJ6qxm-Yidg-RNG6ICJuvll2",
+	"title": "Max Payne 3",
+	"playlistId": "PLRfhDHeBTBJ6qxm-Yidg-RNG6ICJuvll2",
+	"releaseDate": "2012-05-18",
+	"duration": "07:01:05",
+	"platform": 1,
+	"genres": [
+		1,
+		16
+	],
+	"developers": [
+		{
+			"id": 329,
+			"name": "Rockstar Studios"
+		}
+	],
+	"publishers": [
+		{
+			"id": 52,
+			"name": "Rockstar Games"
+		}
+	],
+	"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ6qxm-Yidg-RNG6ICJuvll2",
+	"url_type": "PLAYLIST",
+	"imagePath": "/covers/PLRfhDHeBTBJ6qxm-Yidg-RNG6ICJuvll2/cover.webp"
+}
