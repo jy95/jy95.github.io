@@ -10,6 +10,13 @@ import GameDetailContent from "@/features/games/detail/GameDetailContent";
 import GameToolbar from "@/features/games/detail/GameToolbar";
 import { useGameDetails } from "@/features/games/detail/useGameDetails";
 
+const fallbackPaths: Record<GameDetailsResource, string> = {
+    games: "/games",
+    dlcs: "/dlcs",
+    planning: "/planning",
+    backlog: "/backlog",
+};
+
 type Props = {
     params: Promise<{ id: string }>;
     resource: GameDetailsResource;
@@ -23,11 +30,12 @@ export default function ResourceGameDetailPage({ params, resource }: Props) {
     if (isMissing) return notFound();
 
     function goBack() {
-        if (window.history.length > 1) router.back();
-        else if (resource === "planning") router.replace("/planning");
-        else if (resource === "backlog") router.replace("/backlog");
-        else if (resource === "dlcs") router.replace("/dlcs");
-        else router.replace("/games");
+        if (window.history.length > 1) {
+            router.back();
+            return;
+        }
+
+        router.replace(fallbackPaths[resource]);
     }
 
     return (
