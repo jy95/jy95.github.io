@@ -7,6 +7,19 @@ type ResolvedSelection = {
     missing: SelectionIdentifier[];
 };
 
+function getCategoryIds(document: SelectionDocument, category: typeof SELECTION_CATEGORIES[number]): string[] {
+    switch (category) {
+        case 'games':
+            return document.games;
+        case 'backlog':
+            return document.backlog;
+        case 'dlcs':
+            return document.dlcs;
+        case 'planning':
+            return document.planning;
+    }
+}
+
 /**
  * Resolves a SelectionDocument against the catalogue.
  *
@@ -27,7 +40,7 @@ export function resolveSelection(
     const missing: SelectionIdentifier[] = [];
 
     for (const category of SELECTION_CATEGORIES) {
-        for (const selectionId of document[category]) {
+        for (const selectionId of getCategoryIds(document, category)) {
             const entry = byKey.get(`${category}:${selectionId}`);
 
             if (entry) {
