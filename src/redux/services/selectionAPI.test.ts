@@ -67,7 +67,7 @@ it('makes one request per selected entry and preserves document order', async ()
     });
 });
 
-it('treats missing files as stale IDs without failing the other requests', async () => {
+it('leaves 404 identifiers unresolved while returning the other fetched entries', async () => {
     const document = { ...emptySelection(), games: ['missing', 'available'] };
     vi.stubGlobal('fetch', vi.fn(async (input: RequestInfo | URL) =>
         String(input).includes('/missing.json')
