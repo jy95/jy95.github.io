@@ -28,6 +28,8 @@ jobs:
            # If source files changed but packages didn't, rebuild from a prior cache.
            restore-keys: |
               ${{ runner.os }}-nextjs-${{ hashFiles('**/package-lock.json') }}-
+      - name: Check feature complexity and lint 🧹
+        run: npx eslint 'src/features/**/*.{ts,tsx}'
       - name: Install and Build 🔧
         run: |
           npm ci  
