@@ -1,6 +1,6 @@
 import type { BaseQueryApi, FetchBaseQueryError } from '@reduxjs/toolkit/query';
 import { SELECTION_CATEGORIES } from '@/domain/selection/categories';
-import type { SelectionCategory, SelectionDocument, SelectionEntry } from '@/domain/selection/types';
+import type { SelectionCategory, SelectionDocument, SelectionEntry, SelectionFileData } from '@/domain/selection/types';
 import { api } from './api';
 
 const MAX_CONCURRENT_REQUESTS = 8;
@@ -18,6 +18,12 @@ function getSelectionIdentifiers(document: SelectionDocument): SelectionIdentifi
 
 function getSelectionUrl({ category, selectionId }: SelectionIdentifier): string {
     return `/selection-data/${category}/${encodeURIComponent(selectionId)}.json`;
+}
+
+function getSelectionSource(category: SelectionCategory): SelectionEntry['source'] {
+    if (category === 'backlog') return 'backlog';
+    if (category === 'planning') return 'planning';
+    return 'published';
 }
 
 /** Fetches every selected item separately while limiting simultaneous requests. */
@@ -44,7 +50,13 @@ export async function fetchSelectionEntries(
                     continue;
                 }
 
-                entries[index] = await response.json() as SelectionEntry;
+                const game = await response.json() as SelectionFileData[typeof identifier.category];
+                entries[index] = {
+                    source: getSelectionSource(identifier.category),
+                    category: identifier.category,
+                    selectionId: identifier.selectionId,
+                    game,
+                } as SelectionEntry;
             } catch (error) {
                 failure ??= {
                     status: 'FETCH_ERROR',
