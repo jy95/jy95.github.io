@@ -1,6 +1,6 @@
 import type { BacklogEntry, PlanningEntry } from '@/domain/games/details';
 import type { CardGame } from '@/domain/games/types';
-import type { SelectionCategory, SelectionKind } from './categories';
+import type { SelectionCategory } from './categories';
 
 export type { SelectionCategory, SelectionKind } from './categories';
 export type SelectionDocument = Record<SelectionCategory, string[]>;
