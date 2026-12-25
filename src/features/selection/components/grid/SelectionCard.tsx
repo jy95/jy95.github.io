@@ -38,7 +38,7 @@ export function SelectionCard({ entry, onDetail, selectable = true }: SelectionC
             <SelectionButton
               id={entry.selectionId}
               category={entry.category}
-              title={useTranslations('selection')('unavailable.title')}
+              title={t('unavailable.title')}
             />
           )}
         </Stack>
