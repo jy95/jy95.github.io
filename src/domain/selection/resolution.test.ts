@@ -37,7 +37,10 @@ describe('resolveSelection', () => {
     ];
     const document = { games: [], dlcs: [], backlog: ['same'], planning: ['same'] };
     const before = structuredClone(document);
-    expect(resolveSelection(entries, document)).toEqual({ entries, missing: [] });
+    const resolved = resolveSelection(entries, document);
+    expect(resolved.entries).toEqual(entries);
+    expect(resolved.displayEntries).toEqual(entries);
+    expect(resolved.missing).toEqual([]);
     expect(document).toEqual(before);
  });
 
@@ -48,6 +51,15 @@ it('preserves category/identifier order', () => {
     const document: SelectionDocument = { games: ['missing-2', 'same', 'missing-1'], dlcs: ['dlc'], backlog: ['same', 'absent'], planning: ['planned'] };
     const resolved = resolveSelection([backlog, games], document);
     expect(resolved.entries).toEqual([games, backlog]);
+    expect(resolved.displayEntries).toEqual([
+        { source: 'missing', category: 'games', selectionId: 'missing-2' },
+        games,
+        { source: 'missing', category: 'games', selectionId: 'missing-1' },
+        backlog,
+        { source: 'missing', category: 'backlog', selectionId: 'absent' },
+        { source: 'missing', category: 'dlcs', selectionId: 'dlc' },
+        { source: 'missing', category: 'planning', selectionId: 'planned' },
+    ]);
     expect(resolved.missing).toEqual([
         { category: 'games', selectionId: 'missing-2' },
         { category: 'games', selectionId: 'missing-1' },

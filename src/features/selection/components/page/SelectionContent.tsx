@@ -1,6 +1,5 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { resolveSelection } from '@/domain/selection/resolution';
-import { removeSelections } from '@/features/selection/storage/store';
 import { SelectionActions } from '../actions/SelectionActions';
 import { SelectionGrid } from '../grid/SelectionGrid';
 import { SelectionNotices } from './SelectionNotices';
@@ -8,7 +7,7 @@ import { SelectionDetail } from './SelectionDetail';
 import type { SelectionDocument, SelectionEntry } from '@/domain/selection/types';
 
 type SelectionContentProps = {
-    catalogue: SelectionEntry[];
+    entries: SelectionEntry[];
     document: SelectionDocument;
     personal: SelectionDocument;
     shared: boolean;
@@ -17,56 +16,49 @@ type SelectionContentProps = {
 };
 
 export function SelectionContent({
-    catalogue,
-    document,
-    personal,
-    shared,
-    storageAvailable,
-    invalid,
+    entries: selectionEntries,
+    document: selectionDocument,
+    personal: personalSelection,
+    shared: isSharedSelection,
+    storageAvailable: isStorageAvailable,
+    invalid: hasInvalidSelection,
 }: SelectionContentProps) {
-    const [detail, setDetail] = useState<SelectionEntry | null>(null);
+    const [selectedDetail, setSelectedDetail] = useState<SelectionEntry | null>(null);
 
-    const resolved = useMemo(
-        () => resolveSelection(catalogue, document),
-        [catalogue, document]
+    const resolvedSelection = useMemo(
+        () => resolveSelection(selectionEntries, selectionDocument),
+        [selectionEntries, selectionDocument]
     );
 
-    const missing = resolved.missing;
-
-    // This component mounts after hydration and successful catalogue loading.
-    useEffect(() => {
-        if (shared) return;
-        removeSelections(missing);
-    }, [missing, shared]);
+    const displayedEntries = resolvedSelection.displayEntries;
 
     return (
         <>
             <SelectionNotices
-                storageAvailable={storageAvailable}
-                invalid={invalid}
-                count={resolved.entries.length}
-                shared={shared}
+                storageAvailable={isStorageAvailable}
+                invalid={hasInvalidSelection}
+                count={displayedEntries.length}
+                shared={isSharedSelection}
             />
 
             <SelectionActions
-                invalid={invalid}
-                shared={shared}
-                document={document}
-                personal={personal}
+                invalid={hasInvalidSelection}
+                shared={isSharedSelection}
+                document={selectionDocument}
+                personal={personalSelection}
             />
 
             <SelectionGrid
-                entries={resolved.entries}
-                shared={shared}
-                onDetail={setDetail}
+                entries={displayedEntries}
+                shared={isSharedSelection}
+                onDetail={setSelectedDetail}
             />
 
             <SelectionDetail
-                detail={detail}
-                shared={shared}
-                onClose={() => setDetail(null)}
+                detail={selectedDetail}
+                shared={isSharedSelection}
+                onClose={() => { setSelectedDetail(null); }}
             />
         </>
     );
 }
-

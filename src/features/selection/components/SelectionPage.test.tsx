@@ -3,15 +3,14 @@ import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testi
 import { NextIntlClientProvider } from 'next-intl';
 import messages from '../../../../messages/en.json';
 import SelectionPage from './SelectionPage';
-import SelectionPageLoader from './SelectionPageLoader';
 import SelectionButton from './SelectionButton';
 import * as sharing from '../sharing/sharing';
 import { emptySelection } from '@/domain/selection/operations';
 import { SELECTION_STORAGE_KEY, getSelectionSnapshot } from '../storage/store';
-import type { SelectionEntry } from '@/domain/selection/types';
+import type { SelectionDocument, SelectionEntry, SelectionGameEntry } from '@/domain/selection/types';
 
-const query = vi.hoisted(() => vi.fn());
-vi.mock('@/redux/services/selectionAPI', () => ({ useGetSelectionCatalogueQuery: query }));
+const selectionQuery = vi.hoisted(() => vi.fn());
+vi.mock('@/redux/services/selectionAPI', () => ({ useGetSelectionEntriesQuery: selectionQuery }));
 const navigation = vi.hoisted(() => ({ query: '', push: vi.fn(), replace: vi.fn() }));
 vi.mock('next/navigation', () => ({ useSearchParams: () => new URLSearchParams(navigation.query), usePathname: () => '/selection', useRouter: () => navigation }));
 vi.mock('@/i18n/routing', () => ({
@@ -22,19 +21,35 @@ vi.mock('@/i18n/routing', () => ({
 }));
 vi.mock('@/features/games/detail/GameDetailContent', () => ({ default: () => <div>Detail content</div> }));
 const card = { id: 'same', title: 'Alpha', imagePath: '/cover.webp', url: 'https://youtube.com', url_type: 'VIDEO' as const };
-const catalogue: SelectionEntry[] = [
+const catalogue: SelectionGameEntry[] = [
     { source: 'published', category: 'games', selectionId: 'same', game: card },
     { source: 'published', category: 'dlcs', selectionId: 'same', game: { ...card, title: 'Expansion' } },
     { source: 'planning', category: 'planning', selectionId: 'same', game: { ...card, title: 'Upcoming', status: 'PENDING' } },
     { source: 'backlog', category: 'backlog', selectionId: 'same', game: { id: 'same', title: 'Waiting', imagePath: '/cover.webp' } },
 ];
 const shared = { games: ['same', 'ghost'], dlcs: ['same'], planning: ['same'], backlog: ['same'] };
+let queryEntries: SelectionEntry[] = catalogue;
+
 function mount(entries = catalogue) {
-    return render(<NextIntlClientProvider locale="en" messages={messages}><SelectionPage catalogue={entries} /></NextIntlClientProvider>);
+    queryEntries = entries;
+    return render(<NextIntlClientProvider locale="en" messages={messages}><SelectionPage /></NextIntlClientProvider>);
 }
 const clipboard = Object.getOwnPropertyDescriptor(navigator, 'clipboard');
 const nativeShare = Object.getOwnPropertyDescriptor(navigator, 'share');
-beforeEach(() => { navigation.query = ''; localStorage.clear(); vi.clearAllMocks(); });
+beforeEach(() => {
+    navigation.query = '';
+    localStorage.clear();
+    queryEntries = catalogue;
+    vi.clearAllMocks();
+    selectionQuery.mockImplementation((document: SelectionDocument) => ({
+        currentData: queryEntries.filter(entry => document[entry.category].includes(entry.selectionId)),
+        isLoading: false,
+        isFetching: false,
+        isSuccess: true,
+        isError: false,
+        refetch: vi.fn(),
+    }));
+});
 afterEach(() => {
     cleanup(); vi.restoreAllMocks(); localStorage.clear();
     if (clipboard) Object.defineProperty(navigator, 'clipboard', clipboard);
@@ -46,6 +61,142 @@ function choose(label: string, option: string) {
     fireEvent.mouseDown(screen.getByRole('combobox', { name: label }));
     fireEvent.click(screen.getByRole('option', { name: option }));
 }
+it('requests only the identifiers in the active selection', async () => {
+    const document = { ...emptySelection(), games: ['same'], backlog: ['missing'] };
+    localStorage.setItem(SELECTION_STORAGE_KEY, JSON.stringify(document));
+
+    mount();
+    await screen.findByRole('img', { name: 'Alpha' });
+
+    const request = selectionQuery.mock.calls.find(([requested, options]) =>
+        options?.skip === false && requested.games.includes('same')
+    );
+
+    expect(request?.[0]).toEqual(document);
+    expect(request?.[1]).toEqual({ skip: false });
+});
+
+it('skips the selection API entirely when there are no selected identifiers', async () => {
+    mount();
+    await waitFor(() => expect(selectionQuery).toHaveBeenCalled());
+    const [requested, options] = selectionQuery.mock.calls.at(-1) ?? [];
+    expect(requested).toEqual(emptySelection());
+    expect(options).toEqual({ skip: true });
+});
+
+it('keeps a selection saved by the previous version when the user edits and reloads the page', async () => {
+    // This is the exact storage key and four-array JSON shape used before this refactor.
+    const legacyStorageKey = 'gamespassionfr.selection.v1';
+    const legacySelection = {
+        games: ['same'],
+        backlog: ['same'],
+        dlcs: ['same'],
+        planning: ['same'],
+    };
+    const originalStoredValue = JSON.stringify(legacySelection);
+    localStorage.setItem(legacyStorageKey, originalStoredValue);
+
+    const firstVisit = mount();
+    for (const title of ['Alpha', 'Waiting', 'Expansion', 'Upcoming']) {
+        await screen.findByRole('img', { name: title });
+    }
+
+    expect(localStorage.getItem(legacyStorageKey)).toBe(originalStoredValue);
+
+    // Removing one item must preserve the other categories from the older document.
+    fireEvent.click(screen.getByRole('button', { name: 'Remove Alpha from my selection' }));
+
+    const updatedLegacySelection = {
+        games: [],
+        backlog: ['same'],
+        dlcs: ['same'],
+        planning: ['same'],
+    };
+    await waitFor(() => {
+        expect(JSON.parse(localStorage.getItem(legacyStorageKey)!)).toEqual(updatedLegacySelection);
+    });
+
+    firstVisit.unmount();
+    mount();
+
+    for (const title of ['Waiting', 'Expansion', 'Upcoming']) {
+        await screen.findByRole('img', { name: title });
+    }
+    expect(screen.queryByRole('img', { name: 'Alpha' })).not.toBeInTheDocument();
+    expect(JSON.parse(localStorage.getItem(legacyStorageKey)!)).toEqual(updatedLegacySelection);
+});
+
+it('keeps saved IDs when the active catalogue request fails and offers a retry', async () => {
+    const savedSelection = { ...emptySelection(), games: ['same', 'ghost'] };
+    const originalStorageValue = JSON.stringify(savedSelection);
+    localStorage.setItem(SELECTION_STORAGE_KEY, originalStorageValue);
+    const retryRequest = vi.fn();
+
+    selectionQuery.mockReturnValue({
+        currentData: undefined,
+        isLoading: false,
+        isFetching: false,
+        isSuccess: false,
+        isError: true,
+        refetch: retryRequest,
+    });
+
+    mount();
+
+    expect(await screen.findByText(messages.common.errors.generic)).toBeInTheDocument();
+    expect(screen.queryByRole('img', { name: 'Alpha' })).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: messages.common.errors.retry })).toBeInTheDocument();
+    expect(localStorage.getItem(SELECTION_STORAGE_KEY)).toBe(originalStorageValue);
+    expect(getSelectionSnapshot().document).toEqual(savedSelection);
+
+    fireEvent.click(screen.getByRole('button', { name: messages.common.errors.retry }));
+    expect(retryRequest).toHaveBeenCalledOnce();
+    expect(localStorage.getItem(SELECTION_STORAGE_KEY)).toBe(originalStorageValue);
+});
+
+it('does not delete IDs while a request for the updated selection is pending', async () => {
+    const initialSelection = { ...emptySelection(), games: ['same'] };
+    localStorage.setItem(SELECTION_STORAGE_KEY, JSON.stringify(initialSelection));
+
+    selectionQuery.mockImplementation((requested: SelectionDocument) => {
+        if (requested.games.includes('new')) {
+            return {
+                currentData: undefined,
+                isLoading: false,
+                isFetching: true,
+                isSuccess: false,
+                isError: false,
+                refetch: vi.fn(),
+            };
+        }
+
+        return {
+            currentData: catalogue.filter(entry => requested[entry.category].includes(entry.selectionId)),
+            isLoading: false,
+            isFetching: false,
+            isSuccess: true,
+            isError: false,
+            refetch: vi.fn(),
+        };
+    });
+
+    mount();
+    await screen.findByRole('img', { name: 'Alpha' });
+
+    render(
+        <NextIntlClientProvider locale="en" messages={messages}>
+            <SelectionButton id="new" category="games" title="New game" />
+        </NextIntlClientProvider>
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'Add New game to my selection' }));
+
+    await screen.findByRole('progressbar');
+
+    const updatedSelection = { ...emptySelection(), games: ['same', 'new'] };
+    expect(getSelectionSnapshot().document).toEqual(updatedSelection);
+    expect(JSON.parse(localStorage.getItem(SELECTION_STORAGE_KEY)!)).toEqual(updatedSelection);
+});
+
 it('keeps invalid shared links from displaying or sharing personal selection', async () => {
     localStorage.setItem(SELECTION_STORAGE_KEY, JSON.stringify({ ...emptySelection(), games: ['same'] }));
     navigation.query = 'entries=!!!';
@@ -63,6 +214,8 @@ it('keeps every shared card and detail read-only, and explicitly merges the comp
     navigation.query = `entries=${await sharing.encodeSelection(shared)}`;
     const write = vi.spyOn(Storage.prototype, 'setItem');
     mount(); await screen.findByRole('img', { name: 'Upcoming' });
+    expect(screen.getByText('ghost')).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Remove Unavailable item from my selection' })).not.toBeInTheDocument();
     for (const entry of catalogue) {
         expect(screen.queryByRole('button', { name: `Add ${entry.game.title} to my selection` })).not.toBeInTheDocument();
         expect(screen.queryByRole('button', { name: `Remove ${entry.game.title} from my selection` })).not.toBeInTheDocument();
@@ -89,69 +242,46 @@ it('ignores stale asynchronous decode results after navigation', async () => {
     navigation.query = 'entries=pending';
     const view = mount(); expect(screen.getByRole('progressbar')).toBeInTheDocument();
     navigation.query = 'entries=current';
-    view.rerender(<NextIntlClientProvider locale="en" messages={messages}><SelectionPage catalogue={catalogue} /></NextIntlClientProvider>);
+    view.rerender(<NextIntlClientProvider locale="en" messages={messages}><SelectionPage /></NextIntlClientProvider>);
     await screen.findByRole('img', { name: 'Alpha' });
     await act(async () => resolve(null));
     expect(screen.queryByText(messages.selection.invalid)).not.toBeInTheDocument();
     expect(screen.getByRole('img', { name: 'Alpha' })).toBeInTheDocument();
 });
-it('cleans missing identifiers before filtering, sorting, pagination and sharing', async () => {
-    const entries: SelectionEntry[] = Array.from({ length: 30 }, (_, index) => ({ source: 'published', category: 'games', selectionId: `item-${index}`, game: { ...card, id: `item-${index}`, title: index === 29 ? 'Item Zephyr' : `Item ${String(index).padStart(2, '0')}` } }));
-    const document = { ...emptySelection(), games: entries.map(entry => entry.selectionId).concat('ghost'), backlog: ['same'] };
+it('keeps unavailable personal identifiers visible and lets the user remove them manually', async () => {
+    const document = { ...emptySelection(), games: ['same', 'ghost'], dlcs: ['missing-dlc'] };
     localStorage.setItem(SELECTION_STORAGE_KEY, JSON.stringify(document));
     const write = vi.spyOn(Storage.prototype, 'setItem');
-    const cleaned = { ...document, games: entries.map(entry => entry.selectionId) };
-    mount([...entries, catalogue[3]]);
-    write.mockClear();
-    expect(screen.getAllByRole('img', { name: /^Item/ })).toHaveLength(12);
-    fireEvent.click(screen.getByRole('button', { name: messages.common.loadMore }));
-    expect(screen.getAllByRole('img', { name: /^Item/ })).toHaveLength(24);
-    choose(messages.selection.kinds, messages.selection.categories.games);
-    expect(screen.getAllByRole('img', { name: /^Item/ })).toHaveLength(12);
-    choose(messages.gamesLibrary.sortForm.firstSort, messages.common.sort.fields.name);
-    fireEvent.click(screen.getByRole('button', { name: messages.common.sort.direction.desc }));
-    fireEvent.change(screen.getByRole('textbox'), { target: { value: 'Zephyr' } });
-    await waitFor(() => expect(screen.getAllByRole('img', { name: /^Item/ })).toHaveLength(1));
-    expect(getSelectionSnapshot().document).toEqual(cleaned); expect(write).not.toHaveBeenCalled();
-    const share = vi.fn<(data: ShareData) => Promise<void>>().mockResolvedValue(undefined);
-    const writeText = vi.fn<(text: string) => Promise<void>>().mockResolvedValue(undefined);
-    Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText } });
-    Object.defineProperty(navigator, 'share', { configurable: true, value: share });
-    fireEvent.click(screen.getByRole('button', { name: messages.selection.share }));
-    await waitFor(() => expect(share).toHaveBeenCalledOnce());
-    expect(writeText).toHaveBeenCalledExactlyOnceWith(share.mock.calls[0][0].url);
-    const url = new URL(share.mock.calls[0][0].url ?? '');
-    expect(await sharing.decodeSelection(url.searchParams.get('entries') ?? '')).toEqual(cleaned);
-    expect(getSelectionSnapshot().document).toEqual(cleaned); expect(write).not.toHaveBeenCalled();
-}, 15000);
-it('silently cleans personal missing identifiers and preserves valid removal controls', () => {
-    localStorage.setItem(SELECTION_STORAGE_KEY, JSON.stringify({ ...emptySelection(), games: ['same', 'ghost'], dlcs: ['same', 'ghost'] }));
     mount([catalogue[0]]);
-    expect(getSelectionSnapshot().document).toEqual({ ...emptySelection(), games: ['same'] });
-    expect(screen.queryByText(/no longer available/)).not.toBeInTheDocument();
-    expect(screen.queryByText('ghost')).not.toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: 'Remove ghost from my selection' })).not.toBeInTheDocument();
+
+    expect(await screen.findByText('ghost')).toBeInTheDocument();
+    expect(screen.getByText('missing-dlc')).toBeInTheDocument();
+    expect(getSelectionSnapshot().document).toEqual(document);
+    expect(write).not.toHaveBeenCalled();
+
+    const removeButtons = screen.getAllByRole('button', { name: 'Remove Unavailable item from my selection' });
+    fireEvent.click(removeButtons[0]);
+
+    await waitFor(() => {
+        expect(getSelectionSnapshot().document.games).toEqual(['same']);
+    });
+    expect(getSelectionSnapshot().document.dlcs).toEqual(['missing-dlc']);
     expect(screen.getByRole('button', { name: 'Remove Alpha from my selection' })).toBeInTheDocument();
-    expect(screen.getByRole('status')).toHaveTextContent('1');
 });
-it.each(['getItem', 'setItem'] as const)('reports cleanup %s failures without an unbounded render loop', method => {
+
+it('reports storage write failures when manually removing an unavailable entry', () => {
     const document = { ...emptySelection(), games: ['same', 'ghost'] };
     localStorage.setItem(SELECTION_STORAGE_KEY, JSON.stringify(document));
-    const failure = vi.spyOn(Storage.prototype, method).mockImplementation(() => { throw new Error('blocked'); });
-    const content = <StrictMode><NextIntlClientProvider locale="en" messages={messages}><SelectionPage catalogue={catalogue} /></NextIntlClientProvider></StrictMode>;
-    const view = render(content);
+    mount([catalogue[0]]);
+    vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => { throw new Error('blocked'); });
+
+    fireEvent.click(screen.getByRole('button', { name: 'Remove Unavailable item from my selection' }));
+
     expect(screen.getByText(messages.selection.storageUnavailable)).toBeInTheDocument();
-    expect(screen.queryByText(/no longer available/)).not.toBeInTheDocument();
-    view.rerender(<StrictMode><NextIntlClientProvider locale="en" messages={messages}><SelectionPage catalogue={catalogue} /></NextIntlClientProvider></StrictMode>);
-    expect(failure).toHaveBeenCalled();
-    expect(failure.mock.calls.length).toBeLessThan(10);
-    expect(screen.getByText(messages.selection.storageUnavailable)).toBeInTheDocument();
-    if (method === 'setItem') {
-        expect(getSelectionSnapshot().document).toEqual(document);
-        expect(JSON.parse(localStorage.getItem(SELECTION_STORAGE_KEY)!)).toEqual(document);
-        expect(screen.getByRole('button', { name: 'Remove Alpha from my selection' })).toBeInTheDocument();
-    }
+    expect(getSelectionSnapshot().document).toEqual(document);
+    expect(screen.getByText('ghost')).toBeInTheDocument();
 });
+
 it('keeps the clear dialog open when writing fails', async () => {
     localStorage.setItem(SELECTION_STORAGE_KEY, JSON.stringify({ ...emptySelection(), games: ['same'] }));
     mount(); fireEvent.click(screen.getByRole('button', { name: messages.selection.clear }));
@@ -197,19 +327,19 @@ it('restores personal document authority after leaving a shared selection', asyn
     const view = mount();
     await screen.findByRole('img', { name: 'Alpha' });
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(messages.selection.sharedTitle);
-    expect(screen.queryByText('ghost')).not.toBeInTheDocument();
+    expect(screen.getByText('ghost')).toBeInTheDocument();
     expect(screen.queryByText(/no longer available/)).not.toBeInTheDocument();
     expect(getSelectionSnapshot().document).toEqual(personal);
     expect(write).not.toHaveBeenCalled();
-    expect(screen.queryByRole('button', { name: 'Remove ghost from my selection' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Remove Unavailable item from my selection' })).not.toBeInTheDocument();
 
     navigation.query = '';
-    view.rerender(<NextIntlClientProvider locale="en" messages={messages}><SelectionPage catalogue={catalogue} /></NextIntlClientProvider>);
+    view.rerender(<NextIntlClientProvider locale="en" messages={messages}><SelectionPage /></NextIntlClientProvider>);
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(messages.selection.title);
     expect(screen.queryByRole('img', { name: 'Alpha' })).not.toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Remove Waiting from my selection' })).toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: 'Remove missing-personal from my selection' })).not.toBeInTheDocument();
-    expect(getSelectionSnapshot().document).toEqual({ ...emptySelection(), backlog: ['same'] });
+    expect(screen.getByText('missing-personal')).toBeInTheDocument();
+    expect(getSelectionSnapshot().document).toEqual({ ...emptySelection(), backlog: ['same', 'missing-personal'] });
 });
 
 it('synchronizes personal cards with catalogue selection controls', () => {
@@ -223,29 +353,18 @@ it('synchronizes personal cards with catalogue selection controls', () => {
     expect(screen.getByRole('button', { name: 'Remove Alpha from my selection' })).toHaveAttribute('aria-pressed', 'true');
 });
 
-it.each([
-    { isLoading: true },
-    { isLoading: false, error: { status: 500 }, data: [] },
-])('does not clean personal storage before successful catalogue loading: %j', state => {
-    const document = { ...emptySelection(), games: ['ghost'] };
-    localStorage.setItem(SELECTION_STORAGE_KEY, JSON.stringify(document));
-    const write = vi.spyOn(Storage.prototype, 'setItem');
-    query.mockReturnValue(state);
-    render(<NextIntlClientProvider locale="en" messages={messages}><SelectionPageLoader /></NextIntlClientProvider>);
-    expect(write).not.toHaveBeenCalled();
-    expect(JSON.parse(localStorage.getItem(SELECTION_STORAGE_KEY)!)).toEqual(document);
-});
-
-it('safely repeats cleanup during StrictMode effect setup', () => {
+it('keeps unavailable entries visible in StrictMode without changing storage', () => {
     const document = { ...emptySelection(), games: ['same', 'ghost'] };
     localStorage.setItem(SELECTION_STORAGE_KEY, JSON.stringify(document));
     render(
         <StrictMode>
             <NextIntlClientProvider locale="en" messages={messages}>
-                <SelectionPage catalogue={catalogue} />
+                <SelectionPage />
             </NextIntlClientProvider>
         </StrictMode>
     );
-    expect(getSelectionSnapshot().document).toEqual({ ...emptySelection(), games: ['same'] });
-    expect(screen.getByRole('button', { name: 'Remove Alpha from my selection' })).toBeInTheDocument();
+
+    expect(getSelectionSnapshot().document).toEqual(document);
+    expect(screen.getByText('ghost')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Remove Unavailable item from my selection' })).toBeInTheDocument();
 });

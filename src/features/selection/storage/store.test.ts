@@ -78,18 +78,57 @@ it('synchronizes supported storage events and ignores unrelated storage', () => 
 it('batches missing pairs against latest storage while preserving categories and new entries', () => {
     store.addSelection({ ...emptySelection(), games: ['ghost'], dlcs: ['ghost'] });
     localStorage.setItem(store.SELECTION_STORAGE_KEY, JSON.stringify({
-        ...emptySelection(), games: ['ghost', 'new'], dlcs: ['ghost'], backlog: ['missing', 'saved'],
+        ...emptySelection(),
+        games: ['ghost', 'new'],
+        dlcs: ['ghost', 'keep'],
+        backlog: ['missing', 'saved'],
+        planning: ['missing', 'saved-plan'],
     }));
+    unsubscribe = store.subscribeSelection(vi.fn());
+    const documentBeingResolved = store.getSelectionSnapshot().document;
+
     expect(store.removeSelections([
         { category: 'games', selectionId: 'ghost' },
         { category: 'games', selectionId: 'ghost' },
+        { category: 'dlcs', selectionId: 'ghost' },
         { category: 'backlog', selectionId: 'missing' },
-    ])).toBe(true);
-    const expected = { ...emptySelection(), games: ['new'], dlcs: ['ghost'], backlog: ['saved'] };
+        { category: 'planning', selectionId: 'missing' },
+    ], documentBeingResolved)).toBe(true);
+    const expected = {
+        ...emptySelection(),
+        games: ['new'],
+        dlcs: ['keep'],
+        backlog: ['saved'],
+        planning: ['saved-plan'],
+    };
     expect(store.getSelectionSnapshot().document).toEqual(expected);
     expect(JSON.parse(localStorage.getItem(store.SELECTION_STORAGE_KEY)!)).toEqual(expected);
-    expect(store.removeSelections([{ category: 'games', selectionId: 'ghost' }, { category: 'backlog', selectionId: 'missing' }])).toBe(true);
+    expect(store.removeSelections(
+        [{ category: 'games', selectionId: 'ghost' }, { category: 'backlog', selectionId: 'missing' }],
+        store.getSelectionSnapshot().document
+    )).toBe(true);
     expect(store.getSelectionSnapshot().document).toEqual(expected);
+});
+
+
+it('does not apply missing-ID cleanup after the personal selection changes', () => {
+    store.addSelection({ ...emptySelection(), games: ['ghost', 'saved'] });
+    const documentUsedForLookup = store.getSelectionSnapshot().document;
+
+    // Simulate another user action (or another tab) updating storage while the lookup is pending.
+    expect(store.addSelection({ ...emptySelection(), games: ['new'] })).toBe(true);
+    const latestDocument = { ...emptySelection(), games: ['ghost', 'saved', 'new'] };
+    expect(store.getSelectionSnapshot().document).toEqual(latestDocument);
+
+    expect(
+        store.removeSelections(
+            [{ category: 'games', selectionId: 'ghost' }],
+            documentUsedForLookup
+        )
+    ).toBe(true);
+
+    expect(store.getSelectionSnapshot().document).toEqual(latestDocument);
+    expect(JSON.parse(localStorage.getItem(store.SELECTION_STORAGE_KEY)!)).toEqual(latestDocument);
 });
 
 it('keeps snapshots stable for empty or already removed missing pairs', () => {
@@ -97,8 +136,12 @@ it('keeps snapshots stable for empty or already removed missing pairs', () => {
     const saved = store.getSelectionSnapshot();
     const listener = vi.fn();
     unsubscribe = store.subscribeSelection(listener);
-    expect(store.removeSelections([])).toBe(true);
-    expect(store.removeSelections([{ category: 'games', selectionId: 'gone' }])).toBe(true);
+    const documentBeingResolved = store.getSelectionSnapshot().document;
+    expect(store.removeSelections([], documentBeingResolved)).toBe(true);
+    expect(store.removeSelections(
+        [{ category: 'games', selectionId: 'gone' }],
+        documentBeingResolved
+    )).toBe(true);
     expect(store.getSelectionSnapshot()).toBe(saved);
     expect(listener).not.toHaveBeenCalled();
     expect(store.getSelectionSnapshot().document.games).toEqual(['saved']);
@@ -107,15 +150,18 @@ it('keeps snapshots stable for empty or already removed missing pairs', () => {
 it.each(['getItem', 'setItem'] as const)('preserves stored data when batch cleanup %s fails', method => {
     const document = { ...emptySelection(), games: ['ghost', 'saved'] };
     store.addSelection(document);
+    const documentBeingResolved = store.getSelectionSnapshot().document;
     vi.spyOn(Storage.prototype, method).mockImplementation(() => { throw new Error('blocked'); });
-    expect(store.removeSelections([{ category: 'games', selectionId: 'ghost' }])).toBe(false);
+    expect(store.removeSelections([{ category: 'games', selectionId: 'ghost' }], documentBeingResolved)).toBe(false);
     expect(store.getSelectionSnapshot()).toMatchObject({ document, storageAvailable: false });
 });
 
 it('does not overwrite invalid data during batch cleanup', () => {
     localStorage.setItem(store.SELECTION_STORAGE_KEY, '{}');
+    unsubscribe = store.subscribeSelection(vi.fn());
+    const documentBeingResolved = store.getSelectionSnapshot().document;
     const write = vi.spyOn(Storage.prototype, 'setItem');
-    expect(store.removeSelections([{ category: 'games', selectionId: 'ghost' }])).toBe(false);
+    expect(store.removeSelections([{ category: 'games', selectionId: 'ghost' }], documentBeingResolved)).toBe(false);
     expect(write).not.toHaveBeenCalled();
     expect(localStorage.getItem(store.SELECTION_STORAGE_KEY)).toBe('{}');
 });
@@ -129,7 +175,7 @@ it('preserves document identity across successful reads and repeated failed writ
     vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => { throw new Error('blocked'); });
 
     for (let attempt = 0; attempt < 3; attempt++) {
-        expect(store.removeSelections([{ category: 'games', selectionId: 'ghost' }])).toBe(false);
+        expect(store.removeSelections([{ category: 'games', selectionId: 'ghost' }], saved)).toBe(false);
         expect(store.getSelectionSnapshot().document).toBe(saved);
         expect(store.getSelectionSnapshot().storageAvailable).toBe(false);
     }

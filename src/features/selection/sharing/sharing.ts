@@ -1,25 +1,71 @@
-import { fromBase64Url, toBase64Url } from './encoding';
-import { compress, decompress } from './compression';
-import { isSelectionDocument } from "@/domain/selection/validation";
+import { isSelectionDocument } from '@/domain/selection/validation';
+import type { SelectionDocument } from '@/domain/selection/types';
 
-import type { SelectionDocument } from "@/domain/selection/types";
+// Keep this format stable: existing shared URLs contain raw-DEFLATE-compressed JSON.
+const SELECTION_COMPRESSION_FORMAT: CompressionFormat = 'deflate-raw';
 
-/** Throws when the browser has no CompressionStream. */
-export async function encodeSelection(document: SelectionDocument): Promise<string> {
-    if (!isSelectionDocument(document)) throw new Error("invalid");
-    const json = new TextEncoder().encode(JSON.stringify(document));
-    const compressed = await compress(json);
-    return toBase64Url(compressed);
+async function transformBytes(
+    inputBytes: Uint8Array<ArrayBuffer>,
+    compressionStream: CompressionStream | DecompressionStream
+): Promise<Uint8Array<ArrayBuffer>> {
+    const transformedStream = new ReadableStream<BufferSource>({
+        start(controller) {
+            controller.enqueue(inputBytes);
+            controller.close();
+        },
+    }).pipeThrough(compressionStream);
+
+    return new Uint8Array(await new Response(transformedStream).arrayBuffer());
 }
 
-/** null for anything that is not a valid payload (bad base64, bad deflate, bad UTF-8/JSON). */
-export async function decodeSelection(param: string): Promise<SelectionDocument | null> {
+export const compress = (inputBytes: Uint8Array<ArrayBuffer>) =>
+    transformBytes(inputBytes, new CompressionStream(SELECTION_COMPRESSION_FORMAT));
+
+export const decompress = (compressedBytes: Uint8Array<ArrayBuffer>) =>
+    transformBytes(compressedBytes, new DecompressionStream(SELECTION_COMPRESSION_FORMAT));
+
+/** Encodes bytes as URL-safe Base64 without padding, matching the original sharing links. */
+export const toBase64Url = (bytes: Uint8Array): string =>
+    btoa(Array.from(bytes, byte => String.fromCharCode(byte)).join(''))
+        .replace(/\+/g, '-')
+        .replace(/\//g, '_')
+        .replace(/=+$/, '');
+
+/** Decodes URL-safe Base64 and rejects malformed or non-canonical representations. */
+export function fromBase64Url(encodedValue: string): Uint8Array<ArrayBuffer> {
+    if (!/^[A-Za-z0-9_-]+$/.test(encodedValue) || encodedValue.length % 4 === 1) {
+        throw new Error('invalid');
+    }
+
+    const base64Value = encodedValue.replace(/-/g, '+').replace(/_/g, '/');
+    const padding = '='.repeat((4 - encodedValue.length % 4) % 4);
+    const decodedBytes = Uint8Array.from(atob(base64Value + padding), char => char.charCodeAt(0));
+
+    if (toBase64Url(decodedBytes) !== encodedValue) throw new Error('invalid');
+    return decodedBytes;
+}
+
+/** Serializes a validated selection without changing the existing shared-link format. */
+export async function encodeSelection(selectionDocument: SelectionDocument): Promise<string> {
+    if (!isSelectionDocument(selectionDocument)) throw new Error('invalid');
+
+    const jsonBytes = new TextEncoder().encode(JSON.stringify(selectionDocument));
+    const compressedBytes = await compress(jsonBytes);
+    return toBase64Url(compressedBytes);
+}
+
+/**
+ * Decodes the compressed URL payload. Invalid Base64, compression, UTF-8, JSON or
+ * selection shapes return null so malformed shared links can be handled by the page.
+ */
+export async function decodeSelection(encodedEntries: string): Promise<SelectionDocument | null> {
     try {
-        const compressed = fromBase64Url(param);
-        const bytes = await decompress(compressed);
-        const text = new TextDecoder('utf-8', { fatal: true }).decode(bytes);
-        const value: unknown = JSON.parse(text);
-        return isSelectionDocument(value) ? value : null;
+        const compressedBytes = fromBase64Url(encodedEntries);
+        const jsonBytes = await decompress(compressedBytes);
+        const jsonText = new TextDecoder('utf-8', { fatal: true }).decode(jsonBytes);
+        const parsedDocument: unknown = JSON.parse(jsonText);
+
+        return isSelectionDocument(parsedDocument) ? parsedDocument : null;
     } catch {
         return null;
     }

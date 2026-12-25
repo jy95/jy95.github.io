@@ -1,4 +1,4 @@
-import { fromBase64Url, toBase64Url } from './encoding';
+import { fromBase64Url, toBase64Url } from './sharing';
 
 it('round trips every byte using canonical unpadded Base64 URL encoding', () => {
     const bytes = Uint8Array.from({ length: 256 }, (_, index) => index);

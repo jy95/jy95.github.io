@@ -1,6 +1,6 @@
 import { isSelectionDocument } from '@/domain/selection/validation';
-import { emptySelection, mergeSelections, toggleId } from "@/domain/selection/operations";
-import type { SelectionDocument, SelectionCategory, SelectionIdentifier } from "@/domain/selection/types";
+import { emptySelection, mergeSelections, toggleSelectionId } from '@/domain/selection/operations';
+import type { SelectionCategory, SelectionDocument, SelectionIdentifier } from '@/domain/selection/types';
 import { readSelection, writeSelection, SELECTION_STORAGE_KEY } from './persistence';
 
 export { SELECTION_STORAGE_KEY };
@@ -21,92 +21,160 @@ export const SERVER_SNAPSHOT: SelectionSnapshot = {
     invalid: false,
 };
 
-let snapshot = SERVER_SNAPSHOT;
-const listeners = new Set<() => void>();
+let currentSnapshot = SERVER_SNAPSHOT;
+const selectionSubscribers = new Set<() => void>();
 
-function isUnchanged(next: SnapshotState): boolean {
-    return snapshot.hydrated
-        && snapshot.storageAvailable === next.storageAvailable
-        && snapshot.invalid === next.invalid
-        && snapshot.document === next.document;
+function isSnapshotUnchanged(nextSnapshot: SnapshotState): boolean {
+    return currentSnapshot.hydrated
+        && currentSnapshot.storageAvailable === nextSnapshot.storageAvailable
+        && currentSnapshot.invalid === nextSnapshot.invalid
+        && currentSnapshot.document === nextSnapshot.document;
 }
 
-/** Keeps the snapshot reference stable unless something really changed. */
-function publish(next: SnapshotState) {
-    // Metadata changes must not replace an otherwise unchanged document.
-    if (JSON.stringify(snapshot.document) === JSON.stringify(next.document)) {
-        next = { ...next, document: snapshot.document };
+/** Publishes a new snapshot while keeping the document reference stable when its data is unchanged. */
+function publishSnapshot(nextSnapshot: SnapshotState) {
+    // Metadata changes alone must not make every selection consumer rerender.
+    if (JSON.stringify(currentSnapshot.document) === JSON.stringify(nextSnapshot.document)) {
+        nextSnapshot = { ...nextSnapshot, document: currentSnapshot.document };
     }
-    if (isUnchanged(next)) return;
 
-    snapshot = { ...next, hydrated: true };
-    listeners.forEach(listener => { listener(); });
+    if (isSnapshotUnchanged(nextSnapshot)) return;
+
+    currentSnapshot = { ...nextSnapshot, hydrated: true };
+    selectionSubscribers.forEach(subscriber => { subscriber(); });
 }
 
-/** Re-reads storage. Returns false (and flags storage as unavailable) when it cannot be read. */
-function load(): boolean {
-    const stored = readSelection();
+/** Refreshes the in-memory snapshot from localStorage and reports whether it was readable. */
+function refreshSelectionFromStorage(): boolean {
+    const storageResult = readSelection();
 
-    if (stored.ok) {
-        publish({ document: stored.document, storageAvailable: true, invalid: stored.invalid });
+    if (storageResult.ok) {
+        publishSnapshot({
+            document: storageResult.document,
+            storageAvailable: true,
+            invalid: storageResult.invalid,
+        });
     } else {
-        publish({ document: snapshot.document, storageAvailable: false, invalid: snapshot.invalid });
+        publishSnapshot({
+            document: currentSnapshot.document,
+            storageAvailable: false,
+            invalid: currentSnapshot.invalid,
+        });
     }
-    return stored.ok;
+
+    return storageResult.ok;
 }
 
-function onStorage(event: StorageEvent) {
-    const concernsSelection = event.key === null || event.key === SELECTION_STORAGE_KEY;
-    if (event.storageArea === window.localStorage && concernsSelection) load();
+function handleStorageChange(event: StorageEvent) {
+    const affectsSelection = event.key === null || event.key === SELECTION_STORAGE_KEY;
+
+    if (event.storageArea === window.localStorage && affectsSelection) {
+        refreshSelectionFromStorage();
+    }
 }
 
-export function subscribeSelection(listener: () => void) {
-    listeners.add(listener);
-    if (listeners.size === 1) {
-        window.addEventListener('storage', onStorage);
-        load();
+export function subscribeSelection(subscriber: () => void) {
+    selectionSubscribers.add(subscriber);
+
+    if (selectionSubscribers.size === 1) {
+        window.addEventListener('storage', handleStorageChange);
+        refreshSelectionFromStorage();
     }
 
     return () => {
-        listeners.delete(listener);
-        if (listeners.size === 0) window.removeEventListener('storage', onStorage);
+        selectionSubscribers.delete(subscriber);
+
+        if (selectionSubscribers.size === 0) {
+            window.removeEventListener('storage', handleStorageChange);
+        }
     };
 }
 
-export const getSelectionSnapshot = () => snapshot;
+export const getSelectionSnapshot = () => currentSnapshot;
 
-/** Invalid stored data is only replaced when `reset` is explicitly requested. */
-function mutate(update: (doc: SelectionDocument) => SelectionDocument, reset = false): boolean {
-    if (!load()) return false;
-    if (snapshot.invalid && !reset) return false;
+/**
+ * Re-reads storage before every write so a tab does not overwrite a newer selection.
+ * Invalid data can only be replaced by an explicit reset such as clearing the selection.
+ */
+function updateSelectionDocument(
+    updateDocument: (currentDocument: SelectionDocument) => SelectionDocument,
+    allowInvalidReset = false,
+    expectedDocument?: SelectionDocument
+): boolean {
+    if (!refreshSelectionFromStorage()) return false;
+    if (currentSnapshot.invalid && !allowInvalidReset) return false;
 
-    const next = update(snapshot.document);
-    if (writeSelection(next)) {
-        publish({ document: next, storageAvailable: true, invalid: false });
+    // A lookup may finish after another tab or action has changed the selection.
+    // In that case its missing IDs are stale evidence, so leave the newer document untouched.
+    if (expectedDocument && currentSnapshot.document !== expectedDocument) return true;
+
+    const updatedDocument = updateDocument(currentSnapshot.document);
+
+    if (writeSelection(updatedDocument)) {
+        publishSnapshot({
+            document: updatedDocument,
+            storageAvailable: true,
+            invalid: false,
+        });
         return true;
     }
 
-    publish({ document: snapshot.document, storageAvailable: false, invalid: false });
+    publishSnapshot({
+        document: currentSnapshot.document,
+        storageAvailable: false,
+        invalid: false,
+    });
     return false;
 }
 
-type CategoryItem = { id: string; category: SelectionCategory };
-
-export const toggleSelection = ({ id, category }: CategoryItem) =>
-    mutate(doc => toggleId(doc, category, id));
-
-export const addSelection = (addition: SelectionDocument) =>
-    isSelectionDocument(addition) && mutate(doc => mergeSelections(doc, addition));
-
-export const clearSelection = () => mutate(emptySelection, true);
-
-/** Removes category/identifier pairs in one write against the latest stored document. */
-export const removeSelections = (items: readonly SelectionIdentifier[]) => {
-    return mutate(doc => {
-        const next = { ...doc };
-        for (const { category, selectionId } of items) {
-            next[category] = next[category].filter(id => id !== selectionId);
-        }
-        return next;
-    });
+type SelectionCategoryItem = {
+    id: string;
+    category: SelectionCategory;
 };
+
+export const toggleSelection = ({ id, category }: SelectionCategoryItem) =>
+    updateSelectionDocument(currentDocument => toggleSelectionId(currentDocument, category, id));
+
+export const addSelection = (importedSelection: SelectionDocument) =>
+    isSelectionDocument(importedSelection)
+    && updateSelectionDocument(currentDocument => mergeSelections(currentDocument, importedSelection));
+
+export const clearSelection = () => updateSelectionDocument(emptySelection, true);
+
+// Keep category updates explicit instead of assigning through an untrusted object key.
+function removeSelectionId(
+    selection: SelectionDocument,
+    category: SelectionCategory,
+    selectionId: string
+): SelectionDocument {
+    switch (category) {
+        case 'games':
+            return { ...selection, games: selection.games.filter(id => id !== selectionId) };
+        case 'backlog':
+            return { ...selection, backlog: selection.backlog.filter(id => id !== selectionId) };
+        case 'dlcs':
+            return { ...selection, dlcs: selection.dlcs.filter(id => id !== selectionId) };
+        case 'planning':
+            return { ...selection, planning: selection.planning.filter(id => id !== selectionId) };
+        default: {
+            const unhandledCategory: never = category;
+            return unhandledCategory;
+        }
+    }
+}
+
+/**
+ * Removes missing IDs with one write, but only if the stored document is still the
+ * exact document that was resolved against the catalogue.
+ */
+export const removeSelections = (
+    items: readonly SelectionIdentifier[],
+    expectedDocument: SelectionDocument
+) => updateSelectionDocument(
+    currentDocument => items.reduce(
+        (selection, item) => removeSelectionId(selection, item.category, item.selectionId),
+        currentDocument
+    ),
+    false,
+    expectedDocument
+);

@@ -6,32 +6,38 @@ import { useTranslations } from 'next-intl';
 import Button from '@mui/material/Button';
 import { Link } from '@/i18n/routing';
 
-import { hasNewIds, isEmpty } from '@/domain/selection/operations';
-import { addSelection } from "@/features/selection/storage/store";
-
+import { hasNewSelectionIds, isSelectionEmpty } from '@/domain/selection/operations';
+import { addSelection } from '@/features/selection/storage/store';
 import type { SelectionDocument } from '@/domain/selection/types';
 
 type ImportSelectionActionProps = {
-  document: SelectionDocument;
-  personal: SelectionDocument;
+    document: SelectionDocument;
+    personal: SelectionDocument;
 };
 
-export function ImportSelectionAction({ document, personal }: ImportSelectionActionProps) {
-  const [failed, setFailed] = useState(false);
-  const t = useTranslations('selection');
-  const canImport = hasNewIds(document, personal);
+export function ImportSelectionAction({
+    document: importedSelection,
+    personal: personalSelection,
+}: ImportSelectionActionProps) {
+    const [importFailed, setImportFailed] = useState(false);
+    const t = useTranslations('selection');
+    const hasNewEntries = hasNewSelectionIds(importedSelection, personalSelection);
 
-  return (
-    <>
-      {failed && <Alert severity="error">{t('storageUnavailable')}</Alert>}
-      {!isEmpty(document) && (
-        <Button variant="contained" disabled={!canImport} onClick={() => setFailed(!addSelection(document))}>
-          {t(canImport ? 'import' : 'imported')}
-        </Button>
-      )}
-      <Button component={Link} href="/selection">
-        {t('openOwn')}
-      </Button>
-    </>
-  );
+    function handleImport() {
+        setImportFailed(!addSelection(importedSelection));
+    }
+
+    return (
+        <>
+            {importFailed && <Alert severity="error">{t('storageUnavailable')}</Alert>}
+            {!isSelectionEmpty(importedSelection) && (
+                <Button variant="contained" disabled={!hasNewEntries} onClick={handleImport}>
+                    {t(hasNewEntries ? 'import' : 'imported')}
+                </Button>
+            )}
+            <Button component={Link} href="/selection">
+                {t('openOwn')}
+            </Button>
+        </>
+    );
 }

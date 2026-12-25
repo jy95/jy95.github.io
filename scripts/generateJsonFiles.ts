@@ -1,6 +1,7 @@
 import { fileURLToPath } from "node:url";
 import { dirname, resolve } from "node:path";
 import { openDatabase } from './common/db';
+import { generateSelectionData } from "./generateSelectionData";
 
 // Import extractors
 import {
@@ -51,7 +52,8 @@ const FILES = {
     "TIER_LIST_TESTS": resolve(__dirname, '..', 'src/app/api/tier-lists/tests/tests.json'),
     "RELATED_GAMES": resolve(__dirname, '..', 'src/app/api/related-games/related-games.json'),
     "LLMS": resolve(__dirname, '..', 'src/app/llms.txt/llms.txt'),
-    "COMPANIES": resolve(__dirname, '..', 'src/app/api/companies/companies.json')
+    "COMPANIES": resolve(__dirname, '..', 'src/app/api/companies/companies.json'),
+    "SELECTION_DATA": resolve(__dirname, '..', 'public/selection-data')
 }
 
 const db = openDatabase({ readonly: true });
@@ -86,6 +88,12 @@ try {
         backlog: FILES.BACKLOG,
         planning: FILES.PLANNING
     });
+    await generateSelectionData({
+        games: FILES.GAMES,
+        backlog: FILES.BACKLOG,
+        dlcs: FILES.DLCS,
+        planning: FILES.PLANNING,
+    }, FILES.SELECTION_DATA);
 } finally {
     db.close();
 }

@@ -11,7 +11,7 @@ type SelectionDetailProps = {
 };
 
 export function SelectionDetail({ detail, shared, onClose }: SelectionDetailProps) {
-    if (!detail) return null;
+    if (!detail || detail.source === 'missing') return null;
 
     return (
         <Suspense fallback={null}>

@@ -407,7 +407,10 @@
             "dlcs": "DLCs",
             "planning": "Planned games"
         },
-        "kinds": "Content kinds"
+        "kinds": "Content kinds",
+        "unavailable": {
+            "title": "Unavailable item"
+        }
     },
     "detailMetadata": {
         "game": {
