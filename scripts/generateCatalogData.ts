@@ -1,6 +1,5 @@
 import { mkdir, readFile, rm } from "node:fs/promises";
 import { resolve } from "node:path";
-import { fileURLToPath } from "node:url";
 import { writeJsonFile } from "./extractors/common/runExtractor";
 
 import { buildCardGame } from "../src/domain/games";
@@ -90,14 +89,4 @@ export async function generateCatalogData(
     }
 
     console.log(`Generated ${writtenIds.size} catalogue entries in ${outputDirectory}`);
-}
-
-if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-    const root = process.cwd();
-    await generateCatalogData({
-        games: resolve(root, "src/app/api/games/games.json"),
-        backlog: resolve(root, "src/app/api/backlog/backlog.json"),
-        dlcs: resolve(root, "src/app/api/dlcs/dlcs.json"),
-        planning: resolve(root, "src/app/api/planning/planning.json"),
-    });
 }
