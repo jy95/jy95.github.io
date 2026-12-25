@@ -48,10 +48,7 @@ function clickShareButton() {
 }
 
 function expectNoErrorFeedback() {
-    const alert = screen.queryByRole('alert');
-
-    // The successful clipboard Snackbar also has role="alert"; only error feedback is forbidden.
-    expect(alert === null || alert.textContent === messages.selection.copied).toBe(true);
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
     expect(screen.queryByText(messages.selection.compressionUnavailable)).not.toBeInTheDocument();
 }
@@ -80,7 +77,6 @@ it('writes to the clipboard and opens native sharing when both are available', a
             title: messages.selection.title,
             url: expectedShareUrl(),
         });
-        expect(screen.getByText(messages.selection.copied)).toBeInTheDocument();
     });
 
     expect(encode).toHaveBeenCalledExactlyOnceWith(selectionDocument);
@@ -103,8 +99,6 @@ it('still shares natively when clipboard access is unavailable', async () => {
             url: expectedShareUrl(),
         });
     });
-
-    expect(screen.queryByText(messages.selection.copied)).not.toBeInTheDocument();
     expectNoErrorFeedback();
 });
 
@@ -127,12 +121,10 @@ it('still shares natively when the clipboard rejects the write', async () => {
             url: expectedShareUrl(),
         });
     });
-
-    expect(screen.queryByText(messages.selection.copied)).not.toBeInTheDocument();
     expectNoErrorFeedback();
 });
 
-it('keeps the copied confirmation when native sharing is unavailable', async () => {
+it('copies the URL when native sharing is unavailable', async () => {
     vi.spyOn(sharing, 'encodeSelection').mockResolvedValue('encoded');
     const writeText = vi.fn().mockResolvedValue(undefined);
 
@@ -144,7 +136,6 @@ it('keeps the copied confirmation when native sharing is unavailable', async () 
 
     await waitFor(() => {
         expect(writeText).toHaveBeenCalledExactlyOnceWith(expectedShareUrl());
-        expect(screen.getByText(messages.selection.copied)).toBeInTheDocument();
     });
 
     expectNoErrorFeedback();
@@ -171,7 +162,6 @@ it.each([
             title: messages.selection.title,
             url: expectedShareUrl(),
         });
-        expect(screen.getByText(messages.selection.copied)).toBeInTheDocument();
     });
 
     if (cancelled) {
@@ -214,7 +204,6 @@ it('reports encoding failures and remains usable for a later attempt', async () 
             title: messages.selection.title,
             url: expectedShareUrl('retry'),
         });
-        expect(screen.getByText(messages.selection.copied)).toBeInTheDocument();
     });
 
     expect(encode).toHaveBeenNthCalledWith(1, selectionDocument);

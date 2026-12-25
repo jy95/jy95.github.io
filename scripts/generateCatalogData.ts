@@ -1,6 +1,6 @@
-import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
+import { mkdir, readFile, rm } from "node:fs/promises";
 import { resolve } from "node:path";
-import { fileURLToPath } from "node:url";
+import { writeJsonFile } from "./extractors/common/runExtractor";
 
 import { buildCardGame } from "../src/domain/games";
 import type { RawGame, CardGame } from "../src/domain/games/types";
@@ -51,17 +51,13 @@ async function writeEntry(
     const categoryDirectory = resolve(outputDirectory, category);
     await mkdir(categoryDirectory, { recursive: true });
 
-    await writeFile(
-        resolve(categoryDirectory, `${encodeURIComponent(game.id)}.json`),
-        `${JSON.stringify(game)}\n`,
-        "utf-8"
-    );
+    await writeJsonFile(resolve(categoryDirectory, `${encodeURIComponent(game.id)}.json`), game);
 }
 
-/** Generates one public JSON resource for every selectable item. */
-export async function generateSelectionData(
+/** Generates one public JSON resource for every catalogue item. */
+export async function generateCatalogData(
     paths: GeneratorPaths,
-    outputDirectory = resolve(process.cwd(), "public/selection-data")
+    outputDirectory = resolve(process.cwd(), "public/catalog-data")
 ): Promise<void> {
     await rm(outputDirectory, { recursive: true, force: true });
     await mkdir(outputDirectory, { recursive: true });
@@ -92,15 +88,5 @@ export async function generateSelectionData(
         await writeEntry(outputDirectory, entry.category, entry.game);
     }
 
-    console.log(`Generated ${writtenIds.size} selection entries in ${outputDirectory}`);
-}
-
-if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-    const root = process.cwd();
-    await generateSelectionData({
-        games: resolve(root, "src/app/api/games/games.json"),
-        backlog: resolve(root, "src/app/api/backlog/backlog.json"),
-        dlcs: resolve(root, "src/app/api/dlcs/dlcs.json"),
-        planning: resolve(root, "src/app/api/planning/planning.json"),
-    });
+    console.log(`Generated ${writtenIds.size} catalogue entries in ${outputDirectory}`);
 }

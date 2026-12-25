@@ -391,7 +391,6 @@
         "clearConfirm": "Retirer tous les éléments de votre sélection ?",
         "cancel": "Annuler",
         "share": "Partager la sélection",
-        "copied": "Lien copié",
         "storageInvalid": "La sélection enregistrée est invalide ou endommagée. Videz votre sélection pour la réinitialiser.",
         "storageUnavailable": "Le stockage du navigateur est indisponible. Les modifications de votre sélection n’ont pas pu être enregistrées.",
         "imported": "Tous les éléments sont dans ma sélection",

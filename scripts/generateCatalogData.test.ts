@@ -1,15 +1,15 @@
 import { mkdtemp, readFile, mkdir, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { resolve } from 'node:path';
-import { generateSelectionData } from './generateSelectionData';
+import { generateCatalogData } from './generateCatalogData';
 
 let root: string;
 let output: string;
 let paths: { games: string; backlog: string; dlcs: string; planning: string };
 
 beforeEach(async () => {
-    root = await mkdtemp(resolve(tmpdir(), 'selection-data-'));
-    output = resolve(root, 'public/selection-data');
+    root = await mkdtemp(resolve(tmpdir(), 'catalog-data-'));
+    output = resolve(root, 'public/catalog-data');
     paths = {
         games: resolve(root, 'games.json'),
         backlog: resolve(root, 'backlog.json'),
@@ -38,7 +38,7 @@ beforeEach(async () => {
 afterEach(async () => rm(root, { recursive: true, force: true }));
 
 it('writes one typed file per category and selection ID', async () => {
-    await generateSelectionData(paths, output);
+    await generateCatalogData(paths, output);
 
     const entries = await Promise.all([
         readFile(resolve(output, 'games/shared-id.json'), 'utf-8'),
@@ -63,7 +63,7 @@ it('removes stale files before regenerating the selection resources', async () =
     await mkdir(output, { recursive: true });
     await writeFile(resolve(output, 'stale.json'), '{}');
 
-    await generateSelectionData(paths, output);
+    await generateCatalogData(paths, output);
 
     await expect(readFile(resolve(output, 'stale.json'), 'utf-8')).rejects.toThrow();
 });

@@ -42,7 +42,7 @@ it('makes one request per selected entry and preserves document order', async ()
     const document = { ...emptySelection(), games: ['game-2', 'game-1'], backlog: ['backlog-1'] };
     const fetchMock = vi.fn(async (input: RequestInfo | URL) => {
         const url = String(input);
-        const [, category, id] = url.match(/selection-data\/([^/]+)\/([^/]+)\.json$/) ?? [];
+        const [, category, id] = url.match(/catalog-data\/([^/]+)\/([^/]+)\.json$/) ?? [];
         return createResponse(
             200,
             createGame(category as SelectionCategory, decodeURIComponent(id ?? ''))
@@ -54,9 +54,9 @@ it('makes one request per selected entry and preserves document order', async ()
 
     expect(fetchMock).toHaveBeenCalledTimes(3);
     expect(fetchMock.mock.calls.map(([url]) => String(url))).toEqual([
-        '/selection-data/games/game-2.json',
-        '/selection-data/games/game-1.json',
-        '/selection-data/backlog/backlog-1.json',
+        '/catalog-data/games/game-2.json',
+        '/catalog-data/games/game-1.json',
+        '/catalog-data/backlog/backlog-1.json',
     ]);
     expect(result).toEqual({
         data: [
