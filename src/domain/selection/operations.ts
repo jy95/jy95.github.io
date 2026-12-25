@@ -1,3 +1,4 @@
+import { SELECTION_CATEGORIES } from './categories';
 import type { SelectionCategory, SelectionDocument } from './types';
 
 /** Removes duplicate IDs without changing their first-seen order. */
@@ -52,17 +53,13 @@ export function toggleSelectionId(
 }
 
 export const isSelectionEmpty = (selectionDocument: SelectionDocument): boolean =>
-    selectionDocument.games.length === 0 &&
-    selectionDocument.backlog.length === 0 &&
-    selectionDocument.dlcs.length === 0 &&
-    selectionDocument.planning.length === 0;
+    Object.values(selectionDocument).every(selectionIds => selectionIds.length === 0);
 
 /** Reports whether an imported selection contains at least one ID not saved personally. */
 export const hasNewSelectionIds = (
     importedSelection: SelectionDocument,
     personalSelection: SelectionDocument
 ): boolean =>
-    importedSelection.games.some(selectionId => !personalSelection.games.includes(selectionId)) ||
-    importedSelection.backlog.some(selectionId => !personalSelection.backlog.includes(selectionId)) ||
-    importedSelection.dlcs.some(selectionId => !personalSelection.dlcs.includes(selectionId)) ||
-    importedSelection.planning.some(selectionId => !personalSelection.planning.includes(selectionId));
+    SELECTION_CATEGORIES.some(category =>
+        importedSelection[category].some(selectionId => !personalSelection[category].includes(selectionId))
+    );
