@@ -55,11 +55,16 @@ export function toggleSelectionId(
 export const isSelectionEmpty = (selectionDocument: SelectionDocument): boolean =>
     Object.values(selectionDocument).every(selectionIds => selectionIds.length === 0);
 
+function hasNewIds(importedIds: string[], personalIds: string[]): boolean {
+    return importedIds.some(selectionId => !personalIds.includes(selectionId));
+}
+
 /** Reports whether an imported selection contains at least one ID not saved personally. */
 export const hasNewSelectionIds = (
     importedSelection: SelectionDocument,
     personalSelection: SelectionDocument
 ): boolean =>
-    SELECTION_CATEGORIES.some(category =>
-        importedSelection[category].some(selectionId => !personalSelection[category].includes(selectionId))
-    );
+    hasNewIds(importedSelection.games, personalSelection.games) ||
+    hasNewIds(importedSelection.backlog, personalSelection.backlog) ||
+    hasNewIds(importedSelection.dlcs, personalSelection.dlcs) ||
+    hasNewIds(importedSelection.planning, personalSelection.planning);
