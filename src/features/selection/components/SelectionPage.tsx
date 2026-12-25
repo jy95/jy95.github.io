@@ -49,6 +49,21 @@ function SelectionBody({
     );
 }
 
+function isSelectionLoading(
+    selectionState: ReturnType<typeof useSelectionDocument>,
+    shouldLoadEntries: boolean,
+    entriesQuery: SelectionEntriesQuery,
+): boolean {
+    return selectionState.status === 'loading'
+        || (shouldLoadEntries && (
+            entriesQuery.isFetching
+            || (
+                entriesQuery.currentData === undefined
+                && !entriesQuery.isError
+            )
+        ));
+}
+
 export default function SelectionPage() {
     const commonTranslations = useTranslations('common');
     const selectionState = useSelectionDocument();
@@ -61,16 +76,7 @@ export default function SelectionPage() {
     });
 
     // currentData belongs to the active query argument; data may still belong to the previous selection.
-    if (
-        selectionState.status === 'loading'
-        || (shouldLoadEntries && (
-            selectionEntriesQuery.isFetching
-            || (
-                selectionEntriesQuery.currentData === undefined
-                && !selectionEntriesQuery.isError
-            )
-        ))
-    ) {
+    if (isSelectionLoading(selectionState, shouldLoadEntries, selectionEntriesQuery)) {
         return <CircularProgress aria-label={commonTranslations('loading')} />;
     }
 
