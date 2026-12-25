@@ -27,7 +27,7 @@ export default function NameCountSortSelect<S extends NameCountSort>({ value, op
                 { value: 'count', label: commonSort('fields.count') },
             ]}
             directionLabels={{ asc: commonSort('direction.asc'), desc: commonSort('direction.desc') }}
-            onFieldChange={field => changeSort(field, direction)}
-            onDirectionChange={direction => changeSort(field, direction)} />
+            onFieldChange={field => { changeSort(field, direction); }}
+            onDirectionChange={direction => { changeSort(field, direction); }} />
     );
 }

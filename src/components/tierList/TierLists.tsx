@@ -46,7 +46,7 @@ export function TierLists<T extends RawType>({
         error: categoriesError,
         refetch: refetchCategories,
     } = useGetSortedCategoriesQuery(sortOrder);
-    const toggleSort = () => setSortOrder(prev => (prev === "asc" ? "desc" : "asc"));
+    const toggleSort = () => { setSortOrder(prev => (prev === "asc" ? "desc" : "asc")); };
 
     // When loading
     if (isLoadingData || isLoadingCategories) {

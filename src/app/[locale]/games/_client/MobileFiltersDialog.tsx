@@ -45,10 +45,10 @@ export default function MobileFiltersDialog({ filters, filtersId, onChange, onCl
                 </IconButton>
             </DialogTitle>
             <DialogContent dividers sx={{ px: { xs: 2, sm: 3 }, py: 3, overflowX: 'hidden' }}>
-                <GamesFilterControls filters={draft} onChange={changes => setDraft(current => ({ ...current, ...changes }))} />
+                <GamesFilterControls filters={draft} onChange={changes => { setDraft(current => ({ ...current, ...changes })); }} />
             </DialogContent>
             <DialogActions sx={{ p: 2, pb: 'max(16px, env(safe-area-inset-bottom))', gap: 1, flexShrink: 0 }}>
-                <Button variant="outlined" onClick={() => setDraft({ platform: undefined, genres: [], releaseDateFrom: undefined, releaseDateTo: undefined })} sx={{ minHeight: 44, flex: 1 }}>
+                <Button variant="outlined" onClick={() => { setDraft({ platform: undefined, genres: [], releaseDateFrom: undefined, releaseDateTo: undefined }); }} sx={{ minHeight: 44, flex: 1 }}>
                     {t('filterActions.clear')}
                 </Button>
                 <Button variant="contained" onClick={() => { onChange(draft); onClose(); }} sx={{ minHeight: 44, flex: 1 }}>

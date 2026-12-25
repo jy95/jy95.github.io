@@ -38,7 +38,7 @@ export default function CompaniesGallery() {
             <Box data-testid="companies-controls" sx={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 1 }}>
                 <RoleToggle
                     value={role}
-                    onChange={role => updateArgs({ role })}
+                    onChange={role => { updateArgs({ role }); }}
                     labels={{
                         all: t("roles.all"),
                         developer: t("roles.developer"),

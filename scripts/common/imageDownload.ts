@@ -36,7 +36,7 @@ export async function downloadImageBuffer(
     const { timeoutMs = 10_000, userAgent = DEFAULT_USER_AGENT } = options;
 
     const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
+    const timeoutId = setTimeout(() => { controller.abort(); }, timeoutMs);
 
     try {
         const response = await fetch(url, {

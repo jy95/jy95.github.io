@@ -37,7 +37,7 @@ export default function ResponsiveSelect(props: Props) {
             id={id}
             label={label}
             value={value}
-            onChange={event => onChange(event.target.value)}
+            onChange={event => { onChange(event.target.value); }}
             slotProps={{
                 inputLabel: { shrink: true, id: `${id}-label` },
                 input: {

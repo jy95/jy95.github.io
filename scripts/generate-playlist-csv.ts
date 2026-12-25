@@ -36,7 +36,7 @@ const generateFilters = (playListIds: string[]): string => `playlist==${playList
 // Récupération dynamique des playlists depuis la base de données SQLite
 const db = openDatabase({ readonly: true });
 
-const yearsSet: Set<string> = new Set([YEAR]);
+const yearsSet = new Set<string>([YEAR]);
 const gamesWithPlaylists = fetchGamesWithPlaylists(db, yearsSet);
 db.close();
 
@@ -85,7 +85,7 @@ oAuth2Client.getToken(code, (err, token) => {
   }
   if (token) {
     oAuth2Client.setCredentials(token);
-    callApi(oAuth2Client);
+    void callApi(oAuth2Client);
   }
 });
 

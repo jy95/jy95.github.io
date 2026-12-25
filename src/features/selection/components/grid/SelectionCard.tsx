@@ -54,7 +54,7 @@ export function SelectionCard({ entry, onDetail, selectable = true }: SelectionC
     <BaseCard
       item={entry.game}
       badgesSlot={() => badge}
-      onClick={() => onDetail(entry)}
+      onClick={() => { onDetail(entry); }}
       overlayPersistent
       overlaySlot={game => <GameCardOverlay game={game} />}
       actionsSlot={game => selectable && (

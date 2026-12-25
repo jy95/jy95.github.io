@@ -78,7 +78,7 @@ export default function NavigationGroup({ item, parentPath = "", selectedPath, m
         hint={item.hintKey ? t(item.hintKey) : undefined}
         href={hasChildren ? undefined : itemPath}
         selected={isSelected}
-        onClick={isToggle ? () => setOpen(value => !value) : undefined}
+        onClick={isToggle ? () => { setOpen(value => !value); } : undefined}
         expanded={open}
         hasChildren={hasChildren}
         miniPopoverContent={childList}

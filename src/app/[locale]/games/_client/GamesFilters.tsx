@@ -46,7 +46,7 @@ export default function GamesFilters({ filters, onChange }: Props) {
                 }}
             >
                 <Box sx={{ flex: { xs: '1 1 100%', md: '1 1 300px' }, maxWidth: { md: 560 }, minWidth: 0 }}>
-                    <TitleFilter value={filters.title ?? ''} onChange={title => onChange({ title })} />
+                    <TitleFilter value={filters.title ?? ''} onChange={title => { onChange({ title }); }} />
                 </Box>
                 <GamesFilterTrigger
                     triggerId={triggerId}
@@ -60,11 +60,11 @@ export default function GamesFilters({ filters, onChange }: Props) {
                     }}
                 />
                 <Box sx={{ ml: 'auto', flex: { xs: '1 1 160px', md: '0 0 280px' }, maxWidth: { xs: 240, md: 280 }, minWidth: 0 }}>
-                    <SortSelect value={filters.sort} onChange={sort => onChange({ sort })} />
+                    <SortSelect value={filters.sort} onChange={sort => { onChange({ sort }); }} />
                 </Box>
             </Box>
             {isMobile ? (
-                filtersOpen && <MobileFiltersDialog filters={filters} filtersId={filtersId} onChange={onChange} onClose={() => setFiltersOpen(false)} />
+                filtersOpen && <MobileFiltersDialog filters={filters} filtersId={filtersId} onChange={onChange} onClose={() => { setFiltersOpen(false); }} />
             ) : (
                 <DesktopFiltersPanel open={filtersOpen} filters={filters} filtersId={filtersId} triggerId={triggerId} onChange={onChange} />
             )}

@@ -51,7 +51,7 @@ function LanguageToggleInner(props: Props) {
     { value: 'en', label: props.englishLabel },
   ] as const;
 
-  const handleClose = () => setAnchorEl(null);
+  const handleClose = () => { setAnchorEl(null); };
 
   const changeLanguage = (nextLocale: Locale) => {
     handleClose();
@@ -76,7 +76,7 @@ function LanguageToggleInner(props: Props) {
     <>
       <Tooltip title={props.languageTitle} disableTouchListener>
         <Button
-          onClick={event => setAnchorEl(event.currentTarget)}
+          onClick={event => { setAnchorEl(event.currentTarget); }}
           size="small"
           aria-label={props.languageTitle}
           aria-controls={open ? 'language-menu' : undefined}
@@ -107,7 +107,7 @@ function LanguageToggleInner(props: Props) {
         anchorOrigin={{ horizontal: 'right', vertical: 'bottom' }}
       >
         {options.map(({ value, label }) => (
-          <MenuItem key={value} selected={locale === value} onClick={() => changeLanguage(value)}>
+          <MenuItem key={value} selected={locale === value} onClick={() => { changeLanguage(value); }}>
             <ListItemIcon>
               <CheckIcon
                 fontSize="small"

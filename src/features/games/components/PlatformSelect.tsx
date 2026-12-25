@@ -30,7 +30,7 @@ function PlatformSelect({ value: selectedPlatform, onChange }: Props) {
                     {option.name}
                 </li>
             )}
-            onChange={(_event, value) => onChange(value?.id)}
+            onChange={(_event, value) => { onChange(value?.id); }}
             value={
                 selectedPlatform !== undefined ? {
                     id: selectedPlatform,
