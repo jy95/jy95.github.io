@@ -10,12 +10,12 @@ import GameDetailContent from "@/features/games/detail/GameDetailContent";
 import GameToolbar from "@/features/games/detail/GameToolbar";
 import { useGameDetails } from "@/features/games/detail/useGameDetails";
 
-const fallbackPaths: Record<GameDetailsResource, string> = {
+const fallbackPaths = {
     games: "/games",
     dlcs: "/dlcs",
     planning: "/planning",
     backlog: "/backlog",
-};
+} as const;
 
 type Props = {
     params: Promise<{ id: string }>;
