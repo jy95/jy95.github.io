@@ -8,7 +8,6 @@ import type { SelectionDocument, SelectionEntry } from '@/domain/selection/types
 
 type SelectionContentProps = {
     entries: SelectionEntry[];
-    lookupComplete: boolean;
     document: SelectionDocument;
     personal: SelectionDocument;
     shared: boolean;
