@@ -57,7 +57,7 @@ export function SelectionContent({
             <SelectionDetail
                 detail={selectedDetail}
                 shared={isSharedSelection}
-                onClose={() => setSelectedDetail(null)}
+                onClose={() => { setSelectedDetail(null); }}
             />
         </>
     );
