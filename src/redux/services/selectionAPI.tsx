@@ -75,21 +75,20 @@ export async function fetchSelectionEntries(
 ): Promise<{ data: SelectionEntry[] } | { error: FetchBaseQueryError }> {
     const identifiers = getSelectionIdentifiers(document);
     const entries: SelectionEntry[] = [];
+    let failure: FetchBaseQueryError | undefined;
 
     for (let index = 0; index < identifiers.length; index += MAX_CONCURRENT_REQUESTS) {
         const batch = identifiers.slice(index, index + MAX_CONCURRENT_REQUESTS);
         const results = await Promise.all(batch.map(identifier => fetchSelectionEntry(identifier, signal)));
 
-        const failure = results.find(
+        failure ??= results.find(
             (result): result is FetchBaseQueryError => result !== undefined && !('source' in result)
         );
-
-        if (failure) return { error: failure };
 
         entries.push(...results.filter((result): result is SelectionEntry => result !== undefined));
     }
 
-    return { data: entries };
+    return failure ? { error: failure } : { data: entries };
 }
 
 export const selectionAPI = api.injectEndpoints({
