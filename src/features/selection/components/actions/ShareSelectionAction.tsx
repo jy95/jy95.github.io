@@ -61,7 +61,7 @@ export function ShareSelectionAction({ document: selectionDocument }: ShareSelec
 
     function handleShare() {
         // React event handlers should stay synchronous; handle async failures explicitly.
-        void shareSelection().catch(error => {
+        void shareSelection().catch((error: unknown) => {
             console.error('Failed to share selection:', error);
         });
     }
