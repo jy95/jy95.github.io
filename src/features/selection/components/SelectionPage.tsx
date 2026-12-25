@@ -1,16 +1,19 @@
 'use client';
 
+import type { ReactNode } from 'react';
 import { useTranslations } from 'next-intl';
 import CircularProgress from '@mui/material/CircularProgress';
 import Stack from '@mui/material/Stack';
 
 import QueryErrorState from '@/components/common/QueryErrorState';
-import { isSelectionEmpty } from '@/domain/selection/operations';
+import { emptySelection, isSelectionEmpty } from '@/domain/selection/operations';
 import { useGetSelectionEntriesQuery } from '@/redux/services/selectionAPI';
-import { SelectionContent } from './page/SelectionContent';
 import { SelectionHeader } from './page/SelectionHeader';
+import { SelectionContent } from './page/SelectionContent';
 import { SelectionNotices } from './page/SelectionNotices';
 import { useSelectionDocument } from './page/useSelectionDocument';
+
+const EMPTY_SELECTION = emptySelection();
 
 type SelectionState = Exclude<ReturnType<typeof useSelectionDocument>, { status: 'loading' }>;
 type SelectionEntriesQuery = ReturnType<typeof useGetSelectionEntriesQuery>;
@@ -65,8 +68,11 @@ function isSelectionEntriesLoading(
 export default function SelectionPage() {
     const commonTranslations = useTranslations('common');
     const selectionState = useSelectionDocument();
-    const selectedDocument = selectionState.document;
-    const shouldLoadEntries = !isSelectionEmpty(selectedDocument);
+    const selectedDocument = selectionState.status === 'ready'
+        ? selectionState.document
+        : EMPTY_SELECTION;
+    const shouldLoadEntries = selectionState.status === 'ready'
+        && !isSelectionEmpty(selectedDocument);
 
     // Empty and unresolved selections should not trigger a catalogue request.
     const selectionEntriesQuery = useGetSelectionEntriesQuery(selectedDocument, {
@@ -81,9 +87,12 @@ export default function SelectionPage() {
         return <CircularProgress aria-label={commonTranslations('loading')} />;
     }
 
+    const isSharedSelection = selectionState.status === 'error'
+        || selectionState.shared;
+
     return (
         <Stack spacing={2}>
-            <SelectionHeader shared={selectionState.shared} />
+            <SelectionHeader shared={isSharedSelection} />
             <SelectionBody selectionState={selectionState} entriesQuery={selectionEntriesQuery} />
         </Stack>
     );
