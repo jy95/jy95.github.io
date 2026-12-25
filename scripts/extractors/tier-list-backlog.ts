@@ -21,7 +21,8 @@ export async function extractAndSaveTierListBacklog(db: Database, outputPath: st
     outputPath,
     BACKLOG_QUERY,
     (entry) => {
-      const { category_slug: _, ...backlogEntry } = entry;
+      const backlogEntry = { ...entry };
+      Reflect.deleteProperty(backlogEntry, "category_slug");
       return {
         ...backlogEntry,
         id: String(backlogEntry.id),

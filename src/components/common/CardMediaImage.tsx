@@ -28,11 +28,18 @@ type ImageProps = {
     sizes?: string;
 };
 
-const RATIO_PADDING_MAP: Record<CardAspectRatio, string> = {
-    square: '100%',     // 1:1 original ratio
-    portrait: '133.33%', // 3:4 aspect ratio
-    video: '56.25%',    // 16:9 aspect ratio
-};
+function getRatioPadding(ratio: CardAspectRatio): string {
+    switch (ratio) {
+        case 'square':
+            return '100%';
+        case 'portrait':
+            return '133.33%';
+        case 'video':
+            return '56.25%';
+        default:
+            return '100%';
+    }
+}
 
 export function CardMediaImage({
     src,
@@ -52,7 +59,7 @@ export function CardMediaImage({
             }}
         >
             <div style={{
-                paddingTop: RATIO_PADDING_MAP[ratio],
+                paddingTop: getRatioPadding(ratio),
                 position: "relative",
                 width: "100%"
             }}>

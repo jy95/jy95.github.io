@@ -108,7 +108,9 @@ export default function NavigationItem(props: NavItemProps) {
         sx={{ py: 0, px: 1, width: "100%", maxWidth: "100%", boxSizing: "border-box", overflow: "visible" }}
         onMouseEnter={() => hasPopup && setOpen(true)}
         onMouseLeave={() => { setOpen(false); }}
-        onKeyDown={event => event.key === "Escape" && setOpen(false)}
+        onKeyDown={event => {
+          if (event.key === "Escape") setOpen(false);
+        }}
       >
         {href ? (
           <ListItemButton component={Link} href={href as Href} aria-current={selected ? "page" : undefined} {...common}>
@@ -134,7 +136,11 @@ export default function NavigationItem(props: NavItemProps) {
             <Paper component="nav" aria-label={title} elevation={1}
               sx={{ py: 0.5, width: 300, maxWidth: "85vw", boxSizing: "border-box",
                 maxHeight: "80vh", overflowX: "hidden", overflowY: "auto" }}
-              onClick={event => event.target instanceof Element && event.target.closest("a") && setOpen(false)}>
+              onClick={event => {
+                if (event.target instanceof Element && event.target.closest("a")) {
+                  setOpen(false);
+                }
+              }}>
               {props.miniPopoverContent}
             </Paper>
           </Popper>
