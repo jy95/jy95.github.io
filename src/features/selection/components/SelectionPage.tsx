@@ -7,8 +7,8 @@ import Stack from '@mui/material/Stack';
 import QueryErrorState from '@/components/common/QueryErrorState';
 import { isSelectionEmpty } from '@/domain/selection/operations';
 import { useGetSelectionEntriesQuery } from '@/redux/services/selectionAPI';
-import { SelectionHeader } from './page/SelectionHeader';
 import { SelectionContent } from './page/SelectionContent';
+import { SelectionHeader } from './page/SelectionHeader';
 import { SelectionNotices } from './page/SelectionNotices';
 import { useSelectionDocument } from './page/useSelectionDocument';
 
