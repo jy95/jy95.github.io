@@ -48,6 +48,15 @@ it('preserves category/identifier order', () => {
     const document: SelectionDocument = { games: ['missing-2', 'same', 'missing-1'], dlcs: ['dlc'], backlog: ['same', 'absent'], planning: ['planned'] };
     const resolved = resolveSelection([backlog, games], document);
     expect(resolved.entries).toEqual([games, backlog]);
+    expect(resolved.displayEntries).toEqual([
+        { source: 'missing', category: 'games', selectionId: 'missing-2' },
+        games,
+        { source: 'missing', category: 'games', selectionId: 'missing-1' },
+        { source: 'missing', category: 'dlcs', selectionId: 'dlc' },
+        backlog,
+        { source: 'missing', category: 'backlog', selectionId: 'absent' },
+        { source: 'missing', category: 'planning', selectionId: 'planned' },
+    ]);
     expect(resolved.missing).toEqual([
         { category: 'games', selectionId: 'missing-2' },
         { category: 'games', selectionId: 'missing-1' },
