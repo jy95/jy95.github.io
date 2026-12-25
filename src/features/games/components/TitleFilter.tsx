@@ -11,11 +11,11 @@ export default function TitleFilter({ value, onChange, label, placeholder }: Pro
     const [input, setInput] = useState({ source: value, text: value });
     // Back/forward or another external title update cancels any pending edit.
     if (input.source !== value) setInput({ source: value, text: value });
-    const publish = useEffectEvent((title: string) => onChange(title));
+    const publish = useEffectEvent((title: string) => { onChange(title); });
     useEffect(() => {
         if (input.text === value) return;
         const timer = setTimeout(() => publish(input.text), 300);
-        return () => clearTimeout(timer);
+        return () => { clearTimeout(timer); };
     }, [input.text, value]);
 
     return (
@@ -26,7 +26,7 @@ export default function TitleFilter({ value, onChange, label, placeholder }: Pro
             fullWidth
             slotProps={{ input: { startAdornment: <InputAdornment position="start"><SearchIcon /></InputAdornment> } }}
             value={input.text}
-            onChange={event => setInput({ source: value, text: event.target.value })}
+            onChange={event => { setInput({ source: value, text: event.target.value }); }}
         />
     );
 }

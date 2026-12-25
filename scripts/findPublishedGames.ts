@@ -3,7 +3,7 @@ import { openDatabase } from './common/db';
 import type { Database as SQLDatabase } from 'better-sqlite3';
 
 // Set of years to match
-const yearsToMatch: Set<string> = new Set(['2026']);
+const yearsToMatch = new Set<string>(['2026']);
 
 interface GameRow {
     identifier: string;

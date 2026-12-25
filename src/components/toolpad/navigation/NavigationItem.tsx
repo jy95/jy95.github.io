@@ -103,11 +103,11 @@ export default function NavigationItem(props: NavItemProps) {
   };
 
   return (
-    <ClickAwayListener onClickAway={() => setOpen(false)}>
+    <ClickAwayListener onClickAway={() => { setOpen(false); }}>
       <ListItem
         sx={{ py: 0, px: 1, width: "100%", maxWidth: "100%", boxSizing: "border-box", overflow: "visible" }}
         onMouseEnter={() => hasPopup && setOpen(true)}
-        onMouseLeave={() => setOpen(false)}
+        onMouseLeave={() => { setOpen(false); }}
         onKeyDown={event => event.key === "Escape" && setOpen(false)}
       >
         {href ? (
@@ -121,7 +121,7 @@ export default function NavigationItem(props: NavItemProps) {
             ref={setAnchor}
             aria-expanded={hasChildren ? (isMini ? popupOpen : expanded) : undefined}
             aria-controls={hasChildren ? props.controlsId : undefined}
-            onClick={hasPopup ? () => setOpen(true) : props.onClick}
+            onClick={hasPopup ? () => { setOpen(true); } : props.onClick}
             {...common}
           >
             {content}

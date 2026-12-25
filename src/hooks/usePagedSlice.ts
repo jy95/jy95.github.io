@@ -23,7 +23,7 @@ export function usePagedSlice<T>(items: readonly T[], pageSize: number) {
     const visible = useMemo(() => items.slice(0, effectiveLimit), [items, effectiveLimit]);
 
     const loadMore = useCallback(
-        () => setVisibleCount(current => Math.min(current + pageSize, items.length)),
+        () => { setVisibleCount(current => Math.min(current + pageSize, items.length)); },
         [items.length, pageSize],
     );
 

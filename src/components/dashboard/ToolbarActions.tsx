@@ -102,7 +102,7 @@ export default function ToolbarActions(props: Props) {
           <MenuItem
             key={value}
             selected={mode === value}
-            onClick={() => handleSelectMode(value)}
+            onClick={() => { handleSelectMode(value); }}
           >
             <ListItemIcon>
               <Icon fontSize="small" />

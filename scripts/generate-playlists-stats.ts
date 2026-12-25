@@ -10,7 +10,7 @@ const basePicturesPath: string = resolvePath(__dirname, '..', 'public');
 const outputFilePath: string = resolvePath(__dirname, '..', 'playlists_stats.json');
 
 // First line are headers
-const numberOfHeaders: number = 1;
+const numberOfHeaders = 1;
 
 // Define an interface for the final output structure
 interface GameStats {
@@ -27,8 +27,8 @@ const generateImagePath = (playlistId: string): string => resolvePath(`${basePic
 // Function to parse CSV lines with quotes handling
 function parseCSVLine(line: string): string[] {
     const result: string[] = [];
-    let inQuotes: boolean = false;
-    let field: string = '';
+    let inQuotes = false;
+    let field = '';
 
     for (const char of line) {
         if (char === '"') {
@@ -89,4 +89,4 @@ async function generateData(): Promise<void> {
     await writeJSON(outputFilePath, games);
 }
 
-generateData();
+void generateData();

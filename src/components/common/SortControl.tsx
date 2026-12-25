@@ -31,7 +31,7 @@ export default function SortControl({ options, field, direction, label, directio
             <Tooltip title={action} describeChild>
                 <span>
                     <IconButton aria-label={action} disabled={directionDisabled}
-                        onClick={() => onDirectionChange(nextDirection)} sx={{ minWidth: 44, minHeight: 44 }}>
+                        onClick={() => { onDirectionChange(nextDirection); }} sx={{ minWidth: 44, minHeight: 44 }}>
                         {direction === 'asc' ? <ArrowUpwardIcon /> : <ArrowDownwardIcon />}
                     </IconButton>
                 </span>

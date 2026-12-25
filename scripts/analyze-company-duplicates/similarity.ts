@@ -2,7 +2,7 @@ import { normalizeCompanyName } from "./normalize";
 
 type SimilarityMetrics = { jaro: number; containment: number; prefix: number };
 
-const SIGNAL_RULES: ReadonlyArray<readonly [string, (metrics: SimilarityMetrics) => boolean]> = [
+const SIGNAL_RULES: readonly (readonly [string, (metrics: SimilarityMetrics) => boolean])[] = [
     ["very similar text", ({ jaro }) => jaro >= 0.9],
     ["all shorter-name tokens are contained", ({ containment }) => containment === 1],
     ["strong shared prefix", ({ prefix }) => prefix >= 0.75],

@@ -13,10 +13,10 @@ export default function GamesFilterControls({ filters, onChange }: {
     return (
         <Box sx={{ display: 'flex', flexDirection: { xs: 'column', md: 'row' }, flexWrap: 'wrap', gap: 3, minWidth: 0 }}>
             <Box sx={{ flex: 1, minWidth: 0 }}>
-                <PlatformSelect value={filters.platform} onChange={platform => onChange({ platform })} />
+                <PlatformSelect value={filters.platform} onChange={platform => { onChange({ platform }); }} />
             </Box>
             <Box sx={{ flex: 2, minWidth: 0, '& .MuiChip-root': { maxWidth: '100%' } }}>
-                <GenresSelect value={filters.genres ?? []} onChange={genres => onChange({ genres })} />
+                <GenresSelect value={filters.genres ?? []} onChange={genres => { onChange({ genres }); }} />
             </Box>
             <Box sx={{ flex: { md: '2 1 280px' }, minWidth: 0 }}>
                 <ReleaseDateFilter filters={filters} onChange={onChange} />

@@ -12,7 +12,7 @@ const BACKLOG_COVERS_PATH = join(__dirname, '../../public/backlogcovers');
  */
 function getValidBacklogIds(db: Database): Set<string> {
   const query = "SELECT id FROM backlog";
-  const result = db.prepare(query).all() as Array<{ id: number }>;
+  const result = db.prepare(query).all() as { id: number }[];
   return new Set(result.map(row => row.id.toString()));
 }
 

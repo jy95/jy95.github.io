@@ -24,7 +24,7 @@ export function GameDataGrid<T extends RawGameDetailsEntry>({
     const customLocaleText = useMuiXDataGridText();
     const [selectedGame, setSelectedGame] = useState<T | null>(null);
 
-    const handleRowClick: GridEventListener<'rowClick'> = (params) => setSelectedGame(params.row as T);
+    const handleRowClick: GridEventListener<'rowClick'> = (params) => { setSelectedGame(params.row as T); };
 
     return (
         <>
@@ -43,7 +43,7 @@ export function GameDataGrid<T extends RawGameDetailsEntry>({
             {selectedGame && (
                 <GameDetailView
                     game={selectedGame}
-                    onClose={() => setSelectedGame(null)}
+                    onClose={() => { setSelectedGame(null); }}
                     showVoteSection={showVoteSection}
                     showRelatedGames={showRelatedGames}
                 />

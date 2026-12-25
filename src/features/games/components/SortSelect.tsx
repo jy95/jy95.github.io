@@ -32,7 +32,7 @@ export default function SortSelect({ value, onChange }: Props) {
             ]}
             directionLabels={{ asc: commonSort('direction.asc'), desc: commonSort('direction.desc') }}
             directionDisabled={!value}
-            onFieldChange={field => changeSort(field, direction)}
-            onDirectionChange={direction => changeSort(field, direction)} />
+            onFieldChange={field => { changeSort(field, direction); }}
+            onDirectionChange={direction => { changeSort(field, direction); }} />
     );
 }
