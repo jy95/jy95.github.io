@@ -47,16 +47,16 @@ it('writes one typed file per category and selection ID', async () => {
         readFile(resolve(output, 'planning/upcoming-id.json'), 'utf-8'),
     ].map(async content => JSON.parse(await content)));
 
-    expect(entries.map(entry => [entry.category, entry.selectionId])).toEqual([
-        ['games', 'shared-id'],
-        ['backlog', '42'],
-        ['dlcs', 'shared-id'],
-        ['planning', 'upcoming-id'],
-    ]);
-    expect(entries[0].game.title).toBe('Published');
-    expect(entries[1].game.imagePath).toBe('/backlogcovers/42/cover.webp');
-    expect(entries[2].game.title).toBe('Expansion');
-    expect(entries[3].game.status).toBe('PENDING');
+    expect(entries.map(entry => entry.id)).toEqual(['shared-id', '42', 'shared-id', 'upcoming-id']);
+    expect(entries.map(entry => entry.title)).toEqual(['Published', 'Backlog item', 'Expansion', 'Upcoming']);
+    expect(entries[1].imagePath).toBe('/backlogcovers/42/cover.webp');
+    expect(entries[3].status).toBe('PENDING');
+    for (const entry of entries) {
+        expect(entry).not.toHaveProperty('category');
+        expect(entry).not.toHaveProperty('source');
+        expect(entry).not.toHaveProperty('selectionId');
+        expect(entry).not.toHaveProperty('game');
+    }
 });
 
 it('removes stale files before regenerating the selection resources', async () => {
