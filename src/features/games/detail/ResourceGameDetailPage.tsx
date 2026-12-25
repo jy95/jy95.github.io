@@ -10,12 +10,12 @@ import GameDetailContent from "@/features/games/detail/GameDetailContent";
 import GameToolbar from "@/features/games/detail/GameToolbar";
 import { useGameDetails } from "@/features/games/detail/useGameDetails";
 
-const fallbackPaths = {
-    games: "/games",
-    dlcs: "/dlcs",
-    planning: "/planning",
-    backlog: "/backlog",
-} as const;
+const fallbackPaths: readonly { resource: GameDetailsResource; pathname: string }[] = [
+    { resource: "games", pathname: "/games" },
+    { resource: "dlcs", pathname: "/dlcs" },
+    { resource: "planning", pathname: "/planning" },
+    { resource: "backlog", pathname: "/backlog" },
+];
 
 type Props = {
     params: Promise<{ id: string }>;
@@ -35,7 +35,9 @@ export default function ResourceGameDetailPage({ params, resource }: Props) {
             return;
         }
 
-        router.replace(fallbackPaths[resource]);
+        const fallbackPath = fallbackPaths.find(route => route.resource === resource)?.pathname;
+
+        if (fallbackPath) router.replace(fallbackPath);
     }
 
     return (
