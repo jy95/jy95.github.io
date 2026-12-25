@@ -30,14 +30,7 @@ export function SelectionContent({
         [selectionEntries, selectionDocument]
     );
 
-    const displayedEntries = useMemo<SelectionEntry[]>(() => [
-        ...resolvedSelection.entries,
-        ...resolvedSelection.missing.map(({ category, selectionId }) => ({
-            source: 'missing' as const,
-            category,
-            selectionId,
-        })),
-    ], [resolvedSelection]);
+    const displayedEntries = resolvedSelection.displayEntries;
 
     return (
         <>
