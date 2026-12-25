@@ -12,6 +12,43 @@ import { SelectionHeader } from './page/SelectionHeader';
 import { SelectionNotices } from './page/SelectionNotices';
 import { useSelectionDocument } from './page/useSelectionDocument';
 
+type SelectionState = ReturnType<typeof useSelectionDocument>;
+type SelectionEntriesQuery = ReturnType<typeof useGetSelectionEntriesQuery>;
+
+function SelectionBody({
+    selectionState,
+    entriesQuery,
+}: {
+    selectionState: SelectionState;
+    entriesQuery: SelectionEntriesQuery;
+}) {
+    if (selectionState.status === 'error') {
+        return (
+            <SelectionNotices
+                storageAvailable={selectionState.storageAvailable}
+                invalid
+                count={0}
+                shared
+            />
+        );
+    }
+
+    if (entriesQuery.isError) {
+        return <QueryErrorState onRetry={entriesQuery.refetch} />;
+    }
+
+    return (
+        <SelectionContent
+            entries={entriesQuery.currentData ?? []}
+            document={selectionState.document}
+            personal={selectionState.personal}
+            shared={selectionState.shared}
+            storageAvailable={selectionState.storageAvailable}
+            invalid={selectionState.invalid}
+        />
+    );
+}
+
 export default function SelectionPage() {
     const commonTranslations = useTranslations('common');
     const selectionState = useSelectionDocument();
@@ -37,32 +74,10 @@ export default function SelectionPage() {
         return <CircularProgress aria-label={commonTranslations('loading')} />;
     }
 
-    const selectionBody = selectionState.status === 'error'
-        ? (
-            <SelectionNotices
-                storageAvailable={selectionState.storageAvailable}
-                invalid
-                count={0}
-                shared
-            />
-        )
-        : selectionEntriesQuery.isError
-            ? <QueryErrorState onRetry={selectionEntriesQuery.refetch} />
-            : (
-                <SelectionContent
-                    entries={selectionEntriesQuery.currentData ?? []}
-                    document={selectionState.document}
-                    personal={selectionState.personal}
-                    shared={selectionState.shared}
-                    storageAvailable={selectionState.storageAvailable}
-                    invalid={selectionState.invalid}
-                />
-            );
-
     return (
         <Stack spacing={2}>
             <SelectionHeader shared={selectionState.shared} />
-            {selectionBody}
+            <SelectionBody selectionState={selectionState} entriesQuery={selectionEntriesQuery} />
         </Stack>
     );
 }
