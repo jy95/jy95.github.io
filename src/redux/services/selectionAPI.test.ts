@@ -1,20 +1,35 @@
 import { fetchSelectionEntries } from './selectionAPI';
 import { emptySelection } from '@/domain/selection/operations';
-import type { SelectionEntry } from '@/domain/selection/types';
+import type { SelectionCategory, SelectionEntry } from '@/domain/selection/types';
 
-function createEntry(category: SelectionEntry['category'], selectionId: string): SelectionEntry {
-    return {
-        source: 'published',
-        category,
-        selectionId,
-        game: {
-            id: selectionId,
-            title: selectionId,
-            url: `https://www.youtube.com/watch?v=${selectionId}`,
-            url_type: 'VIDEO',
-            imagePath: `/covers/${selectionId}/cover.webp`,
-        },
+function createEntry(category: SelectionCategory, selectionId: string): SelectionEntry {
+    const game = {
+        id: selectionId,
+        title: selectionId,
+        url: `https://www.youtube.com/watch?v=${selectionId}`,
+        url_type: 'VIDEO' as const,
+        imagePath: `/covers/${selectionId}/cover.webp`,
     };
+
+    if (category === 'backlog') {
+        return {
+            source: 'backlog',
+            category,
+            selectionId,
+            game: { id: selectionId, title: selectionId, imagePath: game.imagePath },
+        };
+    }
+
+    if (category === 'planning') {
+        return {
+            source: 'planning',
+            category,
+            selectionId,
+            game: { ...game, status: 'PENDING' },
+        };
+    }
+
+    return { source: 'published', category, selectionId, game };
 }
 
 function createResponse(status: number, body: unknown) {
@@ -33,7 +48,7 @@ it('makes one request per selected entry and preserves document order', async ()
         const [, category, id] = url.match(/selection-data\/([^/]+)\/([^/]+)\.json$/) ?? [];
         return createResponse(
             200,
-            createEntry(category as SelectionEntry['category'], decodeURIComponent(id ?? ''))
+            createEntry(category as SelectionCategory, decodeURIComponent(id ?? ''))
         );
     });
     vi.stubGlobal('fetch', fetchMock);
