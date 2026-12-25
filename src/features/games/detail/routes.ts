@@ -21,5 +21,5 @@ export function gameDetailHref(category: SelectionCategory, id: string): Href {
 }
 
 export function isGameDetailPathname(pathname: string): boolean {
-    return /^\\/(?:fr\\/|en\\/)?(?:games\\/(?!series(?:\\/|$)|dlcs(?:\\/|$)|random(?:\\/|$))[^/]+|dlcs\\/[^/]+|planning\\/[^/]+|backlog\\/[^/]+)\\/?$/.test(pathname);
+    return /^\/(?:fr\/|en\/)?(?:games\/(?!series(?:\/|$)|dlcs(?:\/|$)|random(?:\/|$))[^/]+|dlcs\/[^/]+|planning\/[^/]+|backlog\/[^/]+)\/?$/.test(pathname);
 }
