@@ -146,19 +146,19 @@ type SelectionIdRemover = (
     selectionId: string
 ) => SelectionDocument;
 
-const selectionIdRemovers = new Map<SelectionCategory, SelectionIdRemover>([
-    ['games', (selection, id) => ({ ...selection, games: selection.games.filter(currentId => currentId !== id) })],
-    ['dlcs', (selection, id) => ({ ...selection, dlcs: selection.dlcs.filter(currentId => currentId !== id) })],
-    ['planning', (selection, id) => ({ ...selection, planning: selection.planning.filter(currentId => currentId !== id) })],
-    ['backlog', (selection, id) => ({ ...selection, backlog: selection.backlog.filter(currentId => currentId !== id) })],
-]);
+const selectionIdRemovers: Record<SelectionCategory, SelectionIdRemover> = {
+    games: (selection, id) => ({ ...selection, games: selection.games.filter(currentId => currentId !== id) }),
+    dlcs: (selection, id) => ({ ...selection, dlcs: selection.dlcs.filter(currentId => currentId !== id) }),
+    planning: (selection, id) => ({ ...selection, planning: selection.planning.filter(currentId => currentId !== id) }),
+    backlog: (selection, id) => ({ ...selection, backlog: selection.backlog.filter(currentId => currentId !== id) }),
+};
 
 function removeSelectionId(
     selection: SelectionDocument,
     category: SelectionCategory,
     selectionId: string
 ): SelectionDocument {
-    return selectionIdRemovers.get(category)!(selection, selectionId);
+    return selectionIdRemovers[category](selection, selectionId);
 }
 
 /**
