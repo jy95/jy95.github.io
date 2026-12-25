@@ -26,12 +26,14 @@ function EmptyLabel({ label, totalItems }: EmptyLabelProps) {
 }
 
 type RetainedErrorProps = {
-    visible: boolean;
+    showRetainedError: boolean;
+    isError?: boolean;
+    hasData: boolean;
     onRetry: () => void;
 };
 
-function RetainedError({ visible, onRetry }: RetainedErrorProps) {
-    if (!visible) return null;
+function RetainedError({ showRetainedError, isError, hasData, onRetry }: RetainedErrorProps) {
+    if (!showRetainedError || !isError || !hasData) return null;
 
     return <QueryErrorState onRetry={onRetry} />;
 }
@@ -48,7 +50,9 @@ export default function CatalogGalleryResults<T extends { id: string | number }>
         </Grid>
         <EmptyLabel label={emptyLabel} totalItems={currentData?.pages[0]?.total_items} />
         <RetainedError
-            visible={Boolean(showRetainedError && isError && currentData)}
+            showRetainedError={showRetainedError}
+            isError={isError}
+            hasData={Boolean(currentData)}
             onRetry={onRetry}
         />
         <Grid container sx={{ justifyContent: "center" }}>
