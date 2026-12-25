@@ -14,17 +14,43 @@ type Props<T> = {
     emptyLabel?: string; showRetainedError?: boolean; loadMoreLabel: string; renderCard: (item: T) => ReactNode;
 };
 
+type EmptyLabelProps = {
+    label?: string;
+    totalItems?: number;
+};
+
+function EmptyLabel({ label, totalItems }: EmptyLabelProps) {
+    if (!label || totalItems !== 0) return null;
+
+    return <Typography>{label}</Typography>;
+}
+
+type RetainedErrorProps = {
+    visible: boolean;
+    onRetry: () => void;
+};
+
+function RetainedError({ visible, onRetry }: RetainedErrorProps) {
+    if (!visible) return null;
+
+    return <QueryErrorState onRetry={onRetry} />;
+}
+
 export default function CatalogGalleryResults<T extends { id: string | number }>({
     currentData, isFetching, isError, hasNextPage, onRetry, onLoadMore, emptyLabel, showRetainedError = true, loadMoreLabel, renderCard,
 }: Props<T>) {
     if (isError && !currentData) return <QueryErrorState onRetry={onRetry} />;
+
     return <>
         <Grid container spacing={1} rowSpacing={1}>
             {currentData?.pages.flatMap(page => page.items).map(item =>
                 <Grid key={item.id} size={{ xs: 6, md: 4, lg: 2 }}>{renderCard(item)}</Grid>)}
         </Grid>
-        {emptyLabel && currentData?.pages[0]?.total_items === 0 && <Typography>{emptyLabel}</Typography>}
-        {showRetainedError && isError && currentData && <QueryErrorState onRetry={onRetry} />}
+        <EmptyLabel label={emptyLabel} totalItems={currentData?.pages[0]?.total_items} />
+        <RetainedError
+            visible={Boolean(showRetainedError && isError && currentData)}
+            onRetry={onRetry}
+        />
         <Grid container sx={{ justifyContent: "center" }}>
             <LoadingButton loading={isFetching} disabled={!hasNextPage}
                 onClick={() => { void onLoadMore(); }} label={loadMoreLabel} />
