@@ -50,8 +50,12 @@ export function useGamesFilters() {
         setState(state => ({ ...state, queue: [...state.queue, next] }));
 
         // Typing replaces the history entry (no entry per keystroke); other changes add one.
-        const navigate = 'title' in changes ? router.replace : router.push;
-        navigate(next ? `${pathname}?${next}` : pathname, { scroll: false });
+        const destination = next ? `${pathname}?${next}` : pathname;
+        if ('title' in changes) {
+            router.replace(destination, { scroll: false });
+        } else {
+            router.push(destination, { scroll: false });
+        }
     }
 
     return { filters, updateFilters };

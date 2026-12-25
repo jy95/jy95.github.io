@@ -14,10 +14,15 @@ const sectionPaths = {
     tests: '/tests', stats: '/stats', selection: '/selection',
 } as const;
 
+type SectionPath = typeof sectionPaths[keyof typeof sectionPaths];
+const sectionPathByKey = new Map<Section, SectionPath>(
+    Object.entries(sectionPaths) as [Section, SectionPath][]
+);
+
 export function staticSectionMetadata(
     rawLocale: string,
     section: Section,
-    pathname: typeof sectionPaths[Section] | '/games/random' = sectionPaths[section]
+    pathname: SectionPath | '/games/random' = sectionPathByKey.get(section) ?? '/games'
 ): Metadata {
     const locale = resolveLocale(rawLocale);
     const messages = locale === 'en' ? enMessages : frMessages;

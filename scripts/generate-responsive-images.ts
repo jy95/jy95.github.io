@@ -26,20 +26,6 @@ interface ResizeConfig {
     suffix: string;
 }
 
-const testsJson: GameEntry[] = JSON.parse(
-    await readFile(
-        resolve(__dirname, '../src/app/api/tests/tests.json'),
-        'utf-8'
-    )
-);
-
-const gamesJson: GameEntry[] = JSON.parse(
-    await readFile(
-        resolve(__dirname, '../src/app/api/games/games.json'),
-        'utf-8'
-    )
-);
-
 const resizeConfig: ResizeConfig[] = [
     {
         width: 150,
@@ -85,6 +71,13 @@ async function resizePicture(
 }
 
 async function resizePicturesInFolder(): Promise<void> {
+    const testsJson: GameEntry[] = JSON.parse(
+        await readFile(resolve(__dirname, '../src/app/api/tests/tests.json'), 'utf-8')
+    );
+    const gamesJson: GameEntry[] = JSON.parse(
+        await readFile(resolve(__dirname, '../src/app/api/games/games.json'), 'utf-8')
+    );
+
     const all_games: Record<string, StoreConfig> = {
         games: {
             coversRootPath: 'covers',
@@ -155,27 +148,33 @@ async function resizePicturesInSingleFolder(
     }
 }
 
-const args = process.argv.slice(2);
+async function main(): Promise<void> {
+    const args = process.argv.slice(2);
 
-switch (args[0]) {
-    case 'singleGame': {
-        console.log('Resize single game');
+    switch (args[0]) {
+        case 'singleGame': {
+            console.log('Resize single game');
 
-        const [, gameId, folder = 'covers', icon = 'cover.jpg'] = args;
+            const [, gameId, folder = 'covers', icon = 'cover.jpg'] = args;
 
-        if (!gameId) {
-            console.error(
-                'Error: gameId is required for singleGame mode.'
-            );
-            process.exitCode = 1;
-            break;
+            if (!gameId) {
+                console.error('Error: gameId is required for singleGame mode.');
+                process.exitCode = 1;
+                return;
+            }
+
+            await resizePicturesInSingleFolder(folder, gameId, icon);
+            return;
         }
 
-        await resizePicturesInSingleFolder(folder, gameId, icon);
-        break;
+        default:
+            console.log('Resize all pictures ....');
+            await resizePicturesInFolder();
     }
-
-    default:
-        console.log('Resize all pictures ....');
-        await resizePicturesInFolder();
 }
+
+main().catch(error => {
+    console.error('Failed to generate responsive images.');
+    console.error(error);
+    process.exitCode = 1;
+});
