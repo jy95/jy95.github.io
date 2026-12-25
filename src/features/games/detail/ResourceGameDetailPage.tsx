@@ -4,17 +4,18 @@ import { use } from "react";
 import CircularProgress from "@mui/material/CircularProgress";
 import { notFound } from "next/navigation";
 import { useRouter } from "@/i18n/routing";
+import type { Href } from "@/i18n/routing";
 import { QueryBoundary } from "@/components/common/QueryBoundary";
 import { detailSections, type GameDetailsResource } from "@/domain/games/details";
 import GameDetailContent from "@/features/games/detail/GameDetailContent";
 import GameToolbar from "@/features/games/detail/GameToolbar";
 import { useGameDetails } from "@/features/games/detail/useGameDetails";
 
-const fallbackPaths: readonly { resource: GameDetailsResource; pathname: string }[] = [
-    { resource: "games", pathname: "/games" },
-    { resource: "dlcs", pathname: "/dlcs" },
-    { resource: "planning", pathname: "/planning" },
-    { resource: "backlog", pathname: "/backlog" },
+const fallbackPaths: readonly { resource: GameDetailsResource; href: Href }[] = [
+    { resource: "games", href: "/games" },
+    { resource: "dlcs", href: "/dlcs" },
+    { resource: "planning", href: "/planning" },
+    { resource: "backlog", href: "/backlog" },
 ];
 
 type Props = {
@@ -35,9 +36,9 @@ export default function ResourceGameDetailPage({ params, resource }: Props) {
             return;
         }
 
-        const fallbackPath = fallbackPaths.find(route => route.resource === resource)?.pathname;
+        const fallbackHref = fallbackPaths.find(route => route.resource === resource)?.href;
 
-        if (fallbackPath) router.replace(fallbackPath);
+        if (fallbackHref) router.replace(fallbackHref);
     }
 
     return (
