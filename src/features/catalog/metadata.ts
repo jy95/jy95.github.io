@@ -8,6 +8,12 @@ import type { Locale } from 'next-intl';
 
 type Entity = 'company' | 'series' | 'dlc';
 
+const entityPaths: Record<Entity, string> = {
+    company: '/companies/[id]',
+    series: '/series/[id]',
+    dlc: '/games/[id]/dlcs',
+};
+
 export type EntityFound = { name: string; count: number; imagePath: string };
 
 export async function entityDetailMetadata(args: {
@@ -47,8 +53,7 @@ export async function entityRouteMetadata<
     source: EntityRouteSource<Entry, Summary>,
 ): Promise<Metadata> {
     const { locale, id } = await params;
-    const pathname = entity === 'company' ? '/companies/[id]'
-        : entity === 'series' ? '/series/[id]' : '/games/[id]/dlcs';
+    const pathname = entityPaths[entity];
     const entry = (await source.load()).find(entry => String(entry.id) === id);
     const summary = entry === undefined ? undefined : source.summarize(entry);
     return entityDetailMetadata({
