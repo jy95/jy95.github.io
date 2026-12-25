@@ -1,6 +1,5 @@
 'use client';
 
-import type { ReactNode } from 'react';
 import { useTranslations } from 'next-intl';
 import CircularProgress from '@mui/material/CircularProgress';
 import Stack from '@mui/material/Stack';
@@ -71,8 +70,7 @@ export default function SelectionPage() {
     const selectedDocument = selectionState.status === 'ready'
         ? selectionState.document
         : EMPTY_SELECTION;
-    const shouldLoadEntries = selectionState.status === 'ready'
-        && !isSelectionEmpty(selectedDocument);
+    const shouldLoadEntries = !isSelectionEmpty(selectedDocument);
 
     // Empty and unresolved selections should not trigger a catalogue request.
     const selectionEntriesQuery = useGetSelectionEntriesQuery(selectedDocument, {
@@ -87,12 +85,9 @@ export default function SelectionPage() {
         return <CircularProgress aria-label={commonTranslations('loading')} />;
     }
 
-    const isSharedSelection = selectionState.status === 'error'
-        || selectionState.shared;
-
     return (
         <Stack spacing={2}>
-            <SelectionHeader shared={isSharedSelection} />
+            <SelectionHeader shared={selectionState.shared} />
             <SelectionBody selectionState={selectionState} entriesQuery={selectionEntriesQuery} />
         </Stack>
     );
