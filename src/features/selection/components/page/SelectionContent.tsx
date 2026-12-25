@@ -1,6 +1,5 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { resolveSelection } from '@/domain/selection/resolution';
-import { removeSelections } from '@/features/selection/storage/store';
 import { SelectionActions } from '../actions/SelectionActions';
 import { SelectionGrid } from '../grid/SelectionGrid';
 import { SelectionNotices } from './SelectionNotices';
@@ -19,7 +18,6 @@ type SelectionContentProps = {
 
 export function SelectionContent({
     entries: selectionEntries,
-    lookupComplete: isSelectionLookupComplete,
     document: selectionDocument,
     personal: personalSelection,
     shared: isSharedSelection,
@@ -33,29 +31,21 @@ export function SelectionContent({
         [selectionEntries, selectionDocument]
     );
 
-    useEffect(() => {
-        // Only repair personal selections; opening someone else's shared URL must not change storage.
-        // Wait for the active document's lookup, and skip cleanup if storage or document state changed.
-        if (
-            isSelectionLookupComplete
-            && !isSharedSelection
-            && isStorageAvailable
-            && resolvedSelection.missing.length > 0
-        ) {
-            removeSelections(resolvedSelection.missing, selectionDocument);
-        }
-    }, [resolvedSelection.missing, selectionDocument, isSelectionLookupComplete, isSharedSelection, isStorageAvailable]);
-
-    function closeSelectedDetail() {
-        setSelectedDetail(null);
-    }
+    const displayedEntries = useMemo<SelectionEntry[]>(() => [
+        ...resolvedSelection.entries,
+        ...resolvedSelection.missing.map(({ category, selectionId }) => ({
+            source: 'missing' as const,
+            category,
+            selectionId,
+        })),
+    ], [resolvedSelection]);
 
     return (
         <>
             <SelectionNotices
                 storageAvailable={isStorageAvailable}
                 invalid={hasInvalidSelection}
-                count={resolvedSelection.entries.length}
+                count={displayedEntries.length}
                 shared={isSharedSelection}
             />
 
@@ -67,7 +57,7 @@ export function SelectionContent({
             />
 
             <SelectionGrid
-                entries={resolvedSelection.entries}
+                entries={displayedEntries}
                 shared={isSharedSelection}
                 onDetail={setSelectedDetail}
             />
@@ -75,7 +65,7 @@ export function SelectionContent({
             <SelectionDetail
                 detail={selectedDetail}
                 shared={isSharedSelection}
-                onClose={closeSelectedDetail}
+                onClose={() => setSelectedDetail(null)}
             />
         </>
     );
