@@ -1,0 +1,86 @@
+[
+	{
+		"id": "PLRfhDHeBTBJ67wrk9BvDqa4pGRwq4jO-8",
+		"title": "XIII - le jeu",
+		"imagePath": "/covers/PLRfhDHeBTBJ67wrk9BvDqa4pGRwq4jO-8/cover.webp",
+		"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ67wrk9BvDqa4pGRwq4jO-8",
+		"url_type": "PLAYLIST"
+	},
+	{
+		"id": "PLRfhDHeBTBJ7gViU4fNr0LhQvSAWk55T2",
+		"title": "Splinter Cell Chaos Theory HD",
+		"imagePath": "/covers/PLRfhDHeBTBJ7gViU4fNr0LhQvSAWk55T2/cover.webp",
+		"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ7gViU4fNr0LhQvSAWk55T2",
+		"url_type": "PLAYLIST"
+	},
+	{
+		"id": "PLRfhDHeBTBJ4GoSaMs-BqHumiPqUHU3OX",
+		"title": "Rayman Legends",
+		"imagePath": "/covers/PLRfhDHeBTBJ4GoSaMs-BqHumiPqUHU3OX/cover.webp",
+		"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ4GoSaMs-BqHumiPqUHU3OX",
+		"url_type": "PLAYLIST"
+	},
+	{
+		"id": "PLRfhDHeBTBJ5ysRbqhFaSSapvvuEVOu7M",
+		"title": "Ratchet & Clank : A Crack in Time",
+		"imagePath": "/covers/PLRfhDHeBTBJ5ysRbqhFaSSapvvuEVOu7M/cover.webp",
+		"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ5ysRbqhFaSSapvvuEVOu7M",
+		"url_type": "PLAYLIST"
+	},
+	{
+		"id": "PLRfhDHeBTBJ4Z99FBhfpJO6T_pe5HymRV",
+		"title": "The Simpsons Hit & Run",
+		"imagePath": "/covers/PLRfhDHeBTBJ4Z99FBhfpJO6T_pe5HymRV/cover.webp",
+		"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ4Z99FBhfpJO6T_pe5HymRV",
+		"url_type": "PLAYLIST"
+	},
+	{
+		"id": "PLRfhDHeBTBJ5bpp-skVu2TQLD4oAkcN2r",
+		"title": "Driver: San Francisco",
+		"imagePath": "/covers/PLRfhDHeBTBJ5bpp-skVu2TQLD4oAkcN2r/cover.webp",
+		"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ5bpp-skVu2TQLD4oAkcN2r",
+		"url_type": "PLAYLIST"
+	},
+	{
+		"id": "PLRfhDHeBTBJ44bSU0cT2G0m4srnTO2gZY",
+		"title": "50 Cent: Blood on the Sand",
+		"imagePath": "/covers/PLRfhDHeBTBJ44bSU0cT2G0m4srnTO2gZY/cover.webp",
+		"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ44bSU0cT2G0m4srnTO2gZY",
+		"url_type": "PLAYLIST"
+	},
+	{
+		"id": "PLRfhDHeBTBJ7Mc84qhoazY9gu0EgHPSAn",
+		"title": "Enslaved Odyssey to the West",
+		"imagePath": "/covers/PLRfhDHeBTBJ7Mc84qhoazY9gu0EgHPSAn/cover.webp",
+		"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ7Mc84qhoazY9gu0EgHPSAn",
+		"url_type": "PLAYLIST"
+	},
+	{
+		"id": "PLRfhDHeBTBJ4uA4ArliLWDLuJgaykBcIY",
+		"title": "Ratchet & Clank : Opération Destruction",
+		"imagePath": "/covers/PLRfhDHeBTBJ4uA4ArliLWDLuJgaykBcIY/cover.webp",
+		"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ4uA4ArliLWDLuJgaykBcIY",
+		"url_type": "PLAYLIST"
+	},
+	{
+		"id": "PLRfhDHeBTBJ7gJk4SVq-JG3rNnnHuNnv3",
+		"title": "Vanquish",
+		"imagePath": "/covers/PLRfhDHeBTBJ7gJk4SVq-JG3rNnnHuNnv3/cover.webp",
+		"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ7gJk4SVq-JG3rNnnHuNnv3",
+		"url_type": "PLAYLIST"
+	},
+	{
+		"id": "PLRfhDHeBTBJ5l6LcIoNR1rUTAaGp8WPDf",
+		"title": "Ratchet & Clank Nexus",
+		"imagePath": "/covers/PLRfhDHeBTBJ5l6LcIoNR1rUTAaGp8WPDf/cover.webp",
+		"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ5l6LcIoNR1rUTAaGp8WPDf",
+		"url_type": "PLAYLIST"
+	},
+	{
+		"id": "PLRfhDHeBTBJ7MKXXCaweIjEpKNA-qtQvu",
+		"title": "Ratchet & Clank 3",
+		"imagePath": "/covers/PLRfhDHeBTBJ7MKXXCaweIjEpKNA-qtQvu/cover.webp",
+		"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ7MKXXCaweIjEpKNA-qtQvu",
+		"url_type": "PLAYLIST"
+	}
+]

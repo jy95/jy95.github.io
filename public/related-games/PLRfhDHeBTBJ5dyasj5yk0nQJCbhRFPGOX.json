@@ -1,0 +1,86 @@
+[
+	{
+		"id": "IwBRxURrIDM",
+		"title": "Portal",
+		"imagePath": "/covers/IwBRxURrIDM/cover.webp",
+		"url": "https://www.youtube.com/watch?v=IwBRxURrIDM",
+		"url_type": "VIDEO"
+	},
+	{
+		"id": "PLRfhDHeBTBJ4GoSaMs-BqHumiPqUHU3OX",
+		"title": "Rayman Legends",
+		"imagePath": "/covers/PLRfhDHeBTBJ4GoSaMs-BqHumiPqUHU3OX/cover.webp",
+		"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ4GoSaMs-BqHumiPqUHU3OX",
+		"url_type": "PLAYLIST"
+	},
+	{
+		"id": "PLRfhDHeBTBJ5bpp-skVu2TQLD4oAkcN2r",
+		"title": "Driver: San Francisco",
+		"imagePath": "/covers/PLRfhDHeBTBJ5bpp-skVu2TQLD4oAkcN2r/cover.webp",
+		"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ5bpp-skVu2TQLD4oAkcN2r",
+		"url_type": "PLAYLIST"
+	},
+	{
+		"id": "PLRfhDHeBTBJ7gViU4fNr0LhQvSAWk55T2",
+		"title": "Splinter Cell Chaos Theory HD",
+		"imagePath": "/covers/PLRfhDHeBTBJ7gViU4fNr0LhQvSAWk55T2/cover.webp",
+		"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ7gViU4fNr0LhQvSAWk55T2",
+		"url_type": "PLAYLIST"
+	},
+	{
+		"id": "PLRfhDHeBTBJ7bQV45KKQ7Japc7Z9uLvgJ",
+		"title": "Rayman 3 : Hoodlum Havoc HD",
+		"imagePath": "/covers/PLRfhDHeBTBJ7bQV45KKQ7Japc7Z9uLvgJ/cover.webp",
+		"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ7bQV45KKQ7Japc7Z9uLvgJ",
+		"url_type": "PLAYLIST"
+	},
+	{
+		"id": "PLRfhDHeBTBJ703-Pyf2BZmJC0dM8Uu4Wc",
+		"title": "Rayman Origins",
+		"imagePath": "/covers/PLRfhDHeBTBJ703-Pyf2BZmJC0dM8Uu4Wc/cover.webp",
+		"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ703-Pyf2BZmJC0dM8Uu4Wc",
+		"url_type": "PLAYLIST"
+	},
+	{
+		"id": "PLRfhDHeBTBJ5ysRbqhFaSSapvvuEVOu7M",
+		"title": "Ratchet & Clank : A Crack in Time",
+		"imagePath": "/covers/PLRfhDHeBTBJ5ysRbqhFaSSapvvuEVOu7M/cover.webp",
+		"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ5ysRbqhFaSSapvvuEVOu7M",
+		"url_type": "PLAYLIST"
+	},
+	{
+		"id": "PLRfhDHeBTBJ5m5_crztm7tu7HwJiRpLSl",
+		"title": "La Planète au Trésor",
+		"imagePath": "/covers/PLRfhDHeBTBJ5m5_crztm7tu7HwJiRpLSl/cover.webp",
+		"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ5m5_crztm7tu7HwJiRpLSl",
+		"url_type": "PLAYLIST"
+	},
+	{
+		"id": "PLRfhDHeBTBJ6ptBn3Rkq74O50hly24Gqg",
+		"title": "Prince of Persia : Les Deux Royaumes",
+		"imagePath": "/covers/PLRfhDHeBTBJ6ptBn3Rkq74O50hly24Gqg/cover.webp",
+		"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ6ptBn3Rkq74O50hly24Gqg",
+		"url_type": "PLAYLIST"
+	},
+	{
+		"id": "PLRfhDHeBTBJ4uA4ArliLWDLuJgaykBcIY",
+		"title": "Ratchet & Clank : Opération Destruction",
+		"imagePath": "/covers/PLRfhDHeBTBJ4uA4ArliLWDLuJgaykBcIY/cover.webp",
+		"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ4uA4ArliLWDLuJgaykBcIY",
+		"url_type": "PLAYLIST"
+	},
+	{
+		"id": "PLRfhDHeBTBJ5QvrTXXZ64vl8sRngbgkDv",
+		"title": "Jak and Daxter: The Precursor Legacy",
+		"imagePath": "/covers/PLRfhDHeBTBJ5QvrTXXZ64vl8sRngbgkDv/cover.webp",
+		"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ5QvrTXXZ64vl8sRngbgkDv",
+		"url_type": "PLAYLIST"
+	},
+	{
+		"id": "PLRfhDHeBTBJ7MKXXCaweIjEpKNA-qtQvu",
+		"title": "Ratchet & Clank 3",
+		"imagePath": "/covers/PLRfhDHeBTBJ7MKXXCaweIjEpKNA-qtQvu/cover.webp",
+		"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ7MKXXCaweIjEpKNA-qtQvu",
+		"url_type": "PLAYLIST"
+	}
+]

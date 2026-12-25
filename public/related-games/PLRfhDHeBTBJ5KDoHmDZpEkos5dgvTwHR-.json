@@ -1,0 +1,86 @@
+[
+	{
+		"id": "PLRfhDHeBTBJ7L1GF1v5dpn8wLtuaEJm7y",
+		"title": "Half-Life",
+		"imagePath": "/covers/PLRfhDHeBTBJ7L1GF1v5dpn8wLtuaEJm7y/cover.webp",
+		"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ7L1GF1v5dpn8wLtuaEJm7y",
+		"url_type": "PLAYLIST"
+	},
+	{
+		"id": "PLRfhDHeBTBJ67wrk9BvDqa4pGRwq4jO-8",
+		"title": "XIII - le jeu",
+		"imagePath": "/covers/PLRfhDHeBTBJ67wrk9BvDqa4pGRwq4jO-8/cover.webp",
+		"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ67wrk9BvDqa4pGRwq4jO-8",
+		"url_type": "PLAYLIST"
+	},
+	{
+		"id": "PLRfhDHeBTBJ544INoLqRwd2WxbcFBJxz4",
+		"title": "La Légende de Korra",
+		"imagePath": "/covers/PLRfhDHeBTBJ544INoLqRwd2WxbcFBJxz4/cover.webp",
+		"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ544INoLqRwd2WxbcFBJxz4",
+		"url_type": "PLAYLIST"
+	},
+	{
+		"id": "PLRfhDHeBTBJ44bSU0cT2G0m4srnTO2gZY",
+		"title": "50 Cent: Blood on the Sand",
+		"imagePath": "/covers/PLRfhDHeBTBJ44bSU0cT2G0m4srnTO2gZY/cover.webp",
+		"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ44bSU0cT2G0m4srnTO2gZY",
+		"url_type": "PLAYLIST"
+	},
+	{
+		"id": "PLRfhDHeBTBJ5bpp-skVu2TQLD4oAkcN2r",
+		"title": "Driver: San Francisco",
+		"imagePath": "/covers/PLRfhDHeBTBJ5bpp-skVu2TQLD4oAkcN2r/cover.webp",
+		"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ5bpp-skVu2TQLD4oAkcN2r",
+		"url_type": "PLAYLIST"
+	},
+	{
+		"id": "PLRfhDHeBTBJ4Z99FBhfpJO6T_pe5HymRV",
+		"title": "The Simpsons Hit & Run",
+		"imagePath": "/covers/PLRfhDHeBTBJ4Z99FBhfpJO6T_pe5HymRV/cover.webp",
+		"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ4Z99FBhfpJO6T_pe5HymRV",
+		"url_type": "PLAYLIST"
+	},
+	{
+		"id": "PLRfhDHeBTBJ4GoSaMs-BqHumiPqUHU3OX",
+		"title": "Rayman Legends",
+		"imagePath": "/covers/PLRfhDHeBTBJ4GoSaMs-BqHumiPqUHU3OX/cover.webp",
+		"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ4GoSaMs-BqHumiPqUHU3OX",
+		"url_type": "PLAYLIST"
+	},
+	{
+		"id": "PLRfhDHeBTBJ5l6LcIoNR1rUTAaGp8WPDf",
+		"title": "Ratchet & Clank Nexus",
+		"imagePath": "/covers/PLRfhDHeBTBJ5l6LcIoNR1rUTAaGp8WPDf/cover.webp",
+		"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ5l6LcIoNR1rUTAaGp8WPDf",
+		"url_type": "PLAYLIST"
+	},
+	{
+		"id": "PLRfhDHeBTBJ7gViU4fNr0LhQvSAWk55T2",
+		"title": "Splinter Cell Chaos Theory HD",
+		"imagePath": "/covers/PLRfhDHeBTBJ7gViU4fNr0LhQvSAWk55T2/cover.webp",
+		"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ7gViU4fNr0LhQvSAWk55T2",
+		"url_type": "PLAYLIST"
+	},
+	{
+		"id": "PLRfhDHeBTBJ4ZHSeesVGZle5F3OOA6ERf",
+		"title": "Max Payne 2 - The Fall of Max Payne",
+		"imagePath": "/covers/PLRfhDHeBTBJ4ZHSeesVGZle5F3OOA6ERf/cover.webp",
+		"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ4ZHSeesVGZle5F3OOA6ERf",
+		"url_type": "PLAYLIST"
+	},
+	{
+		"id": "PLRfhDHeBTBJ4ivg1J2leFzeuABXobVFNO",
+		"title": "Guns Gore and Cannoli 2",
+		"imagePath": "/covers/PLRfhDHeBTBJ4ivg1J2leFzeuABXobVFNO/cover.webp",
+		"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ4ivg1J2leFzeuABXobVFNO",
+		"url_type": "PLAYLIST"
+	},
+	{
+		"id": "PLRfhDHeBTBJ5ysRbqhFaSSapvvuEVOu7M",
+		"title": "Ratchet & Clank : A Crack in Time",
+		"imagePath": "/covers/PLRfhDHeBTBJ5ysRbqhFaSSapvvuEVOu7M/cover.webp",
+		"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ5ysRbqhFaSSapvvuEVOu7M",
+		"url_type": "PLAYLIST"
+	}
+]
