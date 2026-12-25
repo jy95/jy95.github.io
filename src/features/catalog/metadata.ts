@@ -9,12 +9,6 @@ import type { Locale } from 'next-intl';
 
 type Entity = 'company' | 'series' | 'dlc';
 
-const entityPathBuilders: readonly [Entity, (id: string) => Href][] = [
-    ['company', id => ({ pathname: '/companies/[id]', params: { id } })],
-    ['series', id => ({ pathname: '/series/[id]', params: { id } })],
-    ['dlc', id => ({ pathname: '/games/[id]/dlcs', params: { id } })],
-];
-
 export type EntityFound = { name: string; count: number; imagePath: string };
 
 export async function entityDetailMetadata(args: {
@@ -54,10 +48,11 @@ export async function entityRouteMetadata<
     source: EntityRouteSource<Entry, Summary>,
 ): Promise<Metadata> {
     const { locale, id } = await params;
-    const route = entityPathBuilders.find(([currentEntity]) => currentEntity === entity);
-
-    if (!route) throw new Error(`Unknown catalog entity: ${entity}`);
-    const href = route[1](encodeURIComponent(id));
+    const href: Href = entity === 'company'
+        ? { pathname: '/companies/[id]', params: { id: encodeURIComponent(id) } }
+        : entity === 'series'
+            ? { pathname: '/series/[id]', params: { id: encodeURIComponent(id) } }
+            : { pathname: '/games/[id]/dlcs', params: { id: encodeURIComponent(id) } };
     const entry = (await source.load()).find(entry => String(entry.id) === id);
     const summary = entry === undefined ? undefined : source.summarize(entry);
     return entityDetailMetadata({
