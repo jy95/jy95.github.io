@@ -8,11 +8,11 @@ import type { Locale } from 'next-intl';
 
 type Entity = 'company' | 'series' | 'dlc';
 
-const entityPaths: Record<Entity, string> = {
+const entityPaths = {
     company: '/companies/[id]',
     series: '/series/[id]',
     dlc: '/games/[id]/dlcs',
-};
+} as const;
 
 export type EntityFound = { name: string; count: number; imagePath: string };
 
