@@ -1,7 +1,6 @@
 import { getTranslations } from 'next-intl/server';
 
 import { getPathname } from '@/i18n/routing';
-import type { Href } from '@/i18n/routing';
 import { contentMetadata, resolveLocale } from '@/i18n/metadata';
 
 import type { Metadata } from 'next';
@@ -48,17 +47,14 @@ export async function entityRouteMetadata<
     source: EntityRouteSource<Entry, Summary>,
 ): Promise<Metadata> {
     const { locale, id } = await params;
-    const href: Href = entity === 'company'
-        ? { pathname: '/companies/[id]', params: { id: encodeURIComponent(id) } }
-        : entity === 'series'
-            ? { pathname: '/series/[id]', params: { id: encodeURIComponent(id) } }
-            : { pathname: '/games/[id]/dlcs', params: { id: encodeURIComponent(id) } };
+    const pathname = entity === 'company' ? '/companies/[id]'
+        : entity === 'series' ? '/series/[id]' : '/games/[id]/dlcs';
     const entry = (await source.load()).find(entry => String(entry.id) === id);
     const summary = entry === undefined ? undefined : source.summarize(entry);
     return entityDetailMetadata({
         locale, entity,
         found: summary && { name: summary.name, imagePath: summary.imagePath, count: source.count(summary) },
-        pathnameFor: language => getPathname({ locale: language, href }),
+        pathnameFor: language => getPathname({ locale: language, href: { pathname, params: { id: encodeURIComponent(id) } } }),
     });
 }
 
