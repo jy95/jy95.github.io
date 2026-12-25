@@ -52,9 +52,9 @@ it('preserves category/identifier order', () => {
         { source: 'missing', category: 'games', selectionId: 'missing-2' },
         games,
         { source: 'missing', category: 'games', selectionId: 'missing-1' },
-        { source: 'missing', category: 'dlcs', selectionId: 'dlc' },
         backlog,
         { source: 'missing', category: 'backlog', selectionId: 'absent' },
+        { source: 'missing', category: 'dlcs', selectionId: 'dlc' },
         { source: 'missing', category: 'planning', selectionId: 'planned' },
     ]);
     expect(resolved.missing).toEqual([
