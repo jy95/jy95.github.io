@@ -1,1 +1,27 @@
-{"id":"PLRfhDHeBTBJ7VH9EyPcKvQSCo6FbMUE6g","title":"God of War: Ghost of Sparta","playlistId":"PLRfhDHeBTBJ7VH9EyPcKvQSCo6FbMUE6g","releaseDate":"2010-11-03","duration":"04:53:25","platform":3,"genres":[1,2],"developers":[{"id":82,"name":"Ready at Dawn Studios"}],"publishers":[{"id":83,"name":"Sony Computer Entertainment"}],"url":"https://www.youtube.com/playlist?list=PLRfhDHeBTBJ7VH9EyPcKvQSCo6FbMUE6g","url_type":"PLAYLIST","imagePath":"/covers/PLRfhDHeBTBJ7VH9EyPcKvQSCo6FbMUE6g/cover.webp"}
+{
+	"id": "PLRfhDHeBTBJ7VH9EyPcKvQSCo6FbMUE6g",
+	"title": "God of War: Ghost of Sparta",
+	"playlistId": "PLRfhDHeBTBJ7VH9EyPcKvQSCo6FbMUE6g",
+	"releaseDate": "2010-11-03",
+	"duration": "04:53:25",
+	"platform": 3,
+	"genres": [
+		1,
+		2
+	],
+	"developers": [
+		{
+			"id": 82,
+			"name": "Ready at Dawn Studios"
+		}
+	],
+	"publishers": [
+		{
+			"id": 83,
+			"name": "Sony Computer Entertainment"
+		}
+	],
+	"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ7VH9EyPcKvQSCo6FbMUE6g",
+	"url_type": "PLAYLIST",
+	"imagePath": "/covers/PLRfhDHeBTBJ7VH9EyPcKvQSCo6FbMUE6g/cover.webp"
+}

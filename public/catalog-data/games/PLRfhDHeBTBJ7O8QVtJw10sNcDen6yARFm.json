@@ -1,1 +1,28 @@
-{"id":"PLRfhDHeBTBJ7O8QVtJw10sNcDen6yARFm","title":"Rayman 2: The Great Escape","playlistId":"PLRfhDHeBTBJ7O8QVtJw10sNcDen6yARFm","releaseDate":"2000-09-07","duration":"04:18:06","platform":4,"genres":[1,2,12],"developers":[{"id":44,"name":"Ubisoft Montpellier"}],"publishers":[{"id":33,"name":"Ubisoft"}],"url":"https://www.youtube.com/playlist?list=PLRfhDHeBTBJ7O8QVtJw10sNcDen6yARFm","url_type":"PLAYLIST","imagePath":"/covers/PLRfhDHeBTBJ7O8QVtJw10sNcDen6yARFm/cover.webp"}
+{
+	"id": "PLRfhDHeBTBJ7O8QVtJw10sNcDen6yARFm",
+	"title": "Rayman 2: The Great Escape",
+	"playlistId": "PLRfhDHeBTBJ7O8QVtJw10sNcDen6yARFm",
+	"releaseDate": "2000-09-07",
+	"duration": "04:18:06",
+	"platform": 4,
+	"genres": [
+		1,
+		2,
+		12
+	],
+	"developers": [
+		{
+			"id": 44,
+			"name": "Ubisoft Montpellier"
+		}
+	],
+	"publishers": [
+		{
+			"id": 33,
+			"name": "Ubisoft"
+		}
+	],
+	"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ7O8QVtJw10sNcDen6yARFm",
+	"url_type": "PLAYLIST",
+	"imagePath": "/covers/PLRfhDHeBTBJ7O8QVtJw10sNcDen6yARFm/cover.webp"
+}

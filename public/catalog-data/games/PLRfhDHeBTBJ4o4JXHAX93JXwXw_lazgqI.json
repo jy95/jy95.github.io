@@ -1,1 +1,27 @@
-{"id":"PLRfhDHeBTBJ4o4JXHAX93JXwXw_lazgqI","title":"Deadpool","playlistId":"PLRfhDHeBTBJ4o4JXHAX93JXwXw_lazgqI","releaseDate":"2013-06-28","duration":"05:23:02","platform":1,"genres":[1,2],"developers":[{"id":88,"name":"High Moon Studios"}],"publishers":[{"id":63,"name":"Activision"}],"url":"https://www.youtube.com/playlist?list=PLRfhDHeBTBJ4o4JXHAX93JXwXw_lazgqI","url_type":"PLAYLIST","imagePath":"/covers/PLRfhDHeBTBJ4o4JXHAX93JXwXw_lazgqI/cover.webp"}
+{
+	"id": "PLRfhDHeBTBJ4o4JXHAX93JXwXw_lazgqI",
+	"title": "Deadpool",
+	"playlistId": "PLRfhDHeBTBJ4o4JXHAX93JXwXw_lazgqI",
+	"releaseDate": "2013-06-28",
+	"duration": "05:23:02",
+	"platform": 1,
+	"genres": [
+		1,
+		2
+	],
+	"developers": [
+		{
+			"id": 88,
+			"name": "High Moon Studios"
+		}
+	],
+	"publishers": [
+		{
+			"id": 63,
+			"name": "Activision"
+		}
+	],
+	"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ4o4JXHAX93JXwXw_lazgqI",
+	"url_type": "PLAYLIST",
+	"imagePath": "/covers/PLRfhDHeBTBJ4o4JXHAX93JXwXw_lazgqI/cover.webp"
+}

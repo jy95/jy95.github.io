@@ -1,1 +1,33 @@
-{"id":"PLRfhDHeBTBJ7xuchAxfBg_Z4RYtbIteZ1","title":"Journey","playlistId":"PLRfhDHeBTBJ7xuchAxfBg_Z4RYtbIteZ1","releaseDate":"2012-03-14","duration":"01:32:10","platform":6,"genres":[10],"developers":[{"id":124,"name":"Santa Monica Studio"},{"id":449,"name":"thatgamecompany"}],"publishers":[{"id":83,"name":"Sony Computer Entertainment"}],"availableAt":"2027-02-10","endAt":"2027-02-26","url":"https://www.youtube.com/playlist?list=PLRfhDHeBTBJ7xuchAxfBg_Z4RYtbIteZ1","url_type":"PLAYLIST","imagePath":"/covers/PLRfhDHeBTBJ7xuchAxfBg_Z4RYtbIteZ1/cover.webp","status":"RECORDED"}
+{
+	"id": "PLRfhDHeBTBJ7xuchAxfBg_Z4RYtbIteZ1",
+	"title": "Journey",
+	"playlistId": "PLRfhDHeBTBJ7xuchAxfBg_Z4RYtbIteZ1",
+	"releaseDate": "2012-03-14",
+	"duration": "01:32:10",
+	"platform": 6,
+	"genres": [
+		10
+	],
+	"developers": [
+		{
+			"id": 124,
+			"name": "Santa Monica Studio"
+		},
+		{
+			"id": 449,
+			"name": "thatgamecompany"
+		}
+	],
+	"publishers": [
+		{
+			"id": 83,
+			"name": "Sony Computer Entertainment"
+		}
+	],
+	"availableAt": "2027-02-10",
+	"endAt": "2027-02-26",
+	"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ7xuchAxfBg_Z4RYtbIteZ1",
+	"url_type": "PLAYLIST",
+	"imagePath": "/covers/PLRfhDHeBTBJ7xuchAxfBg_Z4RYtbIteZ1/cover.webp",
+	"status": "RECORDED"
+}

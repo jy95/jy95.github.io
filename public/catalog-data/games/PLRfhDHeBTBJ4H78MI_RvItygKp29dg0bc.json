@@ -1,1 +1,28 @@
-{"id":"PLRfhDHeBTBJ4H78MI_RvItygKp29dg0bc","title":"Prince of Persia 2008","playlistId":"PLRfhDHeBTBJ4H78MI_RvItygKp29dg0bc","releaseDate":"2008-12-04","duration":"10:18:10","platform":1,"genres":[1,2,12],"developers":[{"id":32,"name":"Ubisoft Montréal"}],"publishers":[{"id":33,"name":"Ubisoft"}],"url":"https://www.youtube.com/playlist?list=PLRfhDHeBTBJ4H78MI_RvItygKp29dg0bc","url_type":"PLAYLIST","imagePath":"/covers/PLRfhDHeBTBJ4H78MI_RvItygKp29dg0bc/cover.webp"}
+{
+	"id": "PLRfhDHeBTBJ4H78MI_RvItygKp29dg0bc",
+	"title": "Prince of Persia 2008",
+	"playlistId": "PLRfhDHeBTBJ4H78MI_RvItygKp29dg0bc",
+	"releaseDate": "2008-12-04",
+	"duration": "10:18:10",
+	"platform": 1,
+	"genres": [
+		1,
+		2,
+		12
+	],
+	"developers": [
+		{
+			"id": 32,
+			"name": "Ubisoft Montréal"
+		}
+	],
+	"publishers": [
+		{
+			"id": 33,
+			"name": "Ubisoft"
+		}
+	],
+	"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ4H78MI_RvItygKp29dg0bc",
+	"url_type": "PLAYLIST",
+	"imagePath": "/covers/PLRfhDHeBTBJ4H78MI_RvItygKp29dg0bc/cover.webp"
+}

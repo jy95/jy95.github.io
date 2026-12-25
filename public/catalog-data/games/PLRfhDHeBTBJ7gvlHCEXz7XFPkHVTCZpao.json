@@ -1,1 +1,32 @@
-{"id":"PLRfhDHeBTBJ7gvlHCEXz7XFPkHVTCZpao","title":"Crash Bandicoot 2 : Cortex Strikes Back","playlistId":"PLRfhDHeBTBJ7gvlHCEXz7XFPkHVTCZpao","releaseDate":"2018-06-29","duration":"02:13:19","platform":1,"genres":[1,2,12],"developers":[{"id":37,"name":"Iron Galaxy Studios"},{"id":61,"name":"Vicarious Visions"}],"publishers":[{"id":63,"name":"Activision"}],"url":"https://www.youtube.com/playlist?list=PLRfhDHeBTBJ7gvlHCEXz7XFPkHVTCZpao","url_type":"PLAYLIST","imagePath":"/covers/PLRfhDHeBTBJ7gvlHCEXz7XFPkHVTCZpao/cover.webp"}
+{
+	"id": "PLRfhDHeBTBJ7gvlHCEXz7XFPkHVTCZpao",
+	"title": "Crash Bandicoot 2 : Cortex Strikes Back",
+	"playlistId": "PLRfhDHeBTBJ7gvlHCEXz7XFPkHVTCZpao",
+	"releaseDate": "2018-06-29",
+	"duration": "02:13:19",
+	"platform": 1,
+	"genres": [
+		1,
+		2,
+		12
+	],
+	"developers": [
+		{
+			"id": 37,
+			"name": "Iron Galaxy Studios"
+		},
+		{
+			"id": 61,
+			"name": "Vicarious Visions"
+		}
+	],
+	"publishers": [
+		{
+			"id": 63,
+			"name": "Activision"
+		}
+	],
+	"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ7gvlHCEXz7XFPkHVTCZpao",
+	"url_type": "PLAYLIST",
+	"imagePath": "/covers/PLRfhDHeBTBJ7gvlHCEXz7XFPkHVTCZpao/cover.webp"
+}

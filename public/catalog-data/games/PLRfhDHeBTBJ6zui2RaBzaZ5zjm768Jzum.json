@@ -1,1 +1,27 @@
-{"id":"PLRfhDHeBTBJ6zui2RaBzaZ5zjm768Jzum","title":"God Of War II HD","playlistId":"PLRfhDHeBTBJ6zui2RaBzaZ5zjm768Jzum","releaseDate":"2010-11-03","duration":"06:20:04","platform":6,"genres":[1,2],"developers":[{"id":124,"name":"Santa Monica Studio"}],"publishers":[{"id":83,"name":"Sony Computer Entertainment"}],"url":"https://www.youtube.com/playlist?list=PLRfhDHeBTBJ6zui2RaBzaZ5zjm768Jzum","url_type":"PLAYLIST","imagePath":"/covers/PLRfhDHeBTBJ6zui2RaBzaZ5zjm768Jzum/cover.webp"}
+{
+	"id": "PLRfhDHeBTBJ6zui2RaBzaZ5zjm768Jzum",
+	"title": "God Of War II HD",
+	"playlistId": "PLRfhDHeBTBJ6zui2RaBzaZ5zjm768Jzum",
+	"releaseDate": "2010-11-03",
+	"duration": "06:20:04",
+	"platform": 6,
+	"genres": [
+		1,
+		2
+	],
+	"developers": [
+		{
+			"id": 124,
+			"name": "Santa Monica Studio"
+		}
+	],
+	"publishers": [
+		{
+			"id": 83,
+			"name": "Sony Computer Entertainment"
+		}
+	],
+	"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ6zui2RaBzaZ5zjm768Jzum",
+	"url_type": "PLAYLIST",
+	"imagePath": "/covers/PLRfhDHeBTBJ6zui2RaBzaZ5zjm768Jzum/cover.webp"
+}

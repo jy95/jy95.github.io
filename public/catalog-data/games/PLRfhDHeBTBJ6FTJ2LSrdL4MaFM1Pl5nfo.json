@@ -1,1 +1,28 @@
-{"id":"PLRfhDHeBTBJ6FTJ2LSrdL4MaFM1Pl5nfo","title":"Astérix & Obélix XXL 2","playlistId":"PLRfhDHeBTBJ6FTJ2LSrdL4MaFM1Pl5nfo","releaseDate":"2018-11-29","duration":"04:53:56","platform":1,"genres":[1,2,12],"developers":[{"id":15,"name":"OSome Studio"}],"publishers":[{"id":12,"name":"Microids"}],"url":"https://www.youtube.com/playlist?list=PLRfhDHeBTBJ6FTJ2LSrdL4MaFM1Pl5nfo","url_type":"PLAYLIST","imagePath":"/covers/PLRfhDHeBTBJ6FTJ2LSrdL4MaFM1Pl5nfo/cover.webp"}
+{
+	"id": "PLRfhDHeBTBJ6FTJ2LSrdL4MaFM1Pl5nfo",
+	"title": "Astérix & Obélix XXL 2",
+	"playlistId": "PLRfhDHeBTBJ6FTJ2LSrdL4MaFM1Pl5nfo",
+	"releaseDate": "2018-11-29",
+	"duration": "04:53:56",
+	"platform": 1,
+	"genres": [
+		1,
+		2,
+		12
+	],
+	"developers": [
+		{
+			"id": 15,
+			"name": "OSome Studio"
+		}
+	],
+	"publishers": [
+		{
+			"id": 12,
+			"name": "Microids"
+		}
+	],
+	"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ6FTJ2LSrdL4MaFM1Pl5nfo",
+	"url_type": "PLAYLIST",
+	"imagePath": "/covers/PLRfhDHeBTBJ6FTJ2LSrdL4MaFM1Pl5nfo/cover.webp"
+}

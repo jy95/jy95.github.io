@@ -1,1 +1,27 @@
-{"id":"PLRfhDHeBTBJ7xvQe1Jbs8Kv9ie_uQhdJH","title":"Splinter Cell: Pandora Tomorrow","playlistId":"PLRfhDHeBTBJ7xvQe1Jbs8Kv9ie_uQhdJH","releaseDate":"2011-08-10","duration":"03:11:52","platform":6,"genres":[1,2],"developers":[{"id":45,"name":"Ubisoft Shanghai"}],"publishers":[{"id":33,"name":"Ubisoft"}],"url":"https://www.youtube.com/playlist?list=PLRfhDHeBTBJ7xvQe1Jbs8Kv9ie_uQhdJH","url_type":"PLAYLIST","imagePath":"/covers/PLRfhDHeBTBJ7xvQe1Jbs8Kv9ie_uQhdJH/cover.webp"}
+{
+	"id": "PLRfhDHeBTBJ7xvQe1Jbs8Kv9ie_uQhdJH",
+	"title": "Splinter Cell: Pandora Tomorrow",
+	"playlistId": "PLRfhDHeBTBJ7xvQe1Jbs8Kv9ie_uQhdJH",
+	"releaseDate": "2011-08-10",
+	"duration": "03:11:52",
+	"platform": 6,
+	"genres": [
+		1,
+		2
+	],
+	"developers": [
+		{
+			"id": 45,
+			"name": "Ubisoft Shanghai"
+		}
+	],
+	"publishers": [
+		{
+			"id": 33,
+			"name": "Ubisoft"
+		}
+	],
+	"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ7xvQe1Jbs8Kv9ie_uQhdJH",
+	"url_type": "PLAYLIST",
+	"imagePath": "/covers/PLRfhDHeBTBJ7xvQe1Jbs8Kv9ie_uQhdJH/cover.webp"
+}

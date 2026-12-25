@@ -1,1 +1,29 @@
-{"id":"PLRfhDHeBTBJ5dyasj5yk0nQJCbhRFPGOX","title":"Portal 2","playlistId":"PLRfhDHeBTBJ5dyasj5yk0nQJCbhRFPGOX","releaseDate":"2011-04-21","duration":"04:34:28","platform":6,"genres":[12],"developers":[{"id":408,"name":"Valve"}],"publishers":[{"id":408,"name":"Valve"}],"availableAt":"2027-03-01","endAt":"2027-03-19","url":"https://www.youtube.com/playlist?list=PLRfhDHeBTBJ5dyasj5yk0nQJCbhRFPGOX","url_type":"PLAYLIST","imagePath":"/covers/PLRfhDHeBTBJ5dyasj5yk0nQJCbhRFPGOX/cover.webp","status":"RECORDED"}
+{
+	"id": "PLRfhDHeBTBJ5dyasj5yk0nQJCbhRFPGOX",
+	"title": "Portal 2",
+	"playlistId": "PLRfhDHeBTBJ5dyasj5yk0nQJCbhRFPGOX",
+	"releaseDate": "2011-04-21",
+	"duration": "04:34:28",
+	"platform": 6,
+	"genres": [
+		12
+	],
+	"developers": [
+		{
+			"id": 408,
+			"name": "Valve"
+		}
+	],
+	"publishers": [
+		{
+			"id": 408,
+			"name": "Valve"
+		}
+	],
+	"availableAt": "2027-03-01",
+	"endAt": "2027-03-19",
+	"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ5dyasj5yk0nQJCbhRFPGOX",
+	"url_type": "PLAYLIST",
+	"imagePath": "/covers/PLRfhDHeBTBJ5dyasj5yk0nQJCbhRFPGOX/cover.webp",
+	"status": "RECORDED"
+}

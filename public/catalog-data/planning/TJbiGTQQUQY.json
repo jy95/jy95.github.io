@@ -1,1 +1,32 @@
-{"id":"TJbiGTQQUQY","title":"Marine Malice 4 : Le Mystère du ranch aux cochons","videoId":"TJbiGTQQUQY","releaseDate":"1999-11-05","duration":"01:14:05","platform":7,"genres":[1,2,6,7],"developers":[{"id":273,"name":"Humongous"}],"publishers":[{"id":273,"name":"Humongous"}],"availableAt":"2028-02-13","endAt":"2028-02-13","url":"https://www.youtube.com/watch?v=TJbiGTQQUQY","url_type":"VIDEO","imagePath":"/covers/TJbiGTQQUQY/cover.webp","status":"RECORDED"}
+{
+	"id": "TJbiGTQQUQY",
+	"title": "Marine Malice 4 : Le Mystère du ranch aux cochons",
+	"videoId": "TJbiGTQQUQY",
+	"releaseDate": "1999-11-05",
+	"duration": "01:14:05",
+	"platform": 7,
+	"genres": [
+		1,
+		2,
+		6,
+		7
+	],
+	"developers": [
+		{
+			"id": 273,
+			"name": "Humongous"
+		}
+	],
+	"publishers": [
+		{
+			"id": 273,
+			"name": "Humongous"
+		}
+	],
+	"availableAt": "2028-02-13",
+	"endAt": "2028-02-13",
+	"url": "https://www.youtube.com/watch?v=TJbiGTQQUQY",
+	"url_type": "VIDEO",
+	"imagePath": "/covers/TJbiGTQQUQY/cover.webp",
+	"status": "RECORDED"
+}

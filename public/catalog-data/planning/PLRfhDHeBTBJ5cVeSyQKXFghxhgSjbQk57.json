@@ -1,1 +1,29 @@
-{"id":"PLRfhDHeBTBJ5cVeSyQKXFghxhgSjbQk57","title":"Spec Ops: The Line","playlistId":"PLRfhDHeBTBJ5cVeSyQKXFghxhgSjbQk57","releaseDate":"2012-06-29","duration":"04:24:37","platform":6,"genres":[16],"developers":[{"id":435,"name":"Yager Development"}],"publishers":[{"id":73,"name":"2K Games"}],"availableAt":"2027-08-09","endAt":"2027-09-15","url":"https://www.youtube.com/playlist?list=PLRfhDHeBTBJ5cVeSyQKXFghxhgSjbQk57","url_type":"PLAYLIST","imagePath":"/covers/PLRfhDHeBTBJ5cVeSyQKXFghxhgSjbQk57/cover.webp","status":"RECORDED"}
+{
+	"id": "PLRfhDHeBTBJ5cVeSyQKXFghxhgSjbQk57",
+	"title": "Spec Ops: The Line",
+	"playlistId": "PLRfhDHeBTBJ5cVeSyQKXFghxhgSjbQk57",
+	"releaseDate": "2012-06-29",
+	"duration": "04:24:37",
+	"platform": 6,
+	"genres": [
+		16
+	],
+	"developers": [
+		{
+			"id": 435,
+			"name": "Yager Development"
+		}
+	],
+	"publishers": [
+		{
+			"id": 73,
+			"name": "2K Games"
+		}
+	],
+	"availableAt": "2027-08-09",
+	"endAt": "2027-09-15",
+	"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ5cVeSyQKXFghxhgSjbQk57",
+	"url_type": "PLAYLIST",
+	"imagePath": "/covers/PLRfhDHeBTBJ5cVeSyQKXFghxhgSjbQk57/cover.webp",
+	"status": "RECORDED"
+}

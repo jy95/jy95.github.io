@@ -1,1 +1,27 @@
-{"id":"PLRfhDHeBTBJ5K0xPqtndkObR9g05hHw5h","title":"Jet Li: Rise to Honour","playlistId":"PLRfhDHeBTBJ5K0xPqtndkObR9g05hHw5h","releaseDate":"2004-04-07","duration":"03:35:54","platform":5,"genres":[1,16],"developers":[{"id":265,"name":"Sony Computer Entertainment America"}],"publishers":[{"id":83,"name":"Sony Computer Entertainment"}],"url":"https://www.youtube.com/playlist?list=PLRfhDHeBTBJ5K0xPqtndkObR9g05hHw5h","url_type":"PLAYLIST","imagePath":"/covers/PLRfhDHeBTBJ5K0xPqtndkObR9g05hHw5h/cover.webp"}
+{
+	"id": "PLRfhDHeBTBJ5K0xPqtndkObR9g05hHw5h",
+	"title": "Jet Li: Rise to Honour",
+	"playlistId": "PLRfhDHeBTBJ5K0xPqtndkObR9g05hHw5h",
+	"releaseDate": "2004-04-07",
+	"duration": "03:35:54",
+	"platform": 5,
+	"genres": [
+		1,
+		16
+	],
+	"developers": [
+		{
+			"id": 265,
+			"name": "Sony Computer Entertainment America"
+		}
+	],
+	"publishers": [
+		{
+			"id": 83,
+			"name": "Sony Computer Entertainment"
+		}
+	],
+	"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ5K0xPqtndkObR9g05hHw5h",
+	"url_type": "PLAYLIST",
+	"imagePath": "/covers/PLRfhDHeBTBJ5K0xPqtndkObR9g05hHw5h/cover.webp"
+}

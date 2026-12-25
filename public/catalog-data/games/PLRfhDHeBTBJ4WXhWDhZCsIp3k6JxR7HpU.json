@@ -1,1 +1,27 @@
-{"id":"PLRfhDHeBTBJ4WXhWDhZCsIp3k6JxR7HpU","title":"South Park : L'Annale du Destin","playlistId":"PLRfhDHeBTBJ4WXhWDhZCsIp3k6JxR7HpU","releaseDate":"2013-11-22","duration":"12:25:40","platform":1,"genres":[2,14],"developers":[{"id":287,"name":"Ubisoft San Francisco"}],"publishers":[{"id":33,"name":"Ubisoft"}],"url":"https://www.youtube.com/playlist?list=PLRfhDHeBTBJ4WXhWDhZCsIp3k6JxR7HpU","url_type":"PLAYLIST","imagePath":"/covers/PLRfhDHeBTBJ4WXhWDhZCsIp3k6JxR7HpU/cover.webp"}
+{
+	"id": "PLRfhDHeBTBJ4WXhWDhZCsIp3k6JxR7HpU",
+	"title": "South Park : L'Annale du Destin",
+	"playlistId": "PLRfhDHeBTBJ4WXhWDhZCsIp3k6JxR7HpU",
+	"releaseDate": "2013-11-22",
+	"duration": "12:25:40",
+	"platform": 1,
+	"genres": [
+		2,
+		14
+	],
+	"developers": [
+		{
+			"id": 287,
+			"name": "Ubisoft San Francisco"
+		}
+	],
+	"publishers": [
+		{
+			"id": 33,
+			"name": "Ubisoft"
+		}
+	],
+	"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ4WXhWDhZCsIp3k6JxR7HpU",
+	"url_type": "PLAYLIST",
+	"imagePath": "/covers/PLRfhDHeBTBJ4WXhWDhZCsIp3k6JxR7HpU/cover.webp"
+}

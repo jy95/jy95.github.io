@@ -1,1 +1,27 @@
-{"id":"PLRfhDHeBTBJ54gjV7GzpbGumgw64u7LVP","title":"Titeuf : Méga-Compet'","playlistId":"PLRfhDHeBTBJ54gjV7GzpbGumgw64u7LVP","releaseDate":"2004-09-24","duration":"01:26:00","platform":5,"genres":[6,13],"developers":[{"id":257,"name":"Eden Games"}],"publishers":[{"id":14,"name":"Atari"}],"url":"https://www.youtube.com/playlist?list=PLRfhDHeBTBJ54gjV7GzpbGumgw64u7LVP","url_type":"PLAYLIST","imagePath":"/covers/PLRfhDHeBTBJ54gjV7GzpbGumgw64u7LVP/cover.webp"}
+{
+	"id": "PLRfhDHeBTBJ54gjV7GzpbGumgw64u7LVP",
+	"title": "Titeuf : Méga-Compet'",
+	"playlistId": "PLRfhDHeBTBJ54gjV7GzpbGumgw64u7LVP",
+	"releaseDate": "2004-09-24",
+	"duration": "01:26:00",
+	"platform": 5,
+	"genres": [
+		6,
+		13
+	],
+	"developers": [
+		{
+			"id": 257,
+			"name": "Eden Games"
+		}
+	],
+	"publishers": [
+		{
+			"id": 14,
+			"name": "Atari"
+		}
+	],
+	"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ54gjV7GzpbGumgw64u7LVP",
+	"url_type": "PLAYLIST",
+	"imagePath": "/covers/PLRfhDHeBTBJ54gjV7GzpbGumgw64u7LVP/cover.webp"
+}

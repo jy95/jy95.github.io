@@ -1,1 +1,26 @@
-{"id":"PLRfhDHeBTBJ42rG5GdWtl0-eGra79freb","title":"Shadows of the Damned","playlistId":"PLRfhDHeBTBJ42rG5GdWtl0-eGra79freb","releaseDate":"2011-06-23","duration":"07:32:11","platform":6,"genres":[1],"developers":[{"id":221,"name":"Grasshopper Manufacture"}],"publishers":[{"id":50,"name":"Electronic Arts"}],"url":"https://www.youtube.com/playlist?list=PLRfhDHeBTBJ42rG5GdWtl0-eGra79freb","url_type":"PLAYLIST","imagePath":"/covers/PLRfhDHeBTBJ42rG5GdWtl0-eGra79freb/cover.webp"}
+{
+	"id": "PLRfhDHeBTBJ42rG5GdWtl0-eGra79freb",
+	"title": "Shadows of the Damned",
+	"playlistId": "PLRfhDHeBTBJ42rG5GdWtl0-eGra79freb",
+	"releaseDate": "2011-06-23",
+	"duration": "07:32:11",
+	"platform": 6,
+	"genres": [
+		1
+	],
+	"developers": [
+		{
+			"id": 221,
+			"name": "Grasshopper Manufacture"
+		}
+	],
+	"publishers": [
+		{
+			"id": 50,
+			"name": "Electronic Arts"
+		}
+	],
+	"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ42rG5GdWtl0-eGra79freb",
+	"url_type": "PLAYLIST",
+	"imagePath": "/covers/PLRfhDHeBTBJ42rG5GdWtl0-eGra79freb/cover.webp"
+}

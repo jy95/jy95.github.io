@@ -1,1 +1,31 @@
-{"id":"PLRfhDHeBTBJ6qA11nZAq1HtkkuE98F0iO","title":"Saints Row Gat out of Hell","playlistId":"PLRfhDHeBTBJ6qA11nZAq1HtkkuE98F0iO","releaseDate":"2015-01-23","duration":"05:45:04","platform":1,"genres":[1,16],"developers":[{"id":308,"name":"High Voltage Software"},{"id":229,"name":"Volition"}],"publishers":[{"id":264,"name":"Deep Silver"}],"url":"https://www.youtube.com/playlist?list=PLRfhDHeBTBJ6qA11nZAq1HtkkuE98F0iO","url_type":"PLAYLIST","imagePath":"/covers/PLRfhDHeBTBJ6qA11nZAq1HtkkuE98F0iO/cover.webp"}
+{
+	"id": "PLRfhDHeBTBJ6qA11nZAq1HtkkuE98F0iO",
+	"title": "Saints Row Gat out of Hell",
+	"playlistId": "PLRfhDHeBTBJ6qA11nZAq1HtkkuE98F0iO",
+	"releaseDate": "2015-01-23",
+	"duration": "05:45:04",
+	"platform": 1,
+	"genres": [
+		1,
+		16
+	],
+	"developers": [
+		{
+			"id": 308,
+			"name": "High Voltage Software"
+		},
+		{
+			"id": 229,
+			"name": "Volition"
+		}
+	],
+	"publishers": [
+		{
+			"id": 264,
+			"name": "Deep Silver"
+		}
+	],
+	"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ6qA11nZAq1HtkkuE98F0iO",
+	"url_type": "PLAYLIST",
+	"imagePath": "/covers/PLRfhDHeBTBJ6qA11nZAq1HtkkuE98F0iO/cover.webp"
+}

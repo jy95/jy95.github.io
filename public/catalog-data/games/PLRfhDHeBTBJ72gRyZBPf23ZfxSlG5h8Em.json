@@ -1,1 +1,27 @@
-{"id":"PLRfhDHeBTBJ72gRyZBPf23ZfxSlG5h8Em","title":"Pursuit Force: Extreme Justice","playlistId":"PLRfhDHeBTBJ72gRyZBPf23ZfxSlG5h8Em","releaseDate":"2007-12-12","duration":"04:35:22","platform":3,"genres":[1,15],"developers":[{"id":169,"name":"Bigbig Studios"}],"publishers":[{"id":83,"name":"Sony Computer Entertainment"}],"url":"https://www.youtube.com/playlist?list=PLRfhDHeBTBJ72gRyZBPf23ZfxSlG5h8Em","url_type":"PLAYLIST","imagePath":"/covers/PLRfhDHeBTBJ72gRyZBPf23ZfxSlG5h8Em/cover.webp"}
+{
+	"id": "PLRfhDHeBTBJ72gRyZBPf23ZfxSlG5h8Em",
+	"title": "Pursuit Force: Extreme Justice",
+	"playlistId": "PLRfhDHeBTBJ72gRyZBPf23ZfxSlG5h8Em",
+	"releaseDate": "2007-12-12",
+	"duration": "04:35:22",
+	"platform": 3,
+	"genres": [
+		1,
+		15
+	],
+	"developers": [
+		{
+			"id": 169,
+			"name": "Bigbig Studios"
+		}
+	],
+	"publishers": [
+		{
+			"id": 83,
+			"name": "Sony Computer Entertainment"
+		}
+	],
+	"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ72gRyZBPf23ZfxSlG5h8Em",
+	"url_type": "PLAYLIST",
+	"imagePath": "/covers/PLRfhDHeBTBJ72gRyZBPf23ZfxSlG5h8Em/cover.webp"
+}

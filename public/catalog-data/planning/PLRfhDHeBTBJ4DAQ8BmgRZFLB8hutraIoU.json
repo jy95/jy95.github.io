@@ -1,1 +1,29 @@
-{"id":"PLRfhDHeBTBJ4DAQ8BmgRZFLB8hutraIoU","title":"Bionic Commando","playlistId":"PLRfhDHeBTBJ4DAQ8BmgRZFLB8hutraIoU","releaseDate":"2009-05-22","duration":"04:28:41","platform":6,"genres":[16],"developers":[{"id":433,"name":"GRIN"}],"publishers":[{"id":22,"name":"Capcom"}],"availableAt":"2027-06-16","endAt":"2027-06-21","url":"https://www.youtube.com/playlist?list=PLRfhDHeBTBJ4DAQ8BmgRZFLB8hutraIoU","url_type":"PLAYLIST","imagePath":"/covers/PLRfhDHeBTBJ4DAQ8BmgRZFLB8hutraIoU/cover.webp","status":"RECORDED"}
+{
+	"id": "PLRfhDHeBTBJ4DAQ8BmgRZFLB8hutraIoU",
+	"title": "Bionic Commando",
+	"playlistId": "PLRfhDHeBTBJ4DAQ8BmgRZFLB8hutraIoU",
+	"releaseDate": "2009-05-22",
+	"duration": "04:28:41",
+	"platform": 6,
+	"genres": [
+		16
+	],
+	"developers": [
+		{
+			"id": 433,
+			"name": "GRIN"
+		}
+	],
+	"publishers": [
+		{
+			"id": 22,
+			"name": "Capcom"
+		}
+	],
+	"availableAt": "2027-06-16",
+	"endAt": "2027-06-21",
+	"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ4DAQ8BmgRZFLB8hutraIoU",
+	"url_type": "PLAYLIST",
+	"imagePath": "/covers/PLRfhDHeBTBJ4DAQ8BmgRZFLB8hutraIoU/cover.webp",
+	"status": "RECORDED"
+}

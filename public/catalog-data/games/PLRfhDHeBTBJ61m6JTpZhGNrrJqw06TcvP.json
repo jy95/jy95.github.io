@@ -1,1 +1,26 @@
-{"id":"PLRfhDHeBTBJ61m6JTpZhGNrrJqw06TcvP","title":"Ratatouille","playlistId":"PLRfhDHeBTBJ61m6JTpZhGNrrJqw06TcvP","releaseDate":"2007-08-10","duration":"03:18:45","platform":6,"genres":[1],"developers":[{"id":331,"name":"Heavy Iron Studios"}],"publishers":[{"id":4,"name":"THQ"}],"url":"https://www.youtube.com/playlist?list=PLRfhDHeBTBJ61m6JTpZhGNrrJqw06TcvP","url_type":"PLAYLIST","imagePath":"/covers/PLRfhDHeBTBJ61m6JTpZhGNrrJqw06TcvP/cover.webp"}
+{
+	"id": "PLRfhDHeBTBJ61m6JTpZhGNrrJqw06TcvP",
+	"title": "Ratatouille",
+	"playlistId": "PLRfhDHeBTBJ61m6JTpZhGNrrJqw06TcvP",
+	"releaseDate": "2007-08-10",
+	"duration": "03:18:45",
+	"platform": 6,
+	"genres": [
+		1
+	],
+	"developers": [
+		{
+			"id": 331,
+			"name": "Heavy Iron Studios"
+		}
+	],
+	"publishers": [
+		{
+			"id": 4,
+			"name": "THQ"
+		}
+	],
+	"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ61m6JTpZhGNrrJqw06TcvP",
+	"url_type": "PLAYLIST",
+	"imagePath": "/covers/PLRfhDHeBTBJ61m6JTpZhGNrrJqw06TcvP/cover.webp"
+}

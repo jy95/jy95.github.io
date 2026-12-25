@@ -1,1 +1,27 @@
-{"id":"PLRfhDHeBTBJ6cs6uc2X0dzBvaNuF-n49i","title":"Ryse : Son of Rome","playlistId":"PLRfhDHeBTBJ6cs6uc2X0dzBvaNuF-n49i","releaseDate":"2014-10-24","duration":"04:52:11","platform":1,"genres":[1,2],"developers":[{"id":215,"name":"Crytek"}],"publishers":[{"id":215,"name":"Crytek"}],"url":"https://www.youtube.com/playlist?list=PLRfhDHeBTBJ6cs6uc2X0dzBvaNuF-n49i","url_type":"PLAYLIST","imagePath":"/covers/PLRfhDHeBTBJ6cs6uc2X0dzBvaNuF-n49i/cover.webp"}
+{
+	"id": "PLRfhDHeBTBJ6cs6uc2X0dzBvaNuF-n49i",
+	"title": "Ryse : Son of Rome",
+	"playlistId": "PLRfhDHeBTBJ6cs6uc2X0dzBvaNuF-n49i",
+	"releaseDate": "2014-10-24",
+	"duration": "04:52:11",
+	"platform": 1,
+	"genres": [
+		1,
+		2
+	],
+	"developers": [
+		{
+			"id": 215,
+			"name": "Crytek"
+		}
+	],
+	"publishers": [
+		{
+			"id": 215,
+			"name": "Crytek"
+		}
+	],
+	"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ6cs6uc2X0dzBvaNuF-n49i",
+	"url_type": "PLAYLIST",
+	"imagePath": "/covers/PLRfhDHeBTBJ6cs6uc2X0dzBvaNuF-n49i/cover.webp"
+}

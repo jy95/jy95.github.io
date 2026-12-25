@@ -1,1 +1,29 @@
-{"id":"a0mr0A8VM9A","title":"Sonic Adventure 2","videoId":"a0mr0A8VM9A","releaseDate":"2012-11-19","duration":"03:50:39","platform":1,"genres":[1,2,12,14],"developers":[{"id":237,"name":"Sonic Team"}],"publishers":[{"id":154,"name":"Sega"}],"url":"https://www.youtube.com/watch?v=a0mr0A8VM9A","url_type":"VIDEO","imagePath":"/covers/a0mr0A8VM9A/cover.webp"}
+{
+	"id": "a0mr0A8VM9A",
+	"title": "Sonic Adventure 2",
+	"videoId": "a0mr0A8VM9A",
+	"releaseDate": "2012-11-19",
+	"duration": "03:50:39",
+	"platform": 1,
+	"genres": [
+		1,
+		2,
+		12,
+		14
+	],
+	"developers": [
+		{
+			"id": 237,
+			"name": "Sonic Team"
+		}
+	],
+	"publishers": [
+		{
+			"id": 154,
+			"name": "Sega"
+		}
+	],
+	"url": "https://www.youtube.com/watch?v=a0mr0A8VM9A",
+	"url_type": "VIDEO",
+	"imagePath": "/covers/a0mr0A8VM9A/cover.webp"
+}

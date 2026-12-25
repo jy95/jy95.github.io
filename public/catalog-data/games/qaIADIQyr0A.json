@@ -1,1 +1,27 @@
-{"id":"qaIADIQyr0A","title":"Sam Pyjam : Héros de la Nuit","videoId":"qaIADIQyr0A","releaseDate":"1996-10-04","duration":"00:44:11","platform":7,"genres":[2,7],"developers":[{"id":273,"name":"Humongous"}],"publishers":[{"id":273,"name":"Humongous"}],"url":"https://www.youtube.com/watch?v=qaIADIQyr0A","url_type":"VIDEO","imagePath":"/covers/qaIADIQyr0A/cover.webp"}
+{
+	"id": "qaIADIQyr0A",
+	"title": "Sam Pyjam : Héros de la Nuit",
+	"videoId": "qaIADIQyr0A",
+	"releaseDate": "1996-10-04",
+	"duration": "00:44:11",
+	"platform": 7,
+	"genres": [
+		2,
+		7
+	],
+	"developers": [
+		{
+			"id": 273,
+			"name": "Humongous"
+		}
+	],
+	"publishers": [
+		{
+			"id": 273,
+			"name": "Humongous"
+		}
+	],
+	"url": "https://www.youtube.com/watch?v=qaIADIQyr0A",
+	"url_type": "VIDEO",
+	"imagePath": "/covers/qaIADIQyr0A/cover.webp"
+}

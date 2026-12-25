@@ -1,1 +1,31 @@
-{"id":"-LX3ae9m_uU","title":"Dingo : Une Journée de Dingue !","videoId":"-LX3ae9m_uU","releaseDate":"2001-12-13","duration":"00:53:20","platform":4,"genres":[13,7],"developers":[{"id":99,"name":"The Code Monkeys"}],"publishers":[{"id":8,"name":"Disney Interactive"},{"id":101,"name":"NewKidCo"}],"url":"https://www.youtube.com/watch?v=-LX3ae9m_uU","url_type":"VIDEO","imagePath":"/covers/-LX3ae9m_uU/cover.webp"}
+{
+	"id": "-LX3ae9m_uU",
+	"title": "Dingo : Une Journée de Dingue !",
+	"videoId": "-LX3ae9m_uU",
+	"releaseDate": "2001-12-13",
+	"duration": "00:53:20",
+	"platform": 4,
+	"genres": [
+		13,
+		7
+	],
+	"developers": [
+		{
+			"id": 99,
+			"name": "The Code Monkeys"
+		}
+	],
+	"publishers": [
+		{
+			"id": 8,
+			"name": "Disney Interactive"
+		},
+		{
+			"id": 101,
+			"name": "NewKidCo"
+		}
+	],
+	"url": "https://www.youtube.com/watch?v=-LX3ae9m_uU",
+	"url_type": "VIDEO",
+	"imagePath": "/covers/-LX3ae9m_uU/cover.webp"
+}

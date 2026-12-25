@@ -1,1 +1,27 @@
-{"id":"PLRfhDHeBTBJ4Z99FBhfpJO6T_pe5HymRV","title":"The Simpsons Hit & Run","playlistId":"PLRfhDHeBTBJ4Z99FBhfpJO6T_pe5HymRV","releaseDate":"2003-11-21","duration":"04:04:20","platform":1,"genres":[1,2],"developers":[{"id":231,"name":"Radical Entertainment"}],"publishers":[{"id":156,"name":"Sierra Entertainment"}],"url":"https://www.youtube.com/playlist?list=PLRfhDHeBTBJ4Z99FBhfpJO6T_pe5HymRV","url_type":"PLAYLIST","imagePath":"/covers/PLRfhDHeBTBJ4Z99FBhfpJO6T_pe5HymRV/cover.webp"}
+{
+	"id": "PLRfhDHeBTBJ4Z99FBhfpJO6T_pe5HymRV",
+	"title": "The Simpsons Hit & Run",
+	"playlistId": "PLRfhDHeBTBJ4Z99FBhfpJO6T_pe5HymRV",
+	"releaseDate": "2003-11-21",
+	"duration": "04:04:20",
+	"platform": 1,
+	"genres": [
+		1,
+		2
+	],
+	"developers": [
+		{
+			"id": 231,
+			"name": "Radical Entertainment"
+		}
+	],
+	"publishers": [
+		{
+			"id": 156,
+			"name": "Sierra Entertainment"
+		}
+	],
+	"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ4Z99FBhfpJO6T_pe5HymRV",
+	"url_type": "PLAYLIST",
+	"imagePath": "/covers/PLRfhDHeBTBJ4Z99FBhfpJO6T_pe5HymRV/cover.webp"
+}

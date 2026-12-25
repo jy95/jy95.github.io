@@ -1,1 +1,26 @@
-{"id":"PLRfhDHeBTBJ7JOqVieOgK3RrNvDRMC5cV","title":"Splinter Cell Blacklist","playlistId":"PLRfhDHeBTBJ7JOqVieOgK3RrNvDRMC5cV","releaseDate":"2013-08-23","duration":"06:34:25","platform":1,"genres":[1],"developers":[{"id":283,"name":"Ubisoft Toronto"}],"publishers":[{"id":33,"name":"Ubisoft"}],"url":"https://www.youtube.com/playlist?list=PLRfhDHeBTBJ7JOqVieOgK3RrNvDRMC5cV","url_type":"PLAYLIST","imagePath":"/covers/PLRfhDHeBTBJ7JOqVieOgK3RrNvDRMC5cV/cover.webp"}
+{
+	"id": "PLRfhDHeBTBJ7JOqVieOgK3RrNvDRMC5cV",
+	"title": "Splinter Cell Blacklist",
+	"playlistId": "PLRfhDHeBTBJ7JOqVieOgK3RrNvDRMC5cV",
+	"releaseDate": "2013-08-23",
+	"duration": "06:34:25",
+	"platform": 1,
+	"genres": [
+		1
+	],
+	"developers": [
+		{
+			"id": 283,
+			"name": "Ubisoft Toronto"
+		}
+	],
+	"publishers": [
+		{
+			"id": 33,
+			"name": "Ubisoft"
+		}
+	],
+	"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ7JOqVieOgK3RrNvDRMC5cV",
+	"url_type": "PLAYLIST",
+	"imagePath": "/covers/PLRfhDHeBTBJ7JOqVieOgK3RrNvDRMC5cV/cover.webp"
+}

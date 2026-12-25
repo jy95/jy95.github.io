@@ -1,1 +1,32 @@
-{"id":"PLRfhDHeBTBJ6uNb7KhMn-zU-slBk-HPbe","title":"Crash Bandicoot","playlistId":"PLRfhDHeBTBJ6uNb7KhMn-zU-slBk-HPbe","releaseDate":"2018-06-29","duration":"01:48:31","platform":1,"genres":[1,2,12],"developers":[{"id":37,"name":"Iron Galaxy Studios"},{"id":61,"name":"Vicarious Visions"}],"publishers":[{"id":63,"name":"Activision"}],"url":"https://www.youtube.com/playlist?list=PLRfhDHeBTBJ6uNb7KhMn-zU-slBk-HPbe","url_type":"PLAYLIST","imagePath":"/covers/PLRfhDHeBTBJ6uNb7KhMn-zU-slBk-HPbe/cover.webp"}
+{
+	"id": "PLRfhDHeBTBJ6uNb7KhMn-zU-slBk-HPbe",
+	"title": "Crash Bandicoot",
+	"playlistId": "PLRfhDHeBTBJ6uNb7KhMn-zU-slBk-HPbe",
+	"releaseDate": "2018-06-29",
+	"duration": "01:48:31",
+	"platform": 1,
+	"genres": [
+		1,
+		2,
+		12
+	],
+	"developers": [
+		{
+			"id": 37,
+			"name": "Iron Galaxy Studios"
+		},
+		{
+			"id": 61,
+			"name": "Vicarious Visions"
+		}
+	],
+	"publishers": [
+		{
+			"id": 63,
+			"name": "Activision"
+		}
+	],
+	"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ6uNb7KhMn-zU-slBk-HPbe",
+	"url_type": "PLAYLIST",
+	"imagePath": "/covers/PLRfhDHeBTBJ6uNb7KhMn-zU-slBk-HPbe/cover.webp"
+}

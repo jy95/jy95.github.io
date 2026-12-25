@@ -1,1 +1,29 @@
-{"id":"PLRfhDHeBTBJ5KZm9-LWr5C-Iet5dyGGSc","title":"Jak 3","playlistId":"PLRfhDHeBTBJ5KZm9-LWr5C-Iet5dyGGSc","releaseDate":"2012-03-21","duration":"06:27:02","platform":6,"genres":[1,2,12,16],"developers":[{"id":356,"name":"Naughty Dog"}],"publishers":[{"id":83,"name":"Sony Computer Entertainment"}],"url":"https://www.youtube.com/playlist?list=PLRfhDHeBTBJ5KZm9-LWr5C-Iet5dyGGSc","url_type":"PLAYLIST","imagePath":"/covers/PLRfhDHeBTBJ5KZm9-LWr5C-Iet5dyGGSc/cover.webp"}
+{
+	"id": "PLRfhDHeBTBJ5KZm9-LWr5C-Iet5dyGGSc",
+	"title": "Jak 3",
+	"playlistId": "PLRfhDHeBTBJ5KZm9-LWr5C-Iet5dyGGSc",
+	"releaseDate": "2012-03-21",
+	"duration": "06:27:02",
+	"platform": 6,
+	"genres": [
+		1,
+		2,
+		12,
+		16
+	],
+	"developers": [
+		{
+			"id": 356,
+			"name": "Naughty Dog"
+		}
+	],
+	"publishers": [
+		{
+			"id": 83,
+			"name": "Sony Computer Entertainment"
+		}
+	],
+	"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ5KZm9-LWr5C-Iet5dyGGSc",
+	"url_type": "PLAYLIST",
+	"imagePath": "/covers/PLRfhDHeBTBJ5KZm9-LWr5C-Iet5dyGGSc/cover.webp"
+}

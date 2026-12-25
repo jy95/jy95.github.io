@@ -1,1 +1,26 @@
-{"id":"PLRfhDHeBTBJ7aGxJBcsSJXKe1l_sRAMPy","title":"Destroy All Humans! 2","playlistId":"PLRfhDHeBTBJ7aGxJBcsSJXKe1l_sRAMPy","releaseDate":"2006-10-27","duration":"11:22:25","platform":5,"genres":[2],"developers":[{"id":95,"name":"Pandemic Studios"}],"publishers":[{"id":4,"name":"THQ"}],"url":"https://www.youtube.com/playlist?list=PLRfhDHeBTBJ7aGxJBcsSJXKe1l_sRAMPy","url_type":"PLAYLIST","imagePath":"/covers/PLRfhDHeBTBJ7aGxJBcsSJXKe1l_sRAMPy/cover.webp"}
+{
+	"id": "PLRfhDHeBTBJ7aGxJBcsSJXKe1l_sRAMPy",
+	"title": "Destroy All Humans! 2",
+	"playlistId": "PLRfhDHeBTBJ7aGxJBcsSJXKe1l_sRAMPy",
+	"releaseDate": "2006-10-27",
+	"duration": "11:22:25",
+	"platform": 5,
+	"genres": [
+		2
+	],
+	"developers": [
+		{
+			"id": 95,
+			"name": "Pandemic Studios"
+		}
+	],
+	"publishers": [
+		{
+			"id": 4,
+			"name": "THQ"
+		}
+	],
+	"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ7aGxJBcsSJXKe1l_sRAMPy",
+	"url_type": "PLAYLIST",
+	"imagePath": "/covers/PLRfhDHeBTBJ7aGxJBcsSJXKe1l_sRAMPy/cover.webp"
+}

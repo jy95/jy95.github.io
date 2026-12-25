@@ -1,1 +1,32 @@
-{"id":"PLRfhDHeBTBJ6POjMkqqeCliq5jrCWagcg","title":"Batman: Arkham Knight","playlistId":"PLRfhDHeBTBJ6POjMkqqeCliq5jrCWagcg","releaseDate":"2015-06-23","duration":"08:33:35","platform":1,"genres":[1,2,12],"developers":[{"id":37,"name":"Iron Galaxy Studios"},{"id":26,"name":"Rocksteady Studios"}],"publishers":[{"id":27,"name":"WB Games"}],"url":"https://www.youtube.com/playlist?list=PLRfhDHeBTBJ6POjMkqqeCliq5jrCWagcg","url_type":"PLAYLIST","imagePath":"/covers/PLRfhDHeBTBJ6POjMkqqeCliq5jrCWagcg/cover.webp"}
+{
+	"id": "PLRfhDHeBTBJ6POjMkqqeCliq5jrCWagcg",
+	"title": "Batman: Arkham Knight",
+	"playlistId": "PLRfhDHeBTBJ6POjMkqqeCliq5jrCWagcg",
+	"releaseDate": "2015-06-23",
+	"duration": "08:33:35",
+	"platform": 1,
+	"genres": [
+		1,
+		2,
+		12
+	],
+	"developers": [
+		{
+			"id": 37,
+			"name": "Iron Galaxy Studios"
+		},
+		{
+			"id": 26,
+			"name": "Rocksteady Studios"
+		}
+	],
+	"publishers": [
+		{
+			"id": 27,
+			"name": "WB Games"
+		}
+	],
+	"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ6POjMkqqeCliq5jrCWagcg",
+	"url_type": "PLAYLIST",
+	"imagePath": "/covers/PLRfhDHeBTBJ6POjMkqqeCliq5jrCWagcg/cover.webp"
+}

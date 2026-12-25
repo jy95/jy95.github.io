@@ -1,1 +1,27 @@
-{"id":"PLRfhDHeBTBJ7oa6cAMnUL_Qec1nkK6Oi6","title":"God of War Ascension","playlistId":"PLRfhDHeBTBJ7oa6cAMnUL_Qec1nkK6Oi6","releaseDate":"2013-03-15","duration":"06:20:52","platform":6,"genres":[1,2],"developers":[{"id":124,"name":"Santa Monica Studio"}],"publishers":[{"id":83,"name":"Sony Computer Entertainment"}],"url":"https://www.youtube.com/playlist?list=PLRfhDHeBTBJ7oa6cAMnUL_Qec1nkK6Oi6","url_type":"PLAYLIST","imagePath":"/covers/PLRfhDHeBTBJ7oa6cAMnUL_Qec1nkK6Oi6/cover.webp"}
+{
+	"id": "PLRfhDHeBTBJ7oa6cAMnUL_Qec1nkK6Oi6",
+	"title": "God of War Ascension",
+	"playlistId": "PLRfhDHeBTBJ7oa6cAMnUL_Qec1nkK6Oi6",
+	"releaseDate": "2013-03-15",
+	"duration": "06:20:52",
+	"platform": 6,
+	"genres": [
+		1,
+		2
+	],
+	"developers": [
+		{
+			"id": 124,
+			"name": "Santa Monica Studio"
+		}
+	],
+	"publishers": [
+		{
+			"id": 83,
+			"name": "Sony Computer Entertainment"
+		}
+	],
+	"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ7oa6cAMnUL_Qec1nkK6Oi6",
+	"url_type": "PLAYLIST",
+	"imagePath": "/covers/PLRfhDHeBTBJ7oa6cAMnUL_Qec1nkK6Oi6/cover.webp"
+}

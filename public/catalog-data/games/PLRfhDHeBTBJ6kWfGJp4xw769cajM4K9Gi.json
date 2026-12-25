@@ -1,1 +1,31 @@
-{"id":"PLRfhDHeBTBJ6kWfGJp4xw769cajM4K9Gi","title":"Les indestructibles Le Jeu","playlistId":"PLRfhDHeBTBJ6kWfGJp4xw769cajM4K9Gi","releaseDate":"2004-11-12","duration":"03:42:26","platform":1,"genres":[1,2],"developers":[{"id":332,"name":"Beenox"},{"id":331,"name":"Heavy Iron Studios"}],"publishers":[{"id":4,"name":"THQ"}],"url":"https://www.youtube.com/playlist?list=PLRfhDHeBTBJ6kWfGJp4xw769cajM4K9Gi","url_type":"PLAYLIST","imagePath":"/covers/PLRfhDHeBTBJ6kWfGJp4xw769cajM4K9Gi/cover.webp"}
+{
+	"id": "PLRfhDHeBTBJ6kWfGJp4xw769cajM4K9Gi",
+	"title": "Les indestructibles Le Jeu",
+	"playlistId": "PLRfhDHeBTBJ6kWfGJp4xw769cajM4K9Gi",
+	"releaseDate": "2004-11-12",
+	"duration": "03:42:26",
+	"platform": 1,
+	"genres": [
+		1,
+		2
+	],
+	"developers": [
+		{
+			"id": 332,
+			"name": "Beenox"
+		},
+		{
+			"id": 331,
+			"name": "Heavy Iron Studios"
+		}
+	],
+	"publishers": [
+		{
+			"id": 4,
+			"name": "THQ"
+		}
+	],
+	"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ6kWfGJp4xw769cajM4K9Gi",
+	"url_type": "PLAYLIST",
+	"imagePath": "/covers/PLRfhDHeBTBJ6kWfGJp4xw769cajM4K9Gi/cover.webp"
+}

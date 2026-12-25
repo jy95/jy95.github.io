@@ -1,1 +1,28 @@
-{"id":"PLRfhDHeBTBJ4zV33TJt9y--cp84eD7ivO","title":"Harry Potter et la Chambre des Secrets","playlistId":"PLRfhDHeBTBJ4zV33TJt9y--cp84eD7ivO","releaseDate":"2002-11-14","duration":"04:06:59","platform":1,"genres":[1,2,12],"developers":[{"id":299,"name":"KnowWonder"}],"publishers":[{"id":50,"name":"Electronic Arts"}],"url":"https://www.youtube.com/playlist?list=PLRfhDHeBTBJ4zV33TJt9y--cp84eD7ivO","url_type":"PLAYLIST","imagePath":"/covers/PLRfhDHeBTBJ4zV33TJt9y--cp84eD7ivO/cover.webp"}
+{
+	"id": "PLRfhDHeBTBJ4zV33TJt9y--cp84eD7ivO",
+	"title": "Harry Potter et la Chambre des Secrets",
+	"playlistId": "PLRfhDHeBTBJ4zV33TJt9y--cp84eD7ivO",
+	"releaseDate": "2002-11-14",
+	"duration": "04:06:59",
+	"platform": 1,
+	"genres": [
+		1,
+		2,
+		12
+	],
+	"developers": [
+		{
+			"id": 299,
+			"name": "KnowWonder"
+		}
+	],
+	"publishers": [
+		{
+			"id": 50,
+			"name": "Electronic Arts"
+		}
+	],
+	"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ4zV33TJt9y--cp84eD7ivO",
+	"url_type": "PLAYLIST",
+	"imagePath": "/covers/PLRfhDHeBTBJ4zV33TJt9y--cp84eD7ivO/cover.webp"
+}

@@ -1,1 +1,27 @@
-{"id":"PLRfhDHeBTBJ7q8Vq-WzXu8bRhv82qbR2X","title":"Contra Operation Galuga","playlistId":"PLRfhDHeBTBJ7q8Vq-WzXu8bRhv82qbR2X","releaseDate":"2024-03-12","duration":"02:04:32","platform":1,"genres":[1,2],"developers":[{"id":59,"name":"WayForward"}],"publishers":[{"id":60,"name":"KONAMI"}],"url":"https://www.youtube.com/playlist?list=PLRfhDHeBTBJ7q8Vq-WzXu8bRhv82qbR2X","url_type":"PLAYLIST","imagePath":"/covers/PLRfhDHeBTBJ7q8Vq-WzXu8bRhv82qbR2X/cover.webp"}
+{
+	"id": "PLRfhDHeBTBJ7q8Vq-WzXu8bRhv82qbR2X",
+	"title": "Contra Operation Galuga",
+	"playlistId": "PLRfhDHeBTBJ7q8Vq-WzXu8bRhv82qbR2X",
+	"releaseDate": "2024-03-12",
+	"duration": "02:04:32",
+	"platform": 1,
+	"genres": [
+		1,
+		2
+	],
+	"developers": [
+		{
+			"id": 59,
+			"name": "WayForward"
+		}
+	],
+	"publishers": [
+		{
+			"id": 60,
+			"name": "KONAMI"
+		}
+	],
+	"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ7q8Vq-WzXu8bRhv82qbR2X",
+	"url_type": "PLAYLIST",
+	"imagePath": "/covers/PLRfhDHeBTBJ7q8Vq-WzXu8bRhv82qbR2X/cover.webp"
+}

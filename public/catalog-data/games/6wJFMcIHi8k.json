@@ -1,1 +1,27 @@
-{"id":"6wJFMcIHi8k","title":"Space Invaders Extreme","videoId":"6wJFMcIHi8k","releaseDate":"2008-07-04","duration":"00:30:04","platform":3,"genres":[1,16],"developers":[{"id":384,"name":"Gulti"}],"publishers":[{"id":383,"name":"Square Enix"}],"url":"https://www.youtube.com/watch?v=6wJFMcIHi8k","url_type":"VIDEO","imagePath":"/covers/6wJFMcIHi8k/cover.webp"}
+{
+	"id": "6wJFMcIHi8k",
+	"title": "Space Invaders Extreme",
+	"videoId": "6wJFMcIHi8k",
+	"releaseDate": "2008-07-04",
+	"duration": "00:30:04",
+	"platform": 3,
+	"genres": [
+		1,
+		16
+	],
+	"developers": [
+		{
+			"id": 384,
+			"name": "Gulti"
+		}
+	],
+	"publishers": [
+		{
+			"id": 383,
+			"name": "Square Enix"
+		}
+	],
+	"url": "https://www.youtube.com/watch?v=6wJFMcIHi8k",
+	"url_type": "VIDEO",
+	"imagePath": "/covers/6wJFMcIHi8k/cover.webp"
+}

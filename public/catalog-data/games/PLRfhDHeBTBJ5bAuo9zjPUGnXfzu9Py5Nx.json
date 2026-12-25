@@ -1,1 +1,28 @@
-{"id":"PLRfhDHeBTBJ5bAuo9zjPUGnXfzu9Py5Nx","title":"Sonic Heroes","playlistId":"PLRfhDHeBTBJ5bAuo9zjPUGnXfzu9Py5Nx","releaseDate":"2004-02-06","duration":"02:55:04","platform":5,"genres":[3,12,15],"developers":[{"id":237,"name":"Sonic Team"}],"publishers":[{"id":154,"name":"Sega"}],"url":"https://www.youtube.com/playlist?list=PLRfhDHeBTBJ5bAuo9zjPUGnXfzu9Py5Nx","url_type":"PLAYLIST","imagePath":"/covers/PLRfhDHeBTBJ5bAuo9zjPUGnXfzu9Py5Nx/cover.webp"}
+{
+	"id": "PLRfhDHeBTBJ5bAuo9zjPUGnXfzu9Py5Nx",
+	"title": "Sonic Heroes",
+	"playlistId": "PLRfhDHeBTBJ5bAuo9zjPUGnXfzu9Py5Nx",
+	"releaseDate": "2004-02-06",
+	"duration": "02:55:04",
+	"platform": 5,
+	"genres": [
+		3,
+		12,
+		15
+	],
+	"developers": [
+		{
+			"id": 237,
+			"name": "Sonic Team"
+		}
+	],
+	"publishers": [
+		{
+			"id": 154,
+			"name": "Sega"
+		}
+	],
+	"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ5bAuo9zjPUGnXfzu9Py5Nx",
+	"url_type": "PLAYLIST",
+	"imagePath": "/covers/PLRfhDHeBTBJ5bAuo9zjPUGnXfzu9Py5Nx/cover.webp"
+}

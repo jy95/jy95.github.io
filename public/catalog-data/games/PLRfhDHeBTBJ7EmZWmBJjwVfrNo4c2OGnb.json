@@ -1,1 +1,28 @@
-{"id":"PLRfhDHeBTBJ7EmZWmBJjwVfrNo4c2OGnb","title":"Prince of Persia : Les sables oubliés","playlistId":"PLRfhDHeBTBJ7EmZWmBJjwVfrNo4c2OGnb","releaseDate":"2010-04-20","duration":"05:16:11","platform":1,"genres":[1,2,12],"developers":[{"id":32,"name":"Ubisoft Montréal"}],"publishers":[{"id":33,"name":"Ubisoft"}],"url":"https://www.youtube.com/playlist?list=PLRfhDHeBTBJ7EmZWmBJjwVfrNo4c2OGnb","url_type":"PLAYLIST","imagePath":"/covers/PLRfhDHeBTBJ7EmZWmBJjwVfrNo4c2OGnb/cover.webp"}
+{
+	"id": "PLRfhDHeBTBJ7EmZWmBJjwVfrNo4c2OGnb",
+	"title": "Prince of Persia : Les sables oubliés",
+	"playlistId": "PLRfhDHeBTBJ7EmZWmBJjwVfrNo4c2OGnb",
+	"releaseDate": "2010-04-20",
+	"duration": "05:16:11",
+	"platform": 1,
+	"genres": [
+		1,
+		2,
+		12
+	],
+	"developers": [
+		{
+			"id": 32,
+			"name": "Ubisoft Montréal"
+		}
+	],
+	"publishers": [
+		{
+			"id": 33,
+			"name": "Ubisoft"
+		}
+	],
+	"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ7EmZWmBJjwVfrNo4c2OGnb",
+	"url_type": "PLAYLIST",
+	"imagePath": "/covers/PLRfhDHeBTBJ7EmZWmBJjwVfrNo4c2OGnb/cover.webp"
+}

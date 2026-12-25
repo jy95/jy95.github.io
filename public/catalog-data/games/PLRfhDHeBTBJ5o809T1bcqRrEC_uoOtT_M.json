@@ -1,1 +1,29 @@
-{"id":"PLRfhDHeBTBJ5o809T1bcqRrEC_uoOtT_M","title":"Ratchet & Clank : All 4 One","playlistId":"PLRfhDHeBTBJ5o809T1bcqRrEC_uoOtT_M","releaseDate":"2011-10-21","duration":"07:56:23","platform":6,"genres":[1,2,12,16],"developers":[{"id":157,"name":"Insomniac Games"}],"publishers":[{"id":83,"name":"Sony Computer Entertainment"}],"url":"https://www.youtube.com/playlist?list=PLRfhDHeBTBJ5o809T1bcqRrEC_uoOtT_M","url_type":"PLAYLIST","imagePath":"/covers/PLRfhDHeBTBJ5o809T1bcqRrEC_uoOtT_M/cover.webp"}
+{
+	"id": "PLRfhDHeBTBJ5o809T1bcqRrEC_uoOtT_M",
+	"title": "Ratchet & Clank : All 4 One",
+	"playlistId": "PLRfhDHeBTBJ5o809T1bcqRrEC_uoOtT_M",
+	"releaseDate": "2011-10-21",
+	"duration": "07:56:23",
+	"platform": 6,
+	"genres": [
+		1,
+		2,
+		12,
+		16
+	],
+	"developers": [
+		{
+			"id": 157,
+			"name": "Insomniac Games"
+		}
+	],
+	"publishers": [
+		{
+			"id": 83,
+			"name": "Sony Computer Entertainment"
+		}
+	],
+	"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ5o809T1bcqRrEC_uoOtT_M",
+	"url_type": "PLAYLIST",
+	"imagePath": "/covers/PLRfhDHeBTBJ5o809T1bcqRrEC_uoOtT_M/cover.webp"
+}

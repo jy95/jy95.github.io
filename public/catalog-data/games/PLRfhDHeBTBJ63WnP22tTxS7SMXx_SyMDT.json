@@ -1,1 +1,28 @@
-{"id":"PLRfhDHeBTBJ63WnP22tTxS7SMXx_SyMDT","title":"Zapper : Le Criquet Ravageur !","playlistId":"PLRfhDHeBTBJ63WnP22tTxS7SMXx_SyMDT","releaseDate":"2003-03-07","duration":"02:45:50","platform":5,"genres":[1,2,12],"developers":[{"id":139,"name":"Blitz Games"}],"publishers":[{"id":113,"name":"Infogrames"}],"url":"https://www.youtube.com/playlist?list=PLRfhDHeBTBJ63WnP22tTxS7SMXx_SyMDT","url_type":"PLAYLIST","imagePath":"/covers/PLRfhDHeBTBJ63WnP22tTxS7SMXx_SyMDT/cover.webp"}
+{
+	"id": "PLRfhDHeBTBJ63WnP22tTxS7SMXx_SyMDT",
+	"title": "Zapper : Le Criquet Ravageur !",
+	"playlistId": "PLRfhDHeBTBJ63WnP22tTxS7SMXx_SyMDT",
+	"releaseDate": "2003-03-07",
+	"duration": "02:45:50",
+	"platform": 5,
+	"genres": [
+		1,
+		2,
+		12
+	],
+	"developers": [
+		{
+			"id": 139,
+			"name": "Blitz Games"
+		}
+	],
+	"publishers": [
+		{
+			"id": 113,
+			"name": "Infogrames"
+		}
+	],
+	"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ63WnP22tTxS7SMXx_SyMDT",
+	"url_type": "PLAYLIST",
+	"imagePath": "/covers/PLRfhDHeBTBJ63WnP22tTxS7SMXx_SyMDT/cover.webp"
+}

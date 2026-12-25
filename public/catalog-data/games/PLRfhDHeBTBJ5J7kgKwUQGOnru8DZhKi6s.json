@@ -1,1 +1,29 @@
-{"id":"PLRfhDHeBTBJ5J7kgKwUQGOnru8DZhKi6s","title":"Ratchet & Clank : La Taille, Ca Compte","playlistId":"PLRfhDHeBTBJ5J7kgKwUQGOnru8DZhKi6s","releaseDate":"2007-05-16","duration":"04:05:03","platform":3,"genres":[1,2,12,16],"developers":[{"id":200,"name":"High Impact Games"}],"publishers":[{"id":83,"name":"Sony Computer Entertainment"}],"url":"https://www.youtube.com/playlist?list=PLRfhDHeBTBJ5J7kgKwUQGOnru8DZhKi6s","url_type":"PLAYLIST","imagePath":"/covers/PLRfhDHeBTBJ5J7kgKwUQGOnru8DZhKi6s/cover.webp"}
+{
+	"id": "PLRfhDHeBTBJ5J7kgKwUQGOnru8DZhKi6s",
+	"title": "Ratchet & Clank : La Taille, Ca Compte",
+	"playlistId": "PLRfhDHeBTBJ5J7kgKwUQGOnru8DZhKi6s",
+	"releaseDate": "2007-05-16",
+	"duration": "04:05:03",
+	"platform": 3,
+	"genres": [
+		1,
+		2,
+		12,
+		16
+	],
+	"developers": [
+		{
+			"id": 200,
+			"name": "High Impact Games"
+		}
+	],
+	"publishers": [
+		{
+			"id": 83,
+			"name": "Sony Computer Entertainment"
+		}
+	],
+	"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ5J7kgKwUQGOnru8DZhKi6s",
+	"url_type": "PLAYLIST",
+	"imagePath": "/covers/PLRfhDHeBTBJ5J7kgKwUQGOnru8DZhKi6s/cover.webp"
+}
