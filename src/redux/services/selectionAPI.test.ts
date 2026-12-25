@@ -108,3 +108,19 @@ it('does not make requests for an empty selection', async () => {
     expect(result).toEqual({ data: [] });
     expect(fetchMock).not.toHaveBeenCalled();
 });
+
+it('settles every individual request even when one network request rejects', async () => {
+    const fetchMock = vi.fn(async (input: RequestInfo | URL) => {
+        if (String(input).endsWith('/first.json')) throw new TypeError('Network unavailable');
+        return createResponse(200, createGame('games', String(input).split('/').pop()?.replace('.json', '') ?? ''));
+    });
+    vi.stubGlobal('fetch', fetchMock);
+
+    const result = await fetchSelectionEntries(
+        { ...emptySelection(), games: ['first', 'second', 'third'] },
+        { signal: new AbortController().signal }
+    );
+
+    expect(fetchMock).toHaveBeenCalledTimes(3);
+    expect(result).toEqual({ error: { status: 'FETCH_ERROR', error: 'Network unavailable' } });
+});
