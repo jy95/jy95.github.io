@@ -10,10 +10,24 @@ type SelectionIdentifier = {
     selectionId: string;
 };
 
+function getCategoryIdentifiers(
+    document: SelectionDocument,
+    category: SelectionCategory
+): SelectionIdentifier[] {
+    switch (category) {
+        case 'games':
+            return document.games.map(selectionId => ({ category, selectionId }));
+        case 'backlog':
+            return document.backlog.map(selectionId => ({ category, selectionId }));
+        case 'dlcs':
+            return document.dlcs.map(selectionId => ({ category, selectionId }));
+        case 'planning':
+            return document.planning.map(selectionId => ({ category, selectionId }));
+    }
+}
+
 function getSelectionIdentifiers(document: SelectionDocument): SelectionIdentifier[] {
-    return SELECTION_CATEGORIES.flatMap(category =>
-        document[category].map(selectionId => ({ category, selectionId }))
-    );
+    return SELECTION_CATEGORIES.flatMap(category => getCategoryIdentifiers(document, category));
 }
 
 function getSelectionUrl({ category, selectionId }: SelectionIdentifier): string {
@@ -26,56 +40,56 @@ function getSelectionSource(category: SelectionCategory): SelectionEntry['source
     return 'published';
 }
 
+async function fetchSelectionEntry(
+    identifier: SelectionIdentifier,
+    signal: AbortSignal
+): Promise<SelectionEntry | undefined | FetchBaseQueryError> {
+    try {
+        const response = await fetch(getSelectionUrl(identifier), { signal });
+
+        if (response.status === 404) return undefined;
+        if (!response.ok) {
+            return { status: response.status, data: await response.text() };
+        }
+
+        const game = await response.json() as SelectionFileData[typeof identifier.category];
+
+        return {
+            source: getSelectionSource(identifier.category),
+            category: identifier.category,
+            selectionId: identifier.selectionId,
+            game,
+        } as SelectionEntry;
+    } catch (error: unknown) {
+        return {
+            status: 'FETCH_ERROR',
+            error: error instanceof Error ? error.message : 'Unknown fetch error',
+        };
+    }
+}
+
 /** Fetches every selected item separately while limiting simultaneous requests. */
 export async function fetchSelectionEntries(
     document: SelectionDocument,
     { signal }: Pick<BaseQueryApi, 'signal'>
 ): Promise<{ data: SelectionEntry[] } | { error: FetchBaseQueryError }> {
     const identifiers = getSelectionIdentifiers(document);
-    const entries: (SelectionEntry | undefined)[] = new Array(identifiers.length);
-    let nextIndex = 0;
-    let failure: FetchBaseQueryError | undefined;
+    const entries: SelectionEntry[] = [];
 
-    async function fetchNext(): Promise<void> {
-        while (nextIndex < identifiers.length) {
-            const index = nextIndex++;
-            const identifier = identifiers[index];
+    for (let index = 0; index < identifiers.length; index += MAX_CONCURRENT_REQUESTS) {
+        const batch = identifiers.slice(index, index + MAX_CONCURRENT_REQUESTS);
+        const results = await Promise.all(batch.map(identifier => fetchSelectionEntry(identifier, signal)));
 
-            try {
-                const response = await fetch(getSelectionUrl(identifier), { signal });
+        const failure = results.find(
+            (result): result is FetchBaseQueryError => result !== undefined && !('source' in result)
+        );
 
-                if (response.status === 404) continue;
-                if (!response.ok) {
-                    failure ??= { status: response.status, data: await response.text() };
-                    continue;
-                }
+        if (failure) return { error: failure };
 
-                const game = await response.json() as SelectionFileData[typeof identifier.category];
-                entries[index] = {
-                    source: getSelectionSource(identifier.category),
-                    category: identifier.category,
-                    selectionId: identifier.selectionId,
-                    game,
-                } as SelectionEntry;
-            } catch (error) {
-                failure ??= {
-                    status: 'FETCH_ERROR',
-                    error: error instanceof Error ? error.message : 'Unknown fetch error',
-                };
-            }
-        }
+        entries.push(...results.filter((result): result is SelectionEntry => result !== undefined));
     }
 
-    await Promise.all(
-        Array.from(
-            { length: Math.min(MAX_CONCURRENT_REQUESTS, identifiers.length) },
-            () => fetchNext()
-        )
-    );
-
-    return failure
-        ? { error: failure }
-        : { data: entries.filter((entry): entry is SelectionEntry => entry !== undefined) };
+    return { data: entries };
 }
 
 export const selectionAPI = api.injectEndpoints({
