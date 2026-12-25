@@ -65,8 +65,8 @@ export function toCompanySummary(company: RawCompany, role: CompanyRole): Compan
         id: company.id,
         name: company.name,
         imagePath: companyImagePath(company.id),
-        developerCount: counts.developer,
-        publisherCount: counts.publisher,
+        developerCount: counts.get('developer') ?? 0,
+        publisherCount: counts.get('publisher') ?? 0,
         gamesCount: counts.get(role) ?? 0,
     };
 }
