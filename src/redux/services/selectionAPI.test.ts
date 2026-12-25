@@ -1,8 +1,8 @@
 import { fetchSelectionEntries } from './selectionAPI';
 import { emptySelection } from '@/domain/selection/operations';
-import type { SelectionCategory, SelectionEntry } from '@/domain/selection/types';
+import type { SelectionCategory, SelectionEntry, SelectionFileData } from '@/domain/selection/types';
 
-function createEntry(category: SelectionCategory, selectionId: string): SelectionEntry {
+function createGame(category: SelectionCategory, selectionId: string): SelectionFileData[SelectionCategory] {
     const game = {
         id: selectionId,
         title: selectionId,
@@ -12,24 +12,21 @@ function createEntry(category: SelectionCategory, selectionId: string): Selectio
     };
 
     if (category === 'backlog') {
-        return {
-            source: 'backlog',
-            category,
-            selectionId,
-            game: { id: selectionId, title: selectionId, imagePath: game.imagePath },
-        };
+        return { id: selectionId, title: selectionId, imagePath: game.imagePath };
     }
-
     if (category === 'planning') {
-        return {
-            source: 'planning',
-            category,
-            selectionId,
-            game: { ...game, status: 'PENDING' },
-        };
+        return { ...game, status: 'PENDING' };
     }
+    return game;
+}
 
-    return { source: 'published', category, selectionId, game };
+function createEntry(category: SelectionCategory, selectionId: string): SelectionEntry {
+    return {
+        source: category === 'backlog' ? 'backlog' : category === 'planning' ? 'planning' : 'published',
+        category,
+        selectionId,
+        game: createGame(category, selectionId),
+    } as SelectionEntry;
 }
 
 function createResponse(status: number, body: unknown) {
@@ -48,7 +45,7 @@ it('makes one request per selected entry and preserves document order', async ()
         const [, category, id] = url.match(/selection-data\/([^/]+)\/([^/]+)\.json$/) ?? [];
         return createResponse(
             200,
-            createEntry(category as SelectionCategory, decodeURIComponent(id ?? ''))
+            createGame(category as SelectionCategory, decodeURIComponent(id ?? ''))
         );
     });
     vi.stubGlobal('fetch', fetchMock);
@@ -75,7 +72,7 @@ it('treats missing files as stale IDs without failing the other requests', async
     vi.stubGlobal('fetch', vi.fn(async (input: RequestInfo | URL) =>
         String(input).includes('/missing.json')
             ? createResponse(404, {})
-            : createResponse(200, createEntry('games', 'available'))
+            : createResponse(200, createGame('games', 'available'))
     ));
 
     const result = await fetchSelectionEntries(document, { signal: new AbortController().signal });
@@ -87,7 +84,7 @@ it('returns an error after requesting every selected entry when a file fails', a
     const fetchMock = vi.fn(async (input: RequestInfo | URL) =>
         String(input).endsWith('/first.json')
             ? createResponse(503, 'unavailable')
-            : createResponse(200, createEntry('games', 'second'))
+            : createResponse(200, createGame('games', 'second'))
     );
     vi.stubGlobal('fetch', fetchMock);
 
