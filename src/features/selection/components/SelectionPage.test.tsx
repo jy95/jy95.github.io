@@ -214,6 +214,8 @@ it('keeps every shared card and detail read-only, and explicitly merges the comp
     navigation.query = `entries=${await sharing.encodeSelection(shared)}`;
     const write = vi.spyOn(Storage.prototype, 'setItem');
     mount(); await screen.findByRole('img', { name: 'Upcoming' });
+    expect(screen.getByText('ghost')).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Remove Unavailable item from my selection' })).not.toBeInTheDocument();
     for (const entry of catalogue) {
         expect(screen.queryByRole('button', { name: `Add ${entry.game.title} to my selection` })).not.toBeInTheDocument();
         expect(screen.queryByRole('button', { name: `Remove ${entry.game.title} from my selection` })).not.toBeInTheDocument();
