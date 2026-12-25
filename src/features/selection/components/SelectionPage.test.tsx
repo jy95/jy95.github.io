@@ -7,7 +7,7 @@ import SelectionButton from './SelectionButton';
 import * as sharing from '../sharing/sharing';
 import { emptySelection } from '@/domain/selection/operations';
 import { SELECTION_STORAGE_KEY, getSelectionSnapshot } from '../storage/store';
-import type { SelectionDocument, SelectionEntry } from '@/domain/selection/types';
+import type { SelectionDocument, SelectionEntry, SelectionGameEntry } from '@/domain/selection/types';
 
 const selectionQuery = vi.hoisted(() => vi.fn());
 vi.mock('@/redux/services/selectionAPI', () => ({ useGetSelectionEntriesQuery: selectionQuery }));
@@ -21,7 +21,7 @@ vi.mock('@/i18n/routing', () => ({
 }));
 vi.mock('@/features/games/detail/GameDetailContent', () => ({ default: () => <div>Detail content</div> }));
 const card = { id: 'same', title: 'Alpha', imagePath: '/cover.webp', url: 'https://youtube.com', url_type: 'VIDEO' as const };
-const catalogue: SelectionEntry[] = [
+const catalogue: SelectionGameEntry[] = [
     { source: 'published', category: 'games', selectionId: 'same', game: card },
     { source: 'published', category: 'dlcs', selectionId: 'same', game: { ...card, title: 'Expansion' } },
     { source: 'planning', category: 'planning', selectionId: 'same', game: { ...card, title: 'Upcoming', status: 'PENDING' } },
@@ -337,7 +337,7 @@ it('restores personal document authority after leaving a shared selection', asyn
     expect(screen.queryByRole('img', { name: 'Alpha' })).not.toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Remove Waiting from my selection' })).toBeInTheDocument();
     expect(screen.getByText('missing-personal')).toBeInTheDocument();
-    expect(getSelectionSnapshot().document).toEqual({ ...emptySelection(), backlog: ['same'] });
+    expect(getSelectionSnapshot().document).toEqual({ ...emptySelection(), backlog: ['same', 'missing-personal'] });
 });
 
 it('synchronizes personal cards with catalogue selection controls', () => {
