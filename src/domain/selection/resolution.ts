@@ -1,35 +1,45 @@
-import { SELECTION_CATEGORIES } from "./categories";
-
-import type { SelectionDocument, SelectionEntry, SelectionIdentifier } from "./types";
+import { SELECTION_CATEGORIES } from './categories';
+import type { SelectionDocument, SelectionEntry, SelectionIdentifier } from './types';
 
 type ResolvedSelection = {
     entries: SelectionEntry[];
+    displayEntries: SelectionEntry[];
     missing: SelectionIdentifier[];
 };
 
 /**
  * Resolves a SelectionDocument against the catalogue.
- * 
+ *
  * - Leaves the input document unchanged, including missing identifiers.
  * - Map-indexes catalogue entries for O(1) lookups.
- * - Visits categories and IDs in document order, preserving resolved and missing order.
+ * - Preserves category and identifier order in both displayEntries and missing.
  */
-export function resolveSelection(catalogue: readonly SelectionEntry[], document: SelectionDocument): ResolvedSelection {
-
-    // O(1) index lookup by composite key "category:selectionId"
+export function resolveSelection(
+    catalogue: readonly SelectionEntry[],
+    document: SelectionDocument
+): ResolvedSelection {
     const byKey = new Map(
         catalogue.map(entry => [`${entry.category}:${entry.selectionId}`, entry])
     );
 
     const entries: SelectionEntry[] = [];
+    const displayEntries: SelectionEntry[] = [];
     const missing: SelectionIdentifier[] = [];
+
     for (const category of SELECTION_CATEGORIES) {
-        for (const id of document[category]) {
-            const entry = byKey.get(`${category}:${id}`);
-            if (entry) entries.push(entry);
-            else missing.push({ category, selectionId: id });
+        for (const selectionId of document[category]) {
+            const entry = byKey.get(`${category}:${selectionId}`);
+
+            if (entry) {
+                entries.push(entry);
+                displayEntries.push(entry);
+                continue;
+            }
+
+            missing.push({ category, selectionId });
+            displayEntries.push({ source: 'missing', category, selectionId });
         }
     }
 
-    return { entries, missing };
+    return { entries, displayEntries, missing };
 }
