@@ -55,18 +55,20 @@ const countUniqueGames = (games: { id: number }[]) => new Set(games.map((game) =
 
 export function toCompanySummary(company: RawCompany, role: CompanyRole): CompanySummary {
     const { developerItems, publisherItems } = company;
-    const counts = new Map<CompanyRole, number>([
-        ['developer', countUniqueGames(developerItems)],
-        ['publisher', countUniqueGames(publisherItems)],
-        ['all', countUniqueGames([...developerItems, ...publisherItems])],
-    ]);
+    const developerCount = countUniqueGames(developerItems);
+    const publisherCount = countUniqueGames(publisherItems);
+    const gamesCount = role === "developer"
+        ? developerCount
+        : role === "publisher"
+            ? publisherCount
+            : countUniqueGames([...developerItems, ...publisherItems]);
 
     return {
         id: company.id,
         name: company.name,
         imagePath: companyImagePath(company.id),
-        developerCount: counts.get('developer') ?? 0,
-        publisherCount: counts.get('publisher') ?? 0,
-        gamesCount: counts.get(role) ?? 0,
+        developerCount,
+        publisherCount,
+        gamesCount,
     };
 }
