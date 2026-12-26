@@ -51,14 +51,13 @@ export async function genericExtractAndSaveTierListGames(
     outputPath: string,
     gamesTableName: "games_in_present" | "games_in_future"
 ): Promise<void> {
-    const grouped = Map.groupBy(
-        loadTierListCardGames(db, gamesTableName),
-        ({ category }) => category
+    const grouped = new Map(
+        [...Map.groupBy(
+            loadTierListCardGames(db, gamesTableName),
+            ({ category }) => category
+        )].map(([category, games]) => [category, games.map(({ game }) => game)])
     );
 
-    const result = Object.fromEntries(
-        [...grouped].map(([slug, games]) => [slug, games.map(({ game }) => game)])
-    );
-
+    const result = Object.fromEntries(grouped);
     await writeJsonFile(outputPath, result);
 }
