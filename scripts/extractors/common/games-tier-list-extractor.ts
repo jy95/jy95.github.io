@@ -18,8 +18,6 @@ export type TierListCardGame = {
     category: RelatedGameTier;
 };
 
-type TierListResult = Record<string, CardGame[]>;
-
 export function loadTierListCardGames(
     db: Database,
     gamesTableName: "games_in_present" | "games_in_future",
@@ -53,17 +51,11 @@ export async function genericExtractAndSaveTierListGames(
     outputPath: string,
     gamesTableName: "games_in_present" | "games_in_future"
 ): Promise<void> {
-    const categories = db.prepare('SELECT slug FROM tier_categories ORDER BY display_order ASC').all() as { slug: string }[];
+    const grouped = Map.groupBy(
+        loadTierListCardGames(db, gamesTableName),
+        ({ category }) => category
+    );
 
-    const result: TierListResult = {};
-
-    for (const cat of categories) {
-        result[cat.slug] = [];
-    }
-
-    for (const { category, game } of loadTierListCardGames(db, gamesTableName)) {
-        result[category].push(game);
-    }
-
+    const result: Partial<Record<RelatedGameTier, TierListCardGame[]>> = Object.fromEntries(grouped);
     await writeJsonFile(outputPath, result);
 }

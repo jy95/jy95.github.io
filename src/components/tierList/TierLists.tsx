@@ -11,9 +11,10 @@ import DisclaimerAccordion from "./DisclaimerAccordion";
 import { QueryBoundary } from "@/components/common/QueryBoundary";
 
 import type { RawType, GameRender, BackgroundColor } from "./index";
+import type { TierCategoryKey } from "@/types/tierList";
 
 export interface TierListsProps<T extends RawType> {
-    data?: Record<string, T[]>;
+    data?: Partial<Record<TierCategoryKey, T[]>>;
     isLoadingData?: boolean;
     GameRender: GameRender<T>;
     categoryColors?: Record<string, BackgroundColor>;

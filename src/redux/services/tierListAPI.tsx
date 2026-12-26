@@ -3,7 +3,7 @@ import type { BacklogEntry } from "@/app/api/backlog/route";
 import type { TierCategoryKey } from "@/types/tierList";
 import { api } from "./api"
 
-type TierList<T> = Record<string, T[]>;
+type TierList<T> = Partial<Record<TierCategoryKey, T[]>>;
 type SortOption = "asc" | "desc";
 
 export const tierListAPI = api.injectEndpoints({
