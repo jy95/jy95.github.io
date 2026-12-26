@@ -39,7 +39,7 @@ describe('votesAPI.getGlobalStats', () => {
         });
 
         const result = await makeStore().dispatch(
-            votesAPI.endpoints.getGlobalStats.initiate()
+            votesAPI.endpoints.getGlobalStats.initiate(undefined)
         );
 
         expect(result.data).toEqual({
