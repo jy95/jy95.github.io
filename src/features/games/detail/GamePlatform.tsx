@@ -12,7 +12,7 @@ import InfoRow from "./rows/InfoRow";
 export default function GamePlatform({ platformId }: { platformId: number }) {
     const router = useRouter();
     const t = useTranslations("gameDetail");
-    const { data } = useGetPlatformsQuery(undefined);
+    const { data } = useGetPlatformsQuery();
     const platform = data?.find(entry => entry.id === platformId);
     if (!platform) return null;
 
