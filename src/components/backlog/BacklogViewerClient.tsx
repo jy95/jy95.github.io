@@ -28,8 +28,8 @@ export default function BacklogViewerClient(props: Props) {
 function BacklogViewerClientInner(props: Props) {
 
     // Using a query hook automatically fetches data and returns query values
-    const { data : backlogData, error, isLoading, refetch } = useGetBacklogQuery();
-    const { data : stats } = useGetGlobalStatsQuery();
+    const { data : backlogData, error, isLoading, refetch } = useGetBacklogQuery(undefined);
+    const { data : stats } = useGetGlobalStatsQuery(undefined);
 
     const data = useMemo(
         () => backlogData?.map(entry => ({ ...entry, votes: stats?.[entry.id] ?? 0 })) ?? [],

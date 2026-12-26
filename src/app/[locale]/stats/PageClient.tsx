@@ -16,7 +16,7 @@ import PlatformsChart from "./_client/PlatformsChart";
 export default function StatsPage() {
 
   // Using a query hook automatically fetches data and returns query values
-  const { data, error, isLoading, refetch } = useGetStatsQuery();
+  const { data, error, isLoading, refetch } = useGetStatsQuery(undefined);
 
   return (
     <QueryBoundary 

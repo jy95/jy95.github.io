@@ -15,7 +15,7 @@ const GameCardRenderer = ({ game }: { game: CardGame }) => <CardEntry game={game
 
 export default function GamesTierList() {
 
-    const { data, isLoading, error, refetch } = useGetGamesTierListQuery();
+    const { data, isLoading, error, refetch } = useGetGamesTierListQuery(undefined);
 
     const tierLists = <TierLists data={data} isLoadingData={isLoading} GameRender={GameCardRenderer} />;
 

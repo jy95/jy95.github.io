@@ -14,7 +14,7 @@ const GameCardRenderer = ({ game }: { game: CardGame }) => <CardEntry game={game
 
 export default function GamesTierList() {
 
-    const { data, isLoading } = useGetTestsTierListQuery();
+    const { data, isLoading } = useGetTestsTierListQuery(undefined);
 
     return (
         <TierLists 
