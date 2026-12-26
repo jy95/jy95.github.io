@@ -8,16 +8,16 @@ type SortOption = "asc" | "desc";
 
 export const tierListAPI = api.injectEndpoints({
     endpoints: (builder) => ({
-        getGamesTierList: builder.query<TierList<CardGame>, undefined>({
+        getGamesTierList: builder.query<TierList<CardGame>, void>({
             query: () => "/tier-lists/games"
         }),
-        getBacklogTierList: builder.query<TierList<BacklogEntry>, undefined>({
+        getBacklogTierList: builder.query<TierList<BacklogEntry>, void>({
             query: () => "/tier-lists/backlog"
         }),
         getSortedCategories: builder.query<TierCategoryKey[], SortOption>({
             query: (sortOrder) => `/tier-lists/categories?sort=${sortOrder}`
         }),
-        getTestsTierList: builder.query<TierList<CardGame>, undefined>({
+        getTestsTierList: builder.query<TierList<CardGame>, void>({
             query: () => "/tier-lists/tests"
         })
     })
