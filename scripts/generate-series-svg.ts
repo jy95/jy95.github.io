@@ -108,7 +108,7 @@ function escapeXml(value: string): string {
 
 /** Only allow local cover paths or raster image data URLs in SVG image references. */
 function isSafeImageSource(source: string): boolean {
-    const isLocalPath = source.startsWith('/') && !source.startsWith('//');
+    const isLocalPath = source.startsWith('/') && !source.startsWith('//') && !source.includes('\\');
     const isEmbeddedImage = /^data:image\/(?:png|webp|jpeg);base64,[A-Za-z0-9+/]+={0,2}$/.test(source);
 
     return isLocalPath || isEmbeddedImage;
