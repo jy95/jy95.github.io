@@ -56,6 +56,6 @@ export async function genericExtractAndSaveTierListGames(
         ({ category }) => category
     );
 
-    const result = Object.fromEntries(grouped);
+    const result: Partial<Record<RelatedGameTier, TierListCardGame[]>> = Object.fromEntries(grouped);
     await writeJsonFile(outputPath, result);
 }
