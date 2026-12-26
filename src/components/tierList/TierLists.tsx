@@ -13,7 +13,7 @@ import { QueryBoundary } from "@/components/common/QueryBoundary";
 import type { RawType, GameRender, BackgroundColor } from "./index";
 
 export interface TierListsProps<T extends RawType> {
-    data?: Record<string, T[]>;
+    data?: Partial<Record<string, T[]>>;
     isLoadingData?: boolean;
     GameRender: GameRender<T>;
     categoryColors?: Record<string, BackgroundColor>;
