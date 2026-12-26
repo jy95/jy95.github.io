@@ -51,17 +51,13 @@ export async function genericExtractAndSaveTierListGames(
     outputPath: string,
     gamesTableName: "games_in_present" | "games_in_future"
 ): Promise<void> {
-    const categories = db.prepare('SELECT slug FROM tier_categories ORDER BY display_order ASC').all() as { slug: RelatedGameTier }[];
-
-    // Group games by categories
     const grouped = Map.groupBy(
         loadTierListCardGames(db, gamesTableName),
         ({ category }) => category
     );
 
-    // Add empty categories in the resultset
-    const result: Record<string, CardGame[]> = Object.fromEntries(
-        categories.map(({ slug }) => [slug, grouped.get(slug)?.map(({ game }) => game) ?? []])
+    const result = Object.fromEntries(
+        [...grouped].map(([slug, games]) => [slug, games.map(({ game }) => game)])
     );
 
     await writeJsonFile(outputPath, result);
