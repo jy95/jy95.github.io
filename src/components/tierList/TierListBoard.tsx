@@ -27,7 +27,9 @@ export function TierListBoard<T extends RawType>({
     return (
         <Box data-testid="tier-list-board" sx={{ display: 'flex', flexDirection: 'column', width: '100%' }}>
             {visibleCategories.map((categorySlug) => {
-                const itemsForCategory = data[categorySlug] ?? [];
+                const itemsForCategory = Object.prototype.hasOwnProperty.call(data, categorySlug)
+                    ? data[categorySlug] ?? []
+                    : [];
                 const slugColor = Object.prototype.hasOwnProperty.call(categoryColors, categorySlug)
                     ? categoryColors[categorySlug]
                     : "grey";
