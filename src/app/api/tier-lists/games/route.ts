@@ -9,5 +9,7 @@ export async function GET() {
         ])
     );
 
-    return cachedJson(gamesByCategory);
+    return cachedJson(gamesByCategory, {
+        headers: { "Cache-Control": "no-store" }
+    });
 }
