@@ -3,7 +3,7 @@ import { api } from "./api"
 
 export const statsAPI = api.injectEndpoints({
     endpoints: (builder) => ({
-        getStats: builder.query<statsProperty, undefined>({
+        getStats: builder.query<statsProperty, void>({
             query: () => "/stats"
         })
     })
