@@ -25,13 +25,13 @@ export default function DistributionSegments({ data, categoryColors, totalGames 
                 backgroundColor: 'divider' 
             }}
         >
-            {Object.entries(data).map(([slugKey, games]) => {
+            {Object.entries(data).map(([slugKey, games = []]) => {
                 const count = games.length;
                 const percentage = (count / totalGames) * 100;
                 return (
                     <DistributionSegment 
                         key={slugKey}
-                        // `data` is typed as a generic `Record<string, T[]>` so this
+                        // `data` is typed as a sparse category map so this
                         // component can be reused for games/backlog/tests tier lists,
                         // but at runtime its keys are always tier category slugs (the
                         // JSON files and `categoryColors` default are keyed by exactly
