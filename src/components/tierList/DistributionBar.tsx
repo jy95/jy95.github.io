@@ -9,7 +9,7 @@ import DistributionSegments from "./DistributionSegments";
 import type { RawType, BackgroundColor } from "./index";
 
 export interface TierStatProps<T extends RawType> {
-    data: Record<string, T[]>;
+    data: Partial<Record<string, T[]>>;
     categoryColors: Record<string, BackgroundColor>;
 }
 
