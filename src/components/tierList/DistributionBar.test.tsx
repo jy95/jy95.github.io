@@ -43,7 +43,7 @@ describe('DistributionBar', () => {
                 categoryColors={categoryColors}
             />
         );
-        expect(screen.getByText(/stats\\.tierStats\\.total_games:\\{"count":3\\}/)).toBeInTheDocument();
+        expect(screen.getByText(/stats\.tierStats\.total_games:\{"count":3\}/)).toBeInTheDocument();
     });
 
     it('gives each populated segment a width proportional to its share of the total', () => {
