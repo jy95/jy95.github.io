@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { readFile } from 'node:fs/promises';
 import { useExtractorHarness } from '../extractors/common/extractorTestHarness';
+import { loadTierListCardGames } from './common/games-tier-list-extractor';
 import { hasRealDb } from '../tasks/testDbHelper';
 import { extractAndSaveTierListGames } from './tier-list-games';
 
@@ -22,17 +23,16 @@ describe.skipIf(!hasRealDb)('extractAndSaveTierListGames', () => {
         expect(total).toBe(expectedCount.n);
     });
 
-    it('creates every tier category key, even when empty', async () => {
-        const categorySlugs = (ctx.db.prepare('SELECT slug FROM tier_categories').all() as { slug: string }[]).map(
-            (c) => c.slug
-        );
+    it('includes only categories that contain games', async () => {
+        const expectedSlugs = [
+            ...new Set(loadTierListCardGames(ctx.db, 'games_in_present').map(({ category }) => category)),
+        ].sort();
 
         await extractAndSaveTierListGames(ctx.db, ctx.outPath);
         const written = JSON.parse(await readFile(ctx.outPath, 'utf-8')) as Record<string, unknown[]>;
 
-        for (const slug of categorySlugs) {
-            expect(written).toHaveProperty(slug);
-        }
+        expect(Object.keys(written).sort()).toEqual(expectedSlugs);
+        expect(Object.values(written).every((games) => games.length > 0)).toBe(true);
     });
 
     it('every entry has the card shape expected by /tier/games (url, url_type, imagePath under /covers)', async () => {
