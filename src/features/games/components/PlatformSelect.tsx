@@ -14,7 +14,7 @@ type Props = { value?: number; onChange: (platform: number | undefined) => void 
 function PlatformSelect({ value: selectedPlatform, onChange }: Props) {
 
     const t = useTranslations("gamesLibrary.filtersLabels")
-    const { data, isFetching } = useGetPlatformsQuery(undefined);
+    const { data, isFetching } = useGetPlatformsQuery();
 
     return (
         <Autocomplete<Platform_Entry, false>
