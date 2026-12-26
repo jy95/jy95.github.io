@@ -14,11 +14,14 @@ const categoryColors = {
     tier_average: '#FFD93D',
 };
 
+const categories = ['tier_masterpiece', 'tier_excellent', 'tier_good', 'tier_average', 'tier_poor', 'tier_bad', 'tier_not_evaluated'] as const;
+
 describe('DistributionSegments', () => {
     it('renders one segment per category key in data', () => {
         render(
             <DistributionSegments
                 data={{ tier_good: [{ id: '1' }], tier_bad: [{ id: '2' }] }}
+                categories={[...categories]}
                 categoryColors={categoryColors}
                 totalGames={2}
             />
@@ -27,22 +30,42 @@ describe('DistributionSegments', () => {
         expect(screen.getByTestId('distribution-segment-tier_bad')).toBeInTheDocument();
     });
 
+    it('renders segments in the supplied category order, regardless of data key order', () => {
+        const { container } = render(
+            <DistributionSegments
+                data={{ tier_good: [{ id: '1' }], tier_masterpiece: [{ id: '2' }], tier_average: [{ id: '3' }] }}
+                categories={[...categories]}
+                categoryColors={categoryColors}
+                totalGames={3}
+            />
+        );
+
+        expect(
+            Array.from(container.querySelectorAll('[data-testid^="distribution-segment-"]'))
+                .map(segment => segment.getAttribute('data-testid'))
+        ).toEqual([
+            'distribution-segment-tier_masterpiece',
+            'distribution-segment-tier_good',
+            'distribution-segment-tier_average',
+        ]);
+    });
+
     it('computes each segment width as its share of totalGames', () => {
         render(
             <DistributionSegments
                 data={{ tier_good: [{ id: '1' }, { id: '2' }], tier_average: [{ id: '3' }] }}
+                categories={[...categories]}
                 categoryColors={categoryColors}
                 totalGames={4}
             />
         );
-        // tier_good: 2/4 = 50%, tier_average: 1/4 = 25%
         expect(screen.getByTestId('distribution-segment-tier_good')).toHaveStyle({ width: '50%' });
         expect(screen.getByTestId('distribution-segment-tier_average')).toHaveStyle({ width: '25%' });
     });
 
     it('renders no segments when data has no categories', () => {
         const { container } = render(
-            <DistributionSegments data={{}} categoryColors={categoryColors} totalGames={0} />
+            <DistributionSegments data={{}} categories={[...categories]} categoryColors={categoryColors} totalGames={0} />
         );
         expect(container.querySelectorAll('[data-testid^="distribution-segment-"]')).toHaveLength(0);
     });
@@ -51,6 +74,7 @@ describe('DistributionSegments', () => {
         render(
             <DistributionSegments
                 data={{ tier_good: [{ id: '1' }], tier_bad: [] }}
+                categories={[...categories]}
                 categoryColors={categoryColors}
                 totalGames={1}
             />
