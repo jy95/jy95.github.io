@@ -3,7 +3,7 @@ import { api } from "./api"
 
 export const platformsAPI = api.injectEndpoints({
     endpoints: (builder) => ({
-        getPlatforms: builder.query<PlatformsResponse, undefined>({
+        getPlatforms: builder.query<PlatformsResponse, void>({
             query: () => "/platforms"
         })
     })
