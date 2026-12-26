@@ -1,2170 +1,2952 @@
 {
-	"tier_masterpiece": [
-		{
-			"playlistId": "PLRfhDHeBTBJ5bpp-skVu2TQLD4oAkcN2r",
-			"title": "Driver: San Francisco",
-			"releaseDate": "2011-09-02",
-			"duration": "04:37:43",
-			"platform": 6,
-			"id": "PLRfhDHeBTBJ5bpp-skVu2TQLD4oAkcN2r",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ5bpp-skVu2TQLD4oAkcN2r",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ5bpp-skVu2TQLD4oAkcN2r/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ7Mc84qhoazY9gu0EgHPSAn",
-			"title": "Enslaved Odyssey to the West",
-			"releaseDate": "2010-10-08",
-			"duration": "06:29:47",
-			"platform": 6,
-			"id": "PLRfhDHeBTBJ7Mc84qhoazY9gu0EgHPSAn",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ7Mc84qhoazY9gu0EgHPSAn",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ7Mc84qhoazY9gu0EgHPSAn/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ4axkTXH5Ty8shlzKlR86Wm",
-			"title": "God of War (2018)",
-			"releaseDate": "2022-01-14",
-			"duration": "17:41:07",
-			"platform": 1,
-			"id": "PLRfhDHeBTBJ4axkTXH5Ty8shlzKlR86Wm",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ4axkTXH5Ty8shlzKlR86Wm",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ4axkTXH5Ty8shlzKlR86Wm/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ7FqF_Z2hOQZE4JP7CmvSdO",
-			"title": "God of War III",
-			"releaseDate": "2010-03-19",
-			"duration": "06:46:19",
-			"platform": 6,
-			"id": "PLRfhDHeBTBJ7FqF_Z2hOQZE4JP7CmvSdO",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ7FqF_Z2hOQZE4JP7CmvSdO",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ7FqF_Z2hOQZE4JP7CmvSdO/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ4OEBaFpx7GHRdCN7tVYhLO",
-			"title": "Le Parrain : Edition du Don",
-			"releaseDate": "2007-03-23",
-			"duration": "15:05:17",
-			"platform": 6,
-			"id": "PLRfhDHeBTBJ4OEBaFpx7GHRdCN7tVYhLO",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ4OEBaFpx7GHRdCN7tVYhLO",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ4OEBaFpx7GHRdCN7tVYhLO/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ4GoSaMs-BqHumiPqUHU3OX",
-			"title": "Rayman Legends",
-			"releaseDate": "2013-08-29",
-			"duration": "04:41:01",
-			"platform": 6,
-			"id": "PLRfhDHeBTBJ4GoSaMs-BqHumiPqUHU3OX",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ4GoSaMs-BqHumiPqUHU3OX",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ4GoSaMs-BqHumiPqUHU3OX/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ7gViU4fNr0LhQvSAWk55T2",
-			"title": "Splinter Cell Chaos Theory HD",
-			"releaseDate": "2011-08-10",
-			"duration": "05:22:51",
-			"platform": 6,
-			"id": "PLRfhDHeBTBJ7gViU4fNr0LhQvSAWk55T2",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ7gViU4fNr0LhQvSAWk55T2",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ7gViU4fNr0LhQvSAWk55T2/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ4Z99FBhfpJO6T_pe5HymRV",
-			"title": "The Simpsons Hit & Run",
-			"releaseDate": "2003-11-21",
-			"duration": "04:04:20",
-			"platform": 1,
-			"id": "PLRfhDHeBTBJ4Z99FBhfpJO6T_pe5HymRV",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ4Z99FBhfpJO6T_pe5HymRV",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ4Z99FBhfpJO6T_pe5HymRV/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ6FOWzD8YONj2LoxCxPNJzO",
-			"title": "X-Men Origins : Wolverine",
-			"releaseDate": "2009-04-30",
-			"duration": "06:43:09",
-			"platform": 1,
-			"id": "PLRfhDHeBTBJ6FOWzD8YONj2LoxCxPNJzO",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ6FOWzD8YONj2LoxCxPNJzO",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ6FOWzD8YONj2LoxCxPNJzO/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ67wrk9BvDqa4pGRwq4jO-8",
-			"title": "XIII - le jeu",
-			"releaseDate": "2003-11-28",
-			"duration": "04:34:35",
-			"platform": 1,
-			"id": "PLRfhDHeBTBJ67wrk9BvDqa4pGRwq4jO-8",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ67wrk9BvDqa4pGRwq4jO-8",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ67wrk9BvDqa4pGRwq4jO-8/cover.webp"
-		}
-	],
-	"tier_excellent": [
-		{
-			"playlistId": "PLRfhDHeBTBJ6RBqsJ0WYOOaL5wohZTbxw",
-			"title": "Batman Arkham City",
-			"releaseDate": "2011-10-20",
-			"duration": "06:47:41",
-			"platform": 1,
-			"id": "PLRfhDHeBTBJ6RBqsJ0WYOOaL5wohZTbxw",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ6RBqsJ0WYOOaL5wohZTbxw",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ6RBqsJ0WYOOaL5wohZTbxw/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ7acyVd3rXz6TsMphHkQKHG",
-			"title": "Batman The Enemy Within",
-			"releaseDate": "2017-08-08",
-			"duration": "08:10:21",
-			"platform": 1,
-			"id": "PLRfhDHeBTBJ7acyVd3rXz6TsMphHkQKHG",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ7acyVd3rXz6TsMphHkQKHG",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ7acyVd3rXz6TsMphHkQKHG/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ4FHOgX8bYRe8alwgNKIpYv",
-			"title": "Batman: Arkham Asylum",
-			"releaseDate": "2009-08-28",
-			"duration": "05:59:51",
-			"platform": 1,
-			"id": "PLRfhDHeBTBJ4FHOgX8bYRe8alwgNKIpYv",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ4FHOgX8bYRe8alwgNKIpYv",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ4FHOgX8bYRe8alwgNKIpYv/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ6POjMkqqeCliq5jrCWagcg",
-			"title": "Batman: Arkham Knight",
-			"releaseDate": "2015-06-23",
-			"duration": "08:33:35",
-			"platform": 1,
-			"id": "PLRfhDHeBTBJ6POjMkqqeCliq5jrCWagcg",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ6POjMkqqeCliq5jrCWagcg",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ6POjMkqqeCliq5jrCWagcg/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ7GRN3EnqBEvfki5uAKiw5Z",
-			"title": "Beyond Good & Evil",
-			"releaseDate": "2011-06-08",
-			"duration": "05:52:22",
-			"platform": 6,
-			"id": "PLRfhDHeBTBJ7GRN3EnqBEvfki5uAKiw5Z",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ7GRN3EnqBEvfki5uAKiw5Z",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ7GRN3EnqBEvfki5uAKiw5Z/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ6uNb7KhMn-zU-slBk-HPbe",
-			"title": "Crash Bandicoot",
-			"releaseDate": "2018-06-29",
-			"duration": "01:48:31",
-			"platform": 1,
-			"id": "PLRfhDHeBTBJ6uNb7KhMn-zU-slBk-HPbe",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ6uNb7KhMn-zU-slBk-HPbe",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ6uNb7KhMn-zU-slBk-HPbe/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ7gvlHCEXz7XFPkHVTCZpao",
-			"title": "Crash Bandicoot 2 : Cortex Strikes Back",
-			"releaseDate": "2018-06-29",
-			"duration": "02:13:19",
-			"platform": 1,
-			"id": "PLRfhDHeBTBJ7gvlHCEXz7XFPkHVTCZpao",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ7gvlHCEXz7XFPkHVTCZpao",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ7gvlHCEXz7XFPkHVTCZpao/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ4s03iZ1UDggaenmv_YDqzE",
-			"title": "Crash Bandicoot 3 : Warped",
-			"releaseDate": "2018-06-29",
-			"duration": "01:57:55",
-			"platform": 1,
-			"id": "PLRfhDHeBTBJ4s03iZ1UDggaenmv_YDqzE",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ4s03iZ1UDggaenmv_YDqzE",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ4s03iZ1UDggaenmv_YDqzE/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ6AGIBxZa5zvykgQBKSHzd5",
-			"title": "Crash Bandicoot 4: It's About Time",
-			"releaseDate": "2021-03-26",
-			"duration": "05:34:31",
-			"platform": 1,
-			"id": "PLRfhDHeBTBJ6AGIBxZa5zvykgQBKSHzd5",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ6AGIBxZa5zvykgQBKSHzd5",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ6AGIBxZa5zvykgQBKSHzd5/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ7TcJC0sKdnIpnebpXtemRP",
-			"title": "Dante's Inferno",
-			"releaseDate": "2010-02-05",
-			"duration": "05:48:59",
-			"platform": 6,
-			"id": "PLRfhDHeBTBJ7TcJC0sKdnIpnebpXtemRP",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ7TcJC0sKdnIpnebpXtemRP",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ7TcJC0sKdnIpnebpXtemRP/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ6Pp3ukQM6-F8LYtOmXmy9X",
-			"title": "Darksiders II",
-			"releaseDate": "2012-08-21",
-			"duration": "14:35:48",
-			"platform": 6,
-			"id": "PLRfhDHeBTBJ6Pp3ukQM6-F8LYtOmXmy9X",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ6Pp3ukQM6-F8LYtOmXmy9X",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ6Pp3ukQM6-F8LYtOmXmy9X/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ63YC9KZywNsOoLCgX7EXsO",
-			"title": "Def Jam: Fight for NY",
-			"releaseDate": "2004-10-01",
-			"duration": "04:19:35",
-			"platform": 5,
-			"id": "PLRfhDHeBTBJ63YC9KZywNsOoLCgX7EXsO",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ63YC9KZywNsOoLCgX7EXsO",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ63YC9KZywNsOoLCgX7EXsO/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ6zui2RaBzaZ5zjm768Jzum",
-			"title": "God Of War II HD",
-			"releaseDate": "2010-11-03",
-			"duration": "06:20:04",
-			"platform": 6,
-			"id": "PLRfhDHeBTBJ6zui2RaBzaZ5zjm768Jzum",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ6zui2RaBzaZ5zjm768Jzum",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ6zui2RaBzaZ5zjm768Jzum/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ7L1GF1v5dpn8wLtuaEJm7y",
-			"title": "Half-Life",
-			"releaseDate": "2001-11-30",
-			"duration": "05:44:19",
-			"platform": 5,
-			"id": "PLRfhDHeBTBJ7L1GF1v5dpn8wLtuaEJm7y",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ7L1GF1v5dpn8wLtuaEJm7y",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ7L1GF1v5dpn8wLtuaEJm7y/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ6qxm-Yidg-RNG6ICJuvll2",
-			"title": "Max Payne 3",
-			"releaseDate": "2012-05-18",
-			"duration": "07:01:05",
-			"platform": 1,
-			"id": "PLRfhDHeBTBJ6qxm-Yidg-RNG6ICJuvll2",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ6qxm-Yidg-RNG6ICJuvll2",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ6qxm-Yidg-RNG6ICJuvll2/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ5hcdTpev5IgERHhgFaIDbP",
-			"title": "Metal Gear Rising Revengeance",
-			"releaseDate": "2013-02-21",
-			"duration": "05:59:03",
-			"platform": 6,
-			"id": "PLRfhDHeBTBJ5hcdTpev5IgERHhgFaIDbP",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ5hcdTpev5IgERHhgFaIDbP",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ5hcdTpev5IgERHhgFaIDbP/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ6MEuVUHAD2HZETNt5cBCZP",
-			"title": "Need for Speed Carbon",
-			"releaseDate": "2006-11-03",
-			"duration": "05:12:32",
-			"platform": 1,
-			"id": "PLRfhDHeBTBJ6MEuVUHAD2HZETNt5cBCZP",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ6MEuVUHAD2HZETNt5cBCZP",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ6MEuVUHAD2HZETNt5cBCZP/cover.webp"
-		},
-		{
-			"videoId": "IwBRxURrIDM",
-			"title": "Portal",
-			"releaseDate": "2008-01-17",
-			"duration": "01:36:53",
-			"platform": 6,
-			"id": "IwBRxURrIDM",
-			"url": "https://www.youtube.com/watch?v=IwBRxURrIDM",
-			"url_type": "VIDEO",
-			"imagePath": "/covers/IwBRxURrIDM/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ5R8zWiWBkY-DBMU2AFb9mu",
-			"title": "Ratchet & Clank 2",
-			"releaseDate": "2012-06-27",
-			"duration": "07:48:33",
-			"platform": 6,
-			"id": "PLRfhDHeBTBJ5R8zWiWBkY-DBMU2AFb9mu",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ5R8zWiWBkY-DBMU2AFb9mu",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ5R8zWiWBkY-DBMU2AFb9mu/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ7MKXXCaweIjEpKNA-qtQvu",
-			"title": "Ratchet & Clank 3",
-			"releaseDate": "2012-06-27",
-			"duration": "06:55:09",
-			"platform": 6,
-			"id": "PLRfhDHeBTBJ7MKXXCaweIjEpKNA-qtQvu",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ7MKXXCaweIjEpKNA-qtQvu",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ7MKXXCaweIjEpKNA-qtQvu/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ5ysRbqhFaSSapvvuEVOu7M",
-			"title": "Ratchet & Clank : A Crack in Time",
-			"releaseDate": "2009-11-04",
-			"duration": "05:45:00",
-			"platform": 6,
-			"id": "PLRfhDHeBTBJ5ysRbqhFaSSapvvuEVOu7M",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ5ysRbqhFaSSapvvuEVOu7M",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ5ysRbqhFaSSapvvuEVOu7M/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ4uA4ArliLWDLuJgaykBcIY",
-			"title": "Ratchet & Clank : Opération Destruction",
-			"releaseDate": "2007-11-14",
-			"duration": "06:49:19",
-			"platform": 6,
-			"id": "PLRfhDHeBTBJ4uA4ArliLWDLuJgaykBcIY",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ4uA4ArliLWDLuJgaykBcIY",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ4uA4ArliLWDLuJgaykBcIY/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ7bQV45KKQ7Japc7Z9uLvgJ",
-			"title": "Rayman 3 : Hoodlum Havoc HD",
-			"releaseDate": "2012-03-21",
-			"duration": "05:27:54",
-			"platform": 6,
-			"id": "PLRfhDHeBTBJ7bQV45KKQ7Japc7Z9uLvgJ",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ7bQV45KKQ7Japc7Z9uLvgJ",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ7bQV45KKQ7Japc7Z9uLvgJ/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ703-Pyf2BZmJC0dM8Uu4Wc",
-			"title": "Rayman Origins",
-			"releaseDate": "2011-11-24",
-			"duration": "04:40:15",
-			"platform": 1,
-			"id": "PLRfhDHeBTBJ703-Pyf2BZmJC0dM8Uu4Wc",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ703-Pyf2BZmJC0dM8Uu4Wc",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ703-Pyf2BZmJC0dM8Uu4Wc/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ6cs6uc2X0dzBvaNuF-n49i",
-			"title": "Ryse : Son of Rome",
-			"releaseDate": "2014-10-24",
-			"duration": "04:52:11",
-			"platform": 1,
-			"id": "PLRfhDHeBTBJ6cs6uc2X0dzBvaNuF-n49i",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ6cs6uc2X0dzBvaNuF-n49i",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ6cs6uc2X0dzBvaNuF-n49i/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ6WKXcBeMcBP7JVfRmbc361",
-			"title": "Sly 2 : Association de voleurs",
-			"releaseDate": "2011-12-07",
-			"duration": "11:26:08",
-			"platform": 6,
-			"id": "PLRfhDHeBTBJ6WKXcBeMcBP7JVfRmbc361",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ6WKXcBeMcBP7JVfRmbc361",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ6WKXcBeMcBP7JVfRmbc361/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ78Irx7Gb3-f07ApP4Ybvvb",
-			"title": "Sly 3 : Honor Among Thieves",
-			"releaseDate": "2011-12-07",
-			"duration": "09:46:28",
-			"platform": 6,
-			"id": "PLRfhDHeBTBJ78Irx7Gb3-f07ApP4Ybvvb",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ78Irx7Gb3-f07ApP4Ybvvb",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ78Irx7Gb3-f07ApP4Ybvvb/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ4ZNp1r0Rlsc2yopGcndh3x",
-			"title": "Sly Raccoon",
-			"releaseDate": "2011-12-07",
-			"duration": "04:05:13",
-			"platform": 6,
-			"id": "PLRfhDHeBTBJ4ZNp1r0Rlsc2yopGcndh3x",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ4ZNp1r0Rlsc2yopGcndh3x",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ4ZNp1r0Rlsc2yopGcndh3x/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ6PP1XZO-tM70wPQyPBBGmT",
-			"title": "South Park - Le baton de la vérité",
-			"releaseDate": "2014-03-06",
-			"duration": "09:16:21",
-			"platform": 1,
-			"id": "PLRfhDHeBTBJ6PP1XZO-tM70wPQyPBBGmT",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ6PP1XZO-tM70wPQyPBBGmT",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ6PP1XZO-tM70wPQyPBBGmT/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ4WXhWDhZCsIp3k6JxR7HpU",
-			"title": "South Park : L'Annale du Destin",
-			"releaseDate": "2013-11-22",
-			"duration": "12:25:40",
-			"platform": 1,
-			"id": "PLRfhDHeBTBJ4WXhWDhZCsIp3k6JxR7HpU",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ4WXhWDhZCsIp3k6JxR7HpU",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ4WXhWDhZCsIp3k6JxR7HpU/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ41LQiFCR00rhaLAyMNy7cR",
-			"title": "The Legend of Zelda: The Minish Cap",
-			"releaseDate": "2004-11-12",
-			"duration": "06:10:03",
-			"platform": 2,
-			"id": "PLRfhDHeBTBJ41LQiFCR00rhaLAyMNy7cR",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ41LQiFCR00rhaLAyMNy7cR",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ41LQiFCR00rhaLAyMNy7cR/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ7gJk4SVq-JG3rNnnHuNnv3",
-			"title": "Vanquish",
-			"releaseDate": "2010-10-22",
-			"duration": "06:26:37",
-			"platform": 6,
-			"id": "PLRfhDHeBTBJ7gJk4SVq-JG3rNnnHuNnv3",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ7gJk4SVq-JG3rNnnHuNnv3",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ7gJk4SVq-JG3rNnnHuNnv3/cover.webp"
-		}
-	],
 	"tier_good": [
 		{
-			"playlistId": "PLRfhDHeBTBJ7MU5DX4P_oBIRN457ah9lA",
-			"title": "-KLAUS-",
-			"releaseDate": "2016-01-19",
-			"duration": "04:32:14",
-			"platform": 1,
-			"id": "PLRfhDHeBTBJ7MU5DX4P_oBIRN457ah9lA",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ7MU5DX4P_oBIRN457ah9lA",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ7MU5DX4P_oBIRN457ah9lA/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ44bSU0cT2G0m4srnTO2gZY",
-			"title": "50 Cent: Blood on the Sand",
-			"releaseDate": "2009-02-20",
-			"duration": "03:52:13",
-			"platform": 6,
-			"id": "PLRfhDHeBTBJ44bSU0cT2G0m4srnTO2gZY",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ44bSU0cT2G0m4srnTO2gZY",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ44bSU0cT2G0m4srnTO2gZY/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ6L_uo8nMekfbJRE_ixUG5H",
-			"title": "Alan Wake Remastered",
-			"releaseDate": "2021-10-04",
-			"duration": "09:33:04",
-			"platform": 1,
-			"id": "PLRfhDHeBTBJ6L_uo8nMekfbJRE_ixUG5H",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ6L_uo8nMekfbJRE_ixUG5H",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ6L_uo8nMekfbJRE_ixUG5H/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ5hLNQ3UBKtImQLXkR1bChZ",
-			"title": "Astérix & Obélix : Baffez-les Tous !",
-			"releaseDate": "2021-12-07",
-			"duration": "05:43:21",
-			"platform": 1,
-			"id": "PLRfhDHeBTBJ5hLNQ3UBKtImQLXkR1bChZ",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ5hLNQ3UBKtImQLXkR1bChZ",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ5hLNQ3UBKtImQLXkR1bChZ/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ7hPe8RxhK3FTXoqdFNL0BG",
-			"title": "Astérix & Obélix XXL",
-			"releaseDate": "2003-11-21",
-			"duration": "06:21:55",
-			"platform": 5,
-			"id": "PLRfhDHeBTBJ7hPe8RxhK3FTXoqdFNL0BG",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ7hPe8RxhK3FTXoqdFNL0BG",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ7hPe8RxhK3FTXoqdFNL0BG/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ6FTJ2LSrdL4MaFM1Pl5nfo",
-			"title": "Astérix & Obélix XXL 2",
-			"releaseDate": "2018-11-29",
-			"duration": "04:53:56",
-			"platform": 1,
-			"id": "PLRfhDHeBTBJ6FTJ2LSrdL4MaFM1Pl5nfo",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ6FTJ2LSrdL4MaFM1Pl5nfo",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ6FTJ2LSrdL4MaFM1Pl5nfo/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ6lDdIcNMFKsCzWtItCEcBq",
-			"title": "Astérix & Obélix XXL 2 : Mission Ouifix",
-			"releaseDate": "2006-11-16",
-			"duration": "04:08:28",
-			"platform": 3,
-			"id": "PLRfhDHeBTBJ6lDdIcNMFKsCzWtItCEcBq",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ6lDdIcNMFKsCzWtItCEcBq",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ6lDdIcNMFKsCzWtItCEcBq/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ5S4PtZF0WBNaPVYvNDUJun",
-			"title": "Astérix aux Jeux olympiques",
-			"releaseDate": "2007-11-09",
-			"duration": "03:23:11",
-			"platform": 5,
-			"id": "PLRfhDHeBTBJ5S4PtZF0WBNaPVYvNDUJun",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ5S4PtZF0WBNaPVYvNDUJun",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ5S4PtZF0WBNaPVYvNDUJun/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ4VxR6N3cG5Jaasb3ovntPQ",
-			"title": "Asura's Wrath",
-			"releaseDate": "2012-02-24",
-			"duration": "08:49:28",
-			"platform": 6,
-			"id": "PLRfhDHeBTBJ4VxR6N3cG5Jaasb3ovntPQ",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ4VxR6N3cG5Jaasb3ovntPQ",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ4VxR6N3cG5Jaasb3ovntPQ/cover.webp"
-		},
-		{
-			"videoId": "L7R_LBBOPEk",
-			"title": "Avatar : Le Dernier Maître de l'Air",
-			"releaseDate": "2007-02-09",
-			"duration": "02:13:24",
-			"platform": 2,
-			"id": "L7R_LBBOPEk",
-			"url": "https://www.youtube.com/watch?v=L7R_LBBOPEk",
-			"url_type": "VIDEO",
-			"imagePath": "/covers/L7R_LBBOPEk/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ6_wunnzhRIaBhtF3aiuS7q",
-			"title": "Batman The Telltale Series",
-			"releaseDate": "2016-08-02",
-			"duration": "07:08:15",
-			"platform": 1,
-			"id": "PLRfhDHeBTBJ6_wunnzhRIaBhtF3aiuS7q",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ6_wunnzhRIaBhtF3aiuS7q",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ6_wunnzhRIaBhtF3aiuS7q/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ53yF5vIimEuhh4JbBQF5l4",
-			"title": "Batman Vengeance",
-			"releaseDate": "2001-11-09",
-			"duration": "02:32:02",
-			"platform": 5,
-			"id": "PLRfhDHeBTBJ53yF5vIimEuhh4JbBQF5l4",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ53yF5vIimEuhh4JbBQF5l4",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ53yF5vIimEuhh4JbBQF5l4/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ56EHMyvxX6iBKldqvxJHqz",
-			"title": "Batman: Arkham Origins",
-			"releaseDate": "2013-10-25",
-			"duration": "06:48:06",
-			"platform": 1,
-			"id": "PLRfhDHeBTBJ56EHMyvxX6iBKldqvxJHqz",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ56EHMyvxX6iBKldqvxJHqz",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ56EHMyvxX6iBKldqvxJHqz/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ7Dzm8ffSyRwapDPvqGS2-O",
-			"title": "Binary Domain",
-			"releaseDate": "2024-02-12",
-			"duration": "07:21:57",
-			"platform": 6,
-			"id": "PLRfhDHeBTBJ7Dzm8ffSyRwapDPvqGS2-O",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ7Dzm8ffSyRwapDPvqGS2-O",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ7Dzm8ffSyRwapDPvqGS2-O/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ4l1G59ZVCUuTuZ-btLpPnm",
-			"title": "Bully : Scholarship Edition",
-			"releaseDate": "2008-10-31",
-			"duration": "11:38:17",
-			"platform": 1,
-			"id": "PLRfhDHeBTBJ4l1G59ZVCUuTuZ-btLpPnm",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ4l1G59ZVCUuTuZ-btLpPnm",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ4l1G59ZVCUuTuZ-btLpPnm/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ5x3Al4O71diHmivHNIRn2B",
-			"title": "Chicken Invaders 5 - Cluck of the dark side",
-			"releaseDate": "2015-03-13",
-			"duration": "02:13:36",
-			"platform": 1,
-			"id": "PLRfhDHeBTBJ5x3Al4O71diHmivHNIRn2B",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ5x3Al4O71diHmivHNIRn2B",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ5x3Al4O71diHmivHNIRn2B/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ7-gVyU44CdXMekwgbm-sNn",
-			"title": "Chili Con Carnage",
-			"releaseDate": "2007-02-23",
-			"duration": "03:19:49",
-			"platform": 3,
-			"id": "PLRfhDHeBTBJ7-gVyU44CdXMekwgbm-sNn",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ7-gVyU44CdXMekwgbm-sNn",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ7-gVyU44CdXMekwgbm-sNn/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ61QLZkvjtKvsYx3muPHVjs",
-			"title": "Darksiders I",
-			"releaseDate": "2010-09-24",
-			"duration": "11:59:57",
-			"platform": 1,
-			"id": "PLRfhDHeBTBJ61QLZkvjtKvsYx3muPHVjs",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ61QLZkvjtKvsYx3muPHVjs",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ61QLZkvjtKvsYx3muPHVjs/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ5AJN9pWW6v6NQSxnK5tGTV",
-			"title": "Daxter",
-			"releaseDate": "2006-04-13",
-			"duration": "05:12:35",
-			"platform": 3,
-			"id": "PLRfhDHeBTBJ5AJN9pWW6v6NQSxnK5tGTV",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ5AJN9pWW6v6NQSxnK5tGTV",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ5AJN9pWW6v6NQSxnK5tGTV/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ6sm2gbS9qtdovdSGygP-3f",
-			"title": "Dead to Rights : Retribution",
-			"releaseDate": "2010-04-23",
-			"duration": "05:50:51",
-			"platform": 6,
-			"id": "PLRfhDHeBTBJ6sm2gbS9qtdovdSGygP-3f",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ6sm2gbS9qtdovdSGygP-3f",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ6sm2gbS9qtdovdSGygP-3f/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ76V2inJIW484ZQZZyKKejr",
-			"title": "Destroy All Humans! - Remake",
-			"releaseDate": "2020-07-28",
-			"duration": "04:25:44",
-			"platform": 1,
-			"id": "PLRfhDHeBTBJ76V2inJIW484ZQZZyKKejr",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ76V2inJIW484ZQZZyKKejr",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ76V2inJIW484ZQZZyKKejr/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ7aGxJBcsSJXKe1l_sRAMPy",
-			"title": "Destroy All Humans! 2",
-			"releaseDate": "2006-10-27",
-			"duration": "11:22:25",
-			"platform": 5,
-			"id": "PLRfhDHeBTBJ7aGxJBcsSJXKe1l_sRAMPy",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ7aGxJBcsSJXKe1l_sRAMPy",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ7aGxJBcsSJXKe1l_sRAMPy/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ5PxtGm8Pwm7PNMhPVhIugR",
-			"title": "Destroy All Humans! En route vers Paname !",
-			"releaseDate": "2009-02-13",
-			"duration": "06:44:54",
-			"platform": 6,
-			"id": "PLRfhDHeBTBJ5PxtGm8Pwm7PNMhPVhIugR",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ5PxtGm8Pwm7PNMhPVhIugR",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ5PxtGm8Pwm7PNMhPVhIugR/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ7aXxD52b-jsEk7WzKzsdy0",
-			"title": "Dishonored",
-			"releaseDate": "2012-10-12",
-			"duration": "05:25:12",
-			"platform": 6,
-			"id": "PLRfhDHeBTBJ7aXxD52b-jsEk7WzKzsdy0",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ7aXxD52b-jsEk7WzKzsdy0",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ7aXxD52b-jsEk7WzKzsdy0/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ6KPgu5IETjWe7YLFYjRzx3",
-			"title": "DmC: Devil May Cry",
-			"releaseDate": "2013-01-25",
-			"duration": "06:08:09",
-			"platform": 1,
-			"id": "PLRfhDHeBTBJ6KPgu5IETjWe7YLFYjRzx3",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ6KPgu5IETjWe7YLFYjRzx3",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ6KPgu5IETjWe7YLFYjRzx3/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ5QMoekvhUMtxdWRNHEMAbD",
-			"title": "Dr. Fetus' Mean Meat Machine",
-			"releaseDate": "2023-06-22",
-			"duration": "05:28:02",
-			"platform": 1,
-			"id": "PLRfhDHeBTBJ5QMoekvhUMtxdWRNHEMAbD",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ5QMoekvhUMtxdWRNHEMAbD",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ5QMoekvhUMtxdWRNHEMAbD/cover.webp"
-		},
-		{
-			"videoId": "5ZHExfdq9F8",
-			"title": "Dragon Ball : Advanced Adventure",
-			"releaseDate": "2005-06-17",
-			"duration": "01:50:53",
-			"platform": 2,
-			"id": "5ZHExfdq9F8",
-			"url": "https://www.youtube.com/watch?v=5ZHExfdq9F8",
-			"url_type": "VIDEO",
-			"imagePath": "/covers/5ZHExfdq9F8/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ6zkB2GAtg_k6_J799AozQz",
-			"title": "Dragon Ball Z : Buu's Fury",
-			"releaseDate": "2004-09-14",
-			"duration": "04:36:11",
-			"platform": 2,
-			"id": "PLRfhDHeBTBJ6zkB2GAtg_k6_J799AozQz",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ6zkB2GAtg_k6_J799AozQz",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ6zkB2GAtg_k6_J799AozQz/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ73iy4EC825y_EZ4cmrneem",
-			"title": "Dragon Ball Z : L'Héritage de Goku 2",
-			"releaseDate": "2003-08-01",
-			"duration": "04:38:54",
-			"platform": 2,
-			"id": "PLRfhDHeBTBJ73iy4EC825y_EZ4cmrneem",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ73iy4EC825y_EZ4cmrneem",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ73iy4EC825y_EZ4cmrneem/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ6PHLRDp5qi_ZCfVy-Lg8OO",
-			"title": "DuckTales Remastered",
-			"releaseDate": "2013-08-14",
-			"duration": "02:34:47",
-			"platform": 6,
-			"id": "PLRfhDHeBTBJ6PHLRDp5qi_ZCfVy-Lg8OO",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ6PHLRDp5qi_ZCfVy-Lg8OO",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ6PHLRDp5qi_ZCfVy-Lg8OO/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ4KQEvirhf9p1o_xuFysva8",
-			"title": "Ghost Rider",
-			"releaseDate": "2007-02-23",
-			"duration": "03:29:44",
-			"platform": 5,
-			"id": "PLRfhDHeBTBJ4KQEvirhf9p1o_xuFysva8",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ4KQEvirhf9p1o_xuFysva8",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ4KQEvirhf9p1o_xuFysva8/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ4zvv9b7-EaycdD6x_YtIkj",
-			"title": "God of War I",
-			"releaseDate": "2005-07-08",
-			"duration": "07:02:42",
-			"platform": 5,
-			"id": "PLRfhDHeBTBJ4zvv9b7-EaycdD6x_YtIkj",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ4zvv9b7-EaycdD6x_YtIkj",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ4zvv9b7-EaycdD6x_YtIkj/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ5EYj5y6ByrLTuhqyKV4dpc",
-			"title": "God of War I HD",
-			"releaseDate": "2010-11-03",
-			"duration": "06:48:04",
-			"platform": 6,
-			"id": "PLRfhDHeBTBJ5EYj5y6ByrLTuhqyKV4dpc",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ5EYj5y6ByrLTuhqyKV4dpc",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ5EYj5y6ByrLTuhqyKV4dpc/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ6aLzxXL6JLStPjrxFH7nkf",
-			"title": "God of War: Chains of Olympus",
-			"releaseDate": "2008-03-28",
-			"duration": "03:34:18",
-			"platform": 3,
-			"id": "PLRfhDHeBTBJ6aLzxXL6JLStPjrxFH7nkf",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ6aLzxXL6JLStPjrxFH7nkf",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ6aLzxXL6JLStPjrxFH7nkf/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ5BASLY5Kgof-1fgRxNVkOX",
-			"title": "God of War: Chains of Olympus HD",
-			"releaseDate": "2011-09-13",
-			"duration": "03:20:24",
-			"platform": 6,
-			"id": "PLRfhDHeBTBJ5BASLY5Kgof-1fgRxNVkOX",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ5BASLY5Kgof-1fgRxNVkOX",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ5BASLY5Kgof-1fgRxNVkOX/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ7VH9EyPcKvQSCo6FbMUE6g",
-			"title": "God of War: Ghost of Sparta",
-			"releaseDate": "2010-11-03",
-			"duration": "04:53:25",
-			"platform": 3,
-			"id": "PLRfhDHeBTBJ7VH9EyPcKvQSCo6FbMUE6g",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ7VH9EyPcKvQSCo6FbMUE6g",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ7VH9EyPcKvQSCo6FbMUE6g/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ7TJ1MBUMRg588JQd9p-ub9",
-			"title": "God of War: Ghost of Sparta HD",
-			"releaseDate": "2011-09-14",
-			"duration": "04:30:40",
-			"platform": 6,
-			"id": "PLRfhDHeBTBJ7TJ1MBUMRg588JQd9p-ub9",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ7TJ1MBUMRg588JQd9p-ub9",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ7TJ1MBUMRg588JQd9p-ub9/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ6oiHK7lfTbOQlMWVHecx2I",
-			"title": "Guns Gore & Cannoli",
-			"releaseDate": "2015-04-30",
-			"duration": "02:10:05",
-			"platform": 1,
-			"id": "PLRfhDHeBTBJ6oiHK7lfTbOQlMWVHecx2I",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ6oiHK7lfTbOQlMWVHecx2I",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ6oiHK7lfTbOQlMWVHecx2I/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ4ivg1J2leFzeuABXobVFNO",
-			"title": "Guns Gore and Cannoli 2",
-			"releaseDate": "2018-03-02",
-			"duration": "02:31:53",
-			"platform": 1,
-			"id": "PLRfhDHeBTBJ4ivg1J2leFzeuABXobVFNO",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ4ivg1J2leFzeuABXobVFNO",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ4ivg1J2leFzeuABXobVFNO/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ4zV33TJt9y--cp84eD7ivO",
-			"title": "Harry Potter et la Chambre des Secrets",
-			"releaseDate": "2002-11-14",
-			"duration": "04:06:59",
-			"platform": 1,
-			"id": "PLRfhDHeBTBJ4zV33TJt9y--cp84eD7ivO",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ4zV33TJt9y--cp84eD7ivO",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ4zV33TJt9y--cp84eD7ivO/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ5nRIWD5BCLi7NaQCYc6PpF",
-			"title": "Harry Potter et la Coupe de Feu",
-			"releaseDate": "2005-11-10",
-			"duration": "02:17:52",
-			"platform": 1,
-			"id": "PLRfhDHeBTBJ5nRIWD5BCLi7NaQCYc6PpF",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ5nRIWD5BCLi7NaQCYc6PpF",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ5nRIWD5BCLi7NaQCYc6PpF/cover.webp"
-		},
-		{
-			"videoId": "IOog6QKck6o",
-			"title": "Harry Potter et le Prisonnier d'Azkaban",
-			"releaseDate": "2004-06-04",
-			"duration": "03:01:32",
-			"platform": 1,
-			"id": "IOog6QKck6o",
-			"url": "https://www.youtube.com/watch?v=IOog6QKck6o",
-			"url_type": "VIDEO",
-			"imagePath": "/covers/IOog6QKck6o/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ6Dbl3hku6SlyybSN86clQ7",
-			"title": "Harry Potter à l'Ecole des Sorciers",
-			"releaseDate": "2001-11-16",
-			"duration": "03:36:33",
-			"platform": 1,
-			"id": "PLRfhDHeBTBJ6Dbl3hku6SlyybSN86clQ7",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ6Dbl3hku6SlyybSN86clQ7",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ6Dbl3hku6SlyybSN86clQ7/cover.webp"
-		},
-		{
-			"videoId": "Z-hI2U2g_j0",
-			"title": "Hercule",
-			"releaseDate": "1997-07-01",
-			"duration": "01:08:37",
-			"platform": 4,
-			"id": "Z-hI2U2g_j0",
-			"url": "https://www.youtube.com/watch?v=Z-hI2U2g_j0",
-			"url_type": "VIDEO",
-			"imagePath": "/covers/Z-hI2U2g_j0/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ5KZm9-LWr5C-Iet5dyGGSc",
-			"title": "Jak 3",
-			"releaseDate": "2012-03-21",
-			"duration": "06:27:02",
-			"platform": 6,
-			"id": "PLRfhDHeBTBJ5KZm9-LWr5C-Iet5dyGGSc",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ5KZm9-LWr5C-Iet5dyGGSc",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ5KZm9-LWr5C-Iet5dyGGSc/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ5QvrTXXZ64vl8sRngbgkDv",
-			"title": "Jak and Daxter: The Precursor Legacy",
-			"releaseDate": "2012-03-21",
-			"duration": "05:07:21",
-			"platform": 6,
-			"id": "PLRfhDHeBTBJ5QvrTXXZ64vl8sRngbgkDv",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ5QvrTXXZ64vl8sRngbgkDv",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ5QvrTXXZ64vl8sRngbgkDv/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ5BK74zQ6os3B_kFVHz3YOP",
-			"title": "Killer Is Dead",
-			"releaseDate": "2013-08-30",
-			"duration": "04:58:20",
-			"platform": 6,
-			"id": "PLRfhDHeBTBJ5BK74zQ6os3B_kFVHz3YOP",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ5BK74zQ6os3B_kFVHz3YOP",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ5BK74zQ6os3B_kFVHz3YOP/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ5g1jcrLLDl5Azwux73Edsi",
-			"title": "Kirby: Cauchemar au pays des Rêves",
-			"releaseDate": "2003-09-26",
-			"duration": "01:38:08",
-			"platform": 2,
-			"id": "PLRfhDHeBTBJ5g1jcrLLDl5Azwux73Edsi",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ5g1jcrLLDl5Azwux73Edsi",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ5g1jcrLLDl5Azwux73Edsi/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ54lUeJrodUPuEOohHUdCJj",
-			"title": "Kya : Dark Lineage",
-			"releaseDate": "2003-11-21",
-			"duration": "07:34:50",
-			"platform": 5,
-			"id": "PLRfhDHeBTBJ54lUeJrodUPuEOohHUdCJj",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ54lUeJrodUPuEOohHUdCJj",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ54lUeJrodUPuEOohHUdCJj/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ544INoLqRwd2WxbcFBJxz4",
-			"title": "La Légende de Korra",
-			"releaseDate": "2014-10-22",
-			"duration": "02:33:20",
-			"platform": 6,
-			"id": "PLRfhDHeBTBJ544INoLqRwd2WxbcFBJxz4",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ544INoLqRwd2WxbcFBJxz4",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ544INoLqRwd2WxbcFBJxz4/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ5m5_crztm7tu7HwJiRpLSl",
-			"title": "La Planète au Trésor",
-			"releaseDate": "2013-02-13",
-			"duration": "04:54:34",
-			"platform": 6,
-			"id": "PLRfhDHeBTBJ5m5_crztm7tu7HwJiRpLSl",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ5m5_crztm7tu7HwJiRpLSl",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ5m5_crztm7tu7HwJiRpLSl/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ6ho33uahEjHiIyL5nSi_3O",
-			"title": "Le parrain II",
-			"releaseDate": "2009-04-09",
-			"duration": "08:24:01",
-			"platform": 1,
-			"id": "PLRfhDHeBTBJ6ho33uahEjHiIyL5nSi_3O",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ6ho33uahEjHiIyL5nSi_3O",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ6ho33uahEjHiIyL5nSi_3O/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ6aLNhmxhZdrI2dz0Bavlkh",
-			"title": "Les Simpson : Le Jeu",
-			"releaseDate": "2007-11-15",
-			"duration": "04:05:46",
-			"platform": 6,
-			"id": "PLRfhDHeBTBJ6aLNhmxhZdrI2dz0Bavlkh",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ6aLNhmxhZdrI2dz0Bavlkh",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ6aLNhmxhZdrI2dz0Bavlkh/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ7-G7QCx-nB3Oc-TNmIaXMk",
-			"title": "Lollipop Chainsaw",
-			"releaseDate": "2012-06-12",
-			"duration": "04:26:45",
-			"platform": 6,
-			"id": "PLRfhDHeBTBJ7-G7QCx-nB3Oc-TNmIaXMk",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ7-G7QCx-nB3Oc-TNmIaXMk",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ7-G7QCx-nB3Oc-TNmIaXMk/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ5KzX5CFJUfNs_Y8_Xi-dhg",
-			"title": "Mafia II",
-			"releaseDate": "2010-08-27",
-			"duration": "07:56:28",
-			"platform": 6,
-			"id": "PLRfhDHeBTBJ5KzX5CFJUfNs_Y8_Xi-dhg",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ5KzX5CFJUfNs_Y8_Xi-dhg",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ5KzX5CFJUfNs_Y8_Xi-dhg/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ6SEXdQnTM4OHRH9mDIRocv",
-			"title": "Mafia: Definitive Edition",
-			"releaseDate": "2020-09-25",
-			"duration": "06:59:14",
-			"platform": 1,
-			"id": "PLRfhDHeBTBJ6SEXdQnTM4OHRH9mDIRocv",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ6SEXdQnTM4OHRH9mDIRocv",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ6SEXdQnTM4OHRH9mDIRocv/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ4ZHSeesVGZle5F3OOA6ERf",
-			"title": "Max Payne 2 - The Fall of Max Payne",
-			"releaseDate": "2003-10-24",
-			"duration": "03:35:54",
-			"platform": 1,
-			"id": "PLRfhDHeBTBJ4ZHSeesVGZle5F3OOA6ERf",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ4ZHSeesVGZle5F3OOA6ERf",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ4ZHSeesVGZle5F3OOA6ERf/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ5LaRTqHGdoOWrQM8Uck35J",
-			"title": "Max Payne I",
-			"releaseDate": "2001-08-01",
-			"duration": "04:10:57",
-			"platform": 1,
-			"id": "PLRfhDHeBTBJ5LaRTqHGdoOWrQM8Uck35J",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ5LaRTqHGdoOWrQM8Uck35J",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ5LaRTqHGdoOWrQM8Uck35J/cover.webp"
-		},
-		{
-			"videoId": "0vTdVPo9I_4",
-			"title": "Metal Slug XX",
-			"releaseDate": "2010-06-25",
-			"duration": "01:10:06",
-			"platform": 3,
-			"id": "0vTdVPo9I_4",
-			"url": "https://www.youtube.com/watch?v=0vTdVPo9I_4",
-			"url_type": "VIDEO",
-			"imagePath": "/covers/0vTdVPo9I_4/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ4SmSeWcd6XmhEQqYwo9jLW",
-			"title": "NeverDead",
-			"releaseDate": "2012-02-02",
-			"duration": "06:48:05",
-			"platform": 6,
-			"id": "PLRfhDHeBTBJ4SmSeWcd6XmhEQqYwo9jLW",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ4SmSeWcd6XmhEQqYwo9jLW",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ4SmSeWcd6XmhEQqYwo9jLW/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ6nITizlIWkG5aiqeF8iJeh",
-			"title": "Pokémon Uranium",
-			"releaseDate": "2016-08-06",
-			"duration": "19:13:50",
-			"platform": 1,
-			"id": "PLRfhDHeBTBJ6nITizlIWkG5aiqeF8iJeh",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ6nITizlIWkG5aiqeF8iJeh",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ6nITizlIWkG5aiqeF8iJeh/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ4H78MI_RvItygKp29dg0bc",
-			"title": "Prince of Persia 2008",
-			"releaseDate": "2008-12-04",
-			"duration": "10:18:10",
-			"platform": 1,
-			"id": "PLRfhDHeBTBJ4H78MI_RvItygKp29dg0bc",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ4H78MI_RvItygKp29dg0bc",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ4H78MI_RvItygKp29dg0bc/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ5FBZQLKtgH6QsC536I4ggr",
-			"title": "Prince of Persia : L'Ame du guerrier",
-			"releaseDate": "2010-12-15",
-			"duration": "05:52:06",
-			"platform": 6,
-			"id": "PLRfhDHeBTBJ5FBZQLKtgH6QsC536I4ggr",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ5FBZQLKtgH6QsC536I4ggr",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ5FBZQLKtgH6QsC536I4ggr/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ6ptBn3Rkq74O50hly24Gqg",
-			"title": "Prince of Persia : Les Deux Royaumes",
-			"releaseDate": "2010-12-15",
-			"duration": "04:39:35",
-			"platform": 6,
-			"id": "PLRfhDHeBTBJ6ptBn3Rkq74O50hly24Gqg",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ6ptBn3Rkq74O50hly24Gqg",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ6ptBn3Rkq74O50hly24Gqg/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ53K1nOu8IEXqZltsLtffGO",
-			"title": "Prince of Persia : Les Sables du temps",
-			"releaseDate": "2010-11-17",
-			"duration": "05:01:34",
-			"platform": 6,
-			"id": "PLRfhDHeBTBJ53K1nOu8IEXqZltsLtffGO",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ53K1nOu8IEXqZltsLtffGO",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ53K1nOu8IEXqZltsLtffGO/cover.webp"
-		},
-		{
-			"videoId": "lYIH7XkENSw",
-			"title": "Prince of Persia : Les sables oubliés",
-			"releaseDate": "2010-04-20",
-			"duration": "03:23:14",
-			"platform": 3,
-			"id": "lYIH7XkENSw",
-			"url": "https://www.youtube.com/watch?v=lYIH7XkENSw",
-			"url_type": "VIDEO",
-			"imagePath": "/covers/lYIH7XkENSw/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ6NqC2O9ojqqUv91ARBqUkl",
-			"title": "Psychonauts",
-			"releaseDate": "2006-02-03",
-			"duration": "13:35:45",
-			"platform": 1,
-			"id": "PLRfhDHeBTBJ6NqC2O9ojqqUv91ARBqUkl",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ6NqC2O9ojqqUv91ARBqUkl",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ6NqC2O9ojqqUv91ARBqUkl/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ4PRXxtpRjP_o3PUzSQ0-nQ",
-			"title": "Psychonauts 2",
-			"releaseDate": "2021-08-25",
-			"duration": "10:59:44",
-			"platform": 1,
-			"id": "PLRfhDHeBTBJ4PRXxtpRjP_o3PUzSQ0-nQ",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ4PRXxtpRjP_o3PUzSQ0-nQ",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ4PRXxtpRjP_o3PUzSQ0-nQ/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ4Aam6TaY3Z22rby8dr0TR6",
-			"title": "Pumpkin Jack",
-			"releaseDate": "2020-10-23",
-			"duration": "03:33:36",
-			"platform": 1,
-			"id": "PLRfhDHeBTBJ4Aam6TaY3Z22rby8dr0TR6",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ4Aam6TaY3Z22rby8dr0TR6",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ4Aam6TaY3Z22rby8dr0TR6/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ72gRyZBPf23ZfxSlG5h8Em",
-			"title": "Pursuit Force: Extreme Justice",
-			"releaseDate": "2007-12-12",
-			"duration": "04:35:22",
-			"platform": 3,
-			"id": "PLRfhDHeBTBJ72gRyZBPf23ZfxSlG5h8Em",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ72gRyZBPf23ZfxSlG5h8Em",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ72gRyZBPf23ZfxSlG5h8Em/cover.webp"
-		},
-		{
-			"videoId": "We7-JHU7D7I",
-			"title": "Pyjama Sam 2 : Héros Météo",
-			"releaseDate": "1998-10-02",
-			"duration": "00:53:45",
-			"platform": 7,
-			"id": "We7-JHU7D7I",
-			"url": "https://www.youtube.com/watch?v=We7-JHU7D7I",
-			"url_type": "VIDEO",
-			"imagePath": "/covers/We7-JHU7D7I/cover.webp"
-		},
-		{
-			"videoId": "Qsq_q65MwhU",
-			"title": "Pyjama Sam : Héros du Goûter",
-			"releaseDate": "2000-11-22",
-			"duration": "01:07:54",
-			"platform": 7,
-			"id": "Qsq_q65MwhU",
-			"url": "https://www.youtube.com/watch?v=Qsq_q65MwhU",
-			"url_type": "VIDEO",
-			"imagePath": "/covers/Qsq_q65MwhU/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ5kA7HOY4M_5Ki0we95CW_f",
-			"title": "Quantum Break",
-			"releaseDate": "2016-04-05",
-			"duration": "05:29:07",
-			"platform": 1,
-			"id": "PLRfhDHeBTBJ5kA7HOY4M_5Ki0we95CW_f",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ5kA7HOY4M_5Ki0we95CW_f",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ5kA7HOY4M_5Ki0we95CW_f/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ5l6LcIoNR1rUTAaGp8WPDf",
-			"title": "Ratchet & Clank Nexus",
-			"releaseDate": "2008-08-21",
-			"duration": "03:39:10",
-			"platform": 6,
-			"id": "PLRfhDHeBTBJ5l6LcIoNR1rUTAaGp8WPDf",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ5l6LcIoNR1rUTAaGp8WPDf",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ5l6LcIoNR1rUTAaGp8WPDf/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ7AoUspxANPSVOxoKEC0hRA",
-			"title": "Ratchet : Gladiator",
-			"releaseDate": "2005-11-23",
-			"duration": "06:07:43",
-			"platform": 6,
-			"id": "PLRfhDHeBTBJ7AoUspxANPSVOxoKEC0hRA",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ7AoUspxANPSVOxoKEC0hRA",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ7AoUspxANPSVOxoKEC0hRA/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ5iBOO8LgF8L_AvxX91jbaX",
-			"title": "Rayman 2 : Revolution",
-			"releaseDate": "2000-12-14",
-			"duration": "04:59:15",
-			"platform": 5,
-			"id": "PLRfhDHeBTBJ5iBOO8LgF8L_AvxX91jbaX",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ5iBOO8LgF8L_AvxX91jbaX",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ5iBOO8LgF8L_AvxX91jbaX/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ7O8QVtJw10sNcDen6yARFm",
-			"title": "Rayman 2: The Great Escape",
-			"releaseDate": "2000-09-07",
-			"duration": "04:18:06",
-			"platform": 4,
-			"id": "PLRfhDHeBTBJ7O8QVtJw10sNcDen6yARFm",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ7O8QVtJw10sNcDen6yARFm",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ7O8QVtJw10sNcDen6yARFm/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ7zlVdm21oc8ndiRGxQJy6F",
-			"title": "Rayman contre les Lapins Crétins",
-			"releaseDate": "2006-11-30",
-			"duration": "03:05:12",
-			"platform": 1,
-			"id": "PLRfhDHeBTBJ7zlVdm21oc8ndiRGxQJy6F",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ7zlVdm21oc8ndiRGxQJy6F",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ7zlVdm21oc8ndiRGxQJy6F/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ4AFRA0rUuICqeb7QJf8-jO",
-			"title": "Remember Me",
-			"releaseDate": "2013-06-07",
-			"duration": "06:41:04",
-			"platform": 6,
-			"id": "PLRfhDHeBTBJ4AFRA0rUuICqeb7QJf8-jO",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ4AFRA0rUuICqeb7QJf8-jO",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ4AFRA0rUuICqeb7QJf8-jO/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ56jE5Kb3Wb6vBZZKLgM0dR",
-			"title": "Robots",
-			"releaseDate": "2005-04-01",
-			"duration": "03:28:59",
-			"platform": 5,
-			"id": "PLRfhDHeBTBJ56jE5Kb3Wb6vBZZKLgM0dR",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ56jE5Kb3Wb6vBZZKLgM0dR",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ56jE5Kb3Wb6vBZZKLgM0dR/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ4QdQseb6rQyYe_lybyI5LB",
-			"title": "Saints Row IV",
-			"releaseDate": "2013-08-23",
-			"duration": "20:55:30",
-			"platform": 1,
-			"id": "PLRfhDHeBTBJ4QdQseb6rQyYe_lybyI5LB",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ4QdQseb6rQyYe_lybyI5LB",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ4QdQseb6rQyYe_lybyI5LB/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ5BcOJy0BEPvdPbZSfi1P1b",
-			"title": "Saints Row The Third",
-			"releaseDate": "2011-11-15",
-			"duration": "13:53:03",
-			"platform": 1,
-			"id": "PLRfhDHeBTBJ5BcOJy0BEPvdPbZSfi1P1b",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ5BcOJy0BEPvdPbZSfi1P1b",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ5BcOJy0BEPvdPbZSfi1P1b/cover.webp"
-		},
-		{
-			"videoId": "qaIADIQyr0A",
-			"title": "Sam Pyjam : Héros de la Nuit",
-			"releaseDate": "1996-10-04",
-			"duration": "00:44:11",
-			"platform": 7,
-			"id": "qaIADIQyr0A",
-			"url": "https://www.youtube.com/watch?v=qaIADIQyr0A",
-			"url_type": "VIDEO",
-			"imagePath": "/covers/qaIADIQyr0A/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ70A5fWB1qpafjMvJ2w1IxY",
-			"title": "Secret Agent Clank",
-			"releaseDate": "2008-07-11",
-			"duration": "06:22:48",
-			"platform": 3,
-			"id": "PLRfhDHeBTBJ70A5fWB1qpafjMvJ2w1IxY",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ70A5fWB1qpafjMvJ2w1IxY",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ70A5fWB1qpafjMvJ2w1IxY/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ42rG5GdWtl0-eGra79freb",
-			"title": "Shadows of the Damned",
-			"releaseDate": "2011-06-23",
-			"duration": "07:32:11",
-			"platform": 6,
-			"id": "PLRfhDHeBTBJ42rG5GdWtl0-eGra79freb",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ42rG5GdWtl0-eGra79freb",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ42rG5GdWtl0-eGra79freb/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ4F-GZjLSr2u2-R3Nz1PYWD",
-			"title": "Shank",
-			"releaseDate": "2010-08-25",
-			"duration": "02:07:05",
-			"platform": 6,
-			"id": "PLRfhDHeBTBJ4F-GZjLSr2u2-R3Nz1PYWD",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ4F-GZjLSr2u2-R3Nz1PYWD",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ4F-GZjLSr2u2-R3Nz1PYWD/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ6QMB-9U4E7_YjsWjphueI4",
-			"title": "Shank 2",
-			"releaseDate": "2012-02-08",
-			"duration": "02:04:10",
-			"platform": 6,
-			"id": "PLRfhDHeBTBJ6QMB-9U4E7_YjsWjphueI4",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ6QMB-9U4E7_YjsWjphueI4",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ6QMB-9U4E7_YjsWjphueI4/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ53mxvj3I9ZwNfn38vQSI3j",
-			"title": "Shrek 2 Le Jeu",
-			"releaseDate": "2004-06-18",
-			"duration": "02:24:35",
-			"platform": 1,
-			"id": "PLRfhDHeBTBJ53mxvj3I9ZwNfn38vQSI3j",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ53mxvj3I9ZwNfn38vQSI3j",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ53mxvj3I9ZwNfn38vQSI3j/cover.webp"
-		},
-		{
-			"videoId": "AVwWGO0Zocs",
-			"title": "Shrek Super Slam",
-			"releaseDate": "2005-11-18",
-			"duration": "00:31:13",
-			"platform": 5,
-			"id": "AVwWGO0Zocs",
-			"url": "https://www.youtube.com/watch?v=AVwWGO0Zocs",
-			"url_type": "VIDEO",
-			"imagePath": "/covers/AVwWGO0Zocs/cover.webp"
-		},
-		{
-			"videoId": "odnIJiLjqCY",
-			"title": "Sigi - Un Pet Pour Mélusina",
-			"releaseDate": "2017-12-22",
-			"duration": "00:26:00",
-			"platform": 1,
-			"id": "odnIJiLjqCY",
-			"url": "https://www.youtube.com/watch?v=odnIJiLjqCY",
-			"url_type": "VIDEO",
-			"imagePath": "/covers/odnIJiLjqCY/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ70QO5aD5fbYmlbSdvZdmQO",
-			"title": "Sleeping Dogs",
-			"releaseDate": "2012-08-17",
-			"duration": "07:22:10",
-			"platform": 1,
-			"id": "PLRfhDHeBTBJ70QO5aD5fbYmlbSdvZdmQO",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ70QO5aD5fbYmlbSdvZdmQO",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ70QO5aD5fbYmlbSdvZdmQO/cover.webp"
-		},
-		{
-			"videoId": "a0mr0A8VM9A",
-			"title": "Sonic Adventure 2",
-			"releaseDate": "2012-11-19",
-			"duration": "03:50:39",
-			"platform": 1,
-			"id": "a0mr0A8VM9A",
-			"url": "https://www.youtube.com/watch?v=a0mr0A8VM9A",
-			"url_type": "VIDEO",
-			"imagePath": "/covers/a0mr0A8VM9A/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ5bAuo9zjPUGnXfzu9Py5Nx",
-			"title": "Sonic Heroes",
-			"releaseDate": "2004-02-06",
-			"duration": "02:55:04",
-			"platform": 5,
-			"id": "PLRfhDHeBTBJ5bAuo9zjPUGnXfzu9Py5Nx",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ5bAuo9zjPUGnXfzu9Py5Nx",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ5bAuo9zjPUGnXfzu9Py5Nx/cover.webp"
-		},
-		{
-			"videoId": "6wJFMcIHi8k",
-			"title": "Space Invaders Extreme",
-			"releaseDate": "2008-07-04",
-			"duration": "00:30:04",
-			"platform": 3,
-			"id": "6wJFMcIHi8k",
-			"url": "https://www.youtube.com/watch?v=6wJFMcIHi8k",
-			"url_type": "VIDEO",
-			"imagePath": "/covers/6wJFMcIHi8k/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ6hq_3hyZpacsJt6ZUJPTTN",
-			"title": "Splinter Cell",
-			"releaseDate": "2002-11-28",
-			"duration": "04:34:58",
-			"platform": 1,
-			"id": "PLRfhDHeBTBJ6hq_3hyZpacsJt6ZUJPTTN",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ6hq_3hyZpacsJt6ZUJPTTN",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ6hq_3hyZpacsJt6ZUJPTTN/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ7JOqVieOgK3RrNvDRMC5cV",
-			"title": "Splinter Cell Blacklist",
-			"releaseDate": "2013-08-23",
-			"duration": "06:34:25",
-			"platform": 1,
-			"id": "PLRfhDHeBTBJ7JOqVieOgK3RrNvDRMC5cV",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ7JOqVieOgK3RrNvDRMC5cV",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ7JOqVieOgK3RrNvDRMC5cV/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ48YBgwV9lobG0Ddo4EN9I3",
-			"title": "Splinter Cell Conviction",
-			"releaseDate": "2010-04-15",
-			"duration": "04:02:12",
-			"platform": 1,
-			"id": "PLRfhDHeBTBJ48YBgwV9lobG0Ddo4EN9I3",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ48YBgwV9lobG0Ddo4EN9I3",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ48YBgwV9lobG0Ddo4EN9I3/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ7Do88fiav23gsXrV-0SHn-",
-			"title": "Splinter Cell HD",
-			"releaseDate": "2011-08-10",
-			"duration": "04:40:45",
-			"platform": 6,
-			"id": "PLRfhDHeBTBJ7Do88fiav23gsXrV-0SHn-",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ7Do88fiav23gsXrV-0SHn-",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ7Do88fiav23gsXrV-0SHn-/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ7xvQe1Jbs8Kv9ie_uQhdJH",
-			"title": "Splinter Cell: Pandora Tomorrow",
-			"releaseDate": "2011-08-10",
-			"duration": "03:11:52",
-			"platform": 6,
-			"id": "PLRfhDHeBTBJ7xvQe1Jbs8Kv9ie_uQhdJH",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ7xvQe1Jbs8Kv9ie_uQhdJH",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ7xvQe1Jbs8Kv9ie_uQhdJH/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ5VLwcplFFMaHjd5eKC4p2A",
-			"title": "Spy Fox : Operation Ozone",
-			"releaseDate": "2001-03-30",
-			"duration": "01:09:17",
-			"platform": 7,
-			"id": "PLRfhDHeBTBJ5VLwcplFFMaHjd5eKC4p2A",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ5VLwcplFFMaHjd5eKC4p2A",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ5VLwcplFFMaHjd5eKC4p2A/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ4AAsZf91kxWWrQEKHae4Wx",
-			"title": "Spy Fox : Opération Robot Expo",
-			"releaseDate": "2000-11-20",
-			"duration": "01:12:15",
-			"platform": 7,
-			"id": "PLRfhDHeBTBJ4AAsZf91kxWWrQEKHae4Wx",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ4AAsZf91kxWWrQEKHae4Wx",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ4AAsZf91kxWWrQEKHae4Wx/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ42kEksYsYPnAHmS_7V8525",
-			"title": "Spy fox : Opération Milkshake",
-			"releaseDate": "1997-09-02",
-			"duration": "01:17:20",
-			"platform": 7,
-			"id": "PLRfhDHeBTBJ42kEksYsYPnAHmS_7V8525",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ42kEksYsYPnAHmS_7V8525",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ42kEksYsYPnAHmS_7V8525/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ7dIG6eD6CYJh8xu4j_eXyq",
-			"title": "Stranglehold",
-			"releaseDate": "2007-09-14",
-			"duration": "04:00:42",
-			"platform": 1,
-			"id": "PLRfhDHeBTBJ7dIG6eD6CYJh8xu4j_eXyq",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ7dIG6eD6CYJh8xu4j_eXyq",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ7dIG6eD6CYJh8xu4j_eXyq/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ511Df7N0KGWuGY0O6nlmNU",
-			"title": "TMNT 2007 (GBA)",
-			"releaseDate": "2007-03-23",
-			"duration": "01:10:46",
-			"platform": 2,
-			"id": "PLRfhDHeBTBJ511Df7N0KGWuGY0O6nlmNU",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ511Df7N0KGWuGY0O6nlmNU",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ511Df7N0KGWuGY0O6nlmNU/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ4ZxkrGCk7a8C-6jXEj4HoT",
-			"title": "The Punisher",
-			"releaseDate": "2005-03-11",
-			"duration": "05:36:21",
-			"platform": 1,
-			"id": "PLRfhDHeBTBJ4ZxkrGCk7a8C-6jXEj4HoT",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ4ZxkrGCk7a8C-6jXEj4HoT",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ4ZxkrGCk7a8C-6jXEj4HoT/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ4TZAon0Ty7Z4wLnRtb4D3t",
-			"title": "The Warriors",
-			"releaseDate": "2013-03-20",
-			"duration": "06:11:20",
-			"platform": 6,
-			"id": "PLRfhDHeBTBJ4TZAon0Ty7Z4wLnRtb4D3t",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ4TZAon0Ty7Z4wLnRtb4D3t",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ4TZAon0Ty7Z4wLnRtb4D3t/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ6JUtolPUXj2YXNHLOMXbij",
-			"title": "Total Overdose",
-			"releaseDate": "2005-09-16",
-			"duration": "06:54:30",
-			"platform": 1,
-			"id": "PLRfhDHeBTBJ6JUtolPUXj2YXNHLOMXbij",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ6JUtolPUXj2YXNHLOMXbij",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ6JUtolPUXj2YXNHLOMXbij/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ46OsqsAwhbnzBqCPryYeuV",
-			"title": "WET",
-			"releaseDate": "2009-09-18",
-			"duration": "04:12:24",
-			"platform": 6,
-			"id": "PLRfhDHeBTBJ46OsqsAwhbnzBqCPryYeuV",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ46OsqsAwhbnzBqCPryYeuV",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ46OsqsAwhbnzBqCPryYeuV/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ62EUDxgX9knxjtgwDrxI-R",
-			"title": "Wheelman",
-			"releaseDate": "2009-03-27",
-			"duration": "05:06:21",
-			"platform": 6,
-			"id": "PLRfhDHeBTBJ62EUDxgX9knxjtgwDrxI-R",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ62EUDxgX9knxjtgwDrxI-R",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ62EUDxgX9knxjtgwDrxI-R/cover.webp"
-		},
-		{
-			"videoId": "Drz_YdmE-yQ",
-			"title": "Worms Ultimate Mayhem",
-			"releaseDate": "2012-02-15",
-			"duration": "03:43:44",
-			"platform": 6,
-			"id": "Drz_YdmE-yQ",
-			"url": "https://www.youtube.com/watch?v=Drz_YdmE-yQ",
-			"url_type": "VIDEO",
-			"imagePath": "/covers/Drz_YdmE-yQ/cover.webp"
-		},
-		{
-			"videoId": "NZiAc-mIJuQ",
-			"title": "Yu-Gi-Oh! Les Cartes Sacrées",
-			"releaseDate": "2004-02-06",
-			"duration": "02:57:48",
-			"platform": 2,
-			"id": "NZiAc-mIJuQ",
-			"url": "https://www.youtube.com/watch?v=NZiAc-mIJuQ",
-			"url_type": "VIDEO",
-			"imagePath": "/covers/NZiAc-mIJuQ/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ63WnP22tTxS7SMXx_SyMDT",
-			"title": "Zapper : Le Criquet Ravageur !",
-			"releaseDate": "2003-03-07",
-			"duration": "02:45:50",
-			"platform": 5,
-			"id": "PLRfhDHeBTBJ63WnP22tTxS7SMXx_SyMDT",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ63WnP22tTxS7SMXx_SyMDT",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ63WnP22tTxS7SMXx_SyMDT/cover.webp"
-		}
-	],
-	"tier_average": [
-		{
-			"playlistId": "PLRfhDHeBTBJ4BQrJ2mIgTHLpgPVR2XsRb",
-			"title": "Batman: Rise of Sin Tzu",
-			"releaseDate": "2003-11-21",
-			"duration": "04:25:24",
-			"platform": 5,
-			"id": "PLRfhDHeBTBJ4BQrJ2mIgTHLpgPVR2XsRb",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ4BQrJ2mIgTHLpgPVR2XsRb",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ4BQrJ2mIgTHLpgPVR2XsRb/cover.webp"
-		},
-		{
-			"videoId": "rGnInmyP2s4",
-			"title": "Bionicle",
-			"releaseDate": "2003-10-31",
-			"duration": "01:20:42",
-			"platform": 1,
-			"id": "rGnInmyP2s4",
-			"url": "https://www.youtube.com/watch?v=rGnInmyP2s4",
-			"url_type": "VIDEO",
-			"imagePath": "/covers/rGnInmyP2s4/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ7bt9lfpD3nzQKdyoN01UYR",
-			"title": "Child of Eden",
-			"releaseDate": "2011-09-28",
-			"duration": "01:18:06",
-			"platform": 6,
-			"id": "PLRfhDHeBTBJ7bt9lfpD3nzQKdyoN01UYR",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ7bt9lfpD3nzQKdyoN01UYR",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ7bt9lfpD3nzQKdyoN01UYR/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ7q8Vq-WzXu8bRhv82qbR2X",
-			"title": "Contra Operation Galuga",
-			"releaseDate": "2024-03-12",
-			"duration": "02:04:32",
-			"platform": 1,
-			"id": "PLRfhDHeBTBJ7q8Vq-WzXu8bRhv82qbR2X",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ7q8Vq-WzXu8bRhv82qbR2X",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ7q8Vq-WzXu8bRhv82qbR2X/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ7y3xsVkTNRYORp_mX0ag14",
-			"title": "Dead to Rights",
-			"releaseDate": "2003-11-14",
-			"duration": "06:19:09",
-			"platform": 1,
-			"id": "PLRfhDHeBTBJ7y3xsVkTNRYORp_mX0ag14",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ7y3xsVkTNRYORp_mX0ag14",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ7y3xsVkTNRYORp_mX0ag14/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ4o4JXHAX93JXwXw_lazgqI",
-			"title": "Deadpool",
-			"releaseDate": "2013-06-28",
-			"duration": "05:23:02",
-			"platform": 1,
-			"id": "PLRfhDHeBTBJ4o4JXHAX93JXwXw_lazgqI",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ4o4JXHAX93JXwXw_lazgqI",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ4o4JXHAX93JXwXw_lazgqI/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ7oa6cAMnUL_Qec1nkK6Oi6",
-			"title": "God of War Ascension",
-			"releaseDate": "2013-03-15",
-			"duration": "06:20:52",
-			"platform": 6,
-			"id": "PLRfhDHeBTBJ7oa6cAMnUL_Qec1nkK6Oi6",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ7oa6cAMnUL_Qec1nkK6Oi6",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ7oa6cAMnUL_Qec1nkK6Oi6/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ5omqALCFYK0zrIANxO8d2y",
-			"title": "Jak II : Hors la Loi",
-			"releaseDate": "2012-03-21",
-			"duration": "06:25:22",
-			"platform": 6,
-			"id": "PLRfhDHeBTBJ5omqALCFYK0zrIANxO8d2y",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ5omqALCFYK0zrIANxO8d2y",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ5omqALCFYK0zrIANxO8d2y/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ5yE1da-5kvYirmxBd7sLEX",
-			"title": "Jak and Daxter: The Lost Frontier",
-			"releaseDate": "2009-11-18",
-			"duration": "05:16:27",
-			"platform": 3,
-			"id": "PLRfhDHeBTBJ5yE1da-5kvYirmxBd7sLEX",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ5yE1da-5kvYirmxBd7sLEX",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ5yE1da-5kvYirmxBd7sLEX/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ5K0xPqtndkObR9g05hHw5h",
-			"title": "Jet Li: Rise to Honour",
-			"releaseDate": "2004-04-07",
-			"duration": "03:35:54",
-			"platform": 5,
-			"id": "PLRfhDHeBTBJ5K0xPqtndkObR9g05hHw5h",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ5K0xPqtndkObR9g05hHw5h",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ5K0xPqtndkObR9g05hHw5h/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ4wnTcJ3vXDERleACuvRLPp",
-			"title": "Legend of Kay Anniversary",
-			"releaseDate": "2015-07-28",
-			"duration": "09:06:52",
-			"platform": 6,
-			"id": "PLRfhDHeBTBJ4wnTcJ3vXDERleACuvRLPp",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ4wnTcJ3vXDERleACuvRLPp",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ4wnTcJ3vXDERleACuvRLPp/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ44T1V46UXupwH6GPekErCH",
-			"title": "Les Indestructibles : La Terrible Attaque du Démolisseur",
-			"releaseDate": "2005-11-18",
-			"duration": "02:11:24",
-			"platform": 1,
-			"id": "PLRfhDHeBTBJ44T1V46UXupwH6GPekErCH",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ44T1V46UXupwH6GPekErCH",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ44T1V46UXupwH6GPekErCH/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ6kWfGJp4xw769cajM4K9Gi",
-			"title": "Les indestructibles Le Jeu",
-			"releaseDate": "2004-11-12",
-			"duration": "03:42:26",
-			"platform": 1,
-			"id": "PLRfhDHeBTBJ6kWfGJp4xw769cajM4K9Gi",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ6kWfGJp4xw769cajM4K9Gi",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ6kWfGJp4xw769cajM4K9Gi/cover.webp"
-		},
-		{
-			"videoId": "kDoc1rzc-Zs",
-			"title": "Lucky Luke : Tous à l'Ouest",
-			"releaseDate": "2007-11-07",
-			"duration": "01:21:01",
-			"platform": 1,
-			"id": "kDoc1rzc-Zs",
-			"url": "https://www.youtube.com/watch?v=kDoc1rzc-Zs",
-			"url_type": "VIDEO",
-			"imagePath": "/covers/kDoc1rzc-Zs/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ4ifDoD5QUnc2O-bFyHWGDn",
-			"title": "Madagascar",
-			"releaseDate": "2005-06-17",
-			"duration": "03:24:49",
-			"platform": 5,
-			"id": "PLRfhDHeBTBJ4ifDoD5QUnc2O-bFyHWGDn",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ4ifDoD5QUnc2O-bFyHWGDn",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ4ifDoD5QUnc2O-bFyHWGDn/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ558YL4-DGi1B8jrQhM3uWa",
-			"title": "Marc Eckō's Getting Up: Contents Under Pressure",
-			"releaseDate": "2006-06-17",
-			"duration": "07:26:19",
-			"platform": 5,
-			"id": "PLRfhDHeBTBJ558YL4-DGi1B8jrQhM3uWa",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ558YL4-DGi1B8jrQhM3uWa",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ558YL4-DGi1B8jrQhM3uWa/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ6f5QrjCB29OvgA784vgiQ7",
-			"title": "Operation Flashpoint : Red River",
-			"releaseDate": "2011-04-21",
-			"duration": "10:25:18",
-			"platform": 6,
-			"id": "PLRfhDHeBTBJ6f5QrjCB29OvgA784vgiQ7",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ6f5QrjCB29OvgA784vgiQ7",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ6f5QrjCB29OvgA784vgiQ7/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ7EmZWmBJjwVfrNo4c2OGnb",
-			"title": "Prince of Persia : Les sables oubliés",
-			"releaseDate": "2010-04-20",
-			"duration": "05:16:11",
-			"platform": 1,
-			"id": "PLRfhDHeBTBJ7EmZWmBJjwVfrNo4c2OGnb",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ7EmZWmBJjwVfrNo4c2OGnb",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ7EmZWmBJjwVfrNo4c2OGnb/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ47XmS2_upaFjIh_wKhN0XB",
-			"title": "Pursuit Force",
-			"releaseDate": "2005-11-23",
-			"duration": "03:06:59",
-			"platform": 3,
-			"id": "PLRfhDHeBTBJ47XmS2_upaFjIh_wKhN0XB",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ47XmS2_upaFjIh_wKhN0XB",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ47XmS2_upaFjIh_wKhN0XB/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ61m6JTpZhGNrrJqw06TcvP",
-			"title": "Ratatouille",
-			"releaseDate": "2007-08-10",
-			"duration": "03:18:45",
-			"platform": 6,
-			"id": "PLRfhDHeBTBJ61m6JTpZhGNrrJqw06TcvP",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ61m6JTpZhGNrrJqw06TcvP",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ61m6JTpZhGNrrJqw06TcvP/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ56NplVu4F1-uQm5bq7jwvo",
-			"title": "Ratchet & Clank",
-			"releaseDate": "2012-06-27",
-			"duration": "07:03:58",
-			"platform": 6,
-			"id": "PLRfhDHeBTBJ56NplVu4F1-uQm5bq7jwvo",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ56NplVu4F1-uQm5bq7jwvo",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ56NplVu4F1-uQm5bq7jwvo/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ5o809T1bcqRrEC_uoOtT_M",
-			"title": "Ratchet & Clank : All 4 One",
-			"releaseDate": "2011-10-21",
-			"duration": "07:56:23",
-			"platform": 6,
-			"id": "PLRfhDHeBTBJ5o809T1bcqRrEC_uoOtT_M",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ5o809T1bcqRrEC_uoOtT_M",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ5o809T1bcqRrEC_uoOtT_M/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ5J7kgKwUQGOnru8DZhKi6s",
-			"title": "Ratchet & Clank : La Taille, Ca Compte",
-			"releaseDate": "2007-05-16",
-			"duration": "04:05:03",
-			"platform": 3,
-			"id": "PLRfhDHeBTBJ5J7kgKwUQGOnru8DZhKi6s",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ5J7kgKwUQGOnru8DZhKi6s",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ5J7kgKwUQGOnru8DZhKi6s/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ67w1KXTXw5Da_taWmFUQCk",
-			"title": "Ratchet & Clank : QForce",
-			"releaseDate": "2012-11-28",
-			"duration": "02:44:35",
-			"platform": 6,
-			"id": "PLRfhDHeBTBJ67w1KXTXw5Da_taWmFUQCk",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ67w1KXTXw5Da_taWmFUQCk",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ67w1KXTXw5Da_taWmFUQCk/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ4cSitG0GgcyOxbL54oqvgo",
-			"title": "Ratchet & Clank : Quest for Booty",
-			"releaseDate": "2008-08-21",
-			"duration": "01:48:22",
-			"platform": 6,
-			"id": "PLRfhDHeBTBJ4cSitG0GgcyOxbL54oqvgo",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ4cSitG0GgcyOxbL54oqvgo",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ4cSitG0GgcyOxbL54oqvgo/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ6qA11nZAq1HtkkuE98F0iO",
-			"title": "Saints Row Gat out of Hell",
-			"releaseDate": "2015-01-23",
-			"duration": "05:45:04",
-			"platform": 1,
-			"id": "PLRfhDHeBTBJ6qA11nZAq1HtkkuE98F0iO",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ6qA11nZAq1HtkkuE98F0iO",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ6qA11nZAq1HtkkuE98F0iO/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ5PoDOIMqIEoWuC-woSa4iC",
-			"title": "Samurai Jack: Battle Through Time",
-			"releaseDate": "2020-08-21",
-			"duration": "03:51:35",
-			"platform": 1,
-			"id": "PLRfhDHeBTBJ5PoDOIMqIEoWuC-woSa4iC",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ5PoDOIMqIEoWuC-woSa4iC",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ5PoDOIMqIEoWuC-woSa4iC/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ55wAzjDq3URVbIluuz7NpL",
-			"title": "Sly Cooper : Voleurs à travers le Temps",
-			"releaseDate": "2013-03-27",
-			"duration": "08:55:44",
-			"platform": 6,
-			"id": "PLRfhDHeBTBJ55wAzjDq3URVbIluuz7NpL",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ55wAzjDq3URVbIluuz7NpL",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ55wAzjDq3URVbIluuz7NpL/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ5YBw47XwARehnyP6bhSpuJ",
-			"title": "Sonic Adventure DX: Director's Cut",
-			"releaseDate": "2004-02-06",
-			"duration": "06:25:57",
-			"platform": 1,
-			"id": "PLRfhDHeBTBJ5YBw47XwARehnyP6bhSpuJ",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ5YBw47XwARehnyP6bhSpuJ",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ5YBw47XwARehnyP6bhSpuJ/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ4DjOEslvP3es_dby3reani",
-			"title": "Splinter Cell Double Agent HD",
-			"releaseDate": "2007-03-27",
-			"duration": "04:06:45",
-			"platform": 6,
-			"id": "PLRfhDHeBTBJ4DjOEslvP3es_dby3reani",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ4DjOEslvP3es_dby3reani",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ4DjOEslvP3es_dby3reani/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ65AQNzKB8-aH88V4MK-73m",
-			"title": "The Club",
-			"releaseDate": "2008-02-08",
-			"duration": "02:23:03",
-			"platform": 6,
-			"id": "PLRfhDHeBTBJ65AQNzKB8-aH88V4MK-73m",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ65AQNzKB8-aH88V4MK-73m",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ65AQNzKB8-aH88V4MK-73m/cover.webp"
-		},
-		{
-			"playlistId": "PLRfhDHeBTBJ54gjV7GzpbGumgw64u7LVP",
-			"title": "Titeuf : Méga-Compet'",
-			"releaseDate": "2004-09-24",
-			"duration": "01:26:00",
-			"platform": 5,
-			"id": "PLRfhDHeBTBJ54gjV7GzpbGumgw64u7LVP",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ54gjV7GzpbGumgw64u7LVP",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ54gjV7GzpbGumgw64u7LVP/cover.webp"
-		},
-		{
-			"videoId": "1vvwPVwbACY",
-			"title": "Yu-Gi-Oh! Reshef le Destructeur",
-			"releaseDate": "2004-08-13",
-			"duration": "05:04:19",
-			"platform": 2,
-			"id": "1vvwPVwbACY",
-			"url": "https://www.youtube.com/watch?v=1vvwPVwbACY",
-			"url_type": "VIDEO",
-			"imagePath": "/covers/1vvwPVwbACY/cover.webp"
+			"databaseId": 115,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ7MU5DX4P_oBIRN457ah9lA",
+				"title": "-KLAUS-",
+				"releaseDate": "2016-01-19",
+				"duration": "04:32:14",
+				"platform": 1,
+				"id": "PLRfhDHeBTBJ7MU5DX4P_oBIRN457ah9lA",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ7MU5DX4P_oBIRN457ah9lA",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ7MU5DX4P_oBIRN457ah9lA/cover.webp"
+			},
+			"category": "tier_good"
+		},
+		{
+			"databaseId": 126,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ44bSU0cT2G0m4srnTO2gZY",
+				"title": "50 Cent: Blood on the Sand",
+				"releaseDate": "2009-02-20",
+				"duration": "03:52:13",
+				"platform": 6,
+				"id": "PLRfhDHeBTBJ44bSU0cT2G0m4srnTO2gZY",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ44bSU0cT2G0m4srnTO2gZY",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ44bSU0cT2G0m4srnTO2gZY/cover.webp"
+			},
+			"category": "tier_good"
+		},
+		{
+			"databaseId": 128,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ6L_uo8nMekfbJRE_ixUG5H",
+				"title": "Alan Wake Remastered",
+				"releaseDate": "2021-10-04",
+				"duration": "09:33:04",
+				"platform": 1,
+				"id": "PLRfhDHeBTBJ6L_uo8nMekfbJRE_ixUG5H",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ6L_uo8nMekfbJRE_ixUG5H",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ6L_uo8nMekfbJRE_ixUG5H/cover.webp"
+			},
+			"category": "tier_good"
+		},
+		{
+			"databaseId": 130,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ5hLNQ3UBKtImQLXkR1bChZ",
+				"title": "Astérix & Obélix : Baffez-les Tous !",
+				"releaseDate": "2021-12-07",
+				"duration": "05:43:21",
+				"platform": 1,
+				"id": "PLRfhDHeBTBJ5hLNQ3UBKtImQLXkR1bChZ",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ5hLNQ3UBKtImQLXkR1bChZ",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ5hLNQ3UBKtImQLXkR1bChZ/cover.webp"
+			},
+			"category": "tier_good"
+		},
+		{
+			"databaseId": 17,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ7hPe8RxhK3FTXoqdFNL0BG",
+				"title": "Astérix & Obélix XXL",
+				"releaseDate": "2003-11-21",
+				"duration": "06:21:55",
+				"platform": 5,
+				"id": "PLRfhDHeBTBJ7hPe8RxhK3FTXoqdFNL0BG",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ7hPe8RxhK3FTXoqdFNL0BG",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ7hPe8RxhK3FTXoqdFNL0BG/cover.webp"
+			},
+			"category": "tier_good"
+		},
+		{
+			"databaseId": 18,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ6FTJ2LSrdL4MaFM1Pl5nfo",
+				"title": "Astérix & Obélix XXL 2",
+				"releaseDate": "2018-11-29",
+				"duration": "04:53:56",
+				"platform": 1,
+				"id": "PLRfhDHeBTBJ6FTJ2LSrdL4MaFM1Pl5nfo",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ6FTJ2LSrdL4MaFM1Pl5nfo",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ6FTJ2LSrdL4MaFM1Pl5nfo/cover.webp"
+			},
+			"category": "tier_good"
+		},
+		{
+			"databaseId": 70,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ6lDdIcNMFKsCzWtItCEcBq",
+				"title": "Astérix & Obélix XXL 2 : Mission Ouifix",
+				"releaseDate": "2006-11-16",
+				"duration": "04:08:28",
+				"platform": 3,
+				"id": "PLRfhDHeBTBJ6lDdIcNMFKsCzWtItCEcBq",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ6lDdIcNMFKsCzWtItCEcBq",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ6lDdIcNMFKsCzWtItCEcBq/cover.webp"
+			},
+			"category": "tier_good"
+		},
+		{
+			"databaseId": 149,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ5S4PtZF0WBNaPVYvNDUJun",
+				"title": "Astérix aux Jeux olympiques",
+				"releaseDate": "2007-11-09",
+				"duration": "03:23:11",
+				"platform": 5,
+				"id": "PLRfhDHeBTBJ5S4PtZF0WBNaPVYvNDUJun",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ5S4PtZF0WBNaPVYvNDUJun",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ5S4PtZF0WBNaPVYvNDUJun/cover.webp"
+			},
+			"category": "tier_good"
+		},
+		{
+			"databaseId": 181,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ4VxR6N3cG5Jaasb3ovntPQ",
+				"title": "Asura's Wrath",
+				"releaseDate": "2012-02-24",
+				"duration": "08:49:28",
+				"platform": 6,
+				"id": "PLRfhDHeBTBJ4VxR6N3cG5Jaasb3ovntPQ",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ4VxR6N3cG5Jaasb3ovntPQ",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ4VxR6N3cG5Jaasb3ovntPQ/cover.webp"
+			},
+			"category": "tier_good"
+		},
+		{
+			"databaseId": 87,
+			"game": {
+				"videoId": "L7R_LBBOPEk",
+				"title": "Avatar : Le Dernier Maître de l'Air",
+				"releaseDate": "2007-02-09",
+				"duration": "02:13:24",
+				"platform": 2,
+				"id": "L7R_LBBOPEk",
+				"url": "https://www.youtube.com/watch?v=L7R_LBBOPEk",
+				"url_type": "VIDEO",
+				"imagePath": "/covers/L7R_LBBOPEk/cover.webp"
+			},
+			"category": "tier_good"
+		},
+		{
+			"databaseId": 153,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ6_wunnzhRIaBhtF3aiuS7q",
+				"title": "Batman The Telltale Series",
+				"releaseDate": "2016-08-02",
+				"duration": "07:08:15",
+				"platform": 1,
+				"id": "PLRfhDHeBTBJ6_wunnzhRIaBhtF3aiuS7q",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ6_wunnzhRIaBhtF3aiuS7q",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ6_wunnzhRIaBhtF3aiuS7q/cover.webp"
+			},
+			"category": "tier_good"
+		},
+		{
+			"databaseId": 117,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ53yF5vIimEuhh4JbBQF5l4",
+				"title": "Batman Vengeance",
+				"releaseDate": "2001-11-09",
+				"duration": "02:32:02",
+				"platform": 5,
+				"id": "PLRfhDHeBTBJ53yF5vIimEuhh4JbBQF5l4",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ53yF5vIimEuhh4JbBQF5l4",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ53yF5vIimEuhh4JbBQF5l4/cover.webp"
+			},
+			"category": "tier_good"
+		},
+		{
+			"databaseId": 4,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ56EHMyvxX6iBKldqvxJHqz",
+				"title": "Batman: Arkham Origins",
+				"releaseDate": "2013-10-25",
+				"duration": "06:48:06",
+				"platform": 1,
+				"id": "PLRfhDHeBTBJ56EHMyvxX6iBKldqvxJHqz",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ56EHMyvxX6iBKldqvxJHqz",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ56EHMyvxX6iBKldqvxJHqz/cover.webp"
+			},
+			"category": "tier_good"
+		},
+		{
+			"databaseId": 211,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ7Dzm8ffSyRwapDPvqGS2-O",
+				"title": "Binary Domain",
+				"releaseDate": "2024-02-12",
+				"duration": "07:21:57",
+				"platform": 6,
+				"id": "PLRfhDHeBTBJ7Dzm8ffSyRwapDPvqGS2-O",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ7Dzm8ffSyRwapDPvqGS2-O",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ7Dzm8ffSyRwapDPvqGS2-O/cover.webp"
+			},
+			"category": "tier_good"
+		},
+		{
+			"databaseId": 44,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ4l1G59ZVCUuTuZ-btLpPnm",
+				"title": "Bully : Scholarship Edition",
+				"releaseDate": "2008-10-31",
+				"duration": "11:38:17",
+				"platform": 1,
+				"id": "PLRfhDHeBTBJ4l1G59ZVCUuTuZ-btLpPnm",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ4l1G59ZVCUuTuZ-btLpPnm",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ4l1G59ZVCUuTuZ-btLpPnm/cover.webp"
+			},
+			"category": "tier_good"
+		},
+		{
+			"databaseId": 56,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ5x3Al4O71diHmivHNIRn2B",
+				"title": "Chicken Invaders 5 - Cluck of the dark side",
+				"releaseDate": "2015-03-13",
+				"duration": "02:13:36",
+				"platform": 1,
+				"id": "PLRfhDHeBTBJ5x3Al4O71diHmivHNIRn2B",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ5x3Al4O71diHmivHNIRn2B",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ5x3Al4O71diHmivHNIRn2B/cover.webp"
+			},
+			"category": "tier_good"
+		},
+		{
+			"databaseId": 156,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ7-gVyU44CdXMekwgbm-sNn",
+				"title": "Chili Con Carnage",
+				"releaseDate": "2007-02-23",
+				"duration": "03:19:49",
+				"platform": 3,
+				"id": "PLRfhDHeBTBJ7-gVyU44CdXMekwgbm-sNn",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ7-gVyU44CdXMekwgbm-sNn",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ7-gVyU44CdXMekwgbm-sNn/cover.webp"
+			},
+			"category": "tier_good"
+		},
+		{
+			"databaseId": 50,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ61QLZkvjtKvsYx3muPHVjs",
+				"title": "Darksiders I",
+				"releaseDate": "2010-09-24",
+				"duration": "11:59:57",
+				"platform": 1,
+				"id": "PLRfhDHeBTBJ61QLZkvjtKvsYx3muPHVjs",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ61QLZkvjtKvsYx3muPHVjs",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ61QLZkvjtKvsYx3muPHVjs/cover.webp"
+			},
+			"category": "tier_good"
+		},
+		{
+			"databaseId": 155,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ5AJN9pWW6v6NQSxnK5tGTV",
+				"title": "Daxter",
+				"releaseDate": "2006-04-13",
+				"duration": "05:12:35",
+				"platform": 3,
+				"id": "PLRfhDHeBTBJ5AJN9pWW6v6NQSxnK5tGTV",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ5AJN9pWW6v6NQSxnK5tGTV",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ5AJN9pWW6v6NQSxnK5tGTV/cover.webp"
+			},
+			"category": "tier_good"
+		},
+		{
+			"databaseId": 124,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ6sm2gbS9qtdovdSGygP-3f",
+				"title": "Dead to Rights : Retribution",
+				"releaseDate": "2010-04-23",
+				"duration": "05:50:51",
+				"platform": 6,
+				"id": "PLRfhDHeBTBJ6sm2gbS9qtdovdSGygP-3f",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ6sm2gbS9qtdovdSGygP-3f",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ6sm2gbS9qtdovdSGygP-3f/cover.webp"
+			},
+			"category": "tier_good"
+		},
+		{
+			"databaseId": 3,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ76V2inJIW484ZQZZyKKejr",
+				"title": "Destroy All Humans! - Remake",
+				"releaseDate": "2020-07-28",
+				"duration": "04:25:44",
+				"platform": 1,
+				"id": "PLRfhDHeBTBJ76V2inJIW484ZQZZyKKejr",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ76V2inJIW484ZQZZyKKejr",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ76V2inJIW484ZQZZyKKejr/cover.webp"
+			},
+			"category": "tier_good"
+		},
+		{
+			"databaseId": 15,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ7aGxJBcsSJXKe1l_sRAMPy",
+				"title": "Destroy All Humans! 2",
+				"releaseDate": "2006-10-27",
+				"duration": "11:22:25",
+				"platform": 5,
+				"id": "PLRfhDHeBTBJ7aGxJBcsSJXKe1l_sRAMPy",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ7aGxJBcsSJXKe1l_sRAMPy",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ7aGxJBcsSJXKe1l_sRAMPy/cover.webp"
+			},
+			"category": "tier_good"
+		},
+		{
+			"databaseId": 98,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ5PxtGm8Pwm7PNMhPVhIugR",
+				"title": "Destroy All Humans! En route vers Paname !",
+				"releaseDate": "2009-02-13",
+				"duration": "06:44:54",
+				"platform": 6,
+				"id": "PLRfhDHeBTBJ5PxtGm8Pwm7PNMhPVhIugR",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ5PxtGm8Pwm7PNMhPVhIugR",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ5PxtGm8Pwm7PNMhPVhIugR/cover.webp"
+			},
+			"category": "tier_good"
+		},
+		{
+			"databaseId": 29,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ7aXxD52b-jsEk7WzKzsdy0",
+				"title": "Dishonored",
+				"releaseDate": "2012-10-12",
+				"duration": "05:25:12",
+				"platform": 6,
+				"id": "PLRfhDHeBTBJ7aXxD52b-jsEk7WzKzsdy0",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ7aXxD52b-jsEk7WzKzsdy0",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ7aXxD52b-jsEk7WzKzsdy0/cover.webp"
+			},
+			"category": "tier_good"
+		},
+		{
+			"databaseId": 109,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ6KPgu5IETjWe7YLFYjRzx3",
+				"title": "DmC: Devil May Cry",
+				"releaseDate": "2013-01-25",
+				"duration": "06:08:09",
+				"platform": 1,
+				"id": "PLRfhDHeBTBJ6KPgu5IETjWe7YLFYjRzx3",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ6KPgu5IETjWe7YLFYjRzx3",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ6KPgu5IETjWe7YLFYjRzx3/cover.webp"
+			},
+			"category": "tier_good"
+		},
+		{
+			"databaseId": 159,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ5QMoekvhUMtxdWRNHEMAbD",
+				"title": "Dr. Fetus' Mean Meat Machine",
+				"releaseDate": "2023-06-22",
+				"duration": "05:28:02",
+				"platform": 1,
+				"id": "PLRfhDHeBTBJ5QMoekvhUMtxdWRNHEMAbD",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ5QMoekvhUMtxdWRNHEMAbD",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ5QMoekvhUMtxdWRNHEMAbD/cover.webp"
+			},
+			"category": "tier_good"
+		},
+		{
+			"databaseId": 86,
+			"game": {
+				"videoId": "5ZHExfdq9F8",
+				"title": "Dragon Ball : Advanced Adventure",
+				"releaseDate": "2005-06-17",
+				"duration": "01:50:53",
+				"platform": 2,
+				"id": "5ZHExfdq9F8",
+				"url": "https://www.youtube.com/watch?v=5ZHExfdq9F8",
+				"url_type": "VIDEO",
+				"imagePath": "/covers/5ZHExfdq9F8/cover.webp"
+			},
+			"category": "tier_good"
+		},
+		{
+			"databaseId": 131,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ6zkB2GAtg_k6_J799AozQz",
+				"title": "Dragon Ball Z : Buu's Fury",
+				"releaseDate": "2004-09-14",
+				"duration": "04:36:11",
+				"platform": 2,
+				"id": "PLRfhDHeBTBJ6zkB2GAtg_k6_J799AozQz",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ6zkB2GAtg_k6_J799AozQz",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ6zkB2GAtg_k6_J799AozQz/cover.webp"
+			},
+			"category": "tier_good"
+		},
+		{
+			"databaseId": 107,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ73iy4EC825y_EZ4cmrneem",
+				"title": "Dragon Ball Z : L'Héritage de Goku 2",
+				"releaseDate": "2003-08-01",
+				"duration": "04:38:54",
+				"platform": 2,
+				"id": "PLRfhDHeBTBJ73iy4EC825y_EZ4cmrneem",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ73iy4EC825y_EZ4cmrneem",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ73iy4EC825y_EZ4cmrneem/cover.webp"
+			},
+			"category": "tier_good"
+		},
+		{
+			"databaseId": 166,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ6PHLRDp5qi_ZCfVy-Lg8OO",
+				"title": "DuckTales Remastered",
+				"releaseDate": "2013-08-14",
+				"duration": "02:34:47",
+				"platform": 6,
+				"id": "PLRfhDHeBTBJ6PHLRDp5qi_ZCfVy-Lg8OO",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ6PHLRDp5qi_ZCfVy-Lg8OO",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ6PHLRDp5qi_ZCfVy-Lg8OO/cover.webp"
+			},
+			"category": "tier_good"
+		},
+		{
+			"databaseId": 173,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ4KQEvirhf9p1o_xuFysva8",
+				"title": "Ghost Rider",
+				"releaseDate": "2007-02-23",
+				"duration": "03:29:44",
+				"platform": 5,
+				"id": "PLRfhDHeBTBJ4KQEvirhf9p1o_xuFysva8",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ4KQEvirhf9p1o_xuFysva8",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ4KQEvirhf9p1o_xuFysva8/cover.webp"
+			},
+			"category": "tier_good"
+		},
+		{
+			"databaseId": 53,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ4zvv9b7-EaycdD6x_YtIkj",
+				"title": "God of War I",
+				"releaseDate": "2005-07-08",
+				"duration": "07:02:42",
+				"platform": 5,
+				"id": "PLRfhDHeBTBJ4zvv9b7-EaycdD6x_YtIkj",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ4zvv9b7-EaycdD6x_YtIkj",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ4zvv9b7-EaycdD6x_YtIkj/cover.webp"
+			},
+			"category": "tier_good"
+		},
+		{
+			"databaseId": 148,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ5EYj5y6ByrLTuhqyKV4dpc",
+				"title": "God of War I HD",
+				"releaseDate": "2010-11-03",
+				"duration": "06:48:04",
+				"platform": 6,
+				"id": "PLRfhDHeBTBJ5EYj5y6ByrLTuhqyKV4dpc",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ5EYj5y6ByrLTuhqyKV4dpc",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ5EYj5y6ByrLTuhqyKV4dpc/cover.webp"
+			},
+			"category": "tier_good"
+		},
+		{
+			"databaseId": 51,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ6aLzxXL6JLStPjrxFH7nkf",
+				"title": "God of War: Chains of Olympus",
+				"releaseDate": "2008-03-28",
+				"duration": "03:34:18",
+				"platform": 3,
+				"id": "PLRfhDHeBTBJ6aLzxXL6JLStPjrxFH7nkf",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ6aLzxXL6JLStPjrxFH7nkf",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ6aLzxXL6JLStPjrxFH7nkf/cover.webp"
+			},
+			"category": "tier_good"
+		},
+		{
+			"databaseId": 147,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ5BASLY5Kgof-1fgRxNVkOX",
+				"title": "God of War: Chains of Olympus HD",
+				"releaseDate": "2011-09-13",
+				"duration": "03:20:24",
+				"platform": 6,
+				"id": "PLRfhDHeBTBJ5BASLY5Kgof-1fgRxNVkOX",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ5BASLY5Kgof-1fgRxNVkOX",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ5BASLY5Kgof-1fgRxNVkOX/cover.webp"
+			},
+			"category": "tier_good"
+		},
+		{
+			"databaseId": 52,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ7VH9EyPcKvQSCo6FbMUE6g",
+				"title": "God of War: Ghost of Sparta",
+				"releaseDate": "2010-11-03",
+				"duration": "04:53:25",
+				"platform": 3,
+				"id": "PLRfhDHeBTBJ7VH9EyPcKvQSCo6FbMUE6g",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ7VH9EyPcKvQSCo6FbMUE6g",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ7VH9EyPcKvQSCo6FbMUE6g/cover.webp"
+			},
+			"category": "tier_good"
+		},
+		{
+			"databaseId": 150,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ7TJ1MBUMRg588JQd9p-ub9",
+				"title": "God of War: Ghost of Sparta HD",
+				"releaseDate": "2011-09-14",
+				"duration": "04:30:40",
+				"platform": 6,
+				"id": "PLRfhDHeBTBJ7TJ1MBUMRg588JQd9p-ub9",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ7TJ1MBUMRg588JQd9p-ub9",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ7TJ1MBUMRg588JQd9p-ub9/cover.webp"
+			},
+			"category": "tier_good"
+		},
+		{
+			"databaseId": 5,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ6oiHK7lfTbOQlMWVHecx2I",
+				"title": "Guns Gore & Cannoli",
+				"releaseDate": "2015-04-30",
+				"duration": "02:10:05",
+				"platform": 1,
+				"id": "PLRfhDHeBTBJ6oiHK7lfTbOQlMWVHecx2I",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ6oiHK7lfTbOQlMWVHecx2I",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ6oiHK7lfTbOQlMWVHecx2I/cover.webp"
+			},
+			"category": "tier_good"
+		},
+		{
+			"databaseId": 43,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ4ivg1J2leFzeuABXobVFNO",
+				"title": "Guns Gore and Cannoli 2",
+				"releaseDate": "2018-03-02",
+				"duration": "02:31:53",
+				"platform": 1,
+				"id": "PLRfhDHeBTBJ4ivg1J2leFzeuABXobVFNO",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ4ivg1J2leFzeuABXobVFNO",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ4ivg1J2leFzeuABXobVFNO/cover.webp"
+			},
+			"category": "tier_good"
+		},
+		{
+			"databaseId": 120,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ4zV33TJt9y--cp84eD7ivO",
+				"title": "Harry Potter et la Chambre des Secrets",
+				"releaseDate": "2002-11-14",
+				"duration": "04:06:59",
+				"platform": 1,
+				"id": "PLRfhDHeBTBJ4zV33TJt9y--cp84eD7ivO",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ4zV33TJt9y--cp84eD7ivO",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ4zV33TJt9y--cp84eD7ivO/cover.webp"
+			},
+			"category": "tier_good"
+		},
+		{
+			"databaseId": 95,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ5nRIWD5BCLi7NaQCYc6PpF",
+				"title": "Harry Potter et la Coupe de Feu",
+				"releaseDate": "2005-11-10",
+				"duration": "02:17:52",
+				"platform": 1,
+				"id": "PLRfhDHeBTBJ5nRIWD5BCLi7NaQCYc6PpF",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ5nRIWD5BCLi7NaQCYc6PpF",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ5nRIWD5BCLi7NaQCYc6PpF/cover.webp"
+			},
+			"category": "tier_good"
+		},
+		{
+			"databaseId": 123,
+			"game": {
+				"videoId": "IOog6QKck6o",
+				"title": "Harry Potter et le Prisonnier d'Azkaban",
+				"releaseDate": "2004-06-04",
+				"duration": "03:01:32",
+				"platform": 1,
+				"id": "IOog6QKck6o",
+				"url": "https://www.youtube.com/watch?v=IOog6QKck6o",
+				"url_type": "VIDEO",
+				"imagePath": "/covers/IOog6QKck6o/cover.webp"
+			},
+			"category": "tier_good"
+		},
+		{
+			"databaseId": 119,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ6Dbl3hku6SlyybSN86clQ7",
+				"title": "Harry Potter à l'Ecole des Sorciers",
+				"releaseDate": "2001-11-16",
+				"duration": "03:36:33",
+				"platform": 1,
+				"id": "PLRfhDHeBTBJ6Dbl3hku6SlyybSN86clQ7",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ6Dbl3hku6SlyybSN86clQ7",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ6Dbl3hku6SlyybSN86clQ7/cover.webp"
+			},
+			"category": "tier_good"
+		},
+		{
+			"databaseId": 84,
+			"game": {
+				"videoId": "Z-hI2U2g_j0",
+				"title": "Hercule",
+				"releaseDate": "1997-07-01",
+				"duration": "01:08:37",
+				"platform": 4,
+				"id": "Z-hI2U2g_j0",
+				"url": "https://www.youtube.com/watch?v=Z-hI2U2g_j0",
+				"url_type": "VIDEO",
+				"imagePath": "/covers/Z-hI2U2g_j0/cover.webp"
+			},
+			"category": "tier_good"
+		},
+		{
+			"databaseId": 105,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ5KZm9-LWr5C-Iet5dyGGSc",
+				"title": "Jak 3",
+				"releaseDate": "2012-03-21",
+				"duration": "06:27:02",
+				"platform": 6,
+				"id": "PLRfhDHeBTBJ5KZm9-LWr5C-Iet5dyGGSc",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ5KZm9-LWr5C-Iet5dyGGSc",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ5KZm9-LWr5C-Iet5dyGGSc/cover.webp"
+			},
+			"category": "tier_good"
+		},
+		{
+			"databaseId": 101,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ5QvrTXXZ64vl8sRngbgkDv",
+				"title": "Jak and Daxter: The Precursor Legacy",
+				"releaseDate": "2012-03-21",
+				"duration": "05:07:21",
+				"platform": 6,
+				"id": "PLRfhDHeBTBJ5QvrTXXZ64vl8sRngbgkDv",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ5QvrTXXZ64vl8sRngbgkDv",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ5QvrTXXZ64vl8sRngbgkDv/cover.webp"
+			},
+			"category": "tier_good"
+		},
+		{
+			"databaseId": 208,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ5BK74zQ6os3B_kFVHz3YOP",
+				"title": "Killer Is Dead",
+				"releaseDate": "2013-08-30",
+				"duration": "04:58:20",
+				"platform": 6,
+				"id": "PLRfhDHeBTBJ5BK74zQ6os3B_kFVHz3YOP",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ5BK74zQ6os3B_kFVHz3YOP",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ5BK74zQ6os3B_kFVHz3YOP/cover.webp"
+			},
+			"category": "tier_good"
+		},
+		{
+			"databaseId": 48,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ5g1jcrLLDl5Azwux73Edsi",
+				"title": "Kirby: Cauchemar au pays des Rêves",
+				"releaseDate": "2003-09-26",
+				"duration": "01:38:08",
+				"platform": 2,
+				"id": "PLRfhDHeBTBJ5g1jcrLLDl5Azwux73Edsi",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ5g1jcrLLDl5Azwux73Edsi",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ5g1jcrLLDl5Azwux73Edsi/cover.webp"
+			},
+			"category": "tier_good"
+		},
+		{
+			"databaseId": 144,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ54lUeJrodUPuEOohHUdCJj",
+				"title": "Kya : Dark Lineage",
+				"releaseDate": "2003-11-21",
+				"duration": "07:34:50",
+				"platform": 5,
+				"id": "PLRfhDHeBTBJ54lUeJrodUPuEOohHUdCJj",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ54lUeJrodUPuEOohHUdCJj",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ54lUeJrodUPuEOohHUdCJj/cover.webp"
+			},
+			"category": "tier_good"
+		},
+		{
+			"databaseId": 164,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ544INoLqRwd2WxbcFBJxz4",
+				"title": "La Légende de Korra",
+				"releaseDate": "2014-10-22",
+				"duration": "02:33:20",
+				"platform": 6,
+				"id": "PLRfhDHeBTBJ544INoLqRwd2WxbcFBJxz4",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ544INoLqRwd2WxbcFBJxz4",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ544INoLqRwd2WxbcFBJxz4/cover.webp"
+			},
+			"category": "tier_good"
+		},
+		{
+			"databaseId": 175,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ5m5_crztm7tu7HwJiRpLSl",
+				"title": "La Planète au Trésor",
+				"releaseDate": "2013-02-13",
+				"duration": "04:54:34",
+				"platform": 6,
+				"id": "PLRfhDHeBTBJ5m5_crztm7tu7HwJiRpLSl",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ5m5_crztm7tu7HwJiRpLSl",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ5m5_crztm7tu7HwJiRpLSl/cover.webp"
+			},
+			"category": "tier_good"
+		},
+		{
+			"databaseId": 55,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ6ho33uahEjHiIyL5nSi_3O",
+				"title": "Le parrain II",
+				"releaseDate": "2009-04-09",
+				"duration": "08:24:01",
+				"platform": 1,
+				"id": "PLRfhDHeBTBJ6ho33uahEjHiIyL5nSi_3O",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ6ho33uahEjHiIyL5nSi_3O",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ6ho33uahEjHiIyL5nSi_3O/cover.webp"
+			},
+			"category": "tier_good"
+		},
+		{
+			"databaseId": 134,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ6aLNhmxhZdrI2dz0Bavlkh",
+				"title": "Les Simpson : Le Jeu",
+				"releaseDate": "2007-11-15",
+				"duration": "04:05:46",
+				"platform": 6,
+				"id": "PLRfhDHeBTBJ6aLNhmxhZdrI2dz0Bavlkh",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ6aLNhmxhZdrI2dz0Bavlkh",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ6aLNhmxhZdrI2dz0Bavlkh/cover.webp"
+			},
+			"category": "tier_good"
+		},
+		{
+			"databaseId": 161,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ7-G7QCx-nB3Oc-TNmIaXMk",
+				"title": "Lollipop Chainsaw",
+				"releaseDate": "2012-06-12",
+				"duration": "04:26:45",
+				"platform": 6,
+				"id": "PLRfhDHeBTBJ7-G7QCx-nB3Oc-TNmIaXMk",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ7-G7QCx-nB3Oc-TNmIaXMk",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ7-G7QCx-nB3Oc-TNmIaXMk/cover.webp"
+			},
+			"category": "tier_good"
+		},
+		{
+			"databaseId": 25,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ5KzX5CFJUfNs_Y8_Xi-dhg",
+				"title": "Mafia II",
+				"releaseDate": "2010-08-27",
+				"duration": "07:56:28",
+				"platform": 6,
+				"id": "PLRfhDHeBTBJ5KzX5CFJUfNs_Y8_Xi-dhg",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ5KzX5CFJUfNs_Y8_Xi-dhg",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ5KzX5CFJUfNs_Y8_Xi-dhg/cover.webp"
+			},
+			"category": "tier_good"
+		},
+		{
+			"databaseId": 1,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ6SEXdQnTM4OHRH9mDIRocv",
+				"title": "Mafia: Definitive Edition",
+				"releaseDate": "2020-09-25",
+				"duration": "06:59:14",
+				"platform": 1,
+				"id": "PLRfhDHeBTBJ6SEXdQnTM4OHRH9mDIRocv",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ6SEXdQnTM4OHRH9mDIRocv",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ6SEXdQnTM4OHRH9mDIRocv/cover.webp"
+			},
+			"category": "tier_good"
+		},
+		{
+			"databaseId": 45,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ4ZHSeesVGZle5F3OOA6ERf",
+				"title": "Max Payne 2 - The Fall of Max Payne",
+				"releaseDate": "2003-10-24",
+				"duration": "03:35:54",
+				"platform": 1,
+				"id": "PLRfhDHeBTBJ4ZHSeesVGZle5F3OOA6ERf",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ4ZHSeesVGZle5F3OOA6ERf",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ4ZHSeesVGZle5F3OOA6ERf/cover.webp"
+			},
+			"category": "tier_good"
+		},
+		{
+			"databaseId": 46,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ5LaRTqHGdoOWrQM8Uck35J",
+				"title": "Max Payne I",
+				"releaseDate": "2001-08-01",
+				"duration": "04:10:57",
+				"platform": 1,
+				"id": "PLRfhDHeBTBJ5LaRTqHGdoOWrQM8Uck35J",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ5LaRTqHGdoOWrQM8Uck35J",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ5LaRTqHGdoOWrQM8Uck35J/cover.webp"
+			},
+			"category": "tier_good"
+		},
+		{
+			"databaseId": 142,
+			"game": {
+				"videoId": "0vTdVPo9I_4",
+				"title": "Metal Slug XX",
+				"releaseDate": "2010-06-25",
+				"duration": "01:10:06",
+				"platform": 3,
+				"id": "0vTdVPo9I_4",
+				"url": "https://www.youtube.com/watch?v=0vTdVPo9I_4",
+				"url_type": "VIDEO",
+				"imagePath": "/covers/0vTdVPo9I_4/cover.webp"
+			},
+			"category": "tier_good"
+		},
+		{
+			"databaseId": 190,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ4SmSeWcd6XmhEQqYwo9jLW",
+				"title": "NeverDead",
+				"releaseDate": "2012-02-02",
+				"duration": "06:48:05",
+				"platform": 6,
+				"id": "PLRfhDHeBTBJ4SmSeWcd6XmhEQqYwo9jLW",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ4SmSeWcd6XmhEQqYwo9jLW",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ4SmSeWcd6XmhEQqYwo9jLW/cover.webp"
+			},
+			"category": "tier_good"
+		},
+		{
+			"databaseId": 47,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ6nITizlIWkG5aiqeF8iJeh",
+				"title": "Pokémon Uranium",
+				"releaseDate": "2016-08-06",
+				"duration": "19:13:50",
+				"platform": 1,
+				"id": "PLRfhDHeBTBJ6nITizlIWkG5aiqeF8iJeh",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ6nITizlIWkG5aiqeF8iJeh",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ6nITizlIWkG5aiqeF8iJeh/cover.webp"
+			},
+			"category": "tier_good"
+		},
+		{
+			"databaseId": 68,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ4H78MI_RvItygKp29dg0bc",
+				"title": "Prince of Persia 2008",
+				"releaseDate": "2008-12-04",
+				"duration": "10:18:10",
+				"platform": 1,
+				"id": "PLRfhDHeBTBJ4H78MI_RvItygKp29dg0bc",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ4H78MI_RvItygKp29dg0bc",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ4H78MI_RvItygKp29dg0bc/cover.webp"
+			},
+			"category": "tier_good"
+		},
+		{
+			"databaseId": 24,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ5FBZQLKtgH6QsC536I4ggr",
+				"title": "Prince of Persia : L'Ame du guerrier",
+				"releaseDate": "2010-12-15",
+				"duration": "05:52:06",
+				"platform": 6,
+				"id": "PLRfhDHeBTBJ5FBZQLKtgH6QsC536I4ggr",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ5FBZQLKtgH6QsC536I4ggr",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ5FBZQLKtgH6QsC536I4ggr/cover.webp"
+			},
+			"category": "tier_good"
+		},
+		{
+			"databaseId": 11,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ6ptBn3Rkq74O50hly24Gqg",
+				"title": "Prince of Persia : Les Deux Royaumes",
+				"releaseDate": "2010-12-15",
+				"duration": "04:39:35",
+				"platform": 6,
+				"id": "PLRfhDHeBTBJ6ptBn3Rkq74O50hly24Gqg",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ6ptBn3Rkq74O50hly24Gqg",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ6ptBn3Rkq74O50hly24Gqg/cover.webp"
+			},
+			"category": "tier_good"
+		},
+		{
+			"databaseId": 10,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ53K1nOu8IEXqZltsLtffGO",
+				"title": "Prince of Persia : Les Sables du temps",
+				"releaseDate": "2010-11-17",
+				"duration": "05:01:34",
+				"platform": 6,
+				"id": "PLRfhDHeBTBJ53K1nOu8IEXqZltsLtffGO",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ53K1nOu8IEXqZltsLtffGO",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ53K1nOu8IEXqZltsLtffGO/cover.webp"
+			},
+			"category": "tier_good"
+		},
+		{
+			"databaseId": 89,
+			"game": {
+				"videoId": "lYIH7XkENSw",
+				"title": "Prince of Persia : Les sables oubliés",
+				"releaseDate": "2010-04-20",
+				"duration": "03:23:14",
+				"platform": 3,
+				"id": "lYIH7XkENSw",
+				"url": "https://www.youtube.com/watch?v=lYIH7XkENSw",
+				"url_type": "VIDEO",
+				"imagePath": "/covers/lYIH7XkENSw/cover.webp"
+			},
+			"category": "tier_good"
+		},
+		{
+			"databaseId": 63,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ6NqC2O9ojqqUv91ARBqUkl",
+				"title": "Psychonauts",
+				"releaseDate": "2006-02-03",
+				"duration": "13:35:45",
+				"platform": 1,
+				"id": "PLRfhDHeBTBJ6NqC2O9ojqqUv91ARBqUkl",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ6NqC2O9ojqqUv91ARBqUkl",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ6NqC2O9ojqqUv91ARBqUkl/cover.webp"
+			},
+			"category": "tier_good"
+		},
+		{
+			"databaseId": 112,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ4PRXxtpRjP_o3PUzSQ0-nQ",
+				"title": "Psychonauts 2",
+				"releaseDate": "2021-08-25",
+				"duration": "10:59:44",
+				"platform": 1,
+				"id": "PLRfhDHeBTBJ4PRXxtpRjP_o3PUzSQ0-nQ",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ4PRXxtpRjP_o3PUzSQ0-nQ",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ4PRXxtpRjP_o3PUzSQ0-nQ/cover.webp"
+			},
+			"category": "tier_good"
+		},
+		{
+			"databaseId": 96,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ4Aam6TaY3Z22rby8dr0TR6",
+				"title": "Pumpkin Jack",
+				"releaseDate": "2020-10-23",
+				"duration": "03:33:36",
+				"platform": 1,
+				"id": "PLRfhDHeBTBJ4Aam6TaY3Z22rby8dr0TR6",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ4Aam6TaY3Z22rby8dr0TR6",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ4Aam6TaY3Z22rby8dr0TR6/cover.webp"
+			},
+			"category": "tier_good"
+		},
+		{
+			"databaseId": 146,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ72gRyZBPf23ZfxSlG5h8Em",
+				"title": "Pursuit Force: Extreme Justice",
+				"releaseDate": "2007-12-12",
+				"duration": "04:35:22",
+				"platform": 3,
+				"id": "PLRfhDHeBTBJ72gRyZBPf23ZfxSlG5h8Em",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ72gRyZBPf23ZfxSlG5h8Em",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ72gRyZBPf23ZfxSlG5h8Em/cover.webp"
+			},
+			"category": "tier_good"
+		},
+		{
+			"databaseId": 21,
+			"game": {
+				"videoId": "We7-JHU7D7I",
+				"title": "Pyjama Sam 2 : Héros Météo",
+				"releaseDate": "1998-10-02",
+				"duration": "00:53:45",
+				"platform": 7,
+				"id": "We7-JHU7D7I",
+				"url": "https://www.youtube.com/watch?v=We7-JHU7D7I",
+				"url_type": "VIDEO",
+				"imagePath": "/covers/We7-JHU7D7I/cover.webp"
+			},
+			"category": "tier_good"
+		},
+		{
+			"databaseId": 22,
+			"game": {
+				"videoId": "Qsq_q65MwhU",
+				"title": "Pyjama Sam : Héros du Goûter",
+				"releaseDate": "2000-11-22",
+				"duration": "01:07:54",
+				"platform": 7,
+				"id": "Qsq_q65MwhU",
+				"url": "https://www.youtube.com/watch?v=Qsq_q65MwhU",
+				"url_type": "VIDEO",
+				"imagePath": "/covers/Qsq_q65MwhU/cover.webp"
+			},
+			"category": "tier_good"
+		},
+		{
+			"databaseId": 77,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ5kA7HOY4M_5Ki0we95CW_f",
+				"title": "Quantum Break",
+				"releaseDate": "2016-04-05",
+				"duration": "05:29:07",
+				"platform": 1,
+				"id": "PLRfhDHeBTBJ5kA7HOY4M_5Ki0we95CW_f",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ5kA7HOY4M_5Ki0we95CW_f",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ5kA7HOY4M_5Ki0we95CW_f/cover.webp"
+			},
+			"category": "tier_good"
+		},
+		{
+			"databaseId": 163,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ5l6LcIoNR1rUTAaGp8WPDf",
+				"title": "Ratchet & Clank Nexus",
+				"releaseDate": "2008-08-21",
+				"duration": "03:39:10",
+				"platform": 6,
+				"id": "PLRfhDHeBTBJ5l6LcIoNR1rUTAaGp8WPDf",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ5l6LcIoNR1rUTAaGp8WPDf",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ5l6LcIoNR1rUTAaGp8WPDf/cover.webp"
+			},
+			"category": "tier_good"
+		},
+		{
+			"databaseId": 39,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ7AoUspxANPSVOxoKEC0hRA",
+				"title": "Ratchet : Gladiator",
+				"releaseDate": "2005-11-23",
+				"duration": "06:07:43",
+				"platform": 6,
+				"id": "PLRfhDHeBTBJ7AoUspxANPSVOxoKEC0hRA",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ7AoUspxANPSVOxoKEC0hRA",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ7AoUspxANPSVOxoKEC0hRA/cover.webp"
+			},
+			"category": "tier_good"
+		},
+		{
+			"databaseId": 73,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ5iBOO8LgF8L_AvxX91jbaX",
+				"title": "Rayman 2 : Revolution",
+				"releaseDate": "2000-12-14",
+				"duration": "04:59:15",
+				"platform": 5,
+				"id": "PLRfhDHeBTBJ5iBOO8LgF8L_AvxX91jbaX",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ5iBOO8LgF8L_AvxX91jbaX",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ5iBOO8LgF8L_AvxX91jbaX/cover.webp"
+			},
+			"category": "tier_good"
+		},
+		{
+			"databaseId": 60,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ7O8QVtJw10sNcDen6yARFm",
+				"title": "Rayman 2: The Great Escape",
+				"releaseDate": "2000-09-07",
+				"duration": "04:18:06",
+				"platform": 4,
+				"id": "PLRfhDHeBTBJ7O8QVtJw10sNcDen6yARFm",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ7O8QVtJw10sNcDen6yARFm",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ7O8QVtJw10sNcDen6yARFm/cover.webp"
+			},
+			"category": "tier_good"
+		},
+		{
+			"databaseId": 75,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ7zlVdm21oc8ndiRGxQJy6F",
+				"title": "Rayman contre les Lapins Crétins",
+				"releaseDate": "2006-11-30",
+				"duration": "03:05:12",
+				"platform": 1,
+				"id": "PLRfhDHeBTBJ7zlVdm21oc8ndiRGxQJy6F",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ7zlVdm21oc8ndiRGxQJy6F",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ7zlVdm21oc8ndiRGxQJy6F/cover.webp"
+			},
+			"category": "tier_good"
+		},
+		{
+			"databaseId": 23,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ4AFRA0rUuICqeb7QJf8-jO",
+				"title": "Remember Me",
+				"releaseDate": "2013-06-07",
+				"duration": "06:41:04",
+				"platform": 6,
+				"id": "PLRfhDHeBTBJ4AFRA0rUuICqeb7QJf8-jO",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ4AFRA0rUuICqeb7QJf8-jO",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ4AFRA0rUuICqeb7QJf8-jO/cover.webp"
+			},
+			"category": "tier_good"
+		},
+		{
+			"databaseId": 157,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ56jE5Kb3Wb6vBZZKLgM0dR",
+				"title": "Robots",
+				"releaseDate": "2005-04-01",
+				"duration": "03:28:59",
+				"platform": 5,
+				"id": "PLRfhDHeBTBJ56jE5Kb3Wb6vBZZKLgM0dR",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ56jE5Kb3Wb6vBZZKLgM0dR",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ56jE5Kb3Wb6vBZZKLgM0dR/cover.webp"
+			},
+			"category": "tier_good"
+		},
+		{
+			"databaseId": 62,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ4QdQseb6rQyYe_lybyI5LB",
+				"title": "Saints Row IV",
+				"releaseDate": "2013-08-23",
+				"duration": "20:55:30",
+				"platform": 1,
+				"id": "PLRfhDHeBTBJ4QdQseb6rQyYe_lybyI5LB",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ4QdQseb6rQyYe_lybyI5LB",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ4QdQseb6rQyYe_lybyI5LB/cover.webp"
+			},
+			"category": "tier_good"
+		},
+		{
+			"databaseId": 66,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ5BcOJy0BEPvdPbZSfi1P1b",
+				"title": "Saints Row The Third",
+				"releaseDate": "2011-11-15",
+				"duration": "13:53:03",
+				"platform": 1,
+				"id": "PLRfhDHeBTBJ5BcOJy0BEPvdPbZSfi1P1b",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ5BcOJy0BEPvdPbZSfi1P1b",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ5BcOJy0BEPvdPbZSfi1P1b/cover.webp"
+			},
+			"category": "tier_good"
+		},
+		{
+			"databaseId": 20,
+			"game": {
+				"videoId": "qaIADIQyr0A",
+				"title": "Sam Pyjam : Héros de la Nuit",
+				"releaseDate": "1996-10-04",
+				"duration": "00:44:11",
+				"platform": 7,
+				"id": "qaIADIQyr0A",
+				"url": "https://www.youtube.com/watch?v=qaIADIQyr0A",
+				"url_type": "VIDEO",
+				"imagePath": "/covers/qaIADIQyr0A/cover.webp"
+			},
+			"category": "tier_good"
+		},
+		{
+			"databaseId": 32,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ70A5fWB1qpafjMvJ2w1IxY",
+				"title": "Secret Agent Clank",
+				"releaseDate": "2008-07-11",
+				"duration": "06:22:48",
+				"platform": 3,
+				"id": "PLRfhDHeBTBJ70A5fWB1qpafjMvJ2w1IxY",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ70A5fWB1qpafjMvJ2w1IxY",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ70A5fWB1qpafjMvJ2w1IxY/cover.webp"
+			},
+			"category": "tier_good"
+		},
+		{
+			"databaseId": 209,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ42rG5GdWtl0-eGra79freb",
+				"title": "Shadows of the Damned",
+				"releaseDate": "2011-06-23",
+				"duration": "07:32:11",
+				"platform": 6,
+				"id": "PLRfhDHeBTBJ42rG5GdWtl0-eGra79freb",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ42rG5GdWtl0-eGra79freb",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ42rG5GdWtl0-eGra79freb/cover.webp"
+			},
+			"category": "tier_good"
+		},
+		{
+			"databaseId": 188,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ4F-GZjLSr2u2-R3Nz1PYWD",
+				"title": "Shank",
+				"releaseDate": "2010-08-25",
+				"duration": "02:07:05",
+				"platform": 6,
+				"id": "PLRfhDHeBTBJ4F-GZjLSr2u2-R3Nz1PYWD",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ4F-GZjLSr2u2-R3Nz1PYWD",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ4F-GZjLSr2u2-R3Nz1PYWD/cover.webp"
+			},
+			"category": "tier_good"
+		},
+		{
+			"databaseId": 189,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ6QMB-9U4E7_YjsWjphueI4",
+				"title": "Shank 2",
+				"releaseDate": "2012-02-08",
+				"duration": "02:04:10",
+				"platform": 6,
+				"id": "PLRfhDHeBTBJ6QMB-9U4E7_YjsWjphueI4",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ6QMB-9U4E7_YjsWjphueI4",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ6QMB-9U4E7_YjsWjphueI4/cover.webp"
+			},
+			"category": "tier_good"
+		},
+		{
+			"databaseId": 19,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ53mxvj3I9ZwNfn38vQSI3j",
+				"title": "Shrek 2 Le Jeu",
+				"releaseDate": "2004-06-18",
+				"duration": "02:24:35",
+				"platform": 1,
+				"id": "PLRfhDHeBTBJ53mxvj3I9ZwNfn38vQSI3j",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ53mxvj3I9ZwNfn38vQSI3j",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ53mxvj3I9ZwNfn38vQSI3j/cover.webp"
+			},
+			"category": "tier_good"
+		},
+		{
+			"databaseId": 90,
+			"game": {
+				"videoId": "AVwWGO0Zocs",
+				"title": "Shrek Super Slam",
+				"releaseDate": "2005-11-18",
+				"duration": "00:31:13",
+				"platform": 5,
+				"id": "AVwWGO0Zocs",
+				"url": "https://www.youtube.com/watch?v=AVwWGO0Zocs",
+				"url_type": "VIDEO",
+				"imagePath": "/covers/AVwWGO0Zocs/cover.webp"
+			},
+			"category": "tier_good"
+		},
+		{
+			"databaseId": 83,
+			"game": {
+				"videoId": "odnIJiLjqCY",
+				"title": "Sigi - Un Pet Pour Mélusina",
+				"releaseDate": "2017-12-22",
+				"duration": "00:26:00",
+				"platform": 1,
+				"id": "odnIJiLjqCY",
+				"url": "https://www.youtube.com/watch?v=odnIJiLjqCY",
+				"url_type": "VIDEO",
+				"imagePath": "/covers/odnIJiLjqCY/cover.webp"
+			},
+			"category": "tier_good"
+		},
+		{
+			"databaseId": 74,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ70QO5aD5fbYmlbSdvZdmQO",
+				"title": "Sleeping Dogs",
+				"releaseDate": "2012-08-17",
+				"duration": "07:22:10",
+				"platform": 1,
+				"id": "PLRfhDHeBTBJ70QO5aD5fbYmlbSdvZdmQO",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ70QO5aD5fbYmlbSdvZdmQO",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ70QO5aD5fbYmlbSdvZdmQO/cover.webp"
+			},
+			"category": "tier_good"
+		},
+		{
+			"databaseId": 121,
+			"game": {
+				"videoId": "a0mr0A8VM9A",
+				"title": "Sonic Adventure 2",
+				"releaseDate": "2012-11-19",
+				"duration": "03:50:39",
+				"platform": 1,
+				"id": "a0mr0A8VM9A",
+				"url": "https://www.youtube.com/watch?v=a0mr0A8VM9A",
+				"url_type": "VIDEO",
+				"imagePath": "/covers/a0mr0A8VM9A/cover.webp"
+			},
+			"category": "tier_good"
+		},
+		{
+			"databaseId": 34,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ5bAuo9zjPUGnXfzu9Py5Nx",
+				"title": "Sonic Heroes",
+				"releaseDate": "2004-02-06",
+				"duration": "02:55:04",
+				"platform": 5,
+				"id": "PLRfhDHeBTBJ5bAuo9zjPUGnXfzu9Py5Nx",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ5bAuo9zjPUGnXfzu9Py5Nx",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ5bAuo9zjPUGnXfzu9Py5Nx/cover.webp"
+			},
+			"category": "tier_good"
+		},
+		{
+			"databaseId": 132,
+			"game": {
+				"videoId": "6wJFMcIHi8k",
+				"title": "Space Invaders Extreme",
+				"releaseDate": "2008-07-04",
+				"duration": "00:30:04",
+				"platform": 3,
+				"id": "6wJFMcIHi8k",
+				"url": "https://www.youtube.com/watch?v=6wJFMcIHi8k",
+				"url_type": "VIDEO",
+				"imagePath": "/covers/6wJFMcIHi8k/cover.webp"
+			},
+			"category": "tier_good"
+		},
+		{
+			"databaseId": 49,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ6hq_3hyZpacsJt6ZUJPTTN",
+				"title": "Splinter Cell",
+				"releaseDate": "2002-11-28",
+				"duration": "04:34:58",
+				"platform": 1,
+				"id": "PLRfhDHeBTBJ6hq_3hyZpacsJt6ZUJPTTN",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ6hq_3hyZpacsJt6ZUJPTTN",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ6hq_3hyZpacsJt6ZUJPTTN/cover.webp"
+			},
+			"category": "tier_good"
+		},
+		{
+			"databaseId": 9,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ7JOqVieOgK3RrNvDRMC5cV",
+				"title": "Splinter Cell Blacklist",
+				"releaseDate": "2013-08-23",
+				"duration": "06:34:25",
+				"platform": 1,
+				"id": "PLRfhDHeBTBJ7JOqVieOgK3RrNvDRMC5cV",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ7JOqVieOgK3RrNvDRMC5cV",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ7JOqVieOgK3RrNvDRMC5cV/cover.webp"
+			},
+			"category": "tier_good"
+		},
+		{
+			"databaseId": 78,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ48YBgwV9lobG0Ddo4EN9I3",
+				"title": "Splinter Cell Conviction",
+				"releaseDate": "2010-04-15",
+				"duration": "04:02:12",
+				"platform": 1,
+				"id": "PLRfhDHeBTBJ48YBgwV9lobG0Ddo4EN9I3",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ48YBgwV9lobG0Ddo4EN9I3",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ48YBgwV9lobG0Ddo4EN9I3/cover.webp"
+			},
+			"category": "tier_good"
+		},
+		{
+			"databaseId": 154,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ7Do88fiav23gsXrV-0SHn-",
+				"title": "Splinter Cell HD",
+				"releaseDate": "2011-08-10",
+				"duration": "04:40:45",
+				"platform": 6,
+				"id": "PLRfhDHeBTBJ7Do88fiav23gsXrV-0SHn-",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ7Do88fiav23gsXrV-0SHn-",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ7Do88fiav23gsXrV-0SHn-/cover.webp"
+			},
+			"category": "tier_good"
+		},
+		{
+			"databaseId": 104,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ7xvQe1Jbs8Kv9ie_uQhdJH",
+				"title": "Splinter Cell: Pandora Tomorrow",
+				"releaseDate": "2011-08-10",
+				"duration": "03:11:52",
+				"platform": 6,
+				"id": "PLRfhDHeBTBJ7xvQe1Jbs8Kv9ie_uQhdJH",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ7xvQe1Jbs8Kv9ie_uQhdJH",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ7xvQe1Jbs8Kv9ie_uQhdJH/cover.webp"
+			},
+			"category": "tier_good"
+		},
+		{
+			"databaseId": 57,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ5VLwcplFFMaHjd5eKC4p2A",
+				"title": "Spy Fox : Operation Ozone",
+				"releaseDate": "2001-03-30",
+				"duration": "01:09:17",
+				"platform": 7,
+				"id": "PLRfhDHeBTBJ5VLwcplFFMaHjd5eKC4p2A",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ5VLwcplFFMaHjd5eKC4p2A",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ5VLwcplFFMaHjd5eKC4p2A/cover.webp"
+			},
+			"category": "tier_good"
+		},
+		{
+			"databaseId": 58,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ4AAsZf91kxWWrQEKHae4Wx",
+				"title": "Spy Fox : Opération Robot Expo",
+				"releaseDate": "2000-11-20",
+				"duration": "01:12:15",
+				"platform": 7,
+				"id": "PLRfhDHeBTBJ4AAsZf91kxWWrQEKHae4Wx",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ4AAsZf91kxWWrQEKHae4Wx",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ4AAsZf91kxWWrQEKHae4Wx/cover.webp"
+			},
+			"category": "tier_good"
+		},
+		{
+			"databaseId": 69,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ42kEksYsYPnAHmS_7V8525",
+				"title": "Spy fox : Opération Milkshake",
+				"releaseDate": "1997-09-02",
+				"duration": "01:17:20",
+				"platform": 7,
+				"id": "PLRfhDHeBTBJ42kEksYsYPnAHmS_7V8525",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ42kEksYsYPnAHmS_7V8525",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ42kEksYsYPnAHmS_7V8525/cover.webp"
+			},
+			"category": "tier_good"
+		},
+		{
+			"databaseId": 141,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ7dIG6eD6CYJh8xu4j_eXyq",
+				"title": "Stranglehold",
+				"releaseDate": "2007-09-14",
+				"duration": "04:00:42",
+				"platform": 1,
+				"id": "PLRfhDHeBTBJ7dIG6eD6CYJh8xu4j_eXyq",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ7dIG6eD6CYJh8xu4j_eXyq",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ7dIG6eD6CYJh8xu4j_eXyq/cover.webp"
+			},
+			"category": "tier_good"
+		},
+		{
+			"databaseId": 28,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ511Df7N0KGWuGY0O6nlmNU",
+				"title": "TMNT 2007 (GBA)",
+				"releaseDate": "2007-03-23",
+				"duration": "01:10:46",
+				"platform": 2,
+				"id": "PLRfhDHeBTBJ511Df7N0KGWuGY0O6nlmNU",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ511Df7N0KGWuGY0O6nlmNU",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ511Df7N0KGWuGY0O6nlmNU/cover.webp"
+			},
+			"category": "tier_good"
+		},
+		{
+			"databaseId": 129,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ4ZxkrGCk7a8C-6jXEj4HoT",
+				"title": "The Punisher",
+				"releaseDate": "2005-03-11",
+				"duration": "05:36:21",
+				"platform": 1,
+				"id": "PLRfhDHeBTBJ4ZxkrGCk7a8C-6jXEj4HoT",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ4ZxkrGCk7a8C-6jXEj4HoT",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ4ZxkrGCk7a8C-6jXEj4HoT/cover.webp"
+			},
+			"category": "tier_good"
+		},
+		{
+			"databaseId": 176,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ4TZAon0Ty7Z4wLnRtb4D3t",
+				"title": "The Warriors",
+				"releaseDate": "2013-03-20",
+				"duration": "06:11:20",
+				"platform": 6,
+				"id": "PLRfhDHeBTBJ4TZAon0Ty7Z4wLnRtb4D3t",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ4TZAon0Ty7Z4wLnRtb4D3t",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ4TZAon0Ty7Z4wLnRtb4D3t/cover.webp"
+			},
+			"category": "tier_good"
+		},
+		{
+			"databaseId": 54,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ6JUtolPUXj2YXNHLOMXbij",
+				"title": "Total Overdose",
+				"releaseDate": "2005-09-16",
+				"duration": "06:54:30",
+				"platform": 1,
+				"id": "PLRfhDHeBTBJ6JUtolPUXj2YXNHLOMXbij",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ6JUtolPUXj2YXNHLOMXbij",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ6JUtolPUXj2YXNHLOMXbij/cover.webp"
+			},
+			"category": "tier_good"
+		},
+		{
+			"databaseId": 177,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ46OsqsAwhbnzBqCPryYeuV",
+				"title": "WET",
+				"releaseDate": "2009-09-18",
+				"duration": "04:12:24",
+				"platform": 6,
+				"id": "PLRfhDHeBTBJ46OsqsAwhbnzBqCPryYeuV",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ46OsqsAwhbnzBqCPryYeuV",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ46OsqsAwhbnzBqCPryYeuV/cover.webp"
+			},
+			"category": "tier_good"
+		},
+		{
+			"databaseId": 207,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ62EUDxgX9knxjtgwDrxI-R",
+				"title": "Wheelman",
+				"releaseDate": "2009-03-27",
+				"duration": "05:06:21",
+				"platform": 6,
+				"id": "PLRfhDHeBTBJ62EUDxgX9knxjtgwDrxI-R",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ62EUDxgX9knxjtgwDrxI-R",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ62EUDxgX9knxjtgwDrxI-R/cover.webp"
+			},
+			"category": "tier_good"
+		},
+		{
+			"databaseId": 135,
+			"game": {
+				"videoId": "Drz_YdmE-yQ",
+				"title": "Worms Ultimate Mayhem",
+				"releaseDate": "2012-02-15",
+				"duration": "03:43:44",
+				"platform": 6,
+				"id": "Drz_YdmE-yQ",
+				"url": "https://www.youtube.com/watch?v=Drz_YdmE-yQ",
+				"url_type": "VIDEO",
+				"imagePath": "/covers/Drz_YdmE-yQ/cover.webp"
+			},
+			"category": "tier_good"
+		},
+		{
+			"databaseId": 137,
+			"game": {
+				"videoId": "NZiAc-mIJuQ",
+				"title": "Yu-Gi-Oh! Les Cartes Sacrées",
+				"releaseDate": "2004-02-06",
+				"duration": "02:57:48",
+				"platform": 2,
+				"id": "NZiAc-mIJuQ",
+				"url": "https://www.youtube.com/watch?v=NZiAc-mIJuQ",
+				"url_type": "VIDEO",
+				"imagePath": "/covers/NZiAc-mIJuQ/cover.webp"
+			},
+			"category": "tier_good"
+		},
+		{
+			"databaseId": 108,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ63WnP22tTxS7SMXx_SyMDT",
+				"title": "Zapper : Le Criquet Ravageur !",
+				"releaseDate": "2003-03-07",
+				"duration": "02:45:50",
+				"platform": 5,
+				"id": "PLRfhDHeBTBJ63WnP22tTxS7SMXx_SyMDT",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ63WnP22tTxS7SMXx_SyMDT",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ63WnP22tTxS7SMXx_SyMDT/cover.webp"
+			},
+			"category": "tier_good"
 		}
 	],
 	"tier_poor": [
 		{
-			"playlistId": "PLRfhDHeBTBJ6PHF-BH9dFug86rb877o2y",
-			"title": "Afro Samurai",
-			"releaseDate": "2009-03-27",
-			"duration": "04:46:22",
-			"platform": 6,
-			"id": "PLRfhDHeBTBJ6PHF-BH9dFug86rb877o2y",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ6PHF-BH9dFug86rb877o2y",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ6PHF-BH9dFug86rb877o2y/cover.webp"
+			"databaseId": 138,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ6PHF-BH9dFug86rb877o2y",
+				"title": "Afro Samurai",
+				"releaseDate": "2009-03-27",
+				"duration": "04:46:22",
+				"platform": 6,
+				"id": "PLRfhDHeBTBJ6PHF-BH9dFug86rb877o2y",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ6PHF-BH9dFug86rb877o2y",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ6PHF-BH9dFug86rb877o2y/cover.webp"
+			},
+			"category": "tier_poor"
 		},
 		{
-			"playlistId": "PLRfhDHeBTBJ49XIAdTq1YJ5ozgKjaUM6E",
-			"title": "Aladdin : La Revanche de Nasira",
-			"releaseDate": "2000-12-01",
-			"duration": "03:51:25",
-			"platform": 4,
-			"id": "PLRfhDHeBTBJ49XIAdTq1YJ5ozgKjaUM6E",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ49XIAdTq1YJ5ozgKjaUM6E",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ49XIAdTq1YJ5ozgKjaUM6E/cover.webp"
+			"databaseId": 127,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ49XIAdTq1YJ5ozgKjaUM6E",
+				"title": "Aladdin : La Revanche de Nasira",
+				"releaseDate": "2000-12-01",
+				"duration": "03:51:25",
+				"platform": 4,
+				"id": "PLRfhDHeBTBJ49XIAdTq1YJ5ozgKjaUM6E",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ49XIAdTq1YJ5ozgKjaUM6E",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ49XIAdTq1YJ5ozgKjaUM6E/cover.webp"
+			},
+			"category": "tier_poor"
 		},
 		{
-			"playlistId": "PLRfhDHeBTBJ4LD3P49nfFel3sLPMw7Kl5",
-			"title": "Da Vinci Code",
-			"releaseDate": "2006-05-19",
-			"duration": "05:49:40",
-			"platform": 5,
-			"id": "PLRfhDHeBTBJ4LD3P49nfFel3sLPMw7Kl5",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ4LD3P49nfFel3sLPMw7Kl5",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ4LD3P49nfFel3sLPMw7Kl5/cover.webp"
+			"databaseId": 16,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ4LD3P49nfFel3sLPMw7Kl5",
+				"title": "Da Vinci Code",
+				"releaseDate": "2006-05-19",
+				"duration": "05:49:40",
+				"platform": 5,
+				"id": "PLRfhDHeBTBJ4LD3P49nfFel3sLPMw7Kl5",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ4LD3P49nfFel3sLPMw7Kl5",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ4LD3P49nfFel3sLPMw7Kl5/cover.webp"
+			},
+			"category": "tier_poor"
 		},
 		{
-			"videoId": "uDs_7iY6oqw",
-			"title": "Danny Fantôme : L'Ultime Ennemi",
-			"releaseDate": "2006-05-26",
-			"duration": "00:52:53",
-			"platform": 2,
-			"id": "uDs_7iY6oqw",
-			"url": "https://www.youtube.com/watch?v=uDs_7iY6oqw",
-			"url_type": "VIDEO",
-			"imagePath": "/covers/uDs_7iY6oqw/cover.webp"
+			"databaseId": 93,
+			"game": {
+				"videoId": "uDs_7iY6oqw",
+				"title": "Danny Fantôme : L'Ultime Ennemi",
+				"releaseDate": "2006-05-26",
+				"duration": "00:52:53",
+				"platform": 2,
+				"id": "uDs_7iY6oqw",
+				"url": "https://www.youtube.com/watch?v=uDs_7iY6oqw",
+				"url_type": "VIDEO",
+				"imagePath": "/covers/uDs_7iY6oqw/cover.webp"
+			},
+			"category": "tier_poor"
 		},
 		{
-			"videoId": "-LX3ae9m_uU",
-			"title": "Dingo : Une Journée de Dingue !",
-			"releaseDate": "2001-12-13",
-			"duration": "00:53:20",
-			"platform": 4,
-			"id": "-LX3ae9m_uU",
-			"url": "https://www.youtube.com/watch?v=-LX3ae9m_uU",
-			"url_type": "VIDEO",
-			"imagePath": "/covers/-LX3ae9m_uU/cover.webp"
+			"databaseId": 97,
+			"game": {
+				"videoId": "-LX3ae9m_uU",
+				"title": "Dingo : Une Journée de Dingue !",
+				"releaseDate": "2001-12-13",
+				"duration": "00:53:20",
+				"platform": 4,
+				"id": "-LX3ae9m_uU",
+				"url": "https://www.youtube.com/watch?v=-LX3ae9m_uU",
+				"url_type": "VIDEO",
+				"imagePath": "/covers/-LX3ae9m_uU/cover.webp"
+			},
+			"category": "tier_poor"
 		},
 		{
-			"playlistId": "PLRfhDHeBTBJ4Fh7iL-9-0ZEncKHStdgO2",
-			"title": "Fahrenheit Indigo Prophecy",
-			"releaseDate": "2005-09-16",
-			"duration": "05:38:37",
-			"platform": 5,
-			"id": "PLRfhDHeBTBJ4Fh7iL-9-0ZEncKHStdgO2",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ4Fh7iL-9-0ZEncKHStdgO2",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ4Fh7iL-9-0ZEncKHStdgO2/cover.webp"
+			"databaseId": 171,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ4Fh7iL-9-0ZEncKHStdgO2",
+				"title": "Fahrenheit Indigo Prophecy",
+				"releaseDate": "2005-09-16",
+				"duration": "05:38:37",
+				"platform": 5,
+				"id": "PLRfhDHeBTBJ4Fh7iL-9-0ZEncKHStdgO2",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ4Fh7iL-9-0ZEncKHStdgO2",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ4Fh7iL-9-0ZEncKHStdgO2/cover.webp"
+			},
+			"category": "tier_poor"
 		},
 		{
-			"videoId": "6UzzEQjYA9c",
-			"title": "Hot Pixel",
-			"releaseDate": "2007-06-22",
-			"duration": "00:27:38",
-			"platform": 3,
-			"id": "6UzzEQjYA9c",
-			"url": "https://www.youtube.com/watch?v=6UzzEQjYA9c",
-			"url_type": "VIDEO",
-			"imagePath": "/covers/6UzzEQjYA9c/cover.webp"
+			"databaseId": 88,
+			"game": {
+				"videoId": "6UzzEQjYA9c",
+				"title": "Hot Pixel",
+				"releaseDate": "2007-06-22",
+				"duration": "00:27:38",
+				"platform": 3,
+				"id": "6UzzEQjYA9c",
+				"url": "https://www.youtube.com/watch?v=6UzzEQjYA9c",
+				"url_type": "VIDEO",
+				"imagePath": "/covers/6UzzEQjYA9c/cover.webp"
+			},
+			"category": "tier_poor"
 		},
 		{
-			"playlistId": "PLRfhDHeBTBJ7s00Ze3ZJGt15icxoiUTg4",
-			"title": "Le Chat Potté",
-			"releaseDate": "2011-11-25",
-			"duration": "01:38:54",
-			"platform": 6,
-			"id": "PLRfhDHeBTBJ7s00Ze3ZJGt15icxoiUTg4",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ7s00Ze3ZJGt15icxoiUTg4",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ7s00Ze3ZJGt15icxoiUTg4/cover.webp"
+			"databaseId": 187,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ7s00Ze3ZJGt15icxoiUTg4",
+				"title": "Le Chat Potté",
+				"releaseDate": "2011-11-25",
+				"duration": "01:38:54",
+				"platform": 6,
+				"id": "PLRfhDHeBTBJ7s00Ze3ZJGt15icxoiUTg4",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ7s00Ze3ZJGt15icxoiUTg4",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ7s00Ze3ZJGt15icxoiUTg4/cover.webp"
+			},
+			"category": "tier_poor"
 		},
 		{
-			"playlistId": "PLRfhDHeBTBJ65md00lEyYxa_K8qf8mPbP",
-			"title": "Mafia 1",
-			"releaseDate": "2004-01-30",
-			"duration": "09:00:04",
-			"platform": 5,
-			"id": "PLRfhDHeBTBJ65md00lEyYxa_K8qf8mPbP",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ65md00lEyYxa_K8qf8mPbP",
-			"url_type": "PLAYLIST",
-			"imagePath": "/covers/PLRfhDHeBTBJ65md00lEyYxa_K8qf8mPbP/cover.webp"
+			"databaseId": 27,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ65md00lEyYxa_K8qf8mPbP",
+				"title": "Mafia 1",
+				"releaseDate": "2004-01-30",
+				"duration": "09:00:04",
+				"platform": 5,
+				"id": "PLRfhDHeBTBJ65md00lEyYxa_K8qf8mPbP",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ65md00lEyYxa_K8qf8mPbP",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ65md00lEyYxa_K8qf8mPbP/cover.webp"
+			},
+			"category": "tier_poor"
 		}
 	],
-	"tier_bad": [],
-	"tier_not_evaluated": []
+	"tier_excellent": [
+		{
+			"databaseId": 8,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ6RBqsJ0WYOOaL5wohZTbxw",
+				"title": "Batman Arkham City",
+				"releaseDate": "2011-10-20",
+				"duration": "06:47:41",
+				"platform": 1,
+				"id": "PLRfhDHeBTBJ6RBqsJ0WYOOaL5wohZTbxw",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ6RBqsJ0WYOOaL5wohZTbxw",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ6RBqsJ0WYOOaL5wohZTbxw/cover.webp"
+			},
+			"category": "tier_excellent"
+		},
+		{
+			"databaseId": 170,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ7acyVd3rXz6TsMphHkQKHG",
+				"title": "Batman The Enemy Within",
+				"releaseDate": "2017-08-08",
+				"duration": "08:10:21",
+				"platform": 1,
+				"id": "PLRfhDHeBTBJ7acyVd3rXz6TsMphHkQKHG",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ7acyVd3rXz6TsMphHkQKHG",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ7acyVd3rXz6TsMphHkQKHG/cover.webp"
+			},
+			"category": "tier_excellent"
+		},
+		{
+			"databaseId": 6,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ4FHOgX8bYRe8alwgNKIpYv",
+				"title": "Batman: Arkham Asylum",
+				"releaseDate": "2009-08-28",
+				"duration": "05:59:51",
+				"platform": 1,
+				"id": "PLRfhDHeBTBJ4FHOgX8bYRe8alwgNKIpYv",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ4FHOgX8bYRe8alwgNKIpYv",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ4FHOgX8bYRe8alwgNKIpYv/cover.webp"
+			},
+			"category": "tier_excellent"
+		},
+		{
+			"databaseId": 7,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ6POjMkqqeCliq5jrCWagcg",
+				"title": "Batman: Arkham Knight",
+				"releaseDate": "2015-06-23",
+				"duration": "08:33:35",
+				"platform": 1,
+				"id": "PLRfhDHeBTBJ6POjMkqqeCliq5jrCWagcg",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ6POjMkqqeCliq5jrCWagcg",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ6POjMkqqeCliq5jrCWagcg/cover.webp"
+			},
+			"category": "tier_excellent"
+		},
+		{
+			"databaseId": 85,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ7GRN3EnqBEvfki5uAKiw5Z",
+				"title": "Beyond Good & Evil",
+				"releaseDate": "2011-06-08",
+				"duration": "05:52:22",
+				"platform": 6,
+				"id": "PLRfhDHeBTBJ7GRN3EnqBEvfki5uAKiw5Z",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ7GRN3EnqBEvfki5uAKiw5Z",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ7GRN3EnqBEvfki5uAKiw5Z/cover.webp"
+			},
+			"category": "tier_excellent"
+		},
+		{
+			"databaseId": 80,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ6uNb7KhMn-zU-slBk-HPbe",
+				"title": "Crash Bandicoot",
+				"releaseDate": "2018-06-29",
+				"duration": "01:48:31",
+				"platform": 1,
+				"id": "PLRfhDHeBTBJ6uNb7KhMn-zU-slBk-HPbe",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ6uNb7KhMn-zU-slBk-HPbe",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ6uNb7KhMn-zU-slBk-HPbe/cover.webp"
+			},
+			"category": "tier_excellent"
+		},
+		{
+			"databaseId": 81,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ7gvlHCEXz7XFPkHVTCZpao",
+				"title": "Crash Bandicoot 2 : Cortex Strikes Back",
+				"releaseDate": "2018-06-29",
+				"duration": "02:13:19",
+				"platform": 1,
+				"id": "PLRfhDHeBTBJ7gvlHCEXz7XFPkHVTCZpao",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ7gvlHCEXz7XFPkHVTCZpao",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ7gvlHCEXz7XFPkHVTCZpao/cover.webp"
+			},
+			"category": "tier_excellent"
+		},
+		{
+			"databaseId": 79,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ4s03iZ1UDggaenmv_YDqzE",
+				"title": "Crash Bandicoot 3 : Warped",
+				"releaseDate": "2018-06-29",
+				"duration": "01:57:55",
+				"platform": 1,
+				"id": "PLRfhDHeBTBJ4s03iZ1UDggaenmv_YDqzE",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ4s03iZ1UDggaenmv_YDqzE",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ4s03iZ1UDggaenmv_YDqzE/cover.webp"
+			},
+			"category": "tier_excellent"
+		},
+		{
+			"databaseId": 106,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ6AGIBxZa5zvykgQBKSHzd5",
+				"title": "Crash Bandicoot 4: It's About Time",
+				"releaseDate": "2021-03-26",
+				"duration": "05:34:31",
+				"platform": 1,
+				"id": "PLRfhDHeBTBJ6AGIBxZa5zvykgQBKSHzd5",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ6AGIBxZa5zvykgQBKSHzd5",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ6AGIBxZa5zvykgQBKSHzd5/cover.webp"
+			},
+			"category": "tier_excellent"
+		},
+		{
+			"databaseId": 160,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ7TcJC0sKdnIpnebpXtemRP",
+				"title": "Dante's Inferno",
+				"releaseDate": "2010-02-05",
+				"duration": "05:48:59",
+				"platform": 6,
+				"id": "PLRfhDHeBTBJ7TcJC0sKdnIpnebpXtemRP",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ7TcJC0sKdnIpnebpXtemRP",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ7TcJC0sKdnIpnebpXtemRP/cover.webp"
+			},
+			"category": "tier_excellent"
+		},
+		{
+			"databaseId": 42,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ6Pp3ukQM6-F8LYtOmXmy9X",
+				"title": "Darksiders II",
+				"releaseDate": "2012-08-21",
+				"duration": "14:35:48",
+				"platform": 6,
+				"id": "PLRfhDHeBTBJ6Pp3ukQM6-F8LYtOmXmy9X",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ6Pp3ukQM6-F8LYtOmXmy9X",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ6Pp3ukQM6-F8LYtOmXmy9X/cover.webp"
+			},
+			"category": "tier_excellent"
+		},
+		{
+			"databaseId": 14,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ63YC9KZywNsOoLCgX7EXsO",
+				"title": "Def Jam: Fight for NY",
+				"releaseDate": "2004-10-01",
+				"duration": "04:19:35",
+				"platform": 5,
+				"id": "PLRfhDHeBTBJ63YC9KZywNsOoLCgX7EXsO",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ63YC9KZywNsOoLCgX7EXsO",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ63YC9KZywNsOoLCgX7EXsO/cover.webp"
+			},
+			"category": "tier_excellent"
+		},
+		{
+			"databaseId": 12,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ6zui2RaBzaZ5zjm768Jzum",
+				"title": "God Of War II HD",
+				"releaseDate": "2010-11-03",
+				"duration": "06:20:04",
+				"platform": 6,
+				"id": "PLRfhDHeBTBJ6zui2RaBzaZ5zjm768Jzum",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ6zui2RaBzaZ5zjm768Jzum",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ6zui2RaBzaZ5zjm768Jzum/cover.webp"
+			},
+			"category": "tier_excellent"
+		},
+		{
+			"databaseId": 214,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ7L1GF1v5dpn8wLtuaEJm7y",
+				"title": "Half-Life",
+				"releaseDate": "2001-11-30",
+				"duration": "05:44:19",
+				"platform": 5,
+				"id": "PLRfhDHeBTBJ7L1GF1v5dpn8wLtuaEJm7y",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ7L1GF1v5dpn8wLtuaEJm7y",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ7L1GF1v5dpn8wLtuaEJm7y/cover.webp"
+			},
+			"category": "tier_excellent"
+		},
+		{
+			"databaseId": 82,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ6qxm-Yidg-RNG6ICJuvll2",
+				"title": "Max Payne 3",
+				"releaseDate": "2012-05-18",
+				"duration": "07:01:05",
+				"platform": 1,
+				"id": "PLRfhDHeBTBJ6qxm-Yidg-RNG6ICJuvll2",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ6qxm-Yidg-RNG6ICJuvll2",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ6qxm-Yidg-RNG6ICJuvll2/cover.webp"
+			},
+			"category": "tier_excellent"
+		},
+		{
+			"databaseId": 172,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ5hcdTpev5IgERHhgFaIDbP",
+				"title": "Metal Gear Rising Revengeance",
+				"releaseDate": "2013-02-21",
+				"duration": "05:59:03",
+				"platform": 6,
+				"id": "PLRfhDHeBTBJ5hcdTpev5IgERHhgFaIDbP",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ5hcdTpev5IgERHhgFaIDbP",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ5hcdTpev5IgERHhgFaIDbP/cover.webp"
+			},
+			"category": "tier_excellent"
+		},
+		{
+			"databaseId": 76,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ6MEuVUHAD2HZETNt5cBCZP",
+				"title": "Need for Speed Carbon",
+				"releaseDate": "2006-11-03",
+				"duration": "05:12:32",
+				"platform": 1,
+				"id": "PLRfhDHeBTBJ6MEuVUHAD2HZETNt5cBCZP",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ6MEuVUHAD2HZETNt5cBCZP",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ6MEuVUHAD2HZETNt5cBCZP/cover.webp"
+			},
+			"category": "tier_excellent"
+		},
+		{
+			"databaseId": 213,
+			"game": {
+				"videoId": "IwBRxURrIDM",
+				"title": "Portal",
+				"releaseDate": "2008-01-17",
+				"duration": "01:36:53",
+				"platform": 6,
+				"id": "IwBRxURrIDM",
+				"url": "https://www.youtube.com/watch?v=IwBRxURrIDM",
+				"url_type": "VIDEO",
+				"imagePath": "/covers/IwBRxURrIDM/cover.webp"
+			},
+			"category": "tier_excellent"
+		},
+		{
+			"databaseId": 37,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ5R8zWiWBkY-DBMU2AFb9mu",
+				"title": "Ratchet & Clank 2",
+				"releaseDate": "2012-06-27",
+				"duration": "07:48:33",
+				"platform": 6,
+				"id": "PLRfhDHeBTBJ5R8zWiWBkY-DBMU2AFb9mu",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ5R8zWiWBkY-DBMU2AFb9mu",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ5R8zWiWBkY-DBMU2AFb9mu/cover.webp"
+			},
+			"category": "tier_excellent"
+		},
+		{
+			"databaseId": 35,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ7MKXXCaweIjEpKNA-qtQvu",
+				"title": "Ratchet & Clank 3",
+				"releaseDate": "2012-06-27",
+				"duration": "06:55:09",
+				"platform": 6,
+				"id": "PLRfhDHeBTBJ7MKXXCaweIjEpKNA-qtQvu",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ7MKXXCaweIjEpKNA-qtQvu",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ7MKXXCaweIjEpKNA-qtQvu/cover.webp"
+			},
+			"category": "tier_excellent"
+		},
+		{
+			"databaseId": 114,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ5ysRbqhFaSSapvvuEVOu7M",
+				"title": "Ratchet & Clank : A Crack in Time",
+				"releaseDate": "2009-11-04",
+				"duration": "05:45:00",
+				"platform": 6,
+				"id": "PLRfhDHeBTBJ5ysRbqhFaSSapvvuEVOu7M",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ5ysRbqhFaSSapvvuEVOu7M",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ5ysRbqhFaSSapvvuEVOu7M/cover.webp"
+			},
+			"category": "tier_excellent"
+		},
+		{
+			"databaseId": 94,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ4uA4ArliLWDLuJgaykBcIY",
+				"title": "Ratchet & Clank : Opération Destruction",
+				"releaseDate": "2007-11-14",
+				"duration": "06:49:19",
+				"platform": 6,
+				"id": "PLRfhDHeBTBJ4uA4ArliLWDLuJgaykBcIY",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ4uA4ArliLWDLuJgaykBcIY",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ4uA4ArliLWDLuJgaykBcIY/cover.webp"
+			},
+			"category": "tier_excellent"
+		},
+		{
+			"databaseId": 116,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ7bQV45KKQ7Japc7Z9uLvgJ",
+				"title": "Rayman 3 : Hoodlum Havoc HD",
+				"releaseDate": "2012-03-21",
+				"duration": "05:27:54",
+				"platform": 6,
+				"id": "PLRfhDHeBTBJ7bQV45KKQ7Japc7Z9uLvgJ",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ7bQV45KKQ7Japc7Z9uLvgJ",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ7bQV45KKQ7Japc7Z9uLvgJ/cover.webp"
+			},
+			"category": "tier_excellent"
+		},
+		{
+			"databaseId": 92,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ703-Pyf2BZmJC0dM8Uu4Wc",
+				"title": "Rayman Origins",
+				"releaseDate": "2011-11-24",
+				"duration": "04:40:15",
+				"platform": 1,
+				"id": "PLRfhDHeBTBJ703-Pyf2BZmJC0dM8Uu4Wc",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ703-Pyf2BZmJC0dM8Uu4Wc",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ703-Pyf2BZmJC0dM8Uu4Wc/cover.webp"
+			},
+			"category": "tier_excellent"
+		},
+		{
+			"databaseId": 71,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ6cs6uc2X0dzBvaNuF-n49i",
+				"title": "Ryse : Son of Rome",
+				"releaseDate": "2014-10-24",
+				"duration": "04:52:11",
+				"platform": 1,
+				"id": "PLRfhDHeBTBJ6cs6uc2X0dzBvaNuF-n49i",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ6cs6uc2X0dzBvaNuF-n49i",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ6cs6uc2X0dzBvaNuF-n49i/cover.webp"
+			},
+			"category": "tier_excellent"
+		},
+		{
+			"databaseId": 169,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ6WKXcBeMcBP7JVfRmbc361",
+				"title": "Sly 2 : Association de voleurs",
+				"releaseDate": "2011-12-07",
+				"duration": "11:26:08",
+				"platform": 6,
+				"id": "PLRfhDHeBTBJ6WKXcBeMcBP7JVfRmbc361",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ6WKXcBeMcBP7JVfRmbc361",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ6WKXcBeMcBP7JVfRmbc361/cover.webp"
+			},
+			"category": "tier_excellent"
+		},
+		{
+			"databaseId": 174,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ78Irx7Gb3-f07ApP4Ybvvb",
+				"title": "Sly 3 : Honor Among Thieves",
+				"releaseDate": "2011-12-07",
+				"duration": "09:46:28",
+				"platform": 6,
+				"id": "PLRfhDHeBTBJ78Irx7Gb3-f07ApP4Ybvvb",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ78Irx7Gb3-f07ApP4Ybvvb",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ78Irx7Gb3-f07ApP4Ybvvb/cover.webp"
+			},
+			"category": "tier_excellent"
+		},
+		{
+			"databaseId": 165,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ4ZNp1r0Rlsc2yopGcndh3x",
+				"title": "Sly Raccoon",
+				"releaseDate": "2011-12-07",
+				"duration": "04:05:13",
+				"platform": 6,
+				"id": "PLRfhDHeBTBJ4ZNp1r0Rlsc2yopGcndh3x",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ4ZNp1r0Rlsc2yopGcndh3x",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ4ZNp1r0Rlsc2yopGcndh3x/cover.webp"
+			},
+			"category": "tier_excellent"
+		},
+		{
+			"databaseId": 67,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ6PP1XZO-tM70wPQyPBBGmT",
+				"title": "South Park - Le baton de la vérité",
+				"releaseDate": "2014-03-06",
+				"duration": "09:16:21",
+				"platform": 1,
+				"id": "PLRfhDHeBTBJ6PP1XZO-tM70wPQyPBBGmT",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ6PP1XZO-tM70wPQyPBBGmT",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ6PP1XZO-tM70wPQyPBBGmT/cover.webp"
+			},
+			"category": "tier_excellent"
+		},
+		{
+			"databaseId": 72,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ4WXhWDhZCsIp3k6JxR7HpU",
+				"title": "South Park : L'Annale du Destin",
+				"releaseDate": "2013-11-22",
+				"duration": "12:25:40",
+				"platform": 1,
+				"id": "PLRfhDHeBTBJ4WXhWDhZCsIp3k6JxR7HpU",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ4WXhWDhZCsIp3k6JxR7HpU",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ4WXhWDhZCsIp3k6JxR7HpU/cover.webp"
+			},
+			"category": "tier_excellent"
+		},
+		{
+			"databaseId": 91,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ41LQiFCR00rhaLAyMNy7cR",
+				"title": "The Legend of Zelda: The Minish Cap",
+				"releaseDate": "2004-11-12",
+				"duration": "06:10:03",
+				"platform": 2,
+				"id": "PLRfhDHeBTBJ41LQiFCR00rhaLAyMNy7cR",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ41LQiFCR00rhaLAyMNy7cR",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ41LQiFCR00rhaLAyMNy7cR/cover.webp"
+			},
+			"category": "tier_excellent"
+		},
+		{
+			"databaseId": 183,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ7gJk4SVq-JG3rNnnHuNnv3",
+				"title": "Vanquish",
+				"releaseDate": "2010-10-22",
+				"duration": "06:26:37",
+				"platform": 6,
+				"id": "PLRfhDHeBTBJ7gJk4SVq-JG3rNnnHuNnv3",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ7gJk4SVq-JG3rNnnHuNnv3",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ7gJk4SVq-JG3rNnnHuNnv3/cover.webp"
+			},
+			"category": "tier_excellent"
+		}
+	],
+	"tier_average": [
+		{
+			"databaseId": 31,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ4BQrJ2mIgTHLpgPVR2XsRb",
+				"title": "Batman: Rise of Sin Tzu",
+				"releaseDate": "2003-11-21",
+				"duration": "04:25:24",
+				"platform": 5,
+				"id": "PLRfhDHeBTBJ4BQrJ2mIgTHLpgPVR2XsRb",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ4BQrJ2mIgTHLpgPVR2XsRb",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ4BQrJ2mIgTHLpgPVR2XsRb/cover.webp"
+			},
+			"category": "tier_average"
+		},
+		{
+			"databaseId": 145,
+			"game": {
+				"videoId": "rGnInmyP2s4",
+				"title": "Bionicle",
+				"releaseDate": "2003-10-31",
+				"duration": "01:20:42",
+				"platform": 1,
+				"id": "rGnInmyP2s4",
+				"url": "https://www.youtube.com/watch?v=rGnInmyP2s4",
+				"url_type": "VIDEO",
+				"imagePath": "/covers/rGnInmyP2s4/cover.webp"
+			},
+			"category": "tier_average"
+		},
+		{
+			"databaseId": 184,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ7bt9lfpD3nzQKdyoN01UYR",
+				"title": "Child of Eden",
+				"releaseDate": "2011-09-28",
+				"duration": "01:18:06",
+				"platform": 6,
+				"id": "PLRfhDHeBTBJ7bt9lfpD3nzQKdyoN01UYR",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ7bt9lfpD3nzQKdyoN01UYR",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ7bt9lfpD3nzQKdyoN01UYR/cover.webp"
+			},
+			"category": "tier_average"
+		},
+		{
+			"databaseId": 178,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ7q8Vq-WzXu8bRhv82qbR2X",
+				"title": "Contra Operation Galuga",
+				"releaseDate": "2024-03-12",
+				"duration": "02:04:32",
+				"platform": 1,
+				"id": "PLRfhDHeBTBJ7q8Vq-WzXu8bRhv82qbR2X",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ7q8Vq-WzXu8bRhv82qbR2X",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ7q8Vq-WzXu8bRhv82qbR2X/cover.webp"
+			},
+			"category": "tier_average"
+		},
+		{
+			"databaseId": 122,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ7y3xsVkTNRYORp_mX0ag14",
+				"title": "Dead to Rights",
+				"releaseDate": "2003-11-14",
+				"duration": "06:19:09",
+				"platform": 1,
+				"id": "PLRfhDHeBTBJ7y3xsVkTNRYORp_mX0ag14",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ7y3xsVkTNRYORp_mX0ag14",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ7y3xsVkTNRYORp_mX0ag14/cover.webp"
+			},
+			"category": "tier_average"
+		},
+		{
+			"databaseId": 179,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ4o4JXHAX93JXwXw_lazgqI",
+				"title": "Deadpool",
+				"releaseDate": "2013-06-28",
+				"duration": "05:23:02",
+				"platform": 1,
+				"id": "PLRfhDHeBTBJ4o4JXHAX93JXwXw_lazgqI",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ4o4JXHAX93JXwXw_lazgqI",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ4o4JXHAX93JXwXw_lazgqI/cover.webp"
+			},
+			"category": "tier_average"
+		},
+		{
+			"databaseId": 40,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ7oa6cAMnUL_Qec1nkK6Oi6",
+				"title": "God of War Ascension",
+				"releaseDate": "2013-03-15",
+				"duration": "06:20:52",
+				"platform": 6,
+				"id": "PLRfhDHeBTBJ7oa6cAMnUL_Qec1nkK6Oi6",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ7oa6cAMnUL_Qec1nkK6Oi6",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ7oa6cAMnUL_Qec1nkK6Oi6/cover.webp"
+			},
+			"category": "tier_average"
+		},
+		{
+			"databaseId": 103,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ5omqALCFYK0zrIANxO8d2y",
+				"title": "Jak II : Hors la Loi",
+				"releaseDate": "2012-03-21",
+				"duration": "06:25:22",
+				"platform": 6,
+				"id": "PLRfhDHeBTBJ5omqALCFYK0zrIANxO8d2y",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ5omqALCFYK0zrIANxO8d2y",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ5omqALCFYK0zrIANxO8d2y/cover.webp"
+			},
+			"category": "tier_average"
+		},
+		{
+			"databaseId": 152,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ5yE1da-5kvYirmxBd7sLEX",
+				"title": "Jak and Daxter: The Lost Frontier",
+				"releaseDate": "2009-11-18",
+				"duration": "05:16:27",
+				"platform": 3,
+				"id": "PLRfhDHeBTBJ5yE1da-5kvYirmxBd7sLEX",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ5yE1da-5kvYirmxBd7sLEX",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ5yE1da-5kvYirmxBd7sLEX/cover.webp"
+			},
+			"category": "tier_average"
+		},
+		{
+			"databaseId": 143,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ5K0xPqtndkObR9g05hHw5h",
+				"title": "Jet Li: Rise to Honour",
+				"releaseDate": "2004-04-07",
+				"duration": "03:35:54",
+				"platform": 5,
+				"id": "PLRfhDHeBTBJ5K0xPqtndkObR9g05hHw5h",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ5K0xPqtndkObR9g05hHw5h",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ5K0xPqtndkObR9g05hHw5h/cover.webp"
+			},
+			"category": "tier_average"
+		},
+		{
+			"databaseId": 158,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ4wnTcJ3vXDERleACuvRLPp",
+				"title": "Legend of Kay Anniversary",
+				"releaseDate": "2015-07-28",
+				"duration": "09:06:52",
+				"platform": 6,
+				"id": "PLRfhDHeBTBJ4wnTcJ3vXDERleACuvRLPp",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ4wnTcJ3vXDERleACuvRLPp",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ4wnTcJ3vXDERleACuvRLPp/cover.webp"
+			},
+			"category": "tier_average"
+		},
+		{
+			"databaseId": 36,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ44T1V46UXupwH6GPekErCH",
+				"title": "Les Indestructibles : La Terrible Attaque du Démolisseur",
+				"releaseDate": "2005-11-18",
+				"duration": "02:11:24",
+				"platform": 1,
+				"id": "PLRfhDHeBTBJ44T1V46UXupwH6GPekErCH",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ44T1V46UXupwH6GPekErCH",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ44T1V46UXupwH6GPekErCH/cover.webp"
+			},
+			"category": "tier_average"
+		},
+		{
+			"databaseId": 30,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ6kWfGJp4xw769cajM4K9Gi",
+				"title": "Les indestructibles Le Jeu",
+				"releaseDate": "2004-11-12",
+				"duration": "03:42:26",
+				"platform": 1,
+				"id": "PLRfhDHeBTBJ6kWfGJp4xw769cajM4K9Gi",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ6kWfGJp4xw769cajM4K9Gi",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ6kWfGJp4xw769cajM4K9Gi/cover.webp"
+			},
+			"category": "tier_average"
+		},
+		{
+			"databaseId": 151,
+			"game": {
+				"videoId": "kDoc1rzc-Zs",
+				"title": "Lucky Luke : Tous à l'Ouest",
+				"releaseDate": "2007-11-07",
+				"duration": "01:21:01",
+				"platform": 1,
+				"id": "kDoc1rzc-Zs",
+				"url": "https://www.youtube.com/watch?v=kDoc1rzc-Zs",
+				"url_type": "VIDEO",
+				"imagePath": "/covers/kDoc1rzc-Zs/cover.webp"
+			},
+			"category": "tier_average"
+		},
+		{
+			"databaseId": 99,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ4ifDoD5QUnc2O-bFyHWGDn",
+				"title": "Madagascar",
+				"releaseDate": "2005-06-17",
+				"duration": "03:24:49",
+				"platform": 5,
+				"id": "PLRfhDHeBTBJ4ifDoD5QUnc2O-bFyHWGDn",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ4ifDoD5QUnc2O-bFyHWGDn",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ4ifDoD5QUnc2O-bFyHWGDn/cover.webp"
+			},
+			"category": "tier_average"
+		},
+		{
+			"databaseId": 111,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ558YL4-DGi1B8jrQhM3uWa",
+				"title": "Marc Eckō's Getting Up: Contents Under Pressure",
+				"releaseDate": "2006-06-17",
+				"duration": "07:26:19",
+				"platform": 5,
+				"id": "PLRfhDHeBTBJ558YL4-DGi1B8jrQhM3uWa",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ558YL4-DGi1B8jrQhM3uWa",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ558YL4-DGi1B8jrQhM3uWa/cover.webp"
+			},
+			"category": "tier_average"
+		},
+		{
+			"databaseId": 186,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ6f5QrjCB29OvgA784vgiQ7",
+				"title": "Operation Flashpoint : Red River",
+				"releaseDate": "2011-04-21",
+				"duration": "10:25:18",
+				"platform": 6,
+				"id": "PLRfhDHeBTBJ6f5QrjCB29OvgA784vgiQ7",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ6f5QrjCB29OvgA784vgiQ7",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ6f5QrjCB29OvgA784vgiQ7/cover.webp"
+			},
+			"category": "tier_average"
+		},
+		{
+			"databaseId": 61,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ7EmZWmBJjwVfrNo4c2OGnb",
+				"title": "Prince of Persia : Les sables oubliés",
+				"releaseDate": "2010-04-20",
+				"duration": "05:16:11",
+				"platform": 1,
+				"id": "PLRfhDHeBTBJ7EmZWmBJjwVfrNo4c2OGnb",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ7EmZWmBJjwVfrNo4c2OGnb",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ7EmZWmBJjwVfrNo4c2OGnb/cover.webp"
+			},
+			"category": "tier_average"
+		},
+		{
+			"databaseId": 140,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ47XmS2_upaFjIh_wKhN0XB",
+				"title": "Pursuit Force",
+				"releaseDate": "2005-11-23",
+				"duration": "03:06:59",
+				"platform": 3,
+				"id": "PLRfhDHeBTBJ47XmS2_upaFjIh_wKhN0XB",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ47XmS2_upaFjIh_wKhN0XB",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ47XmS2_upaFjIh_wKhN0XB/cover.webp"
+			},
+			"category": "tier_average"
+		},
+		{
+			"databaseId": 210,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ61m6JTpZhGNrrJqw06TcvP",
+				"title": "Ratatouille",
+				"releaseDate": "2007-08-10",
+				"duration": "03:18:45",
+				"platform": 6,
+				"id": "PLRfhDHeBTBJ61m6JTpZhGNrrJqw06TcvP",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ61m6JTpZhGNrrJqw06TcvP",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ61m6JTpZhGNrrJqw06TcvP/cover.webp"
+			},
+			"category": "tier_average"
+		},
+		{
+			"databaseId": 38,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ56NplVu4F1-uQm5bq7jwvo",
+				"title": "Ratchet & Clank",
+				"releaseDate": "2012-06-27",
+				"duration": "07:03:58",
+				"platform": 6,
+				"id": "PLRfhDHeBTBJ56NplVu4F1-uQm5bq7jwvo",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ56NplVu4F1-uQm5bq7jwvo",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ56NplVu4F1-uQm5bq7jwvo/cover.webp"
+			},
+			"category": "tier_average"
+		},
+		{
+			"databaseId": 182,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ5o809T1bcqRrEC_uoOtT_M",
+				"title": "Ratchet & Clank : All 4 One",
+				"releaseDate": "2011-10-21",
+				"duration": "07:56:23",
+				"platform": 6,
+				"id": "PLRfhDHeBTBJ5o809T1bcqRrEC_uoOtT_M",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ5o809T1bcqRrEC_uoOtT_M",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ5o809T1bcqRrEC_uoOtT_M/cover.webp"
+			},
+			"category": "tier_average"
+		},
+		{
+			"databaseId": 33,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ5J7kgKwUQGOnru8DZhKi6s",
+				"title": "Ratchet & Clank : La Taille, Ca Compte",
+				"releaseDate": "2007-05-16",
+				"duration": "04:05:03",
+				"platform": 3,
+				"id": "PLRfhDHeBTBJ5J7kgKwUQGOnru8DZhKi6s",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ5J7kgKwUQGOnru8DZhKi6s",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ5J7kgKwUQGOnru8DZhKi6s/cover.webp"
+			},
+			"category": "tier_average"
+		},
+		{
+			"databaseId": 185,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ67w1KXTXw5Da_taWmFUQCk",
+				"title": "Ratchet & Clank : QForce",
+				"releaseDate": "2012-11-28",
+				"duration": "02:44:35",
+				"platform": 6,
+				"id": "PLRfhDHeBTBJ67w1KXTXw5Da_taWmFUQCk",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ67w1KXTXw5Da_taWmFUQCk",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ67w1KXTXw5Da_taWmFUQCk/cover.webp"
+			},
+			"category": "tier_average"
+		},
+		{
+			"databaseId": 162,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ4cSitG0GgcyOxbL54oqvgo",
+				"title": "Ratchet & Clank : Quest for Booty",
+				"releaseDate": "2008-08-21",
+				"duration": "01:48:22",
+				"platform": 6,
+				"id": "PLRfhDHeBTBJ4cSitG0GgcyOxbL54oqvgo",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ4cSitG0GgcyOxbL54oqvgo",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ4cSitG0GgcyOxbL54oqvgo/cover.webp"
+			},
+			"category": "tier_average"
+		},
+		{
+			"databaseId": 64,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ6qA11nZAq1HtkkuE98F0iO",
+				"title": "Saints Row Gat out of Hell",
+				"releaseDate": "2015-01-23",
+				"duration": "05:45:04",
+				"platform": 1,
+				"id": "PLRfhDHeBTBJ6qA11nZAq1HtkkuE98F0iO",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ6qA11nZAq1HtkkuE98F0iO",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ6qA11nZAq1HtkkuE98F0iO/cover.webp"
+			},
+			"category": "tier_average"
+		},
+		{
+			"databaseId": 2,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ5PoDOIMqIEoWuC-woSa4iC",
+				"title": "Samurai Jack: Battle Through Time",
+				"releaseDate": "2020-08-21",
+				"duration": "03:51:35",
+				"platform": 1,
+				"id": "PLRfhDHeBTBJ5PoDOIMqIEoWuC-woSa4iC",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ5PoDOIMqIEoWuC-woSa4iC",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ5PoDOIMqIEoWuC-woSa4iC/cover.webp"
+			},
+			"category": "tier_average"
+		},
+		{
+			"databaseId": 180,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ55wAzjDq3URVbIluuz7NpL",
+				"title": "Sly Cooper : Voleurs à travers le Temps",
+				"releaseDate": "2013-03-27",
+				"duration": "08:55:44",
+				"platform": 6,
+				"id": "PLRfhDHeBTBJ55wAzjDq3URVbIluuz7NpL",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ55wAzjDq3URVbIluuz7NpL",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ55wAzjDq3URVbIluuz7NpL/cover.webp"
+			},
+			"category": "tier_average"
+		},
+		{
+			"databaseId": 118,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ5YBw47XwARehnyP6bhSpuJ",
+				"title": "Sonic Adventure DX: Director's Cut",
+				"releaseDate": "2004-02-06",
+				"duration": "06:25:57",
+				"platform": 1,
+				"id": "PLRfhDHeBTBJ5YBw47XwARehnyP6bhSpuJ",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ5YBw47XwARehnyP6bhSpuJ",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ5YBw47XwARehnyP6bhSpuJ/cover.webp"
+			},
+			"category": "tier_average"
+		},
+		{
+			"databaseId": 167,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ4DjOEslvP3es_dby3reani",
+				"title": "Splinter Cell Double Agent HD",
+				"releaseDate": "2007-03-27",
+				"duration": "04:06:45",
+				"platform": 6,
+				"id": "PLRfhDHeBTBJ4DjOEslvP3es_dby3reani",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ4DjOEslvP3es_dby3reani",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ4DjOEslvP3es_dby3reani/cover.webp"
+			},
+			"category": "tier_average"
+		},
+		{
+			"databaseId": 212,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ65AQNzKB8-aH88V4MK-73m",
+				"title": "The Club",
+				"releaseDate": "2008-02-08",
+				"duration": "02:23:03",
+				"platform": 6,
+				"id": "PLRfhDHeBTBJ65AQNzKB8-aH88V4MK-73m",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ65AQNzKB8-aH88V4MK-73m",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ65AQNzKB8-aH88V4MK-73m/cover.webp"
+			},
+			"category": "tier_average"
+		},
+		{
+			"databaseId": 100,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ54gjV7GzpbGumgw64u7LVP",
+				"title": "Titeuf : Méga-Compet'",
+				"releaseDate": "2004-09-24",
+				"duration": "01:26:00",
+				"platform": 5,
+				"id": "PLRfhDHeBTBJ54gjV7GzpbGumgw64u7LVP",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ54gjV7GzpbGumgw64u7LVP",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ54gjV7GzpbGumgw64u7LVP/cover.webp"
+			},
+			"category": "tier_average"
+		},
+		{
+			"databaseId": 139,
+			"game": {
+				"videoId": "1vvwPVwbACY",
+				"title": "Yu-Gi-Oh! Reshef le Destructeur",
+				"releaseDate": "2004-08-13",
+				"duration": "05:04:19",
+				"platform": 2,
+				"id": "1vvwPVwbACY",
+				"url": "https://www.youtube.com/watch?v=1vvwPVwbACY",
+				"url_type": "VIDEO",
+				"imagePath": "/covers/1vvwPVwbACY/cover.webp"
+			},
+			"category": "tier_average"
+		}
+	],
+	"tier_masterpiece": [
+		{
+			"databaseId": 206,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ5bpp-skVu2TQLD4oAkcN2r",
+				"title": "Driver: San Francisco",
+				"releaseDate": "2011-09-02",
+				"duration": "04:37:43",
+				"platform": 6,
+				"id": "PLRfhDHeBTBJ5bpp-skVu2TQLD4oAkcN2r",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ5bpp-skVu2TQLD4oAkcN2r",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ5bpp-skVu2TQLD4oAkcN2r/cover.webp"
+			},
+			"category": "tier_masterpiece"
+		},
+		{
+			"databaseId": 168,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ7Mc84qhoazY9gu0EgHPSAn",
+				"title": "Enslaved Odyssey to the West",
+				"releaseDate": "2010-10-08",
+				"duration": "06:29:47",
+				"platform": 6,
+				"id": "PLRfhDHeBTBJ7Mc84qhoazY9gu0EgHPSAn",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ7Mc84qhoazY9gu0EgHPSAn",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ7Mc84qhoazY9gu0EgHPSAn/cover.webp"
+			},
+			"category": "tier_masterpiece"
+		},
+		{
+			"databaseId": 125,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ4axkTXH5Ty8shlzKlR86Wm",
+				"title": "God of War (2018)",
+				"releaseDate": "2022-01-14",
+				"duration": "17:41:07",
+				"platform": 1,
+				"id": "PLRfhDHeBTBJ4axkTXH5Ty8shlzKlR86Wm",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ4axkTXH5Ty8shlzKlR86Wm",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ4axkTXH5Ty8shlzKlR86Wm/cover.webp"
+			},
+			"category": "tier_masterpiece"
+		},
+		{
+			"databaseId": 41,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ7FqF_Z2hOQZE4JP7CmvSdO",
+				"title": "God of War III",
+				"releaseDate": "2010-03-19",
+				"duration": "06:46:19",
+				"platform": 6,
+				"id": "PLRfhDHeBTBJ7FqF_Z2hOQZE4JP7CmvSdO",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ7FqF_Z2hOQZE4JP7CmvSdO",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ7FqF_Z2hOQZE4JP7CmvSdO/cover.webp"
+			},
+			"category": "tier_masterpiece"
+		},
+		{
+			"databaseId": 26,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ4OEBaFpx7GHRdCN7tVYhLO",
+				"title": "Le Parrain : Edition du Don",
+				"releaseDate": "2007-03-23",
+				"duration": "15:05:17",
+				"platform": 6,
+				"id": "PLRfhDHeBTBJ4OEBaFpx7GHRdCN7tVYhLO",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ4OEBaFpx7GHRdCN7tVYhLO",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ4OEBaFpx7GHRdCN7tVYhLO/cover.webp"
+			},
+			"category": "tier_masterpiece"
+		},
+		{
+			"databaseId": 136,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ4GoSaMs-BqHumiPqUHU3OX",
+				"title": "Rayman Legends",
+				"releaseDate": "2013-08-29",
+				"duration": "04:41:01",
+				"platform": 6,
+				"id": "PLRfhDHeBTBJ4GoSaMs-BqHumiPqUHU3OX",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ4GoSaMs-BqHumiPqUHU3OX",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ4GoSaMs-BqHumiPqUHU3OX/cover.webp"
+			},
+			"category": "tier_masterpiece"
+		},
+		{
+			"databaseId": 102,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ7gViU4fNr0LhQvSAWk55T2",
+				"title": "Splinter Cell Chaos Theory HD",
+				"releaseDate": "2011-08-10",
+				"duration": "05:22:51",
+				"platform": 6,
+				"id": "PLRfhDHeBTBJ7gViU4fNr0LhQvSAWk55T2",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ7gViU4fNr0LhQvSAWk55T2",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ7gViU4fNr0LhQvSAWk55T2/cover.webp"
+			},
+			"category": "tier_masterpiece"
+		},
+		{
+			"databaseId": 113,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ4Z99FBhfpJO6T_pe5HymRV",
+				"title": "The Simpsons Hit & Run",
+				"releaseDate": "2003-11-21",
+				"duration": "04:04:20",
+				"platform": 1,
+				"id": "PLRfhDHeBTBJ4Z99FBhfpJO6T_pe5HymRV",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ4Z99FBhfpJO6T_pe5HymRV",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ4Z99FBhfpJO6T_pe5HymRV/cover.webp"
+			},
+			"category": "tier_masterpiece"
+		},
+		{
+			"databaseId": 133,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ6FOWzD8YONj2LoxCxPNJzO",
+				"title": "X-Men Origins : Wolverine",
+				"releaseDate": "2009-04-30",
+				"duration": "06:43:09",
+				"platform": 1,
+				"id": "PLRfhDHeBTBJ6FOWzD8YONj2LoxCxPNJzO",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ6FOWzD8YONj2LoxCxPNJzO",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ6FOWzD8YONj2LoxCxPNJzO/cover.webp"
+			},
+			"category": "tier_masterpiece"
+		},
+		{
+			"databaseId": 65,
+			"game": {
+				"playlistId": "PLRfhDHeBTBJ67wrk9BvDqa4pGRwq4jO-8",
+				"title": "XIII - le jeu",
+				"releaseDate": "2003-11-28",
+				"duration": "04:34:35",
+				"platform": 1,
+				"id": "PLRfhDHeBTBJ67wrk9BvDqa4pGRwq4jO-8",
+				"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ67wrk9BvDqa4pGRwq4jO-8",
+				"url_type": "PLAYLIST",
+				"imagePath": "/covers/PLRfhDHeBTBJ67wrk9BvDqa4pGRwq4jO-8/cover.webp"
+			},
+			"category": "tier_masterpiece"
+		}
+	]
 }
