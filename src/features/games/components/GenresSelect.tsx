@@ -18,7 +18,7 @@ type Props = { value: number[]; onChange: (genres: number[]) => void };
 
 function GenresSelect({ value: selectedGenres, onChange }: Props) {
 
-    const { data, isFetching } = useGetGenresQuery(undefined);
+    const { data, isFetching } = useGetGenresQuery();
     const t = useTranslations("gamesLibrary")
 
     function toOption(id: number): Genre {
