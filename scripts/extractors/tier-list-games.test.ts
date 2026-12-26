@@ -6,14 +6,11 @@ import { hasRealDb } from '../tasks/testDbHelper';
 import { extractAndSaveTierListGames } from './tier-list-games';
 
 describe.skipIf(!hasRealDb)('extractAndSaveTierListGames', () => {
-
     const ctx = useExtractorHarness('extractAndSaveTierListGames');
 
     it('the total number of games across all categories equals games_in_present minus dlcs', async () => {
         const expectedCount = ctx.db
-            .prepare(
-                `SELECT COUNT(*) AS n FROM games_in_present WHERE id NOT IN (SELECT dlc FROM games_dlcs)`
-            )
+            .prepare('SELECT COUNT(*) AS n FROM games_in_present WHERE id NOT IN (SELECT dlc FROM games_dlcs)')
             .get() as { n: number };
 
         await extractAndSaveTierListGames(ctx.db, ctx.outPath);
@@ -39,34 +36,40 @@ describe.skipIf(!hasRealDb)('extractAndSaveTierListGames', () => {
         await extractAndSaveTierListGames(ctx.db, ctx.outPath);
         const written = JSON.parse(await readFile(ctx.outPath, 'utf-8')) as Record<
             string,
-            { url: string; url_type: string; imagePath: string }[]
+            { databaseId: number; game: { id: string; url: string; url_type: string; imagePath: string } }[]
         >;
 
         for (const list of Object.values(written)) {
             for (const entry of list) {
-                expect(entry.url).toMatch(/^https:\/\/www\.youtube\.com\//);
-                expect(['PLAYLIST', 'VIDEO']).toContain(entry.url_type);
-                expect(entry.imagePath.startsWith('/covers/')).toBe(true);
+                expect(entry.game.url).toMatch(/^https:\/\/www\.youtube\.com\//);
+                expect(['PLAYLIST', 'VIDEO']).toContain(entry.game.url_type);
+                expect(entry.game.imagePath.startsWith('/covers/')).toBe(true);
             }
         }
     });
 
     it('places every entry under exactly one category', async () => {
         await extractAndSaveTierListGames(ctx.db, ctx.outPath);
-        const written = JSON.parse(await readFile(ctx.outPath, 'utf-8')) as Record<string, { id: string }[]>;
+        const written = JSON.parse(await readFile(ctx.outPath, 'utf-8')) as Record<
+            string,
+            { databaseId: number; game: { id: string } }[]
+        >;
 
-        const seenIds = new Set<string>();
+        const seenIds = new Set<number>();
         for (const list of Object.values(written)) {
             for (const entry of list) {
-                expect(seenIds.has(entry.id)).toBe(false);
-                seenIds.add(entry.id);
+                expect(seenIds.has(entry.databaseId)).toBe(false);
+                seenIds.add(entry.databaseId);
             }
         }
     });
 
     it('excludes rows registered as a DLC of another game', async () => {
         await extractAndSaveTierListGames(ctx.db, ctx.outPath);
-        const written = JSON.parse(await readFile(ctx.outPath, 'utf-8')) as Record<string, { id: string }[]>;
+        const written = JSON.parse(await readFile(ctx.outPath, 'utf-8')) as Record<
+            string,
+            { game: { id: string } }[]
+        >;
 
         const dlcIdentifiers = new Set(
             (
@@ -81,7 +84,7 @@ describe.skipIf(!hasRealDb)('extractAndSaveTierListGames', () => {
 
         for (const list of Object.values(written)) {
             for (const entry of list) {
-                expect(dlcIdentifiers.has(entry.id)).toBe(false);
+                expect(dlcIdentifiers.has(entry.game.id)).toBe(false);
             }
         }
     });
