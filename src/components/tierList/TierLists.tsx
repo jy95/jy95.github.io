@@ -21,35 +21,34 @@ export interface TierListsProps<T extends RawType> {
     skipEmptyCategories?: boolean;
 }
 
-export function TierLists<T extends RawType>({ 
-    data = {}, 
-    isLoadingData = false, 
-    GameRender, 
+export function TierLists<T extends RawType>({
+    data = {},
+    isLoadingData = false,
+    GameRender,
     categoryColors = {
-        'tier_masterpiece': '#FF6B6B',    
-        'tier_excellent': '#FF8C42',      
-        'tier_good': '#6BCB77',           
+        'tier_masterpiece': '#FF6B6B',
+        'tier_excellent': '#FF8C42',
+        'tier_good': '#6BCB77',
         'tier_average': '#FFD93D',
-        'tier_poor': '#4D96FF',           // blue
-        'tier_bad': '#9D4EDD',            // purple
-        'tier_not_evaluated': '#A0A0A0',  
+        'tier_poor': '#4D96FF',
+        'tier_bad': '#9D4EDD',
+        'tier_not_evaluated': '#A0A0A0',
     },
     skipEmptyCategories = false,
 }: TierListsProps<T>) {
-
-    // local state for sorting
     const [sortOrder, setSortOrder] = useState<"asc" | "desc">("asc");
 
-    // API call for categories
     const {
         data: categories,
         isLoading: isLoadingCategories,
         error: categoriesError,
         refetch: refetchCategories,
     } = useGetSortedCategoriesQuery(sortOrder);
-    const toggleSort = () => { setSortOrder(prev => (prev === "asc" ? "desc" : "asc")); };
 
-    // When loading
+    const toggleSort = () => {
+        setSortOrder(previous => previous === "asc" ? "desc" : "asc");
+    };
+
     if (isLoadingData || isLoadingCategories) {
         return (
             <Box sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center', minHeight: '200px' }}>
@@ -61,15 +60,13 @@ export function TierLists<T extends RawType>({
     return (
         <QueryBoundary error={categoriesError} isLoading={false} data={categories} onRetry={refetchCategories}>
             {categories => categories.length === 0 ? null : <>
-                <TierListControls
-                    sortOrder={sortOrder}
-                    onToggleSort={toggleSort}
-                />
+                <TierListControls sortOrder={sortOrder} onToggleSort={toggleSort} />
                 <DistributionBar
+                    categories={categories}
                     categoryColors={categoryColors}
                     data={data}
                 />
-                <DisclaimerAccordion categoryColors={categoryColors}/>
+                <DisclaimerAccordion categoryColors={categoryColors} />
                 <TierListBoard
                     categories={categories}
                     data={data}
@@ -79,6 +76,5 @@ export function TierLists<T extends RawType>({
                 />
             </>}
         </QueryBoundary>
-    )
-
+    );
 }

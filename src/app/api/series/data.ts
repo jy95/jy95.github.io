@@ -13,7 +13,7 @@ export function toSeriesSummary(series: RawSeries): SeriesSummary {
 
 export async function toSeriesDetail(series: RawSeries): Promise<SeriesDetail> {
     const tiers = (await import("../tier-lists/games/games.json")).default;
-    const tierById = new Map(Object.entries(tiers).flatMap(([category, games]) => games.map(game => ["id" in game ? game.id : game.game.id, category] as const)));
+    const tierById = new Map(Object.entries(tiers).flatMap(([category, games]) => games.map(game => [game.game.id, category] as const)));
     return { ...toSeriesSummary(series), items: series.items.map(game => {
         const card = buildCardEntry(game, COVER_PATHS.games);
         return { ...game, ...card, tierCategory: tierById.get(card.id) ?? "tier_not_evaluated" };

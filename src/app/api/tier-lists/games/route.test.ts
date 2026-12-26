@@ -1,8 +1,8 @@
 import { describe, expect, it, vi } from 'vitest';
 
 const mockGamesTierList = {
-    tier_masterpiece: [{ id: 'game-1', title: 'Game One' }],
-    tier_average: [{ id: 'game-2', title: 'Game Two' }],
+    tier_masterpiece: [{ databaseId: 1, game: { id: 'game-1', title: 'Game One' }, category: 'tier_masterpiece' }],
+    tier_average: [{ databaseId: 2, game: { id: 'game-2', title: 'Game Two' }, category: 'tier_average' }],
 };
 
 vi.mock('./games.json', () => ({
@@ -12,10 +12,13 @@ vi.mock('./games.json', () => ({
 import { GET } from './route';
 
 describe('GET /api/tier-lists/games', () => {
-    it('returns the games tier-list payload unchanged', async () => {
+    it('returns the games without the tier-list storage wrapper', async () => {
         const response = await GET();
 
-        expect(await response.json()).toEqual(mockGamesTierList);
+        expect(await response.json()).toEqual({
+            tier_masterpiece: [{ id: 'game-1', title: 'Game One' }],
+            tier_average: [{ id: 'game-2', title: 'Game Two' }],
+        });
     });
 
     it('preserves each category and its game order', async () => {
@@ -27,10 +30,9 @@ describe('GET /api/tier-lists/games', () => {
         expect(data.tier_average.map((game: { id: string }) => game.id)).toEqual(['game-2']);
     });
 
-    it('sets a long-lived Cache-Control header', async () => {
+    it('prevents stale responses from being cached', async () => {
         const response = await GET();
 
-        expect(response.headers.get('Cache-Control')).toContain('max-age=86400');
-        expect(response.headers.get('Cache-Control')).toContain('must-revalidate');
+        expect(response.headers.get('Cache-Control')).toBe('no-store');
     });
 });

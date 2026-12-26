@@ -9,7 +9,7 @@ type SortOption = "asc" | "desc";
 export const tierListAPI = api.injectEndpoints({
     endpoints: (builder) => ({
         getGamesTierList: builder.query<TierList<CardGame>, void>({
-            query: () => "/tier-lists/games"
+            query: () => ({ url: "/tier-lists/games", cache: "no-store" })
         }),
         getBacklogTierList: builder.query<TierList<BacklogEntry>, void>({
             query: () => "/tier-lists/backlog"
