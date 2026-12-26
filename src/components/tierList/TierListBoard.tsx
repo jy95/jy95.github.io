@@ -5,7 +5,7 @@ import type { TierCategoryKey } from "@/types/tierList";
 
 interface TierListBoardProps<T extends RawType> {
     categories: TierCategoryKey[];
-    data: Record<string, T[]>;
+    data: Partial<Record<string, T[]>>;
     categoryColors: Record<string, BackgroundColor>;
     GameRender: GameRender<T>;
     skipEmptyCategories?: boolean;
@@ -26,7 +26,7 @@ export function TierListBoard<T extends RawType>({
     return (
         <Box data-testid="tier-list-board" sx={{ display: 'flex', flexDirection: 'column', width: '100%' }}>
             {visibleCategories.map((categorySlug) => {
-                const itemsForCategory = data[categorySlug] || [];
+                const itemsForCategory = data[categorySlug] ?? [];
                 const slugColor = categoryColors[categorySlug] || "grey";
 
                 return (
