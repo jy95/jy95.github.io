@@ -1,9 +1,6 @@
 import { describe, it, expect, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 
-// Echoes back "<namespace>.<key>[:<opts>]" so we can assert both the
-// distribution header's translated total and the per-segment widths
-// without a real NextIntlClientProvider.
 vi.mock('next-intl', async () => {
     const { echoTranslations } = await import('@/test/mocks/nextIntl');
     return echoTranslations();
@@ -16,22 +13,24 @@ const categoryColors = {
     tier_bad: '#9D4EDD',
 };
 
+const categories = ['tier_masterpiece', 'tier_good', 'tier_bad'] as const;
+
 describe('DistributionBar', () => {
     it('renders nothing when there are no categories at all', () => {
-        const { container } = render(<DistributionBar data={{}} categoryColors={categoryColors} />);
+        const { container } = render(<DistributionBar data={{}} categories={[...categories]} categoryColors={categoryColors} />);
         expect(container).toBeEmptyDOMElement();
     });
 
     it('renders nothing when every category is present but empty', () => {
         const { container } = render(
-            <DistributionBar data={{ tier_good: [], tier_bad: [] }} categoryColors={categoryColors} />
+            <DistributionBar data={{ tier_good: [], tier_bad: [] }} categories={[...categories]} categoryColors={categoryColors} />
         );
         expect(container).toBeEmptyDOMElement();
     });
 
     it('renders the bar once at least one category has a game', () => {
         const { container } = render(
-            <DistributionBar<{ id: string }> data={{ tier_good: [{ id: '1' }], tier_bad: [] }} categoryColors={categoryColors} />
+            <DistributionBar<{ id: string }> data={{ tier_good: [{ id: '1' }], tier_bad: [] }} categories={[...categories]} categoryColors={categoryColors} />
         );
         expect(container).not.toBeEmptyDOMElement();
     });
@@ -40,16 +39,18 @@ describe('DistributionBar', () => {
         render(
             <DistributionBar<{ id: string }>
                 data={{ tier_good: [{ id: '1' }, { id: '2' }], tier_bad: [{ id: '3' }] }}
+                categories={[...categories]}
                 categoryColors={categoryColors}
             />
         );
-        expect(screen.getByText(/stats\.tierStats\.total_games:\{"count":3\}/)).toBeInTheDocument();
+        expect(screen.getByText(/stats\\.tierStats\\.total_games:\\{\"count\":3\\}/)).toBeInTheDocument();
     });
 
     it('gives each populated segment a width proportional to its share of the total', () => {
         render(
             <DistributionBar<{ id: string }>
                 data={{ tier_good: [{ id: '1' }, { id: '2' }, { id: '3' }], tier_bad: [{ id: '4' }] }}
+                categories={[...categories]}
                 categoryColors={categoryColors}
             />
         );
@@ -61,6 +62,7 @@ describe('DistributionBar', () => {
         render(
             <DistributionBar<{ id: string }>
                 data={{ tier_good: [{ id: '1' }], tier_bad: [] }}
+                categories={[...categories]}
                 categoryColors={categoryColors}
             />
         );
