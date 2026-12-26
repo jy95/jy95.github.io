@@ -11,7 +11,7 @@ const supabaseError = (message: string): FetchBaseQueryError => ({
 
 export const votesAPI = api.injectEndpoints({
   endpoints: (builder) => ({
-    getGlobalStats: builder.query<Record<string, number>, undefined>({
+    getGlobalStats: builder.query<Record<string, number>, void>({
       queryFn: async () => {
         const { data, error } = await supabase
           .from('games_stats')
