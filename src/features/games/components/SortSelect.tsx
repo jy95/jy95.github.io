@@ -5,8 +5,6 @@ import { GAME_SORT_OPTIONS } from '@/types/gamesFilters';
 import type { SortDirection } from '@/components/common/SortControl';
 import type { GameSort } from '@/types/gamesFilters';
 
-type SortField = GameSort extends `${infer Field}_${'asc' | 'desc'}` ? Field : never;
-
 type Props = { value?: GameSort; onChange: (sort: GameSort | undefined) => void };
 
 export default function SortSelect({ value, onChange }: Props) {
