@@ -1,20 +1,20 @@
 WITH available_content AS (
     SELECT id
-    FROM games_in_present
+    FROM main.games_in_present
 
     UNION ALL
 
     SELECT id
-    FROM dlcs_in_present
+    FROM main.dlcs_in_present
 ),
 future_content AS (
     SELECT id
-    FROM games_in_future
+    FROM main.games_in_future
 
     UNION ALL
 
     SELECT id
-    FROM dlcs_in_future
+    FROM main.dlcs_in_future
 )
 
 SELECT
@@ -30,9 +30,9 @@ SELECT
         END
     ) AS total_unavailable
 
-FROM genres AS g
+FROM main.genres AS g
 
-LEFT JOIN games_genres AS gg
+LEFT JOIN main.games_genres AS gg
     ON g.id = gg.genre
 
 LEFT JOIN available_content AS ac

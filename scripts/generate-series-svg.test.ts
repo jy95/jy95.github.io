@@ -224,6 +224,11 @@ describe('SVG generation', () => {
         expect(svg).toContain('&apos;');
     });
 
+    it('rejects executable image sources', () => {
+        expect(() => generateSeriesSvg('Series', ['javascript:alert(1)']))
+            .toThrow('Invalid image source for SVG slot 0');
+    });
+
     it.each([0, 1, 2, 3, 4, 5])(
         'rasterizes %i covers to a valid 310x310 WebP in memory',
         async count => {

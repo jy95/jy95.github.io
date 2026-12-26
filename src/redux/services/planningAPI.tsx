@@ -3,7 +3,7 @@ import { api } from "./api"
 
 export const planningAPI = api.injectEndpoints({
     endpoints: (builder) => ({
-        getPlanning: builder.query<planningEntry[], void>({
+        getPlanning: builder.query<planningEntry[], undefined>({
             query: () => "/planning"
         })
     })

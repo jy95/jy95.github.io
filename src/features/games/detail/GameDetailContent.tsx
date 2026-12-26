@@ -59,8 +59,8 @@ export default function GameDetailContent({
                     <Stack spacing={3}>
                         {game.platform !== undefined && <GamePlatform platformId={game.platform} />}
                         {hasGenres(game) && <GameGenres genreIds={game.genres} />}
-                        {DETAIL_ROWS.map((RowComponent, index) => (
-                            <RowComponent key={index} game={game} />
+                        {DETAIL_ROWS.map(({ id, component: RowComponent }) => (
+                            <RowComponent key={id} game={game} />
                         ))}
                     </Stack>
                 </Box>

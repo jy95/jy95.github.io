@@ -20,13 +20,18 @@ export function useSharedSelection(param: string | null): SharedState {
     if (!param) return;
     let active = true;
 
-    decodeSelection(param).then(doc => {
-      if (!active) return;
-      setState({
-        param,
-        data: doc ? { status: 'ready', document: doc } : ERROR,
+    void decodeSelection(param)
+      .then(doc => {
+        if (!active) return;
+        setState({
+          param,
+          data: doc ? { status: 'ready', document: doc } : ERROR,
+        });
+      })
+      .catch(() => {
+        if (active) setState({ param, data: ERROR });
       });
-    });
+
     return () => { active = false; };
   }, [param]);
 

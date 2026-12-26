@@ -11,7 +11,7 @@ const supabaseError = (message: string): FetchBaseQueryError => ({
 
 export const votesAPI = api.injectEndpoints({
   endpoints: (builder) => ({
-    getGlobalStats: builder.query<Record<string, number>, void>({
+    getGlobalStats: builder.query<Record<string, number>, undefined>({
       queryFn: async () => {
         const { data, error } = await supabase
           .from('games_stats')
@@ -38,7 +38,7 @@ export const votesAPI = api.injectEndpoints({
       providesTags: ['MyVotes'],
     }),
 
-    toggleVote: builder.mutation<void, { slug: string; userId: string; hasVoted: boolean }>({
+    toggleVote: builder.mutation<undefined, { slug: string; userId: string; hasVoted: boolean }>({
       queryFn: async ({ slug, userId, hasVoted }) => {
         const likes = supabase.from('games_likes');
         const row = { game_slug: slug, user_id: userId };

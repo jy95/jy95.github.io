@@ -106,6 +106,14 @@ function escapeXml(value: string): string {
     });
 }
 
+/** Only allow local cover paths or raster image data URLs in SVG image references. */
+function isSafeImageSource(source: string): boolean {
+    const isLocalPath = source.startsWith('/') && !source.startsWith('//');
+    const isEmbeddedImage = /^data:image\/(?:png|webp|jpeg);base64,[A-Za-z0-9+/]+={0,2}$/.test(source);
+
+    return isLocalPath || isEmbeddedImage;
+}
+
 function imageSlots(count: number): ImageSlot[] {
     if (count === 0) return [];
 
@@ -162,7 +170,7 @@ function imageSlots(count: number): ImageSlot[] {
 }
 
 /**
- * Generate SVG without database or filesystem access.
+ * Generate an SVG image document without database or filesystem access.
  * Empty input produces a transparent canvas.
  * Extra covers are ignored in input order.
  */
@@ -177,6 +185,10 @@ export function generateSeriesSvg(
 
         if (source === undefined) {
             throw new Error(`Missing cover for SVG slot ${index}`);
+        }
+
+        if (!isSafeImageSource(source)) {
+            throw new Error(`Invalid image source for SVG slot ${index}`);
         }
 
         return (

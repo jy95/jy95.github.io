@@ -1,4 +1,3 @@
-import { SELECTION_CATEGORIES } from './categories';
 import type { SelectionCategory, SelectionDocument } from './types';
 
 /** Removes duplicate IDs without changing their first-seen order. */

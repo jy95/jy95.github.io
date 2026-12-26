@@ -40,7 +40,9 @@ export async function replaceCoverAtomically(
         }
     } catch (error) {
         if (shouldCleanupStaging) {
-            await rm(stagingDir, { recursive: true, force: true }).catch(() => {});
+            await rm(stagingDir, { recursive: true, force: true }).catch(cleanupError => {
+                console.error(`Failed to clean up staging directory ${stagingDir}`, cleanupError);
+            });
         }
         throw error;
     }
