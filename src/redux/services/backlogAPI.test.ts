@@ -39,7 +39,7 @@ describe('backlogAPI.getBacklog', () => {
 
     it('requests /api/backlog', async () => {
         const result = await makeStore().dispatch(
-            backlogAPI.endpoints.getBacklog.initiate(undefined),
+            backlogAPI.endpoints.getBacklog.initiate(),
         );
 
         expect(result.data).toEqual([
