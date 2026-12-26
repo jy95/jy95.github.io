@@ -7,16 +7,17 @@ import DistributionSegments from "./DistributionSegments";
 
 // Types
 import type { RawType, BackgroundColor } from "./index";
+import type { TierCategoryKey as RelatedGameTier } from "@/types/tierList";
 
 export interface TierStatProps<T extends RawType> {
-    data: Partial<Record<string, T[]>>;
+    data: Partial<Record<RelatedGameTier, T[]>>;
     categoryColors: Record<string, BackgroundColor>;
 }
 
 export default function DistributionBar<T extends RawType>({ data, categoryColors }: TierStatProps<T>) {
 
     // Let find out how many games we have
-    const totalGames = Object.values(data).reduce((acc, tier) => acc + (tier?.length ?? 0), 0);
+    const totalGames = Object.values(data).flat().length;
 
     // Useless to display this bar if no games
     if (totalGames === 0) {
