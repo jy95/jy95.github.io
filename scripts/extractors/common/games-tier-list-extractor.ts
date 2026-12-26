@@ -60,7 +60,9 @@ export async function genericExtractAndSaveTierListGames(
     }
 
     for (const { category, game } of loadTierListCardGames(db, gamesTableName)) {
-        result.get(category)!.push(game);
+        const categoryGames = result.get(category) ?? [];
+        categoryGames.push(game);
+        result.set(category, categoryGames);
     }
 
     await writeJsonFile(outputPath, Object.fromEntries(result));

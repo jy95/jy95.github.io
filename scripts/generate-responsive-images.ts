@@ -151,30 +151,36 @@ async function resizePicturesInSingleFolder(
 async function main(): Promise<void> {
     const args = process.argv.slice(2);
 
-    switch (args[0]) {
-        case 'singleGame': {
-            console.log('Resize single game');
+    try {
+        switch (args[0]) {
+            case 'singleGame': {
+                console.log('Resize single game');
 
-            const [, gameId, folder = 'covers', icon = 'cover.jpg'] = args;
+                const [, gameId, folder = 'covers', icon = 'cover.jpg'] = args;
 
-            if (!gameId) {
-                console.error('Error: gameId is required for singleGame mode.');
-                process.exitCode = 1;
+                if (!gameId) {
+                    console.error('Error: gameId is required for singleGame mode.');
+                    process.exitCode = 1;
+                    return;
+                }
+
+                await resizePicturesInSingleFolder(folder, gameId, icon);
                 return;
             }
 
-            await resizePicturesInSingleFolder(folder, gameId, icon);
-            return;
+            default:
+                console.log('Resize all pictures ....');
+                await resizePicturesInFolder();
         }
-
-        default:
-            console.log('Resize all pictures ....');
-            await resizePicturesInFolder();
+    } catch (error: unknown) {
+        console.error('Failed to generate responsive images.');
+        console.error(error);
+        process.exitCode = 1;
     }
 }
 
-main().catch(error => {
-    console.error('Failed to generate responsive images.');
+main().catch((error: unknown) => {
+    console.error('Unexpected failure while starting image generation.');
     console.error(error);
     process.exitCode = 1;
 });
