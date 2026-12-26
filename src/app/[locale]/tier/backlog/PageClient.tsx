@@ -15,7 +15,7 @@ const BacklogCardRenderer = ({ game }: { game: BacklogEntry }) => <BaseCard item
 
 export default function BacklogTierList() {
 
-    const { data, isLoading } = useGetBacklogTierListQuery(undefined);
+    const { data, isLoading } = useGetBacklogTierListQuery();
 
     return (
         <TierLists 
