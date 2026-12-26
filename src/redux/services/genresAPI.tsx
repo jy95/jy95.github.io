@@ -3,7 +3,7 @@ import { api } from "./api"
 
 export const genresAPI = api.injectEndpoints({
     endpoints: (builder) => ({
-        getGenres: builder.query<GenreResponse, undefined>({
+        getGenres: builder.query<GenreResponse, void>({
             query: () => "/genres"
         })
     })
