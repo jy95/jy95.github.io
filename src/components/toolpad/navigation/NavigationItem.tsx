@@ -109,7 +109,7 @@ export default function NavigationItem(props: NavItemProps) {
         onMouseEnter={() => hasPopup && setOpen(true)}
         onMouseLeave={() => { setOpen(false); }}
         onKeyDown={event => {
-          if (event.key === "Escape") setOpen(false);
+          event.key === "Escape" && setOpen(false);
         }}
       >
         {href ? (
@@ -137,9 +137,7 @@ export default function NavigationItem(props: NavItemProps) {
               sx={{ py: 0.5, width: 300, maxWidth: "85vw", boxSizing: "border-box",
                 maxHeight: "80vh", overflowX: "hidden", overflowY: "auto" }}
               onClick={event => {
-                if (event.target instanceof Element && event.target.closest("a")) {
-                  setOpen(false);
-                }
+                event.target instanceof Element && event.target.closest("a") && setOpen(false);
               }}>
               {props.miniPopoverContent}
             </Paper>
