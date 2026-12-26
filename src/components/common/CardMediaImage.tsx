@@ -7,12 +7,12 @@ type ImageProps = {
     src: string;
     // The alternative text for accessibility (screen readers) and SEO optimization.
     alt: string;
-    /** 
+    /**
      * The structural aspect ratio configuration for the image container box.
      * Maps to pre-configured padding-top percentages (e.g., 'portrait' = 3:4 ratio).
      */
     ratio: CardAspectRatio;
-    /** 
+    /**
      * Defines how the image scales and cuts into its aspect-ratio box context.
      * - 'fill': Stretches the image to fit the container perfectly (can distort).
      * - 'cover': Crops and centers the image to fill the container without distortion (ideal for cards/covers).
@@ -20,7 +20,7 @@ type ImageProps = {
      * @default 'fill'
      */
     objectFit?: 'fill' | 'cover' | 'contain';
-    /** 
+    /**
      * A layout-responsive hint string given to Next.js to determine image source size optimization.
      * Tells the browser how wide the image will render at various media query breakpoints.
      * @example '(max-width: 600px) 100vw, 33vw'
@@ -29,16 +29,7 @@ type ImageProps = {
 };
 
 function getRatioPadding(ratio: CardAspectRatio): string {
-    switch (ratio) {
-        case 'square':
-            return '100%';
-        case 'portrait':
-            return '133.33%';
-        case 'video':
-            return '56.25%';
-        default:
-            return '100%';
-    }
+    return ratio === 'portrait' ? '133.33%' : ratio === 'video' ? '56.25%' : '100%';
 }
 
 export function CardMediaImage({
