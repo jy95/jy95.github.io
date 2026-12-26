@@ -31,24 +31,24 @@ describe('DistributionBar', () => {
 
     it('renders the bar once at least one category has a game', () => {
         const { container } = render(
-            <DistributionBar data={{ tier_good: [{ id: '1' }], tier_bad: [] }} categoryColors={categoryColors} />
+            <DistributionBar<{ id: string }> data={{ tier_good: [{ id: '1' }], tier_bad: [] }} categoryColors={categoryColors} />
         );
         expect(container).not.toBeEmptyDOMElement();
     });
 
     it('sums games across every category (not just the largest) for the header total', () => {
         render(
-            <DistributionBar
+            <DistributionBar<{ id: string }>
                 data={{ tier_good: [{ id: '1' }, { id: '2' }], tier_bad: [{ id: '3' }] }}
                 categoryColors={categoryColors}
             />
         );
-        expect(screen.getByText(/stats\.tierStats\.total_games:\{"count":3\}/)).toBeInTheDocument();
+        expect(screen.getByText(/stats\\.tierStats\\.total_games:\\{"count":3\\}/)).toBeInTheDocument();
     });
 
     it('gives each populated segment a width proportional to its share of the total', () => {
         render(
-            <DistributionBar
+            <DistributionBar<{ id: string }>
                 data={{ tier_good: [{ id: '1' }, { id: '2' }, { id: '3' }], tier_bad: [{ id: '4' }] }}
                 categoryColors={categoryColors}
             />
@@ -59,7 +59,7 @@ describe('DistributionBar', () => {
 
     it('gives an empty category a 0% width segment rather than omitting it', () => {
         render(
-            <DistributionBar
+            <DistributionBar<{ id: string }>
                 data={{ tier_good: [{ id: '1' }], tier_bad: [] }}
                 categoryColors={categoryColors}
             />
