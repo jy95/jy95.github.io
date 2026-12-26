@@ -19,14 +19,18 @@ export function TierListBoard<T extends RawType>({
     skipEmptyCategories = false
 }: TierListBoardProps<T>) {
     const visibleCategories = skipEmptyCategories
-        ? categories.filter((slug) => (data[slug]?.length ?? 0) > 0)
+        ? categories.filter((slug) =>
+              Object.prototype.hasOwnProperty.call(data, slug) && (data[slug]?.length ?? 0) > 0
+          )
         : categories;
 
     return (
         <Box data-testid="tier-list-board" sx={{ display: 'flex', flexDirection: 'column', width: '100%' }}>
             {visibleCategories.map((categorySlug) => {
                 const itemsForCategory = data[categorySlug] ?? [];
-                const slugColor = categoryColors[categorySlug] || "grey";
+                const slugColor = Object.prototype.hasOwnProperty.call(categoryColors, categorySlug)
+                    ? categoryColors[categorySlug]
+                    : "grey";
 
                 return (
                     <TierRow
