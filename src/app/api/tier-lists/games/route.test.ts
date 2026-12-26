@@ -30,10 +30,9 @@ describe('GET /api/tier-lists/games', () => {
         expect(data.tier_average.map((game: { id: string }) => game.id)).toEqual(['game-2']);
     });
 
-    it('sets a long-lived Cache-Control header', async () => {
+    it('prevents stale responses from being cached', async () => {
         const response = await GET();
 
-        expect(response.headers.get('Cache-Control')).toContain('max-age=86400');
-        expect(response.headers.get('Cache-Control')).toContain('must-revalidate');
+        expect(response.headers.get('Cache-Control')).toBe('no-store');
     });
 });
