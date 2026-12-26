@@ -25,7 +25,7 @@ export default function PlanningViewer() {
 function PlanningViewerInner() {
 
     // Using a query hook automatically fetches data and returns query values
-    const { data, error, isLoading, refetch } = useGetPlanningQuery(undefined);
+    const { data, error, isLoading, refetch } = useGetPlanningQuery();
     const t = useTranslations("planning");
 
     if (error) {
