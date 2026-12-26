@@ -15,7 +15,7 @@ export function useGameVote(slug: string) {
     return () => subscription.unsubscribe();
   }, []);
 
-  const { data: stats } = useGetGlobalStatsQuery(undefined);
+  const { data: stats } = useGetGlobalStatsQuery();
   const { data: myVotes } = useGetMyVotesQuery(userId, { skip: !userId });
   const [toggle, { isLoading }] = useToggleVoteMutation();
 
