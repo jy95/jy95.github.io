@@ -60,8 +60,8 @@ export async function genericExtractAndSaveTierListGames(
     );
 
     // Add empty categories in the resultset
-    const result = Object.fromEntries(
-        categories.map(({ slug }) => [slug, grouped.getOrInsert(slug, [])])
+    const result: Record<string, CardGame[]> = Object.fromEntries(
+        categories.map(({ slug }) => [slug, grouped.get(slug)?.map(({ game }) => game) ?? []])
     );
 
     await writeJsonFile(outputPath, result);
