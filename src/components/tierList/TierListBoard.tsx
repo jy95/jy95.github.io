@@ -5,7 +5,7 @@ import type { TierCategoryKey } from "@/types/tierList";
 
 interface TierListBoardProps<T extends RawType> {
     categories: TierCategoryKey[];
-    data: Partial<Record<string, T[]>>;
+    data: Partial<Record<TierCategoryKey, T[]>>;
     categoryColors: Record<string, BackgroundColor>;
     GameRender: GameRender<T>;
     skipEmptyCategories?: boolean;
