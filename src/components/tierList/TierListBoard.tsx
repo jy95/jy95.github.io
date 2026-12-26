@@ -11,16 +11,15 @@ interface TierListBoardProps<T extends RawType> {
     skipEmptyCategories?: boolean;
 }
 
-export function TierListBoard<T extends RawType>({ 
-    categories, 
-    data, 
-    categoryColors, 
+export function TierListBoard<T extends RawType>({
+    categories,
+    data,
+    categoryColors,
     GameRender,
     skipEmptyCategories = false
 }: TierListBoardProps<T>) {
-
     const visibleCategories = skipEmptyCategories
-        ? categories.filter((slug) => data[slug]?.length > 0)
+        ? categories.filter((slug) => (data[slug]?.length ?? 0) > 0)
         : categories;
 
     return (
