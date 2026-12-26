@@ -30,19 +30,19 @@ describe('tierListAPI query building', () => {
 
     it('getGamesTierList hits /api/tier-lists/games', async () => {
         const store = makeStore();
-        await store.dispatch(tierListAPI.endpoints.getGamesTierList.initiate(undefined));
+        await store.dispatch(tierListAPI.endpoints.getGamesTierList.initiate());
         expect(calledUrl(fetchMock).pathname).toBe('/api/tier-lists/games');
     });
 
     it('getBacklogTierList hits /api/tier-lists/backlog', async () => {
         const store = makeStore();
-        await store.dispatch(tierListAPI.endpoints.getBacklogTierList.initiate(undefined));
+        await store.dispatch(tierListAPI.endpoints.getBacklogTierList.initiate());
         expect(calledUrl(fetchMock).pathname).toBe('/api/tier-lists/backlog');
     });
 
     it('getTestsTierList hits /api/tier-lists/tests', async () => {
         const store = makeStore();
-        await store.dispatch(tierListAPI.endpoints.getTestsTierList.initiate(undefined));
+        await store.dispatch(tierListAPI.endpoints.getTestsTierList.initiate());
         expect(calledUrl(fetchMock).pathname).toBe('/api/tier-lists/tests');
     });
 
