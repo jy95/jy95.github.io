@@ -3,7 +3,7 @@ import { api } from "./api"
 
 export const backlogAPI = api.injectEndpoints({
     endpoints: (builder) => ({
-        getBacklog: builder.query<BacklogEntry[], undefined>({
+        getBacklog: builder.query<BacklogEntry[], void>({
             query: () => "/backlog"
         })
     })
