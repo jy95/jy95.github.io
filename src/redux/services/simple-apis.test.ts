@@ -41,7 +41,7 @@ describe('injected RTK Query endpoints', () => {
     });
 
     it('genresAPI.getGenres hits /api/genres', async () => {
-        await makeStore(genresAPI).dispatch(genresAPI.endpoints.getGenres.initiate(undefined));
+        await makeStore(genresAPI).dispatch(genresAPI.endpoints.getGenres.initiate());
         expect(calledUrl(fetchMock).pathname).toBe('/api/genres');
     });
 
@@ -57,17 +57,17 @@ describe('injected RTK Query endpoints', () => {
     });
 
     it('statsAPI.getStats hits /api/stats', async () => {
-        await makeStore(statsAPI).dispatch(statsAPI.endpoints.getStats.initiate(undefined));
+        await makeStore(statsAPI).dispatch(statsAPI.endpoints.getStats.initiate());
         expect(calledUrl(fetchMock).pathname).toBe('/api/stats');
     });
 
     it('platformsAPI.getPlatforms hits /api/platforms', async () => {
-        await makeStore(platformsAPI).dispatch(platformsAPI.endpoints.getPlatforms.initiate(undefined));
+        await makeStore(platformsAPI).dispatch(platformsAPI.endpoints.getPlatforms.initiate());
         expect(calledUrl(fetchMock).pathname).toBe('/api/platforms');
     });
 
     it('planningAPI.getPlanning hits /api/planning', async () => {
-        await makeStore(planningAPI).dispatch(planningAPI.endpoints.getPlanning.initiate(undefined));
+        await makeStore(planningAPI).dispatch(planningAPI.endpoints.getPlanning.initiate());
         expect(calledUrl(fetchMock).pathname).toBe('/api/planning');
     });
 
