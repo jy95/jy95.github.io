@@ -5,7 +5,7 @@ vi.mock('./series.json', () => ({ default: [
     { id: 10, name: 'Batman', items: [{ id: 8, title: 'City', videoId: 'CITY', platform: 1 }] },
     { id: 3, name: 'Zelda', items: [] },
 ] }));
-vi.mock('../tier-lists/games/games.json', () => ({ default: { tier_good: [{ id: 'PL_ASYLUM' }] } }));
+vi.mock('../tier-lists/games/games.json', () => ({ default: { tier_good: [{ game: { id: 'PL_ASYLUM' } }] } }));
 
 import { GET } from './route';
 import { GET as detail } from './[id]/route';
