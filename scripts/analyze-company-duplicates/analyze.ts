@@ -1,6 +1,5 @@
 import { normalizeCompanyName } from "./normalize";
 import { calculateSimilarity } from "./similarity";
-
 import type {
     AmbiguousCandidateGroup,
     CompanyDuplicateAnalysisReport,
@@ -18,69 +17,59 @@ type AnalyzeOptions = {
     minFuzzyNameLength?: number;
 };
 
-function groupBy<T>(values: T[], keySelector: (value: T) => string): Map<string, T[]> {
-    const result = new Map<string, T[]>();
+function groupBy<T>(items: T[], getKey: (item: T) => string): Map<string, T[]> {
+    const groups = new Map<string, T[]>();
 
-    for (const value of values) {
-        const key = keySelector(value);
-        const group = result.get(key) ?? [];
-        group.push(value);
-        result.set(key, group);
+    for (const item of items) {
+        const key = getKey(item);
+        const group = groups.get(key) ?? [];
+        group.push(item);
+        groups.set(key, group);
     }
 
-    return result;
+    return groups;
 }
 
 function findExactDuplicates(companies: CompanyRecord[]): ExactDuplicateGroup[] {
     return [...groupBy(companies, company => company.name)]
-        .filter(([, grouped]) => grouped.length > 1)
-        .map(([name, grouped]) => ({ name, companies: grouped }));
+        .filter(([, group]) => group.length > 1)
+        .map(([name, group]) => ({ name, companies: group }));
 }
 
 function createCompanyGroups(companies: CompanyRecord[]): CompanyGroup[] {
     return [...groupBy(companies, company => normalizeCompanyName(company.name))]
-        .map(([normalizedName, grouped]) => ({ normalizedName, companies: grouped }));
+        .map(([normalizedName, group]) => ({ normalizedName, companies: group }));
 }
 
-/** Same normalized name, but written in more than one way. */
 function findNormalizedDuplicates(groups: CompanyGroup[]): CompanyGroup[] {
     return groups.filter(group => new Set(group.companies.map(company => company.name)).size > 1);
 }
 
-function findSimilarPairs(groups: CompanyGroup[], fuzzyScore: number, minNameLength: number): SimilarityCandidate[] {
-    const candidates: SimilarityCandidate[] = [];
+function findSimilarPairs(
+    groups: CompanyGroup[],
+    fuzzyScore: number,
+    minNameLength: number
+): SimilarityCandidate[] {
+    const pairs: SimilarityCandidate[] = [];
 
-    for (const left of groups) {
-        let isLeftGroup = false;
-
-        for (const right of groups) {
-            if (!isLeftGroup) {
-                isLeftGroup = right === left;
-                continue;
-            }
-
-            const shorterLength = Math.min(left.normalizedName.length, right.normalizedName.length);
-            if (shorterLength < minNameLength) continue;
+    groups.forEach((left, index) => {
+        for (const right of groups.slice(index + 1)) {
+            if (Math.min(left.normalizedName.length, right.normalizedName.length) < minNameLength) continue;
 
             const { score, signals } = calculateSimilarity(left.companies[0].name, right.companies[0].name);
-            if (score < fuzzyScore) continue;
-
-            candidates.push({ left, right, score, signals });
+            if (score >= fuzzyScore) pairs.push({ left, right, score, signals });
         }
-    }
+    });
 
-    return candidates;
+    return pairs;
 }
 
-/** Connected components (breadth-first) of the "is similar to" relation. */
 function findComponents(pairs: SimilarityCandidate[]): CompanyGroup[][] {
-    const neighbors = new Map<CompanyGroup, Set<CompanyGroup>>();
-    const link = (from: CompanyGroup, to: CompanyGroup) =>
-        neighbors.set(from, (neighbors.get(from) ?? new Set()).add(to));
+    const neighbors = new Map<CompanyGroup, CompanyGroup[]>();
 
     for (const { left, right } of pairs) {
-        link(left, right);
-        link(right, left);
+        neighbors.set(left, [...(neighbors.get(left) ?? []), right]);
+        neighbors.set(right, [...(neighbors.get(right) ?? []), left]);
     }
 
     const visited = new Set<CompanyGroup>();
@@ -89,15 +78,14 @@ function findComponents(pairs: SimilarityCandidate[]): CompanyGroup[][] {
     for (const start of neighbors.keys()) {
         if (visited.has(start)) continue;
 
-        visited.add(start);
         const component = [start];
+        visited.add(start);
 
-        // The array grows while we iterate: this is the BFS queue.
         for (const current of component) {
-            for (const next of neighbors.get(current) ?? []) {
-                if (visited.has(next)) continue;
-                visited.add(next);
-                component.push(next);
+            for (const neighbor of neighbors.get(current) ?? []) {
+                if (visited.has(neighbor)) continue;
+                visited.add(neighbor);
+                component.push(neighbor);
             }
         }
 
@@ -107,8 +95,21 @@ function findComponents(pairs: SimilarityCandidate[]): CompanyGroup[][] {
     return components;
 }
 
-const maxPairScore = (group: AmbiguousCandidateGroup): number =>
-    group.pairs.reduce((max, pair) => Math.max(max, pair.score), 0);
+function groupPairsByCompany(pairs: SimilarityCandidate[]): Map<CompanyGroup, SimilarityCandidate[]> {
+    const grouped = new Map<CompanyGroup, SimilarityCandidate[]>();
+
+    for (const pair of pairs) {
+        const companyPairs = grouped.get(pair.left) ?? [];
+        companyPairs.push(pair);
+        grouped.set(pair.left, companyPairs);
+    }
+
+    return grouped;
+}
+
+function highestScore(pairs: SimilarityCandidate[]): number {
+    return pairs.reduce((highest, pair) => Math.max(highest, pair.score), 0);
+}
 
 export function analyzeCompanies(
     companies: CompanyRecord[],
@@ -118,37 +119,23 @@ export function analyzeCompanies(
     const minFuzzyNameLength = options.minFuzzyNameLength ?? DEFAULT_MIN_FUZZY_NAME_LENGTH;
 
     const groups = createCompanyGroups(companies);
-    const candidates = findSimilarPairs(groups, fuzzyScore, minFuzzyNameLength);
-
-    const components = findComponents(candidates);
-    const componentByCompany = new Map<CompanyGroup, CompanyGroup[]>();
-    const pairsByComponent = new Map<CompanyGroup[], SimilarityCandidate[]>();
-
-    for (const component of components) {
-        pairsByComponent.set(component, []);
-        for (const company of component) componentByCompany.set(company, component);
-    }
-    for (const candidate of candidates) {
-        const component = componentByCompany.get(candidate.left);
-        if (component) pairsByComponent.get(component)?.push(candidate);
-    }
-
+    const pairs = findSimilarPairs(groups, fuzzyScore, minFuzzyNameLength);
+    const pairsByCompany = groupPairsByCompany(pairs);
     const aliases: SimilarityCandidate[] = [];
     const ambiguous: AmbiguousCandidateGroup[] = [];
 
-    for (const component of components) {
-        const pairs = pairsByComponent.get(component) ?? [];
+    for (const component of findComponents(pairs)) {
+        const componentPairs = component.flatMap(company => pairsByCompany.get(company) ?? []);
 
-        // Exactly two names means a plain alias pair; anything bigger needs a human.
         if (component.length === 2) {
-            aliases.push(...pairs);
+            aliases.push(...componentPairs);
         } else {
-            ambiguous.push({ companies: component, pairs });
+            ambiguous.push({ companies: component, pairs: componentPairs });
         }
     }
 
     aliases.sort((a, b) => b.score - a.score);
-    ambiguous.sort((a, b) => maxPairScore(b) - maxPairScore(a));
+    ambiguous.sort((a, b) => highestScore(b.pairs) - highestScore(a.pairs));
 
     const exactDuplicates = findExactDuplicates(companies);
     const normalizedDuplicates = findNormalizedDuplicates(groups);
