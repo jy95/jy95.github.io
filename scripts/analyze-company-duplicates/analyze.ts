@@ -69,8 +69,12 @@ function findComponents(pairs: SimilarityCandidate[]): CompanyGroup[][] {
     const neighbors = new Map<CompanyGroup, CompanyGroup[]>();
 
     for (const { left, right } of pairs) {
-        neighbors.set(left, [...(neighbors.get(left) ?? []), right]);
-        neighbors.set(right, [...(neighbors.get(right) ?? []), left]);
+        const leftNeighbors = neighbors.get(left) ?? [];
+        const rightNeighbors = neighbors.get(right) ?? [];
+        leftNeighbors.push(right);
+        rightNeighbors.push(left);
+        neighbors.set(left, leftNeighbors);
+        neighbors.set(right, rightNeighbors);
     }
 
     const visited = new Set<CompanyGroup>();
