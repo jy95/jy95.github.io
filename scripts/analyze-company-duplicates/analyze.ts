@@ -23,7 +23,9 @@ function groupBy<T>(values: T[], keySelector: (value: T) => string): Map<string,
 
     for (const value of values) {
         const key = keySelector(value);
-        result.set(key, [...(result.get(key) ?? []), value]);
+        const group = result.get(key) ?? [];
+        group.push(value);
+        result.set(key, group);
     }
 
     return result;
