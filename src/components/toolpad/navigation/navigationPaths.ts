@@ -32,17 +32,39 @@ const resolveRouteAlias = (pathname: string): string =>
 const matchesTarget = (path: string, target: string): boolean =>
   target === path || target.startsWith(`${path}/`);
 
+/** Finds the deepest matching leaf without allocating an intermediate path array. */
+function findSelectedLeafPath(
+  items: Navigation,
+  target: string,
+  parentPath = '',
+): string | undefined {
+  let best: string | undefined;
+
+  for (const item of items) {
+    if (item.kind === 'section') continue;
+
+    const path = resolveNavigationPath(item, parentPath);
+    const candidate = item.children?.length
+      ? findSelectedLeafPath(item.children, target, path)
+      : path;
+
+    if (
+      candidate
+      && candidate !== ''
+      && matchesTarget(candidate, target)
+      && (best === undefined || candidate.length > best.length)
+    ) {
+      best = candidate;
+    }
+  }
+
+  return best;
+}
+
 export function selectedNavigationPath(
   items: Navigation,
   pathname: string,
   parentPath = '',
 ): string | undefined {
-  const target = resolveRouteAlias(pathname);
-
-  return leafPaths(items, parentPath)
-    .filter(path => path !== '' && matchesTarget(path, target))
-    .reduce<string | undefined>(
-      (best, path) => best === undefined || path.length > best.length ? path : best,
-      undefined,
-    );
+  return findSelectedLeafPath(items, resolveRouteAlias(pathname), parentPath);
 }
