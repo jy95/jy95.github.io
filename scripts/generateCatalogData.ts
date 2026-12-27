@@ -73,10 +73,15 @@ export async function generateCatalogData(
     ));
 
     const writtenIds = new Set<string>();
-    const uniqueEntries = entries.filter(({ category, game }) => {
-        const key = `${category}/${game.id}`;
-        return !writtenIds.has(key) && Boolean(writtenIds.add(key));
-    });
+    const uniqueEntries: typeof entries = [];
+
+    for (const entry of entries) {
+        const key = `${entry.category}/${entry.game.id}`;
+        if (writtenIds.has(key)) continue;
+
+        writtenIds.add(key);
+        uniqueEntries.push(entry);
+    }
 
     await Promise.all(uniqueEntries.map(({ category, game }) =>
         writeJsonFile(resolve(outputDirectory, category, `${encodeURIComponent(game.id)}.json`), game)
