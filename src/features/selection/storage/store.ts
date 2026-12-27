@@ -44,7 +44,7 @@ function publishSnapshot(nextSnapshot: SnapshotState) {
     selectionSubscribers.forEach(subscriber => { subscriber(); });
 }
 
-/** Refreshes the in-memory snapshot from localStorage and reports whether it was readable. */
+/** Re-reads storage before every write so a tab does not overwrite a newer selection. */
 function refreshSelectionFromStorage(): boolean {
     const storageResult = readSelection();
 
@@ -148,14 +148,33 @@ export const clearSelection = () => updateSelectionDocument(emptySelection, true
 export const removeSelections = (
     items: readonly SelectionIdentifier[],
     expectedDocument: SelectionDocument
-) => updateSelectionDocument(
-    currentDocument => items.reduce<SelectionDocument>(
-        (selection, { category, selectionId }) => ({
-            ...selection,
-            [category]: selection[category].filter(id => id !== selectionId),
-        }),
-        currentDocument
-    ),
-    false,
-    expectedDocument
-);
+) => updateSelectionDocument(currentDocument => {
+    const games = new Set<string>();
+    const dlcs = new Set<string>();
+    const backlog = new Set<string>();
+    const planning = new Set<string>();
+
+    for (const { category, selectionId } of items) {
+        switch (category) {
+            case 'games':
+                games.add(selectionId);
+                break;
+            case 'dlcs':
+                dlcs.add(selectionId);
+                break;
+            case 'backlog':
+                backlog.add(selectionId);
+                break;
+            case 'planning':
+                planning.add(selectionId);
+                break;
+        }
+    }
+
+    return {
+        games: currentDocument.games.filter(id => !games.has(id)),
+        dlcs: currentDocument.dlcs.filter(id => !dlcs.has(id)),
+        backlog: currentDocument.backlog.filter(id => !backlog.has(id)),
+        planning: currentDocument.planning.filter(id => !planning.has(id)),
+    };
+}, false, expectedDocument);
