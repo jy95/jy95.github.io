@@ -9,7 +9,7 @@ type SimilarityMetrics = {
 function commonPrefixLength(a: string, b: string): number {
     let length = 0;
 
-    while (length < a.length && length < b.length && a[length] === b[length]) {
+    while (length < a.length && length < b.length && a.charAt(length) === b.charAt(length)) {
         length++;
     }
 
@@ -18,14 +18,14 @@ function commonPrefixLength(a: string, b: string): number {
 
 function jaroSimilarity(a: string, b: string): number {
     const distance = Math.max(Math.floor(Math.max(a.length, b.length) / 2) - 1, 0);
-    const matchedB = new Array(b.length).fill(false);
+    const matchedB = new Set<number>();
     const matches: { left: number; right: number }[] = [];
 
     for (let left = 0; left < a.length; left++) {
         for (let right = Math.max(0, left - distance); right < Math.min(left + distance + 1, b.length); right++) {
-            if (matchedB[right] || a[left] !== b[right]) continue;
+            if (matchedB.has(right) || a.charAt(left) !== b.charAt(right)) continue;
 
-            matchedB[right] = true;
+            matchedB.add(right);
             matches.push({ left, right });
             break;
         }
@@ -33,10 +33,10 @@ function jaroSimilarity(a: string, b: string): number {
 
     if (!matches.length) return 0;
 
-    const leftMatches = matches.map(match => a[match.left]);
+    const leftMatches = matches.map(match => a.charAt(match.left));
     const rightMatches = [...matches]
         .sort((first, second) => first.right - second.right)
-        .map(match => b[match.right]);
+        .map(match => b.charAt(match.right));
     const transpositions = leftMatches.filter((character, index) => character !== rightMatches[index]).length / 2;
     const matchRatio = matches.length / a.length + matches.length / b.length;
     const transpositionRatio = (matches.length - transpositions) / matches.length;
