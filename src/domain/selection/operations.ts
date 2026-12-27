@@ -56,7 +56,8 @@ export const isSelectionEmpty = (selectionDocument: SelectionDocument): boolean 
     Object.values(selectionDocument).every(selectionIds => selectionIds.length === 0);
 
 function hasNewIds(importedIds: string[], personalIds: string[]): boolean {
-    return importedIds.some(selectionId => !personalIds.includes(selectionId));
+    const personalIdsSet = new Set(personalIds);
+    return importedIds.some(selectionId => !personalIdsSet.has(selectionId));
 }
 
 /** Reports whether an imported selection contains at least one ID not saved personally. */

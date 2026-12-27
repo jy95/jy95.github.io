@@ -44,7 +44,7 @@ function publishSnapshot(nextSnapshot: SnapshotState) {
     selectionSubscribers.forEach(subscriber => { subscriber(); });
 }
 
-/** Refreshes the in-memory snapshot from localStorage and reports whether it was readable. */
+/** Re-reads storage before every write so a tab does not overwrite a newer selection. */
 function refreshSelectionFromStorage(): boolean {
     const storageResult = readSelection();
 
@@ -141,28 +141,6 @@ export const addSelection = (importedSelection: SelectionDocument) =>
 
 export const clearSelection = () => updateSelectionDocument(emptySelection, true);
 
-// Keep category updates explicit instead of assigning through an untrusted object key.
-function removeSelectionId(
-    selection: SelectionDocument,
-    category: SelectionCategory,
-    selectionId: string
-): SelectionDocument {
-    switch (category) {
-        case 'games':
-            return { ...selection, games: selection.games.filter(id => id !== selectionId) };
-        case 'backlog':
-            return { ...selection, backlog: selection.backlog.filter(id => id !== selectionId) };
-        case 'dlcs':
-            return { ...selection, dlcs: selection.dlcs.filter(id => id !== selectionId) };
-        case 'planning':
-            return { ...selection, planning: selection.planning.filter(id => id !== selectionId) };
-        default: {
-            const unhandledCategory: never = category;
-            return unhandledCategory;
-        }
-    }
-}
-
 /**
  * Removes missing IDs with one write, but only if the stored document is still the
  * exact document that was resolved against the catalogue.
@@ -170,11 +148,33 @@ function removeSelectionId(
 export const removeSelections = (
     items: readonly SelectionIdentifier[],
     expectedDocument: SelectionDocument
-) => updateSelectionDocument(
-    currentDocument => items.reduce(
-        (selection, item) => removeSelectionId(selection, item.category, item.selectionId),
-        currentDocument
-    ),
-    false,
-    expectedDocument
-);
+) => updateSelectionDocument(currentDocument => {
+    const games = new Set<string>();
+    const dlcs = new Set<string>();
+    const backlog = new Set<string>();
+    const planning = new Set<string>();
+
+    for (const { category, selectionId } of items) {
+        switch (category) {
+            case 'games':
+                games.add(selectionId);
+                break;
+            case 'dlcs':
+                dlcs.add(selectionId);
+                break;
+            case 'backlog':
+                backlog.add(selectionId);
+                break;
+            case 'planning':
+                planning.add(selectionId);
+                break;
+        }
+    }
+
+    return {
+        games: currentDocument.games.filter(id => !games.has(id)),
+        backlog: currentDocument.backlog.filter(id => !backlog.has(id)),
+        dlcs: currentDocument.dlcs.filter(id => !dlcs.has(id)),
+        planning: currentDocument.planning.filter(id => !planning.has(id)),
+    };
+}, false, expectedDocument);

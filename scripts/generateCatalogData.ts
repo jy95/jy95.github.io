@@ -43,17 +43,6 @@ async function readJson<T>(path: string): Promise<T> {
     return JSON.parse(await readFile(path, "utf-8")) as T;
 }
 
-async function writeEntry(
-    outputDirectory: string,
-    category: SelectionCategory,
-    game: SelectionGame
-): Promise<void> {
-    const categoryDirectory = resolve(outputDirectory, category);
-    await mkdir(categoryDirectory, { recursive: true });
-
-    await writeJsonFile(resolve(categoryDirectory, `${encodeURIComponent(game.id)}.json`), game);
-}
-
 /** Generates one public JSON resource for every catalogue item. */
 export async function generateCatalogData(
     paths: GeneratorPaths,
@@ -79,14 +68,24 @@ export async function generateCatalogData(
         ...planning.map(game => ({ category: "planning" as const, game: createPlanningGame(game) })),
     ];
 
+    await Promise.all([...new Set(entries.map(({ category }) => category))].map(category =>
+        mkdir(resolve(outputDirectory, category), { recursive: true })
+    ));
+
     const writtenIds = new Set<string>();
+    const uniqueEntries: typeof entries = [];
+
     for (const entry of entries) {
         const key = `${entry.category}/${entry.game.id}`;
         if (writtenIds.has(key)) continue;
 
         writtenIds.add(key);
-        await writeEntry(outputDirectory, entry.category, entry.game);
+        uniqueEntries.push(entry);
     }
 
-    console.log(`Generated ${writtenIds.size} catalogue entries in ${outputDirectory}`);
+    await Promise.all(uniqueEntries.map(({ category, game }) =>
+        writeJsonFile(resolve(outputDirectory, category, `${encodeURIComponent(game.id)}.json`), game)
+    ));
+
+    console.log(`Generated ${uniqueEntries.length} catalogue entries in ${outputDirectory}`);
 }

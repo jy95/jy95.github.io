@@ -1,23 +1,13 @@
-import {
-    appendFileSync,
-    writeFileSync,
-} from "node:fs";
+import { appendFileSync, writeFileSync } from "node:fs";
+import type { CompanyDuplicateAnalysisReport, CompanyRecord, CompanyGroup } from "./types";
 
-import type {
-    CompanyDuplicateAnalysisReport,
-    CompanyRecord,
-    CompanyGroup,
-} from "./types";
-
-const OUTPUT_PATH =
-    process.env.COMPANY_DUPLICATE_REPORT_PATH ??
-    "company-duplicate-analysis.json";
+const OUTPUT_PATH = process.env.COMPANY_DUPLICATE_REPORT_PATH ?? "company-duplicate-analysis.json";
 
 function singleLine(value: string): string {
     return value.replace(/\s+/g, " ");
 }
 
-function escapeMarkdownText(value: string): string {
+function escapeMarkdown(value: string): string {
     return singleLine(value)
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
@@ -25,223 +15,118 @@ function escapeMarkdownText(value: string): string {
         .replace(/([\\`*_{}[\]()#+.!|~-])/g, "\\$1");
 }
 
-function formatInlineCode(value: string): string {
+function inlineCode(value: string): string {
     const name = singleLine(value);
-    const longestRun = Math.max(
-        0,
-        ...[...name.matchAll(/`+/g)].map(
-            match => match[0].length
-        )
-    );
-    const delimiter = "`".repeat(longestRun + 1);
-    const padding = name.startsWith("`") || name.endsWith("`")
-        ? " "
-        : "";
+    let delimiter = "`";
 
-    return `${delimiter}${padding}${name}${padding}${delimiter}`;
+    for (const match of name.matchAll(/`+/g)) {
+        if (match[0].length >= delimiter.length) delimiter = "`".repeat(match[0].length + 1);
+    }
+
+    const padding = name.startsWith("`") || name.endsWith("`") ? " " : "";
+    return delimiter + padding + name + padding + delimiter;
 }
 
-function formatCompany(
-    company: CompanyRecord
-): string {
-    const total = company.totalGames;
+function formatCompany(company: CompanyRecord): string {
+    const games = company.totalGames === 1 ? "game" : "games";
 
-    return (
-        `ID ${company.id} — ${formatInlineCode(company.name)} — ` +
-        `${total} game${total === 1 ? "" : "s"} — ` +
-        `${company.developerGames} developer — ` +
-        `${company.publisherGames} publisher`
-    );
+    return `- ID ${company.id} — ${inlineCode(company.name)} — ${company.totalGames} ${games} — ${company.developerGames} developer — ${company.publisherGames} publisher`;
 }
 
-function formatGroup(
-    group: CompanyGroup
-): string {
-    return group.companies
-        .map(company => `- ${formatCompany(company)}`)
-        .join("\n");
+function formatGroup(group: CompanyGroup): string {
+    return group.companies.map(formatCompany).join("\n");
 }
 
-function appendDuplicateSection<T extends { companies: CompanyRecord[] }>(
-    lines: string[],
+function formatDuplicateSection<T extends { companies: CompanyRecord[] }>(
     title: string,
     groups: T[],
-    formatHeading: (group: T) => string
-): void {
-    lines.push(title);
-    lines.push("");
-
-    if (!groups.length) {
-        lines.push("None.");
-        lines.push("");
-        return;
-    }
-
-    groups.forEach((group, index) => {
-        lines.push(`### ${index + 1}. ${formatHeading(group)}`);
-        lines.push("");
-
-        for (const company of group.companies) {
-            lines.push(`- ${formatCompany(company)}`);
-        }
-
-        lines.push("");
-    });
-}
-
-export function formatMarkdown(
-    report: CompanyDuplicateAnalysisReport
+    heading: (group: T) => string
 ): string {
-    const lines: string[] = [];
+    if (!groups.length) return `${title}\n\nNone.`;
 
-    lines.push("# Company Duplicate Analysis");
-    lines.push("");
-    lines.push(
-        `_Generated: ${report.generatedAt}_`
-    );
-    lines.push("");
-    lines.push(
-        "Read-only analysis. No database changes were made."
-    );
-    lines.push("");
-
-    lines.push("## Summary");
-    lines.push("");
-    lines.push("| Category | Count |");
-    lines.push("|---|---:|");
-    lines.push(
-        `| Exact duplicates | ${report.summary.exactDuplicateGroups} |`
-    );
-    lines.push(
-        `| Normalized duplicates | ${report.summary.normalizedDuplicateGroups} |`
-    );
-    lines.push(
-        `| Alias / name-variant candidates | ${report.summary.aliasCandidates} |`
-    );
-    lines.push(
-        `| Ambiguous candidate groups | ${report.summary.ambiguousGroups} |`
-    );
-    lines.push("");
-
-    appendDuplicateSection(
-        lines,
-        "## Exact duplicates",
-        report.exactDuplicates,
-        group => escapeMarkdownText(group.name)
+    const entries = groups.map((group, index) =>
+        `### ${index + 1}. ${heading(group)}\n\n${group.companies.map(formatCompany).join("\n")}`
     );
 
-    appendDuplicateSection(
-        lines,
-        "## Normalized duplicates",
-        report.normalizedDuplicates,
-        group => formatInlineCode(group.normalizedName)
-    );
-
-    lines.push(
-        "## Alias / name-variant candidates"
-    );
-    lines.push("");
-
-    if (!report.aliasCandidates.length) {
-        lines.push("None.");
-        lines.push("");
-    } else {
-        report.aliasCandidates.forEach(
-            (candidate, index) => {
-                lines.push(
-                    `### ${index + 1}. ` +
-                    `${(candidate.score * 100).toFixed(1)}%`
-                );
-                lines.push("");
-
-                lines.push("**Left:**");
-                lines.push(
-                    formatGroup(candidate.left)
-                );
-                lines.push("");
-
-                lines.push("**Right:**");
-                lines.push(
-                    formatGroup(candidate.right)
-                );
-                lines.push("");
-
-                lines.push(
-                    `**Signals:** ${candidate.signals.join(", ")}`
-                );
-                lines.push("");
-            }
-        );
-    }
-
-    lines.push(
-        "## Ambiguous candidate groups"
-    );
-    lines.push("");
-
-    if (!report.ambiguousCandidates.length) {
-        lines.push("None.");
-        lines.push("");
-    } else {
-        report.ambiguousCandidates.forEach(
-            (group, index) => {
-                lines.push(
-                    `### ${index + 1}. Review required`
-                );
-                lines.push("");
-
-                for (const company of group.companies) {
-                    lines.push(
-                        formatGroup(company)
-                    );
-                    lines.push("");
-                }
-
-                lines.push("Similarity links:");
-                lines.push("");
-
-                for (const pair of group.pairs) {
-                    lines.push(
-                        `- ${escapeMarkdownText(pair.left.normalizedName)} ↔ ` +
-                        `${escapeMarkdownText(pair.right.normalizedName)} — ` +
-                        `${(pair.score * 100).toFixed(1)}%`
-                    );
-                }
-
-                lines.push("");
-            }
-        );
-    }
-
-    return `${lines.join("\n")}\n`;
+    return `${title}\n\n${entries.join("\n\n")}`;
 }
 
-export function writeReport(
-    report: CompanyDuplicateAnalysisReport
-): void {
-    const markdown =
-        formatMarkdown(report);
+function formatAliases(report: CompanyDuplicateAnalysisReport): string {
+    if (!report.aliasCandidates.length) return "## Alias / name-variant candidates\n\nNone.";
 
-    writeFileSync(
-        OUTPUT_PATH,
-        `${JSON.stringify(report, null, 2)}\n`,
-        "utf8"
-    );
+    const entries = report.aliasCandidates.map((pair, index) => [
+        `### ${index + 1}. ${(pair.score * 100).toFixed(1)}%`,
+        "",
+        "**Left:**",
+        formatGroup(pair.left),
+        "",
+        "**Right:**",
+        formatGroup(pair.right),
+        "",
+        `**Signals:** ${pair.signals.join(", ")}`,
+    ].join("\n"));
 
+    return `## Alias / name-variant candidates\n\n${entries.join("\n\n")}`;
+}
+
+function formatAmbiguous(report: CompanyDuplicateAnalysisReport): string {
+    if (!report.ambiguousCandidates.length) return "## Ambiguous candidate groups\n\nNone.";
+
+    const entries = report.ambiguousCandidates.map((group, index) => [
+        `### ${index + 1}. Review required`,
+        "",
+        ...group.companies.map(formatGroup),
+        "",
+        "Similarity links:",
+        "",
+        ...group.pairs.map(pair =>
+            `- ${escapeMarkdown(pair.left.normalizedName)} ↔ ${escapeMarkdown(pair.right.normalizedName)} — ${(pair.score * 100).toFixed(1)}%`
+        ),
+    ].join("\n"));
+
+    return `## Ambiguous candidate groups\n\n${entries.join("\n\n")}`;
+}
+
+export function formatMarkdown(report: CompanyDuplicateAnalysisReport): string {
+    const summary = [
+        "| Category | Count |",
+        "|---|---:|",
+        `| Exact duplicates | ${report.summary.exactDuplicateGroups} |`,
+        `| Normalized duplicates | ${report.summary.normalizedDuplicateGroups} |`,
+        `| Alias / name-variant candidates | ${report.summary.aliasCandidates} |`,
+        `| Ambiguous candidate groups | ${report.summary.ambiguousGroups} |`,
+    ].join("\n");
+
+    return `${[
+        "# Company Duplicate Analysis",
+        "",
+        `_Generated: ${report.generatedAt}_`,
+        "",
+        "Read-only analysis. No database changes were made.",
+        "",
+        "## Summary",
+        "",
+        summary,
+        "",
+        formatDuplicateSection("## Exact duplicates", report.exactDuplicates, group => escapeMarkdown(group.name)),
+        "",
+        formatDuplicateSection("## Normalized duplicates", report.normalizedDuplicates, group => inlineCode(group.normalizedName)),
+        "",
+        formatAliases(report),
+        "",
+        formatAmbiguous(report),
+        "",
+    ].join("\n")}\n`;
+}
+
+export function writeReport(report: CompanyDuplicateAnalysisReport): void {
+    const markdown = formatMarkdown(report);
+
+    writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`, "utf8");
     console.log(markdown);
 
-    const summaryPath =
-        process.env.GITHUB_STEP_SUMMARY;
+    const summaryPath = process.env.GITHUB_STEP_SUMMARY;
+    if (summaryPath) appendFileSync(summaryPath, markdown, "utf8");
 
-    if (summaryPath) {
-        appendFileSync(
-            summaryPath,
-            markdown,
-            "utf8"
-        );
-    }
-
-    console.log(
-        `JSON report written to ${OUTPUT_PATH}`
-    );
+    console.log(`JSON report written to ${OUTPUT_PATH}`);
 }

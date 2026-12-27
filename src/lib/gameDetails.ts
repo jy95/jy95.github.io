@@ -15,8 +15,12 @@ export async function resolveGameDetailsFor(
             return game ? { source: "published", game: toPublishedGame(game) } : undefined;
         }
         case "dlcs": {
-            const dlc = (await loadDlcGroups()).flatMap((group) => group.dlcs)
-                .find((entry) => extractGameCardProps(entry).id === id);
+            type Dlc = Awaited<ReturnType<typeof loadDlcGroups>>[number]["dlcs"][number];
+            let dlc: Dlc | undefined;
+            for (const group of await loadDlcGroups()) {
+                dlc = group.dlcs.find((entry) => extractGameCardProps(entry).id === id);
+                if (dlc) break;
+            }
             return dlc ? { source: "published", category: "dlcs", game: toPublishedGame(dlc) } : undefined;
         }
         case "planning": {

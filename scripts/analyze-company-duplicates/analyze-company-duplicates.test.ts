@@ -89,7 +89,7 @@ describe("company duplicate analysis", () => {
         expect(jaroWinkler("", "Acme")).toBe(0);
         expect(jaroWinkler("Acme", "")).toBe(0);
         expect(jaroWinkler("abc", "xyz")).toBe(0);
-        expect(jaroWinkler("MARTHA", "MARHTA")).toBeGreaterThan(0.9);
+        expect(jaroWinkler("MARTHA", "MARHTA")).toBeCloseTo(0.96111, 5);
     });
 
     it("reports identity, containment, prefix, and partial overlap signals", () => {
