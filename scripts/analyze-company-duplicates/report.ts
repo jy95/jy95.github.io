@@ -97,7 +97,7 @@ export function formatMarkdown(report: CompanyDuplicateAnalysisReport): string {
         `| Ambiguous candidate groups | ${report.summary.ambiguousGroups} |`,
     ].join("\n");
 
-    return [
+    return `${[
         "# Company Duplicate Analysis",
         "",
         `_Generated: ${report.generatedAt}_`,
@@ -116,7 +116,7 @@ export function formatMarkdown(report: CompanyDuplicateAnalysisReport): string {
         "",
         formatAmbiguous(report),
         "",
-    ].join("\n") + `\n`;
+    ].join("\n")}\n`;
 }
 
 export function writeReport(report: CompanyDuplicateAnalysisReport): void {
