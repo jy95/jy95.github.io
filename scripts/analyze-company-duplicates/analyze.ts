@@ -57,7 +57,8 @@ function findSimilarPairs(
             if (Math.min(left.normalizedName.length, right.normalizedName.length) < minNameLength) continue;
 
             const { score, signals } = calculateSimilarity(left.companies[0].name, right.companies[0].name);
-            if (score >= fuzzyScore) pairs.push({ left, right, score, signals });
+            if (score < fuzzyScore) continue;
+            pairs.push({ left, right, score, signals });
         }
     });
 
