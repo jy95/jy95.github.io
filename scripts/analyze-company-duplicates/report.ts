@@ -30,7 +30,7 @@ function inlineCode(value: string): string {
 function formatCompany(company: CompanyRecord): string {
     const games = company.totalGames === 1 ? "game" : "games";
 
-    return `- ID \${company.id} — \${inlineCode(company.name)} — \${company.totalGames} \${games} — \${company.developerGames} developer — \${company.publisherGames} publisher`;
+    return `- ID ${company.id} — ${inlineCode(company.name)} — ${company.totalGames} ${games} — ${company.developerGames} developer — ${company.publisherGames} publisher`;
 }
 
 function formatGroup(group: CompanyGroup): string {
@@ -42,20 +42,20 @@ function formatDuplicateSection<T extends { companies: CompanyRecord[] }>(
     groups: T[],
     heading: (group: T) => string
 ): string {
-    if (!groups.length) return `\${title}\n\nNone.`;
+    if (!groups.length) return `${title}\n\nNone.`;
 
     const entries = groups.map((group, index) =>
-        `### \${index + 1}. \${heading(group)}\n\n\${group.companies.map(formatCompany).join("\n")}`
+        `### ${index + 1}. ${heading(group)}\n\n${group.companies.map(formatCompany).join("\n")}`
     );
 
-    return `\${title}\n\n\${entries.join("\n\n")}`;
+    return `${title}\n\n${entries.join("\n\n")}`;
 }
 
 function formatAliases(report: CompanyDuplicateAnalysisReport): string {
     if (!report.aliasCandidates.length) return "## Alias / name-variant candidates\n\nNone.";
 
     const entries = report.aliasCandidates.map((pair, index) => [
-        `### \${index + 1}. \${(pair.score * 100).toFixed(1)}%`,
+        `### ${index + 1}. ${(pair.score * 100).toFixed(1)}%`,
         "",
         "**Left:**",
         formatGroup(pair.left),
@@ -63,10 +63,10 @@ function formatAliases(report: CompanyDuplicateAnalysisReport): string {
         "**Right:**",
         formatGroup(pair.right),
         "",
-        `**Signals:** \${pair.signals.join(", ")}`,
+        `**Signals:** ${pair.signals.join(", ")}`,
     ].join("\n"));
 
-    return `## Alias / name-variant candidates\n\n\${entries.join("\n\n")}`;
+    return `## Alias / name-variant candidates\n\n${entries.join("\n\n")}`;
 }
 
 function formatAmbiguous(report: CompanyDuplicateAnalysisReport): string {
@@ -80,27 +80,27 @@ function formatAmbiguous(report: CompanyDuplicateAnalysisReport): string {
         "Similarity links:",
         "",
         ...group.pairs.map(pair =>
-            `- \${escapeMarkdown(pair.left.normalizedName)} ↔ \${escapeMarkdown(pair.right.normalizedName)} — \${(pair.score * 100).toFixed(1)}%`
+            `- ${escapeMarkdown(pair.left.normalizedName)} ↔ ${escapeMarkdown(pair.right.normalizedName)} — ${(pair.score * 100).toFixed(1)}%`
         ),
     ].join("\n"));
 
-    return `## Ambiguous candidate groups\n\n\${entries.join("\n\n")}`;
+    return `## Ambiguous candidate groups\n\n${entries.join("\n\n")}`;
 }
 
 export function formatMarkdown(report: CompanyDuplicateAnalysisReport): string {
     const summary = [
         "| Category | Count |",
         "|---|---:|",
-        `| Exact duplicates | \${report.summary.exactDuplicateGroups} |`,
-        `| Normalized duplicates | \${report.summary.normalizedDuplicateGroups} |`,
-        `| Alias / name-variant candidates | \${report.summary.aliasCandidates} |`,
-        `| Ambiguous candidate groups | \${report.summary.ambiguousGroups} |`,
+        `| Exact duplicates | ${report.summary.exactDuplicateGroups} |`,
+        `| Normalized duplicates | ${report.summary.normalizedDuplicateGroups} |`,
+        `| Alias / name-variant candidates | ${report.summary.aliasCandidates} |`,
+        `| Ambiguous candidate groups | ${report.summary.ambiguousGroups} |`,
     ].join("\n");
 
     return [
         "# Company Duplicate Analysis",
         "",
-        `_Generated: \${report.generatedAt}_`,
+        `_Generated: ${report.generatedAt}_`,
         "",
         "Read-only analysis. No database changes were made.",
         "",
@@ -122,11 +122,11 @@ export function formatMarkdown(report: CompanyDuplicateAnalysisReport): string {
 export function writeReport(report: CompanyDuplicateAnalysisReport): void {
     const markdown = formatMarkdown(report);
 
-    writeFileSync(OUTPUT_PATH, `\${JSON.stringify(report, null, 2)}\n`, "utf8");
+    writeFileSync(OUTPUT_PATH, `${JSON.stringify(report, null, 2)}\n`, "utf8");
     console.log(markdown);
 
     const summaryPath = process.env.GITHUB_STEP_SUMMARY;
     if (summaryPath) appendFileSync(summaryPath, markdown, "utf8");
 
-    console.log(`JSON report written to \${OUTPUT_PATH}`);
+    console.log(`JSON report written to ${OUTPUT_PATH}`);
 }
