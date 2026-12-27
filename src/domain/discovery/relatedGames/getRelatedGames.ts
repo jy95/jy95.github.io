@@ -35,16 +35,13 @@ function buildScoringContext(
     };
 }
 
-function normalizeResultLimit(limit: number): number {
-    return Number.isNaN(limit) ? 0 : Math.max(0, Math.trunc(limit));
-}
-
 function rankCandidates(
     target: CardGame,
     candidates: CardGame[],
     context: ScoringContext,
     limit: number
 ): RelatedGameResult[] {
+    const normalizedLimit = Number.isNaN(limit) ? 0 : Math.max(0, Math.trunc(limit));
     const byId = new Map<string, RelatedGameResult>();
 
     for (const candidate of candidates) {
@@ -59,7 +56,7 @@ function rankCandidates(
         }
     }
 
-    return [...byId.values()].sort(compareRelatedGames).slice(0, limit);
+    return [...byId.values()].sort(compareRelatedGames).slice(0, normalizedLimit);
 }
 
 /**
@@ -78,11 +75,8 @@ export function getRelatedGames(
     candidates: CardGame[] | CandidateIndex,
     options: RelatedGamesOptions = {}
 ): RelatedGameResult[] {
-    const limit = normalizeResultLimit(options.limit ?? 3);
-    if (limit === 0) return [];
-
     const index = Array.isArray(candidates) ? buildCandidateIndex(candidates) : candidates;
     const context = buildScoringContext(target, options, index.bigramsById);
 
-    return rankCandidates(target, index.candidates, context, limit);
+    return rankCandidates(target, index.candidates, context, options.limit ?? 3);
 }
