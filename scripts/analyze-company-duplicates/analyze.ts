@@ -84,13 +84,15 @@ function findComponents(pairs: SimilarityCandidate[]): CompanyGroup[][] {
         if (visited.has(start)) continue;
 
         const component = [start];
+        const queue = [start];
         visited.add(start);
 
-        for (const current of component) {
+        for (const current of queue) {
             for (const neighbor of neighbors.get(current) ?? []) {
                 if (visited.has(neighbor)) continue;
                 visited.add(neighbor);
                 component.push(neighbor);
+                queue.push(neighbor);
             }
         }
 
