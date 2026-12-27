@@ -24,6 +24,17 @@ export const SERVER_SNAPSHOT: SelectionSnapshot = {
 let currentSnapshot = SERVER_SNAPSHOT;
 const selectionSubscribers = new Set<() => void>();
 
+function haveSameIds(left: string[], right: string[]): boolean {
+    return left.length === right.length && left.every((id, index) => id === right[index]);
+}
+
+function haveSameSelection(left: SelectionDocument, right: SelectionDocument): boolean {
+    return haveSameIds(left.games, right.games)
+        && haveSameIds(left.backlog, right.backlog)
+        && haveSameIds(left.dlcs, right.dlcs)
+        && haveSameIds(left.planning, right.planning);
+}
+
 function isSnapshotUnchanged(nextSnapshot: SnapshotState): boolean {
     return currentSnapshot.hydrated
         && currentSnapshot.storageAvailable === nextSnapshot.storageAvailable
@@ -34,7 +45,7 @@ function isSnapshotUnchanged(nextSnapshot: SnapshotState): boolean {
 /** Publishes a new snapshot while keeping the document reference stable when its data is unchanged. */
 function publishSnapshot(nextSnapshot: SnapshotState) {
     // Metadata changes alone must not make every selection consumer rerender.
-    if (JSON.stringify(currentSnapshot.document) === JSON.stringify(nextSnapshot.document)) {
+    if (haveSameSelection(currentSnapshot.document, nextSnapshot.document)) {
         nextSnapshot = { ...nextSnapshot, document: currentSnapshot.document };
     }
 
@@ -163,6 +174,10 @@ function removeSelectionId(
     }
 }
 
+function removeIds(ids: string[], idsToRemove?: ReadonlySet<string>): string[] {
+    return idsToRemove ? ids.filter(id => !idsToRemove.has(id)) : ids;
+}
+
 /**
  * Removes missing IDs with one write, but only if the stored document is still the
  * exact document that was resolved against the catalogue.
@@ -170,11 +185,22 @@ function removeSelectionId(
 export const removeSelections = (
     items: readonly SelectionIdentifier[],
     expectedDocument: SelectionDocument
-) => updateSelectionDocument(
-    currentDocument => items.reduce(
-        (selection, item) => removeSelectionId(selection, item.category, item.selectionId),
-        currentDocument
-    ),
-    false,
-    expectedDocument
-);
+) => updateSelectionDocument(currentDocument => {
+    const idsByCategory = new Map<SelectionCategory, Set<string>>();
+
+    for (const { category, selectionId } of items) {
+        let ids = idsByCategory.get(category);
+        if (!ids) {
+            ids = new Set();
+            idsByCategory.set(category, ids);
+        }
+        ids.add(selectionId);
+    }
+
+    return {
+        games: removeIds(currentDocument.games, idsByCategory.get('games')),
+        backlog: removeIds(currentDocument.backlog, idsByCategory.get('backlog')),
+        dlcs: removeIds(currentDocument.dlcs, idsByCategory.get('dlcs')),
+        planning: removeIds(currentDocument.planning, idsByCategory.get('planning')),
+    };
+}, false, expectedDocument);
