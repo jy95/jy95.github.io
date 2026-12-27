@@ -12,11 +12,19 @@ import type { WatchPageProps } from './WatchPage';
 async function resolveWatchContent(id: string, type: YTUrlType) {
     // Only published content is offered by the watch routes' identifier catalogue.
     const [games, groups] = await Promise.all([loadPublishedGames(), loadDlcGroups()]);
-    const entry = [...games, ...groups.flatMap(group => group.dlcs)].find(game => {
+    const matches = (game: Parameters<typeof extractGameCardProps>[0]) => {
         const identity = extractGameCardProps(game);
         return identity.id === id && identity.url_type === type;
-    });
-    return entry ? toPublishedGame(entry) : undefined;
+    };
+    const game = games.find(matches);
+    if (game) return toPublishedGame(game);
+
+    for (const group of groups) {
+        const dlc = group.dlcs.find(matches);
+        if (dlc) return toPublishedGame(dlc);
+    }
+
+    return undefined;
 }
 
 export async function watchMetadata({ params }: WatchPageProps, type: YTUrlType): Promise<Metadata> {
