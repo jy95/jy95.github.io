@@ -173,8 +173,8 @@ export const removeSelections = (
 
     return {
         games: currentDocument.games.filter(id => !games.has(id)),
-        dlcs: currentDocument.dlcs.filter(id => !dlcs.has(id)),
         backlog: currentDocument.backlog.filter(id => !backlog.has(id)),
+        dlcs: currentDocument.dlcs.filter(id => !dlcs.has(id)),
         planning: currentDocument.planning.filter(id => !planning.has(id)),
     };
 }, false, expectedDocument);
