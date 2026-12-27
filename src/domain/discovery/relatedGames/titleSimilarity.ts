@@ -12,14 +12,17 @@ export function titleBigrams(title: string): string[] {
 export function diceCoefficient(left: string[], right: string[]): number {
     if (left.length === 0 || right.length === 0) return 0;
 
-    const unmatched = [...right];
+    const remaining = new Map<string, number>();
+    for (const bigram of right) {
+        remaining.set(bigram, (remaining.get(bigram) ?? 0) + 1);
+    }
+
     let shared = 0;
-
     for (const bigram of left) {
-        const position = unmatched.indexOf(bigram);
-        if (position === -1) continue;
+        const count = remaining.get(bigram) ?? 0;
+        if (count === 0) continue;
 
-        unmatched.splice(position, 1);
+        remaining.set(bigram, count - 1);
         shared += 1;
     }
 
