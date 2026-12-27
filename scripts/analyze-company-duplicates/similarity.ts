@@ -34,7 +34,9 @@ function jaroSimilarity(a: string, b: string): number {
     if (!matches.length) return 0;
 
     const leftMatches = matches.map(match => a[match.left]);
-    const rightMatches = matches.map(match => b[match.right]);
+    const rightMatches = [...matches]
+        .sort((first, second) => first.right - second.right)
+        .map(match => b[match.right]);
     const transpositions = leftMatches.filter((character, index) => character !== rightMatches[index]).length / 2;
     const matchRatio = matches.length / a.length + matches.length / b.length;
     const transpositionRatio = (matches.length - transpositions) / matches.length;
@@ -54,16 +56,17 @@ export function jaroWinkler(a: string, b: string): number {
 function tokenContainment(a: string, b: string): number {
     const left = new Set(a.split(" ").filter(Boolean));
     const right = new Set(b.split(" ").filter(Boolean));
-    const smaller = Math.min(left.size, right.size);
+    const smaller = left.size <= right.size ? left : right;
+    const larger = smaller === left ? right : left;
 
-    if (!smaller) return 0;
+    if (!smaller.size) return 0;
 
     let shared = 0;
-    for (const token of left) {
-        if (right.has(token)) shared++;
+    for (const token of smaller) {
+        if (larger.has(token)) shared++;
     }
 
-    return shared / smaller;
+    return shared / smaller.size;
 }
 
 function prefixRatio(a: string, b: string): number {
