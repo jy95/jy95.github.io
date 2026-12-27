@@ -152,28 +152,6 @@ export const addSelection = (importedSelection: SelectionDocument) =>
 
 export const clearSelection = () => updateSelectionDocument(emptySelection, true);
 
-// Keep category updates explicit instead of assigning through an untrusted object key.
-function removeSelectionId(
-    selection: SelectionDocument,
-    category: SelectionCategory,
-    selectionId: string
-): SelectionDocument {
-    switch (category) {
-        case 'games':
-            return { ...selection, games: selection.games.filter(id => id !== selectionId) };
-        case 'backlog':
-            return { ...selection, backlog: selection.backlog.filter(id => id !== selectionId) };
-        case 'dlcs':
-            return { ...selection, dlcs: selection.dlcs.filter(id => id !== selectionId) };
-        case 'planning':
-            return { ...selection, planning: selection.planning.filter(id => id !== selectionId) };
-        default: {
-            const unhandledCategory: never = category;
-            return unhandledCategory;
-        }
-    }
-}
-
 function removeIds(ids: string[], idsToRemove?: ReadonlySet<string>): string[] {
     return idsToRemove ? ids.filter(id => !idsToRemove.has(id)) : ids;
 }
