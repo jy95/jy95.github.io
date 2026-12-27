@@ -116,7 +116,7 @@ export function formatMarkdown(report: CompanyDuplicateAnalysisReport): string {
         "",
         formatAmbiguous(report),
         "",
-    ].join("\n") + "\n";
+    ].join("\n") + `\n`;
 }
 
 export function writeReport(report: CompanyDuplicateAnalysisReport): void {
