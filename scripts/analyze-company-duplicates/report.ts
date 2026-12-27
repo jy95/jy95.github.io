@@ -72,8 +72,8 @@ function formatAliases(report: CompanyDuplicateAnalysisReport): string {
 function formatAmbiguous(report: CompanyDuplicateAnalysisReport): string {
     if (!report.ambiguousCandidates.length) return "## Ambiguous candidate groups\n\nNone.";
 
-    const entries = report.ambiguousCandidates.map(group => [
-        "### Review required",
+    const entries = report.ambiguousCandidates.map((group, index) => [
+        `### ${index + 1}. Review required`,
         "",
         ...group.companies.map(formatGroup),
         "",
@@ -116,7 +116,7 @@ export function formatMarkdown(report: CompanyDuplicateAnalysisReport): string {
         "",
         formatAmbiguous(report),
         "",
-    ].join("\n");
+    ].join("\n") + "\n";
 }
 
 export function writeReport(report: CompanyDuplicateAnalysisReport): void {
