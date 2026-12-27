@@ -15,7 +15,8 @@ export async function resolveGameDetailsFor(
             return game ? { source: "published", game: toPublishedGame(game) } : undefined;
         }
         case "dlcs": {
-            let dlc;
+            type Dlc = Awaited<ReturnType<typeof loadDlcGroups>>[number]["dlcs"][number];
+            let dlc: Dlc | undefined;
             for (const group of await loadDlcGroups()) {
                 dlc = group.dlcs.find((entry) => extractGameCardProps(entry).id === id);
                 if (dlc) break;
