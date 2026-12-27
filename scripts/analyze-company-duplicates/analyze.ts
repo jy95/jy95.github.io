@@ -102,18 +102,6 @@ function findComponents(pairs: SimilarityCandidate[]): CompanyGroup[][] {
     return components;
 }
 
-function groupPairsByCompany(pairs: SimilarityCandidate[]): Map<CompanyGroup, SimilarityCandidate[]> {
-    const grouped = new Map<CompanyGroup, SimilarityCandidate[]>();
-
-    for (const pair of pairs) {
-        const companyPairs = grouped.get(pair.left) ?? [];
-        companyPairs.push(pair);
-        grouped.set(pair.left, companyPairs);
-    }
-
-    return grouped;
-}
-
 function highestScore(pairs: SimilarityCandidate[]): number {
     return pairs.reduce((highest, pair) => Math.max(highest, pair.score), 0);
 }
@@ -127,12 +115,12 @@ export function analyzeCompanies(
 
     const groups = createCompanyGroups(companies);
     const pairs = findSimilarPairs(groups, fuzzyScore, minFuzzyNameLength);
-    const pairsByCompany = groupPairsByCompany(pairs);
     const aliases: SimilarityCandidate[] = [];
     const ambiguous: AmbiguousCandidateGroup[] = [];
 
     for (const component of findComponents(pairs)) {
-        const componentPairs = component.flatMap(company => pairsByCompany.get(company) ?? []);
+        const componentCompanies = new Set(component);
+        const componentPairs = pairs.filter(pair => componentCompanies.has(pair.left));
 
         if (component.length === 2) {
             aliases.push(...componentPairs);
