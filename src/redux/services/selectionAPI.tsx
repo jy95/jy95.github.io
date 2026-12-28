@@ -22,16 +22,7 @@ function getCategoryIdentifiers(
     document: SelectionDocument,
     category: SelectionCategory
 ): SelectionIdentifier[] {
-    switch (category) {
-        case 'games':
-            return document.games.map(selectionId => ({ category, selectionId }));
-        case 'backlog':
-            return document.backlog.map(selectionId => ({ category, selectionId }));
-        case 'dlcs':
-            return document.dlcs.map(selectionId => ({ category, selectionId }));
-        case 'planning':
-            return document.planning.map(selectionId => ({ category, selectionId }));
-    }
+    return document[category].map(selectionId => ({ category, selectionId }));
 }
 
 function getSelectionIdentifiers(document: SelectionDocument): SelectionIdentifier[] {
