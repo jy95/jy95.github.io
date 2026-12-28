@@ -365,6 +365,9 @@ describe('database queries and cleanup', () => {
 
     it('Output processing fails is reported', async () => {
         
+        const db = createDatabase();
+        vi.mocked(openDatabase).mockReturnValue(db);
+
         vi.mocked(mkdir).mockRejectedValue(
             new Error('Permission denied'),
         );
