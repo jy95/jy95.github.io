@@ -20,14 +20,14 @@ class SelectionFetchError extends Error {
 
 function getSelectionIdentifiers(document: SelectionDocument): SelectionIdentifier[] {
     const identifiersByCategory = {
-        games: document.games,
-        backlog: document.backlog,
-        dlcs: document.dlcs,
-        planning: document.planning,
-    } satisfies Record<SelectionCategory, readonly string[]>;
+        games: ['games', document.games],
+        backlog: ['backlog', document.backlog],
+        dlcs: ['dlcs', document.dlcs],
+        planning: ['planning', document.planning],
+    } satisfies { [K in SelectionCategory]: readonly [K, readonly string[]] };
 
-    return SELECTION_CATEGORIES.flatMap(category =>
-        identifiersByCategory[category].map(selectionId => ({ category, selectionId }))
+    return Object.values(identifiersByCategory).flatMap(([category, selectionIds]) =>
+        selectionIds.map(selectionId => ({ category, selectionId }))
     );
 }
 
