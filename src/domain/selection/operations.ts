@@ -32,14 +32,14 @@ function toggleIdInList(selectionIds: string[], selectionId: string): string[] {
 type SelectionToggle = (document: SelectionDocument, selectionId: string) => SelectionDocument;
 
 const SELECTION_TOGGLE_HANDLERS = {
-    games: (document: SelectionDocument, id: string) => ({ ...document, games: toggleIdInList(document.games, id) }),
-    backlog: (document: SelectionDocument, id: string) => ({ ...document, backlog: toggleIdInList(document.backlog, id) }),
-    dlcs: (document: SelectionDocument, id: string) => ({ ...document, dlcs: toggleIdInList(document.dlcs, id) }),
-    planning: (document: SelectionDocument, id: string) => ({ ...document, planning: toggleIdInList(document.planning, id) }),
-} satisfies Record<SelectionCategory, SelectionToggle>;
+    games: ['games', (document: SelectionDocument, id: string) => ({ ...document, games: toggleIdInList(document.games, id) })],
+    backlog: ['backlog', (document: SelectionDocument, id: string) => ({ ...document, backlog: toggleIdInList(document.backlog, id) })],
+    dlcs: ['dlcs', (document: SelectionDocument, id: string) => ({ ...document, dlcs: toggleIdInList(document.dlcs, id) })],
+    planning: ['planning', (document: SelectionDocument, id: string) => ({ ...document, planning: toggleIdInList(document.planning, id) })],
+} satisfies { [K in SelectionCategory]: readonly [K, SelectionToggle] };
 
 const SELECTION_TOGGLES = new Map<SelectionCategory, SelectionToggle>(
-    SELECTION_CATEGORIES.map(category => [category, SELECTION_TOGGLE_HANDLERS[category]] as const)
+    Object.values(SELECTION_TOGGLE_HANDLERS)
 );
 
 /** Toggles one ID in one category without mutating the original selection document. */
