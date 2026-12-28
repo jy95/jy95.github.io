@@ -25,6 +25,57 @@ interface Props {
   mini?: boolean;
 }
 
+type ActivePathArgs = {
+  selectedPath?: string | null;
+  navigation?: Item[];
+  item: Item;
+  pathname: string;
+  parentPath: string;
+};
+
+function getActivePath({ selectedPath, navigation, item, pathname, parentPath }: ActivePathArgs) {
+  if (selectedPath !== undefined) return selectedPath;
+  return selectedNavigationPath(navigation ?? [item], pathname, navigation ? "" : parentPath);
+}
+
+function useGroupOpenState(isChildActive: boolean, activePath: string | null | undefined) {
+  const [open, setOpen] = useState(isChildActive);
+  const [previousActivePath, setPreviousActivePath] = useState(activePath);
+
+  if (previousActivePath !== activePath) {
+    setPreviousActivePath(activePath);
+    if (isChildActive) setOpen(true);
+  }
+
+  return [open, setOpen] as const;
+}
+
+function NavigationSection({ title, mini }: { title: string; mini: boolean }) {
+  return mini
+    ? <Divider component="li" sx={{ my: 1 }} />
+    : <ListSubheader disableSticky>{title}</ListSubheader>;
+}
+
+type ChildListProps = {
+  id: string;
+  children: Item[];
+  itemPath: string;
+  activePath: string | null | undefined;
+  mini: boolean;
+};
+
+function NavigationChildList({ id, children, itemPath, activePath, mini }: ChildListProps) {
+  return (
+    <List id={id} sx={{ p: 0, mb: 0.5, pl: mini ? 0 : 2,
+      width: "100%", maxWidth: "100%", boxSizing: "border-box" }}>
+      {children.map(child => (
+        <NavigationGroup key={navigationKey(child, itemPath)} mini={false} selectedPath={activePath ?? null}
+          item={child} parentPath={itemPath} />
+      ))}
+    </List>
+  );
+}
+
 export default function NavigationGroup({ item, parentPath = "", selectedPath, mini }: Props) {
   const pathname = usePathname();
   const { drawerOpen = true, navigation } = useAppContext();
@@ -38,34 +89,25 @@ export default function NavigationGroup({ item, parentPath = "", selectedPath, m
   const itemPath = resolveNavigationPath(item, parentPath);
   const children = item.children ?? [];
   const hasChildren = children.length > 0;
-
-  const activePath = selectedPath === undefined
-    ? selectedNavigationPath(navigation ?? [item], pathname, navigation ? '' : parentPath)
-    : selectedPath;
-  const isChildActive = hasChildren && leafPaths(children, itemPath).includes(activePath ?? '');
-  const [open, setOpen] = useState(isChildActive);
-  const [previousActivePath, setPreviousActivePath] = useState(activePath);
-  if (previousActivePath !== activePath) {
-    setPreviousActivePath(activePath);
-    if (isChildActive) setOpen(true);
-  }
+  const activePath = getActivePath({ selectedPath, navigation, item, pathname, parentPath });
+  const isChildActive = hasChildren && leafPaths(children, itemPath).includes(activePath ?? "");
+  const [open, setOpen] = useGroupOpenState(isChildActive, activePath);
   const isToggle = hasChildren && !isMini;
   const isSelected = hasChildren ? isChildActive : activePath === itemPath;
   const Badge = item.badge;
 
-  if (item.kind === 'section') {
-    return isMini ? <Divider component="li" sx={{ my: 1 }} /> :
-      <ListSubheader disableSticky>{t(item.titleKey)}</ListSubheader>;
+  if (item.kind === "section") {
+    return <NavigationSection title={t(item.titleKey)} mini={isMini} />;
   }
 
   const childList = (
-    <List id={childrenId} sx={{ p: 0, mb: 0.5, pl: isMini ? 0 : 2,
-      width: "100%", maxWidth: "100%", boxSizing: "border-box" }}>
-      {children.map(child => (
-        <NavigationGroup key={navigationKey(child, itemPath)} mini={false} selectedPath={activePath ?? null}
-          item={child} parentPath={itemPath} />
-      ))}
-    </List>
+    <NavigationChildList
+      id={childrenId}
+      children={children}
+      itemPath={itemPath}
+      activePath={activePath}
+      mini={isMini}
+    />
   );
 
   return (
