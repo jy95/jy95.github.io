@@ -10,16 +10,16 @@ type GamesQueryArgs = {
 }
 type GameDetailsQueryArgs = { id: string; resource: GameDetailsResource };
 
-const GAME_DETAILS_ENDPOINTS: Record<GameDetailsResource, string> = {
-    games: '/games',
-    dlcs: '/dlcs/items',
-    planning: '/planning',
-    backlog: '/backlog',
-};
+const GAME_DETAILS_ENDPOINTS: ReadonlyMap<GameDetailsResource, string> = new Map([
+    ['games', '/games'],
+    ['dlcs', '/dlcs/items'],
+    ['planning', '/planning'],
+    ['backlog', '/backlog'],
+]);
 
 function gameDetailsUrl({ id, resource }: GameDetailsQueryArgs) {
     const encodedId = encodeURIComponent(id);
-    return `${GAME_DETAILS_ENDPOINTS[resource]}/${encodedId}`;
+    return `${GAME_DETAILS_ENDPOINTS.get(resource)!}/${encodedId}`;
 }
 
 export const gamesAPI = api.injectEndpoints({
