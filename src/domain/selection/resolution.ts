@@ -27,14 +27,14 @@ export function resolveSelection(
     const missing: SelectionIdentifier[] = [];
 
     const identifiersByCategory = {
-        games: document.games,
-        backlog: document.backlog,
-        dlcs: document.dlcs,
-        planning: document.planning,
-    } satisfies Record<SelectionCategory, readonly string[]>;
+        games: ['games', document.games],
+        backlog: ['backlog', document.backlog],
+        dlcs: ['dlcs', document.dlcs],
+        planning: ['planning', document.planning],
+    } satisfies { [K in SelectionCategory]: readonly [K, readonly string[]] };
 
-    for (const category of SELECTION_CATEGORIES) {
-        for (const selectionId of identifiersByCategory[category]) {
+    for (const [category, selectionIds] of Object.values(identifiersByCategory)) {
+        for (const selectionId of selectionIds) {
             const entry = byKey.get(`${category}:${selectionId}`);
 
             if (entry) {
