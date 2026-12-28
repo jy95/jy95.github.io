@@ -2,6 +2,7 @@
 
 // React / Next.js / third-party libraries
 import { useId, useState } from "react";
+import type { Dispatch, ReactNode, SetStateAction } from "react";
 import { useTranslations } from "next-intl";
 
 import Divider from "@mui/material/Divider";
@@ -86,14 +87,15 @@ type GroupItemProps = {
   isSelected: boolean;
   isToggle: boolean;
   open: boolean;
-  setOpen: (update: (value: boolean) => boolean) => void;
+  setOpen: Dispatch<SetStateAction<boolean>>;
+  hint?: string;
   childrenId: string;
-  childList: React.ReactNode;
+  childList: ReactNode;
 };
 
 function NavigationGroupItem({
   item, title, itemPath, badgeDescriptionId, isMini, hasChildren, isSelected,
-  isToggle, open, setOpen, childrenId, childList,
+  isToggle, open, setOpen, childrenId, childList, hint,
 }: GroupItemProps) {
   const Badge = item.badge;
 
@@ -104,7 +106,7 @@ function NavigationGroupItem({
         icon={item.icon}
         badge={Badge ? <Badge descriptionId={badgeDescriptionId} /> : undefined}
         badgeDescriptionId={Badge ? badgeDescriptionId : undefined}
-        hint={item.hintKey ? titleForHint(item) : undefined}
+        hint={hint}
         href={hasChildren ? undefined : itemPath}
         selected={isSelected}
         onClick={isToggle ? () => { setOpen(value => !value); } : undefined}
@@ -123,9 +125,6 @@ function NavigationGroupItem({
   );
 }
 
-function titleForHint(item: Item) {
-  return item.hintKey ? item.hintKey : undefined;
-}
 
 export default function NavigationGroup({ item, parentPath = "", selectedPath, mini }: Props) {
   const pathname = usePathname();
@@ -164,6 +163,7 @@ export default function NavigationGroup({ item, parentPath = "", selectedPath, m
     <NavigationGroupItem
       item={item}
       title={t(item.titleKey)}
+      hint={item.hintKey ? t(item.hintKey) : undefined}
       itemPath={itemPath}
       badgeDescriptionId={badgeDescriptionId}
       isMini={isMini}
