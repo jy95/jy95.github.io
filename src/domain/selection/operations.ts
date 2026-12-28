@@ -30,7 +30,7 @@ function toggleIdInList(selectionIds: string[], selectionId: string): string[] {
 
 type SelectionToggle = (document: SelectionDocument, selectionId: string) => SelectionDocument;
 
-const SELECTION_TOGGLES: ReadonlyMap<SelectionCategory, SelectionToggle> = new Map([
+const SELECTION_TOGGLES: ReadonlyMap<SelectionCategory, SelectionToggle> = new Map<SelectionCategory, SelectionToggle>([
     ['games', (document, id) => ({ ...document, games: toggleIdInList(document.games, id) })],
     ['backlog', (document, id) => ({ ...document, backlog: toggleIdInList(document.backlog, id) })],
     ['dlcs', (document, id) => ({ ...document, dlcs: toggleIdInList(document.dlcs, id) })],
