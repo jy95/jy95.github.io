@@ -1,4 +1,4 @@
-import { openDatabase, withDatabase } from './common/db';
+import { withDatabase } from './common/db';
 
 import type { Database as SQLDatabase } from 'better-sqlite3';
 
