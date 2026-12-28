@@ -6,7 +6,7 @@ type GameDetailRoute = {
     href: (id: string) => Href;
 };
 
-const GAME_DETAIL_ROUTES: ReadonlyMap<SelectionCategory, GameDetailRoute> = new Map([
+const GAME_DETAIL_ROUTES: ReadonlyMap<SelectionCategory, GameDetailRoute> = new Map<SelectionCategory, GameDetailRoute>([
     ["games", { path: "/games", href: id => ({ pathname: "/games/[id]", params: { id } }) }],
     ["dlcs", { path: "/dlcs", href: id => ({ pathname: "/dlcs/[id]", params: { id } }) }],
     ["planning", { path: "/planning", href: id => ({ pathname: "/planning/[id]", params: { id } }) }],
