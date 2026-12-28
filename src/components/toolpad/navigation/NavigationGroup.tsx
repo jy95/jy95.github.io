@@ -63,7 +63,7 @@ function isGroupSelected(hasChildren: boolean, isChildActive: boolean, activePat
   return hasChildren ? isChildActive : activePath === itemPath;
 }
 
-function getGroupHint(item: Item, translate: (key: string) => string) {
+function getGroupHint(item: Item, translate: (key: NonNullable<Item['hintKey']>) => string) {
   return item.hintKey ? translate(item.hintKey) : undefined;
 }
 
