@@ -1,5 +1,4 @@
 import type { BaseQueryApi, FetchBaseQueryError } from '@reduxjs/toolkit/query';
-import { SELECTION_CATEGORIES } from '@/domain/selection/categories';
 import type { SelectionCategory, SelectionDocument, SelectionEntry, SelectionFileData } from '@/domain/selection/types';
 import { api } from './api';
 
@@ -19,8 +18,15 @@ class SelectionFetchError extends Error {
 }
 
 function getSelectionIdentifiers(document: SelectionDocument): SelectionIdentifier[] {
-    return SELECTION_CATEGORIES.flatMap(category =>
-        document[category].map(selectionId => ({ category, selectionId }))
+    const identifiersByCategory = [
+        ['games', document.games],
+        ['backlog', document.backlog],
+        ['dlcs', document.dlcs],
+        ['planning', document.planning],
+    ] as const;
+
+    return identifiersByCategory.flatMap(([category, selectionIds]) =>
+        selectionIds.map(selectionId => ({ category, selectionId }))
     );
 }
 
