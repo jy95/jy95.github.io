@@ -74,9 +74,6 @@ function printGamesWithIds(games: GameRow[]): void {
  * Opens a shared database connection and fetches data using separate functions for all years.
  */
 async function findMatchingPlaylistsAndVideos(): Promise<void> {
-    // Open the database connection
-    const db = openDatabase({ readonly: true });
-
     await withDatabase({ readonly: true }, (db) => {
 
         console.log(`\nFetching games for all provided years: ${[...yearsToMatch].join(', ')}...\n`);
