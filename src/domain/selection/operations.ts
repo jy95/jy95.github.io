@@ -1,4 +1,3 @@
-import { SELECTION_CATEGORIES } from './categories';
 import type { SelectionCategory, SelectionDocument } from './types';
 
 /** Removes duplicate IDs without changing their first-seen order. */
@@ -29,16 +28,22 @@ function toggleIdInList(selectionIds: string[], selectionId: string): string[] {
         : [...selectionIds, selectionId];
 }
 
+type SelectionToggle = (document: SelectionDocument, selectionId: string) => SelectionDocument;
+
+const SELECTION_TOGGLES: ReadonlyMap<SelectionCategory, SelectionToggle> = new Map([
+    ['games', (document, id) => ({ ...document, games: toggleIdInList(document.games, id) })],
+    ['backlog', (document, id) => ({ ...document, backlog: toggleIdInList(document.backlog, id) })],
+    ['dlcs', (document, id) => ({ ...document, dlcs: toggleIdInList(document.dlcs, id) })],
+    ['planning', (document, id) => ({ ...document, planning: toggleIdInList(document.planning, id) })],
+]);
+
 /** Toggles one ID in one category without mutating the original selection document. */
 export function toggleSelectionId(
     selectionDocument: SelectionDocument,
     category: SelectionCategory,
     selectionId: string
 ): SelectionDocument {
-    return {
-        ...selectionDocument,
-        [category]: toggleIdInList(selectionDocument[category], selectionId),
-    };
+    return SELECTION_TOGGLES.get(category)?.(selectionDocument, selectionId) ?? selectionDocument;
 }
 
 export const isSelectionEmpty = (selectionDocument: SelectionDocument): boolean =>
