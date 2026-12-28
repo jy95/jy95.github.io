@@ -1,27 +1,26 @@
 import type { SelectionCategory } from "@/domain/selection/types";
 import type { Href } from "@/i18n/routing";
 
-const GAME_DETAIL_PATHS: Record<SelectionCategory, string> = {
-    games: "/games",
-    dlcs: "/dlcs",
-    planning: "/planning",
-    backlog: "/backlog",
+type GameDetailRoute = {
+    path: string;
+    href: (id: string) => Href;
 };
 
+const GAME_DETAIL_ROUTES: ReadonlyMap<SelectionCategory, GameDetailRoute> = new Map([
+    ["games", { path: "/games", href: id => ({ pathname: "/games/[id]", params: { id } }) }],
+    ["dlcs", { path: "/dlcs", href: id => ({ pathname: "/dlcs/[id]", params: { id } }) }],
+    ["planning", { path: "/planning", href: id => ({ pathname: "/planning/[id]", params: { id } }) }],
+    ["backlog", { path: "/backlog", href: id => ({ pathname: "/backlog/[id]", params: { id } }) }],
+]);
+
 export function gameDetailPath(resource: SelectionCategory, id: string): string {
-    const encodedId = encodeURIComponent(id);
-    return `${GAME_DETAIL_PATHS[resource]}/${encodedId}`;
+    return `${GAME_DETAIL_ROUTES.get(resource)!.path}/${encodeURIComponent(id)}`;
 }
 
 export function gameDetailHref(category: SelectionCategory, id: string): Href {
-    switch (category) {
-        case "games": return { pathname: "/games/[id]", params: { id } };
-        case "dlcs": return { pathname: "/dlcs/[id]", params: { id } };
-        case "planning": return { pathname: "/planning/[id]", params: { id } };
-        case "backlog": return { pathname: "/backlog/[id]", params: { id } };
-    }
+    return GAME_DETAIL_ROUTES.get(category)!.href(id);
 }
 
 export function isGameDetailPathname(pathname: string): boolean {
-    return /^\/(?:fr\/|en\/)?(?:games\/(?!series(?:\/|$)|dlcs(?:\/|$)|random(?:\/|$))[^/]+|dlcs\/[^/]+|planning\/[^/]+|backlog\/[^/]+)\/?$/.test(pathname);
+    return /^\\/(?:fr\\/|en\\/)?(?:games\\/(?!series(?:\\/|$)|dlcs(?:\\/|$)|random(?:\\/|$))[^/]+|dlcs\\/[^/]+|planning\\/[^/]+|backlog\\/[^/]+)\\/?$/.test(pathname);
 }
