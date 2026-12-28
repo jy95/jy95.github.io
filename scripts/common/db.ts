@@ -27,3 +27,20 @@ export function getDatabasePath(): string {
 export function openDatabase(options: Options = { verbose: console.log }): Database.Database {
     return new Database(getDatabasePath(), options);
 }
+
+/**
+ * Opens the database, runs `fn`, and guarantees
+ * `db.close()` even if `fn` throws or rejects.
+ */
+export async function withDatabase<T>(
+    options: Options,
+    fn: (db: Database.Database) => T | Promise<T>,
+) : Promise<T> {
+
+    const db = openDatabase(options);
+    try {
+        return await fn(db);
+    } finally {
+        db.close();
+    }
+}

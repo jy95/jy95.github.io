@@ -311,17 +311,11 @@ export async function writeSeriesCover(
     }
 }
 
-export async function generateSeriesCovers(): Promise<void> {
+export async function generateSeriesCovers() {
     // loadSeries closes the database before filesystem processing starts.
     const series = loadSeries();
-
-    for (const serie of series) {
-        await writeSeriesCover(serie);
-
-        console.log(
-            `Generated cover for series ${serie.id} (${serie.name})`,
-        );
-    }
+    const promises = series.map(s => writeSeriesCover(s));
+    return await Promise.allSettled(promises);
 }
 
 // Importing this module does not open the database or generate files.

@@ -51,8 +51,8 @@ function dropViews(db: Database, views: ViewDefinition[]): void {
  * Executes CREATE VIEW statements in forward dependency order (e.g., 01 -> 13).
  */
 function createViews(db: Database, views: ViewDefinition[]): void {
-  for (let i = 0; i < views.length; i++) {
-    db.exec(`CREATE VIEW "${views[i].name}" AS\n${views[i].body}`);
+  for (const view of views) {
+    db.exec(`CREATE VIEW "${view.name}" AS\n${view.body}`);
   }
 }
 
