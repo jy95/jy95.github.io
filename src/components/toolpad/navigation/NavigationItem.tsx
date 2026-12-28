@@ -53,20 +53,15 @@ const miniCaptionSx = {
   maxWidth: MINI_DRAWER_WIDTH - 28,
 } as const;
 
-export default function NavigationItem(props: NavItemProps) {
-  const { title, icon, badge, hint, href, selected, hasChildren = false, expanded = false } = props;
-  const { drawerOpen = true } = useAppContext();
-  const isMini = props.mini ?? !drawerOpen;
-  const hintId = useId();
-  const [anchor, setAnchor] = useState<HTMLElement | null>(null);
-  const [open, setOpen] = useState(false);
+type ItemContentProps = Pick<NavItemProps, "title" | "icon" | "badge" | "hint" | "hasChildren" | "expanded"> & {
+  isMini: boolean;
+  hintId: string;
+};
 
-  const hasPopup = isMini && hasChildren && Boolean(props.miniPopoverContent);
-  const popupOpen = hasPopup && open;
-
-  const describedBy = [!isMini && hint ? hintId : undefined, props.badgeDescriptionId].filter(Boolean).join(" ") || undefined;
-
-  const content = (
+function NavigationItemContent({
+  title, icon, badge, hint, hasChildren = false, expanded = false, isMini, hintId,
+}: ItemContentProps) {
+  return (
     <>
       <Box sx={isMini ? miniIconSx : { flexShrink: 0 }}>
         <ListItemIcon sx={{ justifyContent: "center", minWidth: 34 }}>
@@ -94,13 +89,104 @@ export default function NavigationItem(props: NavItemProps) {
       )}
     </>
   );
+}
 
+type ItemControlProps = {
+  href?: string;
+  title: string;
+  selected: boolean;
+  describedBy?: string;
+  isMini: boolean;
+  hasChildren: boolean;
+  popupOpen: boolean;
+  expanded: boolean;
+  controlsId?: string;
+  onClick?: () => void;
+  openPopup: () => void;
+  setAnchor: (element: HTMLElement | null) => void;
+  children: ReactNode;
+};
+
+function NavigationItemControl({
+  href, title, selected, describedBy, isMini, hasChildren, popupOpen, expanded,
+  controlsId, onClick, openPopup, setAnchor, children,
+}: ItemControlProps) {
   const common = {
     "aria-label": title,
     "aria-describedby": describedBy,
     selected,
     sx: { ...buttonSx, minHeight: isMini ? 60 : 48 },
   };
+
+  if (href) {
+    return (
+      <ListItemButton component={Link} href={href as Href} aria-current={selected ? "page" : undefined} {...common}>
+        {children}
+      </ListItemButton>
+    );
+  }
+
+  return (
+    <ListItemButton
+      component="button"
+      type="button"
+      ref={setAnchor}
+      aria-expanded={hasChildren ? (isMini ? popupOpen : expanded) : undefined}
+      aria-controls={hasChildren ? controlsId : undefined}
+      onClick={isMini && hasChildren ? openPopup : onClick}
+      {...common}
+    >
+      {children}
+    </ListItemButton>
+  );
+}
+
+type MiniPopoverProps = {
+  open: boolean;
+  anchor: HTMLElement | null;
+  title: string;
+  content?: ReactNode;
+  close: () => void;
+};
+
+function MiniNavigationPopover({ open, anchor, title, content, close }: MiniPopoverProps) {
+  return (
+    <Popper keepMounted open={open} anchorEl={anchor} placement="right-start"
+      sx={{ zIndex: theme => theme.zIndex.drawer + 2, pl: 0.75 }}>
+      <Paper component="nav" aria-label={title} elevation={1}
+        sx={{ py: 0.5, width: 300, maxWidth: "85vw", boxSizing: "border-box",
+          maxHeight: "80vh", overflowX: "hidden", overflowY: "auto" }}
+        onClick={event => event.target instanceof Element && event.target.closest("a") && close()}>
+        {content}
+      </Paper>
+    </Popper>
+  );
+}
+
+export default function NavigationItem(props: NavItemProps) {
+  const { title, icon, badge, hint, href, selected, hasChildren = false, expanded = false } = props;
+  const { drawerOpen = true } = useAppContext();
+  const isMini = props.mini ?? !drawerOpen;
+  const hintId = useId();
+  const [anchor, setAnchor] = useState<HTMLElement | null>(null);
+  const [open, setOpen] = useState(false);
+
+  const hasPopup = isMini && hasChildren && Boolean(props.miniPopoverContent);
+  const popupOpen = hasPopup && open;
+  const describedBy = [!isMini && hint ? hintId : undefined, props.badgeDescriptionId].filter(Boolean).join(" ") || undefined;
+
+  const content = (
+    <NavigationItemContent
+      title={title}
+      icon={icon}
+      badge={badge}
+      hint={hint}
+      hasChildren={hasChildren}
+      expanded={expanded}
+      isMini={isMini}
+      hintId={hintId}
+    />
+  );
 
   return (
     <ClickAwayListener onClickAway={() => { setOpen(false); }}>
@@ -110,34 +196,30 @@ export default function NavigationItem(props: NavItemProps) {
         onMouseLeave={() => { setOpen(false); }}
         onKeyDown={event => event.key === "Escape" && setOpen(false)}
       >
-        {href ? (
-          <ListItemButton component={Link} href={href as Href} aria-current={selected ? "page" : undefined} {...common}>
-            {content}
-          </ListItemButton>
-        ) : (
-          <ListItemButton
-            component="button"
-            type="button"
-            ref={setAnchor}
-            aria-expanded={hasChildren ? (isMini ? popupOpen : expanded) : undefined}
-            aria-controls={hasChildren ? props.controlsId : undefined}
-            onClick={hasPopup ? () => { setOpen(true); } : props.onClick}
-            {...common}
-          >
-            {content}
-          </ListItemButton>
-        )}
-
+        <NavigationItemControl
+          href={href}
+          title={title}
+          selected={selected}
+          describedBy={describedBy}
+          isMini={isMini}
+          hasChildren={hasChildren}
+          popupOpen={popupOpen}
+          expanded={expanded}
+          controlsId={props.controlsId}
+          onClick={props.onClick}
+          openPopup={() => { setOpen(true); }}
+          setAnchor={setAnchor}
+        >
+          {content}
+        </NavigationItemControl>
         {hasPopup && (
-          <Popper keepMounted open={popupOpen} anchorEl={anchor} placement="right-start"
-            sx={{ zIndex: theme => theme.zIndex.drawer + 2, pl: 0.75 }}>
-            <Paper component="nav" aria-label={title} elevation={1}
-              sx={{ py: 0.5, width: 300, maxWidth: "85vw", boxSizing: "border-box",
-                maxHeight: "80vh", overflowX: "hidden", overflowY: "auto" }}
-              onClick={event => event.target instanceof Element && event.target.closest("a") && setOpen(false)}>
-              {props.miniPopoverContent}
-            </Paper>
-          </Popper>
+          <MiniNavigationPopover
+            open={popupOpen}
+            anchor={anchor}
+            title={title}
+            content={props.miniPopoverContent}
+            close={() => { setOpen(false); }}
+          />
         )}
       </ListItem>
     </ClickAwayListener>
