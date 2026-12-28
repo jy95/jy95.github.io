@@ -1,4 +1,5 @@
 import { emptySelection } from '@/domain/selection/operations';
+import type { SelectionCategory } from '@/domain/selection/types';
 import * as initialStore from './store';
 
 let store: typeof initialStore;
@@ -213,4 +214,16 @@ it('preserves empty document identity when invalid metadata changes', () => {
     window.dispatchEvent(new StorageEvent('storage', { key: store.SELECTION_STORAGE_KEY, storageArea: localStorage }));
     expect(store.getSelectionSnapshot().invalid).toBe(false);
     expect(store.getSelectionSnapshot().document).toBe(document);
+});
+
+
+it('ignores prototype properties when removing selections', () => {
+    store.addSelection({ ...emptySelection(), games: ['saved'] });
+    const expectedDocument = store.getSelectionSnapshot().document;
+
+    expect(store.removeSelections([
+        { category: '__proto__' as SelectionCategory, selectionId: 'saved' },
+    ], expectedDocument)).toBe(true);
+    expect(store.getSelectionSnapshot().document.games).toEqual(['saved']);
+    expect(Object.prototype).not.toHaveProperty('saved');
 });

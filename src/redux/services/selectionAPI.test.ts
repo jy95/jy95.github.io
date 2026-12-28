@@ -39,7 +39,13 @@ function createResponse(status: number, body: unknown) {
 afterEach(() => vi.unstubAllGlobals());
 
 it('makes one request per selected entry and preserves document order', async () => {
-    const document = { ...emptySelection(), games: ['game-2', 'game-1'], backlog: ['backlog-1'] };
+    const document = {
+        ...emptySelection(),
+        games: ['game-2', 'game-1'],
+        backlog: ['backlog-1'],
+        dlcs: ['dlc-1'],
+        planning: ['plan-1'],
+    };
     const fetchMock = vi.fn(async (input: RequestInfo | URL) => {
         const url = String(input);
         const [, category, id] = url.match(/catalog-data\/([^/]+)\/([^/]+)\.json$/) ?? [];
@@ -52,17 +58,21 @@ it('makes one request per selected entry and preserves document order', async ()
 
     const result = await fetchSelectionEntries(document, { signal: new AbortController().signal });
 
-    expect(fetchMock).toHaveBeenCalledTimes(3);
+    expect(fetchMock).toHaveBeenCalledTimes(5);
     expect(fetchMock.mock.calls.map(([url]) => String(url))).toEqual([
         '/catalog-data/games/game-2.json',
         '/catalog-data/games/game-1.json',
         '/catalog-data/backlog/backlog-1.json',
+        '/catalog-data/dlcs/dlc-1.json',
+        '/catalog-data/planning/plan-1.json',
     ]);
     expect(result).toEqual({
         data: [
             createEntry('games', 'game-2'),
             createEntry('games', 'game-1'),
             createEntry('backlog', 'backlog-1'),
+            createEntry('dlcs', 'dlc-1'),
+            createEntry('planning', 'plan-1'),
         ],
     });
 });

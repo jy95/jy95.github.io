@@ -132,6 +132,12 @@ type SelectionCategoryItem = {
     category: SelectionCategory;
 };
 
+const EMPTY_REMOVED_IDS: ReadonlySet<string> = new Set();
+
+function withoutRemovedIds(selectionIds: string[], removedIds: ReadonlySet<string> = EMPTY_REMOVED_IDS): string[] {
+    return selectionIds.filter(id => !removedIds.has(id));
+}
+
 export const toggleSelection = ({ id, category }: SelectionCategoryItem) =>
     updateSelectionDocument(currentDocument => toggleSelectionId(currentDocument, category, id));
 
@@ -149,32 +155,21 @@ export const removeSelections = (
     items: readonly SelectionIdentifier[],
     expectedDocument: SelectionDocument
 ) => updateSelectionDocument(currentDocument => {
-    const games = new Set<string>();
-    const dlcs = new Set<string>();
-    const backlog = new Set<string>();
-    const planning = new Set<string>();
+    const removedIds = new Map<SelectionCategory, Set<string>>([
+        ['games', new Set()],
+        ['backlog', new Set()],
+        ['dlcs', new Set()],
+        ['planning', new Set()],
+    ]);
 
     for (const { category, selectionId } of items) {
-        switch (category) {
-            case 'games':
-                games.add(selectionId);
-                break;
-            case 'dlcs':
-                dlcs.add(selectionId);
-                break;
-            case 'backlog':
-                backlog.add(selectionId);
-                break;
-            case 'planning':
-                planning.add(selectionId);
-                break;
-        }
+        removedIds.get(category)?.add(selectionId);
     }
 
     return {
-        games: currentDocument.games.filter(id => !games.has(id)),
-        backlog: currentDocument.backlog.filter(id => !backlog.has(id)),
-        dlcs: currentDocument.dlcs.filter(id => !dlcs.has(id)),
-        planning: currentDocument.planning.filter(id => !planning.has(id)),
+        games: withoutRemovedIds(currentDocument.games, removedIds.get('games')),
+        backlog: withoutRemovedIds(currentDocument.backlog, removedIds.get('backlog')),
+        dlcs: withoutRemovedIds(currentDocument.dlcs, removedIds.get('dlcs')),
+        planning: withoutRemovedIds(currentDocument.planning, removedIds.get('planning')),
     };
 }, false, expectedDocument);

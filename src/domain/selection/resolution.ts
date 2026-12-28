@@ -1,24 +1,11 @@
 import { SELECTION_CATEGORIES } from './categories';
-import type { SelectionDocument, SelectionEntry, SelectionIdentifier } from './types';
+import type { SelectionCategory, SelectionDocument, SelectionEntry, SelectionIdentifier } from './types';
 
 type ResolvedSelection = {
     entries: SelectionEntry[];
     displayEntries: SelectionEntry[];
     missing: SelectionIdentifier[];
 };
-
-function getCategoryIds(document: SelectionDocument, category: typeof SELECTION_CATEGORIES[number]): string[] {
-    switch (category) {
-        case 'games':
-            return document.games;
-        case 'backlog':
-            return document.backlog;
-        case 'dlcs':
-            return document.dlcs;
-        case 'planning':
-            return document.planning;
-    }
-}
 
 /**
  * Resolves a SelectionDocument against the catalogue.
@@ -39,8 +26,15 @@ export function resolveSelection(
     const displayEntries: SelectionEntry[] = [];
     const missing: SelectionIdentifier[] = [];
 
-    for (const category of SELECTION_CATEGORIES) {
-        for (const selectionId of getCategoryIds(document, category)) {
+    const identifiersByCategory = {
+        games: ['games', document.games],
+        backlog: ['backlog', document.backlog],
+        dlcs: ['dlcs', document.dlcs],
+        planning: ['planning', document.planning],
+    } satisfies { [K in SelectionCategory]: readonly [K, readonly string[]] };
+
+    for (const [category, selectionIds] of Object.values(identifiersByCategory)) {
+        for (const selectionId of selectionIds) {
             const entry = byKey.get(`${category}:${selectionId}`);
 
             if (entry) {

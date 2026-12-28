@@ -1,23 +1,28 @@
 import type { SelectionCategory } from "@/domain/selection/types";
 import type { Href } from "@/i18n/routing";
 
+type GameDetailRoute = {
+    path: string;
+    href: Exclude<Href, string>;
+};
+
+const GAME_DETAIL_ROUTES: ReadonlyMap<SelectionCategory, GameDetailRoute> = new Map<SelectionCategory, GameDetailRoute>([
+    ["games", { path: "/games", href: { pathname: "/games/[id]", params: { id: "" } } }],
+    ["dlcs", { path: "/dlcs", href: { pathname: "/dlcs/[id]", params: { id: "" } } }],
+    ["planning", { path: "/planning", href: { pathname: "/planning/[id]", params: { id: "" } } }],
+    ["backlog", { path: "/backlog", href: { pathname: "/backlog/[id]", params: { id: "" } } }],
+]);
+
+const missingGameDetailRoute = (): never => { throw new TypeError("Unknown game detail category"); };
+
 export function gameDetailPath(resource: SelectionCategory, id: string): string {
-    const encodedId = encodeURIComponent(id);
-    switch (resource) {
-        case "games": return `/games/${encodedId}`;
-        case "dlcs": return `/dlcs/${encodedId}`;
-        case "planning": return `/planning/${encodedId}`;
-        case "backlog": return `/backlog/${encodedId}`;
-    }
+    const route = GAME_DETAIL_ROUTES.get(resource) ?? missingGameDetailRoute();
+    return `${route.path}/${encodeURIComponent(id)}`;
 }
 
 export function gameDetailHref(category: SelectionCategory, id: string): Href {
-    switch (category) {
-        case "games": return { pathname: "/games/[id]", params: { id } };
-        case "dlcs": return { pathname: "/dlcs/[id]", params: { id } };
-        case "planning": return { pathname: "/planning/[id]", params: { id } };
-        case "backlog": return { pathname: "/backlog/[id]", params: { id } };
-    }
+    const route = GAME_DETAIL_ROUTES.get(category) ?? missingGameDetailRoute();
+    return { ...route.href, params: { id } } as Href;
 }
 
 export function isGameDetailPathname(pathname: string): boolean {

@@ -10,14 +10,19 @@ type GamesQueryArgs = {
 }
 type GameDetailsQueryArgs = { id: string; resource: GameDetailsResource };
 
+const GAME_DETAILS_ENDPOINTS: ReadonlyMap<GameDetailsResource, string> =
+    new Map<GameDetailsResource, string>([
+        ['games', '/games/'],
+        ['dlcs', '/dlcs/items/'],
+        ['planning', '/planning/'],
+        ['backlog', '/backlog/'],
+    ]);
+
+const missingGameDetailsEndpoint = (): never => { throw new TypeError("Unknown game detail resource"); };
+
 function gameDetailsUrl({ id, resource }: GameDetailsQueryArgs) {
-    const encodedId = encodeURIComponent(id);
-    switch (resource) {
-        case "games": return `/games/${encodedId}`;
-        case "dlcs": return `/dlcs/items/${encodedId}`;
-        case "planning": return `/planning/${encodedId}`;
-        case "backlog": return `/backlog/${encodedId}`;
-    }
+    const endpoint = GAME_DETAILS_ENDPOINTS.get(resource) ?? missingGameDetailsEndpoint();
+    return `${endpoint}${encodeURIComponent(id)}`;
 }
 
 export const gamesAPI = api.injectEndpoints({

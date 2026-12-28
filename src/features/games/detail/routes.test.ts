@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { gameDetailHref, gameDetailPath, isGameDetailPathname } from "./routes";
+import type { SelectionCategory } from "@/domain/selection/types";
 
 describe("game detail routes", () => {
     it.each([
@@ -37,4 +38,12 @@ describe("game detail routes", () => {
     ])("does not mistake a catalogue or legacy path for a detail page: %s", pathname => {
         expect(isGameDetailPathname(pathname)).toBe(false);
     });
+});
+
+
+it("does not resolve prototype properties as game-detail categories", () => {
+    const untrustedCategory = "__proto__" as SelectionCategory;
+
+    expect(() => gameDetailPath(untrustedCategory, "game-id")).toThrow();
+    expect(() => gameDetailHref(untrustedCategory, "game-id")).toThrow();
 });

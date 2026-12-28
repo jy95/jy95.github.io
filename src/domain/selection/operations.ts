@@ -1,4 +1,3 @@
-import { SELECTION_CATEGORIES } from './categories';
 import type { SelectionCategory, SelectionDocument } from './types';
 
 /** Removes duplicate IDs without changing their first-seen order. */
@@ -29,27 +28,26 @@ function toggleIdInList(selectionIds: string[], selectionId: string): string[] {
         : [...selectionIds, selectionId];
 }
 
+type SelectionToggle = (document: SelectionDocument, selectionId: string) => SelectionDocument;
+
+const SELECTION_TOGGLE_HANDLERS = {
+    games: ['games', (document: SelectionDocument, id: string) => ({ ...document, games: toggleIdInList(document.games, id) })],
+    backlog: ['backlog', (document: SelectionDocument, id: string) => ({ ...document, backlog: toggleIdInList(document.backlog, id) })],
+    dlcs: ['dlcs', (document: SelectionDocument, id: string) => ({ ...document, dlcs: toggleIdInList(document.dlcs, id) })],
+    planning: ['planning', (document: SelectionDocument, id: string) => ({ ...document, planning: toggleIdInList(document.planning, id) })],
+} satisfies { [K in SelectionCategory]: readonly [K, SelectionToggle] };
+
+const SELECTION_TOGGLES = new Map<SelectionCategory, SelectionToggle>(
+    Object.values(SELECTION_TOGGLE_HANDLERS)
+);
+
 /** Toggles one ID in one category without mutating the original selection document. */
 export function toggleSelectionId(
     selectionDocument: SelectionDocument,
     category: SelectionCategory,
     selectionId: string
 ): SelectionDocument {
-    // Keep these assignments explicit: the category keys are part of the shared-document format.
-    switch (category) {
-        case 'games':
-            return { ...selectionDocument, games: toggleIdInList(selectionDocument.games, selectionId) };
-        case 'backlog':
-            return { ...selectionDocument, backlog: toggleIdInList(selectionDocument.backlog, selectionId) };
-        case 'dlcs':
-            return { ...selectionDocument, dlcs: toggleIdInList(selectionDocument.dlcs, selectionId) };
-        case 'planning':
-            return { ...selectionDocument, planning: toggleIdInList(selectionDocument.planning, selectionId) };
-        default: {
-            const unhandledCategory: never = category;
-            return unhandledCategory;
-        }
-    }
+    return SELECTION_TOGGLES.get(category)?.(selectionDocument, selectionId) ?? selectionDocument;
 }
 
 export const isSelectionEmpty = (selectionDocument: SelectionDocument): boolean =>

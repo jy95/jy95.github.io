@@ -1,5 +1,6 @@
 import { emptySelection, mergeSelections, toggleSelectionId, hasNewSelectionIds, isSelectionEmpty } from './operations';
 import { isSelectionDocument } from './validation';
+import type { SelectionCategory } from './types';
 
 it('merges personal and imported IDs without duplicates or mutations', () => {
     const personalSelection = { ...emptySelection(), games: ['same', 'saved'] };
@@ -50,4 +51,14 @@ it.each([
 
 it('accepts a complete document containing IDs that are not in the catalogue', () => {
     expect(isSelectionDocument({ ...emptySelection(), games: ['missing'] })).toBe(true);
+});
+
+
+it('does not resolve prototype properties as selection categories', () => {
+    const document = { ...emptySelection(), games: ['saved'] };
+    const updated = toggleSelectionId(document, '__proto__' as SelectionCategory, 'polluted');
+
+    expect(updated).toBe(document);
+    expect(Object.getPrototypeOf(updated)).toBe(Object.prototype);
+    expect(Object.prototype).not.toHaveProperty('polluted');
 });
