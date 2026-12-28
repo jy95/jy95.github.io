@@ -132,8 +132,10 @@ type SelectionCategoryItem = {
     category: SelectionCategory;
 };
 
-function withoutRemovedIds(selectionIds: string[], removedIds?: ReadonlySet<string>): string[] {
-    return selectionIds.filter(id => !removedIds?.has(id));
+const EMPTY_REMOVED_IDS: ReadonlySet<string> = new Set();
+
+function withoutRemovedIds(selectionIds: string[], removedIds: ReadonlySet<string> = EMPTY_REMOVED_IDS): string[] {
+    return selectionIds.filter(id => !removedIds.has(id));
 }
 
 export const toggleSelection = ({ id, category }: SelectionCategoryItem) =>
