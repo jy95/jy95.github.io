@@ -132,10 +132,8 @@ type SelectionCategoryItem = {
     category: SelectionCategory;
 };
 
-const EMPTY_REMOVED_IDS: ReadonlySet<string> = new Set();
-
-function withoutRemovedIds(selectionIds: string[], removedIds: ReadonlySet<string>): string[] {
-    return selectionIds.filter(id => !removedIds.has(id));
+function withoutRemovedIds(selectionIds: string[], removedIds?: ReadonlySet<string>): string[] {
+    return selectionIds.filter(id => !removedIds?.has(id));
 }
 
 export const toggleSelection = ({ id, category }: SelectionCategoryItem) =>
@@ -167,9 +165,9 @@ export const removeSelections = (
     }
 
     return {
-        games: withoutRemovedIds(currentDocument.games, removedIds.get('games') ?? EMPTY_REMOVED_IDS),
-        backlog: withoutRemovedIds(currentDocument.backlog, removedIds.get('backlog') ?? EMPTY_REMOVED_IDS),
-        dlcs: withoutRemovedIds(currentDocument.dlcs, removedIds.get('dlcs') ?? EMPTY_REMOVED_IDS),
-        planning: withoutRemovedIds(currentDocument.planning, removedIds.get('planning') ?? EMPTY_REMOVED_IDS),
+        games: withoutRemovedIds(currentDocument.games, removedIds.get('games')),
+        backlog: withoutRemovedIds(currentDocument.backlog, removedIds.get('backlog')),
+        dlcs: withoutRemovedIds(currentDocument.dlcs, removedIds.get('dlcs')),
+        planning: withoutRemovedIds(currentDocument.planning, removedIds.get('planning')),
     };
 }, false, expectedDocument);
