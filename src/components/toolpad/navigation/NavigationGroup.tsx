@@ -76,6 +76,57 @@ function NavigationChildList({ id, children, itemPath, activePath, mini }: Child
   );
 }
 
+type GroupItemProps = {
+  item: Item;
+  title: string;
+  itemPath: string;
+  badgeDescriptionId: string;
+  isMini: boolean;
+  hasChildren: boolean;
+  isSelected: boolean;
+  isToggle: boolean;
+  open: boolean;
+  setOpen: (update: (value: boolean) => boolean) => void;
+  childrenId: string;
+  childList: React.ReactNode;
+};
+
+function NavigationGroupItem({
+  item, title, itemPath, badgeDescriptionId, isMini, hasChildren, isSelected,
+  isToggle, open, setOpen, childrenId, childList,
+}: GroupItemProps) {
+  const Badge = item.badge;
+
+  return (
+    <>
+      <NavigationItem
+        title={title}
+        icon={item.icon}
+        badge={Badge ? <Badge descriptionId={badgeDescriptionId} /> : undefined}
+        badgeDescriptionId={Badge ? badgeDescriptionId : undefined}
+        hint={item.hintKey ? titleForHint(item) : undefined}
+        href={hasChildren ? undefined : itemPath}
+        selected={isSelected}
+        onClick={isToggle ? () => { setOpen(value => !value); } : undefined}
+        expanded={open}
+        hasChildren={hasChildren}
+        miniPopoverContent={childList}
+        mini={isMini}
+        controlsId={hasChildren ? childrenId : undefined}
+      />
+      {isToggle && (
+        <Collapse component="li" in={open} timeout="auto" sx={{ listStyle: "none" }}>
+          {childList}
+        </Collapse>
+      )}
+    </>
+  );
+}
+
+function titleForHint(item: Item) {
+  return item.hintKey ? item.hintKey : undefined;
+}
+
 export default function NavigationGroup({ item, parentPath = "", selectedPath, mini }: Props) {
   const pathname = usePathname();
   const { drawerOpen = true, navigation } = useAppContext();
@@ -94,7 +145,6 @@ export default function NavigationGroup({ item, parentPath = "", selectedPath, m
   const [open, setOpen] = useGroupOpenState(isChildActive, activePath);
   const isToggle = hasChildren && !isMini;
   const isSelected = hasChildren ? isChildActive : activePath === itemPath;
-  const Badge = item.badge;
 
   if (item.kind === "section") {
     return <NavigationSection title={t(item.titleKey)} mini={isMini} />;
@@ -111,28 +161,19 @@ export default function NavigationGroup({ item, parentPath = "", selectedPath, m
   );
 
   return (
-    <>
-      <NavigationItem
-        title={t(item.titleKey)}
-        icon={item.icon}
-        badge={Badge ? <Badge descriptionId={badgeDescriptionId} /> : undefined}
-        badgeDescriptionId={Badge ? badgeDescriptionId : undefined}
-        hint={item.hintKey ? t(item.hintKey) : undefined}
-        href={hasChildren ? undefined : itemPath}
-        selected={isSelected}
-        onClick={isToggle ? () => { setOpen(value => !value); } : undefined}
-        expanded={open}
-        hasChildren={hasChildren}
-        miniPopoverContent={childList}
-        mini={isMini}
-        controlsId={hasChildren ? childrenId : undefined}
-      />
-
-      {isToggle && (
-        <Collapse component="li" in={open} timeout="auto" sx={{ listStyle: "none" }}>
-          {childList}
-        </Collapse>
-      )}
-    </>
+    <NavigationGroupItem
+      item={item}
+      title={t(item.titleKey)}
+      itemPath={itemPath}
+      badgeDescriptionId={badgeDescriptionId}
+      isMini={isMini}
+      hasChildren={hasChildren}
+      isSelected={isSelected}
+      isToggle={isToggle}
+      open={open}
+      setOpen={setOpen}
+      childrenId={childrenId}
+      childList={childList}
+    />
   );
 }
