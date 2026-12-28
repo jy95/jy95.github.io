@@ -13,12 +13,16 @@ const GAME_DETAIL_ROUTES: ReadonlyMap<SelectionCategory, GameDetailRoute> = new 
     ["backlog", { path: "/backlog", href: { pathname: "/backlog/[id]", params: { id: "" } } }],
 ]);
 
+const missingGameDetailRoute = (): never => { throw new TypeError("Unknown game detail category"); };
+
 export function gameDetailPath(resource: SelectionCategory, id: string): string {
-    return `${GAME_DETAIL_ROUTES.get(resource)!.path}/${encodeURIComponent(id)}`;
+    const route = GAME_DETAIL_ROUTES.get(resource) ?? missingGameDetailRoute();
+    return `${route.path}/${encodeURIComponent(id)}`;
 }
 
 export function gameDetailHref(category: SelectionCategory, id: string): Href {
-    return { ...GAME_DETAIL_ROUTES.get(category)!.href, params: { id } } as Href;
+    const route = GAME_DETAIL_ROUTES.get(category) ?? missingGameDetailRoute();
+    return { ...route.href, params: { id } } as Href;
 }
 
 export function isGameDetailPathname(pathname: string): boolean {
