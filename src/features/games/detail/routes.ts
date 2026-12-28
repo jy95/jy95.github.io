@@ -3,14 +3,14 @@ import type { Href } from "@/i18n/routing";
 
 type GameDetailRoute = {
     path: string;
-    href: (id: string) => Href;
+    href: Href;
 };
 
 const GAME_DETAIL_ROUTES: ReadonlyMap<SelectionCategory, GameDetailRoute> = new Map<SelectionCategory, GameDetailRoute>([
-    ["games", { path: "/games", href: id => ({ pathname: "/games/[id]", params: { id } }) }],
-    ["dlcs", { path: "/dlcs", href: id => ({ pathname: "/dlcs/[id]", params: { id } }) }],
-    ["planning", { path: "/planning", href: id => ({ pathname: "/planning/[id]", params: { id } }) }],
-    ["backlog", { path: "/backlog", href: id => ({ pathname: "/backlog/[id]", params: { id } }) }],
+    ["games", { path: "/games", href: { pathname: "/games/[id]", params: { id: "" } } }],
+    ["dlcs", { path: "/dlcs", href: { pathname: "/dlcs/[id]", params: { id: "" } } }],
+    ["planning", { path: "/planning", href: { pathname: "/planning/[id]", params: { id: "" } } }],
+    ["backlog", { path: "/backlog", href: { pathname: "/backlog/[id]", params: { id: "" } } }],
 ]);
 
 export function gameDetailPath(resource: SelectionCategory, id: string): string {
@@ -18,7 +18,7 @@ export function gameDetailPath(resource: SelectionCategory, id: string): string 
 }
 
 export function gameDetailHref(category: SelectionCategory, id: string): Href {
-    return GAME_DETAIL_ROUTES.get(category)!.href(id);
+    return { ...GAME_DETAIL_ROUTES.get(category)!.href, params: { id } } as Href;
 }
 
 export function isGameDetailPathname(pathname: string): boolean {
