@@ -18,15 +18,10 @@ class SelectionFetchError extends Error {
     }
 }
 
-function getCategoryIdentifiers(
-    document: SelectionDocument,
-    category: SelectionCategory
-): SelectionIdentifier[] {
-    return document[category].map(selectionId => ({ category, selectionId }));
-}
-
 function getSelectionIdentifiers(document: SelectionDocument): SelectionIdentifier[] {
-    return SELECTION_CATEGORIES.flatMap(category => getCategoryIdentifiers(document, category));
+    return SELECTION_CATEGORIES.flatMap(category =>
+        document[category].map(selectionId => ({ category, selectionId }))
+    );
 }
 
 function getSelectionUrl({ category, selectionId }: SelectionIdentifier): string {
