@@ -1,6 +1,7 @@
 import { isSelectionDocument } from '@/domain/selection/validation';
 import { emptySelection, mergeSelections, toggleSelectionId } from '@/domain/selection/operations';
 import type { SelectionCategory, SelectionDocument, SelectionIdentifier } from '@/domain/selection/types';
+import { SELECTION_CATEGORIES } from '@/domain/selection/categories';
 import { readSelection, writeSelection, SELECTION_STORAGE_KEY } from './persistence';
 
 export { SELECTION_STORAGE_KEY };
@@ -149,32 +150,21 @@ export const removeSelections = (
     items: readonly SelectionIdentifier[],
     expectedDocument: SelectionDocument
 ) => updateSelectionDocument(currentDocument => {
-    const games = new Set<string>();
-    const dlcs = new Set<string>();
-    const backlog = new Set<string>();
-    const planning = new Set<string>();
+    const removedIds: Record<SelectionCategory, Set<string>> = {
+        games: new Set(),
+        backlog: new Set(),
+        dlcs: new Set(),
+        planning: new Set(),
+    };
 
     for (const { category, selectionId } of items) {
-        switch (category) {
-            case 'games':
-                games.add(selectionId);
-                break;
-            case 'dlcs':
-                dlcs.add(selectionId);
-                break;
-            case 'backlog':
-                backlog.add(selectionId);
-                break;
-            case 'planning':
-                planning.add(selectionId);
-                break;
-        }
+        removedIds[category].add(selectionId);
     }
 
-    return {
-        games: currentDocument.games.filter(id => !games.has(id)),
-        backlog: currentDocument.backlog.filter(id => !backlog.has(id)),
-        dlcs: currentDocument.dlcs.filter(id => !dlcs.has(id)),
-        planning: currentDocument.planning.filter(id => !planning.has(id)),
-    };
+    return Object.fromEntries(
+        SELECTION_CATEGORIES.map(category => [
+            category,
+            currentDocument[category].filter(id => !removedIds[category].has(id)),
+        ])
+    ) as SelectionDocument;
 }, false, expectedDocument);
