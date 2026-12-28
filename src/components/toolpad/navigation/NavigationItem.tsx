@@ -58,35 +58,55 @@ type ItemContentProps = Pick<NavItemProps, "title" | "icon" | "badge" | "hint" |
   hintId: string;
 };
 
-function NavigationItemContent({
-  title, icon, badge, hint, hasChildren = false, expanded = false, isMini, hintId,
-}: ItemContentProps) {
+function NavigationItemIcon({
+  title, icon, badge, isMini,
+}: Pick<ItemContentProps, "title" | "icon" | "badge" | "isMini">) {
+  return (
+    <Box sx={isMini ? miniIconSx : { flexShrink: 0 }}>
+      <ListItemIcon sx={{ justifyContent: "center", minWidth: 34 }}>
+        <Box component="span" aria-hidden="true">{icon}</Box>
+        {isMini && badge && <Box sx={{ position: "absolute", top: -5, right: -8 }}>{badge}</Box>}
+      </ListItemIcon>
+      {isMini && <Typography variant="caption" sx={miniCaptionSx}>{title}</Typography>}
+    </Box>
+  );
+}
+
+function NavigationItemLabel({
+  title, hint, badge, hintId,
+}: Pick<ItemContentProps, "title" | "hint" | "badge" | "hintId">) {
   return (
     <>
-      <Box sx={isMini ? miniIconSx : { flexShrink: 0 }}>
-        <ListItemIcon sx={{ justifyContent: "center", minWidth: 34 }}>
-          <Box component="span" aria-hidden="true">{icon}</Box>
-          {isMini && badge && <Box sx={{ position: "absolute", top: -5, right: -8 }}>{badge}</Box>}
-        </ListItemIcon>
-        {isMini && <Typography variant="caption" sx={miniCaptionSx}>{title}</Typography>}
-      </Box>
-      {!isMini && (
-        <>
-          <ListItemText primary={title} secondary={hint} sx={{ ml: 1.2, minWidth: 0 }}
-            slotProps={{
-              primary: { sx: { whiteSpace: "normal", overflowWrap: "anywhere" } },
-              secondary: { id: hintId, sx: { whiteSpace: "normal", overflowWrap: "anywhere", fontSize: 12 } },
-            }} />
-          {badge && <Box component="span" sx={{ display: "inline-flex", flexShrink: 0 }}>{badge}</Box>}
-        </>
-      )}
-      {hasChildren && (
-        <ExpandMoreIcon aria-hidden="true" sx={{
-          flexShrink: 0,
-          transform: `rotate(${expanded && !isMini ? 0 : -90}deg)`,
-          ...(isMini ? { position: "absolute", top: 14, right: 2, fontSize: 18 } : { ml: 0.5 }),
+      <ListItemText primary={title} secondary={hint} sx={{ ml: 1.2, minWidth: 0 }}
+        slotProps={{
+          primary: { sx: { whiteSpace: "normal", overflowWrap: "anywhere" } },
+          secondary: { id: hintId, sx: { whiteSpace: "normal", overflowWrap: "anywhere", fontSize: 12 } },
         }} />
-      )}
+      {badge && <Box component="span" sx={{ display: "inline-flex", flexShrink: 0 }}>{badge}</Box>}
+    </>
+  );
+}
+
+function NavigationExpandIcon({
+  hasChildren, expanded, isMini,
+}: Pick<ItemContentProps, "hasChildren" | "expanded" | "isMini">) {
+  if (!hasChildren) return null;
+
+  return (
+    <ExpandMoreIcon aria-hidden="true" sx={{
+      flexShrink: 0,
+      transform: `rotate(${expanded && !isMini ? 0 : -90}deg)`,
+      ...(isMini ? { position: "absolute", top: 14, right: 2, fontSize: 18 } : { ml: 0.5 }),
+    }} />
+  );
+}
+
+function NavigationItemContent(props: ItemContentProps) {
+  return (
+    <>
+      <NavigationItemIcon {...props} />
+      {!props.isMini && <NavigationItemLabel {...props} />}
+      <NavigationExpandIcon {...props} />
     </>
   );
 }
