@@ -10,7 +10,7 @@ type GamesQueryArgs = {
 }
 type GameDetailsQueryArgs = { id: string; resource: GameDetailsResource };
 
-const GAME_DETAILS_ENDPOINTS: ReadonlyMap<GameDetailsResource, string> = new Map([
+const GAME_DETAILS_ENDPOINTS: ReadonlyMap<GameDetailsResource, string> = new Map<GameDetailsResource, string>([
     ['games', '/games'],
     ['dlcs', '/dlcs/items'],
     ['planning', '/planning'],
