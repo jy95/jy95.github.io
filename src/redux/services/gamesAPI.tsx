@@ -18,8 +18,11 @@ const GAME_DETAILS_ENDPOINTS: ReadonlyMap<GameDetailsResource, string> =
         ['backlog', '/backlog/'],
     ]);
 
+const missingGameDetailsEndpoint = (): never => { throw new TypeError("Unknown game detail resource"); };
+
 function gameDetailsUrl({ id, resource }: GameDetailsQueryArgs) {
-    return `${GAME_DETAILS_ENDPOINTS.get(resource)!}${encodeURIComponent(id)}`;
+    const endpoint = GAME_DETAILS_ENDPOINTS.get(resource) ?? missingGameDetailsEndpoint();
+    return `${endpoint}${encodeURIComponent(id)}`;
 }
 
 export const gamesAPI = api.injectEndpoints({
