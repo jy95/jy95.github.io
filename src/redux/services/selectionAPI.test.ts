@@ -39,7 +39,13 @@ function createResponse(status: number, body: unknown) {
 afterEach(() => vi.unstubAllGlobals());
 
 it('makes one request per selected entry and preserves document order', async () => {
-    const document = { ...emptySelection(), games: ['game-2', 'game-1'], backlog: ['backlog-1'], dlcs: ['dlc-1'], planning: ['plan-1'] };
+    const document = {
+        ...emptySelection(),
+        games: ['game-2', 'game-1'],
+        backlog: ['backlog-1'],
+        dlcs: ['dlc-1'],
+        planning: ['plan-1'],
+    };
     const fetchMock = vi.fn(async (input: RequestInfo | URL) => {
         const url = String(input);
         const [, category, id] = url.match(/catalog-data\/([^/]+)\/([^/]+)\.json$/) ?? [];
