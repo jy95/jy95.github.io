@@ -1,7 +1,6 @@
 import { isSelectionDocument } from '@/domain/selection/validation';
 import { emptySelection, mergeSelections, toggleSelectionId } from '@/domain/selection/operations';
 import type { SelectionCategory, SelectionDocument, SelectionIdentifier } from '@/domain/selection/types';
-import { SELECTION_CATEGORIES } from '@/domain/selection/categories';
 import { readSelection, writeSelection, SELECTION_STORAGE_KEY } from './persistence';
 
 export { SELECTION_STORAGE_KEY };
@@ -133,6 +132,10 @@ type SelectionCategoryItem = {
     category: SelectionCategory;
 };
 
+function withoutRemovedIds(selectionIds: string[], removedIds: ReadonlySet<string>): string[] {
+    return selectionIds.filter(id => !removedIds.has(id));
+}
+
 export const toggleSelection = ({ id, category }: SelectionCategoryItem) =>
     updateSelectionDocument(currentDocument => toggleSelectionId(currentDocument, category, id));
 
@@ -150,21 +153,21 @@ export const removeSelections = (
     items: readonly SelectionIdentifier[],
     expectedDocument: SelectionDocument
 ) => updateSelectionDocument(currentDocument => {
-    const removedIds: Record<SelectionCategory, Set<string>> = {
-        games: new Set(),
-        backlog: new Set(),
-        dlcs: new Set(),
-        planning: new Set(),
-    };
+    const removedIds = new Map<SelectionCategory, Set<string>>([
+        ['games', new Set()],
+        ['backlog', new Set()],
+        ['dlcs', new Set()],
+        ['planning', new Set()],
+    ]);
 
     for (const { category, selectionId } of items) {
-        removedIds[category].add(selectionId);
+        removedIds.get(category)?.add(selectionId);
     }
 
-    return Object.fromEntries(
-        SELECTION_CATEGORIES.map(category => [
-            category,
-            currentDocument[category].filter(id => !removedIds[category].has(id)),
-        ])
-    ) as SelectionDocument;
+    return {
+        games: withoutRemovedIds(currentDocument.games, removedIds.get('games')!),
+        backlog: withoutRemovedIds(currentDocument.backlog, removedIds.get('backlog')!),
+        dlcs: withoutRemovedIds(currentDocument.dlcs, removedIds.get('dlcs')!),
+        planning: withoutRemovedIds(currentDocument.planning, removedIds.get('planning')!),
+    };
 }, false, expectedDocument);
