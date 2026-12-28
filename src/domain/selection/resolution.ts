@@ -1,4 +1,3 @@
-import { SELECTION_CATEGORIES } from './categories';
 import type { SelectionDocument, SelectionEntry, SelectionIdentifier } from './types';
 
 type ResolvedSelection = {
@@ -26,8 +25,15 @@ export function resolveSelection(
     const displayEntries: SelectionEntry[] = [];
     const missing: SelectionIdentifier[] = [];
 
-    for (const category of SELECTION_CATEGORIES) {
-        for (const selectionId of document[category]) {
+    const identifiersByCategory = [
+        ['games', document.games],
+        ['backlog', document.backlog],
+        ['dlcs', document.dlcs],
+        ['planning', document.planning],
+    ] as const;
+
+    for (const [category, selectionIds] of identifiersByCategory) {
+        for (const selectionId of selectionIds) {
             const entry = byKey.get(`${category}:${selectionId}`);
 
             if (entry) {
