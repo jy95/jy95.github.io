@@ -3,7 +3,7 @@ import type { Href } from "@/i18n/routing";
 
 type GameDetailRoute = {
     path: string;
-    href: Href;
+    href: Exclude<Href, string>;
 };
 
 const GAME_DETAIL_ROUTES: ReadonlyMap<SelectionCategory, GameDetailRoute> = new Map<SelectionCategory, GameDetailRoute>([
