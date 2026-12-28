@@ -35,21 +35,10 @@ export function toggleSelectionId(
     category: SelectionCategory,
     selectionId: string
 ): SelectionDocument {
-    // Keep these assignments explicit: the category keys are part of the shared-document format.
-    switch (category) {
-        case 'games':
-            return { ...selectionDocument, games: toggleIdInList(selectionDocument.games, selectionId) };
-        case 'backlog':
-            return { ...selectionDocument, backlog: toggleIdInList(selectionDocument.backlog, selectionId) };
-        case 'dlcs':
-            return { ...selectionDocument, dlcs: toggleIdInList(selectionDocument.dlcs, selectionId) };
-        case 'planning':
-            return { ...selectionDocument, planning: toggleIdInList(selectionDocument.planning, selectionId) };
-        default: {
-            const unhandledCategory: never = category;
-            return unhandledCategory;
-        }
-    }
+    return {
+        ...selectionDocument,
+        [category]: toggleIdInList(selectionDocument[category], selectionId),
+    };
 }
 
 export const isSelectionEmpty = (selectionDocument: SelectionDocument): boolean =>
