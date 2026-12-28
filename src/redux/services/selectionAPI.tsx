@@ -1,5 +1,4 @@
 import type { BaseQueryApi, FetchBaseQueryError } from '@reduxjs/toolkit/query';
-import { SELECTION_CATEGORIES } from '@/domain/selection/categories';
 import type { SelectionCategory, SelectionDocument, SelectionEntry, SelectionFileData } from '@/domain/selection/types';
 import { api } from './api';
 

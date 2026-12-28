@@ -15,7 +15,7 @@ interface GameEntry {
 }
 
 interface StoreConfig {
-    coversRootPath: string;
+    destinationPath: string;
     defaultCoverFile: string;
     games: GameEntry[];
 }
@@ -84,39 +84,41 @@ async function resizePicture(
     return Promise.all(promises);
 }
 
-async function resizePicturesInFolder(): Promise<void> {
+async function resizePicturesInFolder() {
+
+    const directoryPath = (coversRootPath: string) => resolve(
+        __dirname,
+        '..',
+        'public',
+        coversRootPath
+    );
+
     const all_games: Record<string, StoreConfig> = {
         games: {
-            coversRootPath: 'covers',
+            destinationPath: directoryPath('covers'), 
             defaultCoverFile: 'cover.webp',
-            games: gamesJson
+            games: gamesJson,
         },
         tests: {
-            coversRootPath: 'testscovers',
+            destinationPath: directoryPath('testscovers'),
             defaultCoverFile: 'cover.webp',
             games: testsJson
         }
     };
 
     for (const [folderKey, store] of Object.entries(all_games)) {
-        const directory = resolve(
-            __dirname,
-            '..',
-            'public',
-            store.coversRootPath
-        );
 
         for (const game of store.games) {
             const gameId = `${game.playlistId || game.videoId}`;
 
             const gameIcon = resolve(
-                directory,
+                store.destinationPath,
                 gameId,
                 game.coverFile || store.defaultCoverFile
             );
 
             try {
-                await resizePicture(directory, gameId, gameIcon);
+                await resizePicture(store.destinationPath, gameId, gameIcon);
                 console.log(`${game.title} - finished`);
             } catch (error) {
                 process.exitCode = 1;

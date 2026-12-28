@@ -106,9 +106,17 @@ export default function NavigationItem(props: NavItemProps) {
     <ClickAwayListener onClickAway={() => { setOpen(false); }}>
       <ListItem
         sx={{ py: 0, px: 1, width: "100%", maxWidth: "100%", boxSizing: "border-box", overflow: "visible" }}
-        onMouseEnter={() => hasPopup && setOpen(true)}
+        onMouseEnter={() => {
+          if (hasPopup) {
+            setOpen(true);
+          }
+        }}
         onMouseLeave={() => { setOpen(false); }}
-        onKeyDown={event => event.key === "Escape" && setOpen(false)}
+        onKeyDown={(event) => {
+          if (event.key === "Escape") {
+            setOpen(false);
+          }
+        }}
       >
         {href ? (
           <ListItemButton component={Link} href={href as Href} aria-current={selected ? "page" : undefined} {...common}>
@@ -127,18 +135,40 @@ export default function NavigationItem(props: NavItemProps) {
             {content}
           </ListItemButton>
         )}
-
-        {hasPopup && (
-          <Popper keepMounted open={popupOpen} anchorEl={anchor} placement="right-start"
-            sx={{ zIndex: theme => theme.zIndex.drawer + 2, pl: 0.75 }}>
-            <Paper component="nav" aria-label={title} elevation={1}
-              sx={{ py: 0.5, width: 300, maxWidth: "85vw", boxSizing: "border-box",
-                maxHeight: "80vh", overflowX: "hidden", overflowY: "auto" }}
-              onClick={event => event.target instanceof Element && event.target.closest("a") && setOpen(false)}>
-              {props.miniPopoverContent}
-            </Paper>
-          </Popper>
-        )}
+          {hasPopup && (
+            <Popper
+              keepMounted
+              open={popupOpen}
+              anchorEl={anchor}
+              placement="right-start"
+              sx={{ zIndex: theme => theme.zIndex.drawer + 2, pl: 0.75 }}
+            >
+              <Paper
+                component="nav"
+                aria-label={title}
+                elevation={1}
+                sx={{
+                  py: 0.5,
+                  width: 300,
+                  maxWidth: "85vw",
+                  boxSizing: "border-box",
+                  maxHeight: "80vh",
+                  overflowX: "hidden",
+                  overflowY: "auto",
+                }}
+                onClick={(event) => {
+                  if (
+                    event.target instanceof Element &&
+                    event.target.closest("a")
+                  ) {
+                    setOpen(false);
+                  }
+                }}
+              >
+                {props.miniPopoverContent}
+              </Paper>
+            </Popper>
+          )}
       </ListItem>
     </ClickAwayListener>
   );

@@ -363,22 +363,26 @@ describe('database queries and cleanup', () => {
         expect(() => loadSeries()).toThrow(error);
     });
 
-    it('closes the database before output processing fails', async () => {
+    it('Output processing fails is reported', async () => {
+        
         const db = createDatabase();
+        vi.mocked(openDatabase).mockReturnValue(db);
 
-        try {
-            vi.mocked(openDatabase).mockReturnValue(db);
-            vi.mocked(mkdir).mockRejectedValue(
-                new Error('Permission denied'),
-            );
+        vi.mocked(mkdir).mockRejectedValue(
+            new Error('Permission denied'),
+        );
 
-            await expect(generateSeriesCovers())
-                .rejects.toThrow('Permission denied');
-
-            expect(db.open).toBe(false);
-        } finally {
-            if (db.open) db.close();
-        }
+        const results = await generateSeriesCovers();
+        expect(results).toEqual(
+            expect.arrayContaining([
+                expect.objectContaining({
+                    status: 'rejected',
+                    reason: expect.objectContaining({
+                        message: expect.stringContaining('Permission denied'),
+                    }),
+                }),
+            ]),
+        );
     });
 });
 

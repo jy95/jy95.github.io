@@ -1,4 +1,4 @@
-import { openDatabase } from './common/db';
+import { withDatabase } from './common/db';
 
 import type { Database as SQLDatabase } from 'better-sqlite3';
 
@@ -74,10 +74,8 @@ function printGamesWithIds(games: GameRow[]): void {
  * Opens a shared database connection and fetches data using separate functions for all years.
  */
 async function findMatchingPlaylistsAndVideos(): Promise<void> {
-    // Open the database connection
-    const db = openDatabase({ readonly: true });
-    
-    try {
+    await withDatabase({ readonly: true }, (db) => {
+
         console.log(`\nFetching games for all provided years: ${[...yearsToMatch].join(', ')}...\n`);
 
         // Fetch and print games with playlistId for all years
@@ -97,11 +95,8 @@ async function findMatchingPlaylistsAndVideos(): Promise<void> {
         } else {
             console.log('No games found with video IDs.');
         }
-    } finally {
-        // Ensure the database connection is closed
-        console.log("Closing the database connection.");
-        db.close();
-    }
+
+    })
 }
 
 // Call the main function

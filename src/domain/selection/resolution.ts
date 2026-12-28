@@ -1,4 +1,3 @@
-import { SELECTION_CATEGORIES } from './categories';
 import type { SelectionCategory, SelectionDocument, SelectionEntry, SelectionIdentifier } from './types';
 
 type ResolvedSelection = {
