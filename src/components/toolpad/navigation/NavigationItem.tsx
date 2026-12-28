@@ -98,6 +98,7 @@ type ItemControlProps = {
   describedBy?: string;
   isMini: boolean;
   hasChildren: boolean;
+  hasPopup: boolean;
   popupOpen: boolean;
   expanded: boolean;
   controlsId?: string;
@@ -108,7 +109,7 @@ type ItemControlProps = {
 };
 
 function NavigationItemControl({
-  href, title, selected, describedBy, isMini, hasChildren, popupOpen, expanded,
+  href, title, selected, describedBy, isMini, hasChildren, hasPopup, popupOpen, expanded,
   controlsId, onClick, openPopup, setAnchor, children,
 }: ItemControlProps) {
   const common = {
@@ -133,7 +134,7 @@ function NavigationItemControl({
       ref={setAnchor}
       aria-expanded={hasChildren ? (isMini ? popupOpen : expanded) : undefined}
       aria-controls={hasChildren ? controlsId : undefined}
-      onClick={isMini && hasChildren ? openPopup : onClick}
+      onClick={hasPopup ? openPopup : onClick}
       {...common}
     >
       {children}
@@ -203,6 +204,7 @@ export default function NavigationItem(props: NavItemProps) {
           describedBy={describedBy}
           isMini={isMini}
           hasChildren={hasChildren}
+          hasPopup={hasPopup}
           popupOpen={popupOpen}
           expanded={expanded}
           controlsId={props.controlsId}
