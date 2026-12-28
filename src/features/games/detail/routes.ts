@@ -1,14 +1,16 @@
 import type { SelectionCategory } from "@/domain/selection/types";
 import type { Href } from "@/i18n/routing";
 
+const GAME_DETAIL_PATHS: Record<SelectionCategory, string> = {
+    games: "/games",
+    dlcs: "/dlcs",
+    planning: "/planning",
+    backlog: "/backlog",
+};
+
 export function gameDetailPath(resource: SelectionCategory, id: string): string {
     const encodedId = encodeURIComponent(id);
-    switch (resource) {
-        case "games": return `/games/${encodedId}`;
-        case "dlcs": return `/dlcs/${encodedId}`;
-        case "planning": return `/planning/${encodedId}`;
-        case "backlog": return `/backlog/${encodedId}`;
-    }
+    return `${GAME_DETAIL_PATHS[resource]}/${encodedId}`;
 }
 
 export function gameDetailHref(category: SelectionCategory, id: string): Href {
