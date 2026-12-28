@@ -51,6 +51,22 @@ function useGroupOpenState(isChildActive: boolean, activePath: string | null | u
   return [open, setOpen] as const;
 }
 
+function isChildPathActive(children: Item[], itemPath: string, activePath: string | null | undefined) {
+  return children.length > 0 && leafPaths(children, itemPath).includes(activePath ?? "");
+}
+
+function shouldToggleGroup(hasChildren: boolean, isMini: boolean) {
+  return hasChildren && !isMini;
+}
+
+function isGroupSelected(hasChildren: boolean, isChildActive: boolean, activePath: string | null | undefined, itemPath: string) {
+  return hasChildren ? isChildActive : activePath === itemPath;
+}
+
+function getGroupHint(item: Item, translate: (key: string) => string) {
+  return item.hintKey ? translate(item.hintKey) : undefined;
+}
+
 function NavigationSection({ title, mini }: { title: string; mini: boolean }) {
   return mini
     ? <Divider component="li" sx={{ my: 1 }} />
@@ -140,10 +156,10 @@ export default function NavigationGroup({ item, parentPath = "", selectedPath, m
   const children = item.children ?? [];
   const hasChildren = children.length > 0;
   const activePath = getActivePath({ selectedPath, navigation, item, pathname, parentPath });
-  const isChildActive = hasChildren && leafPaths(children, itemPath).includes(activePath ?? "");
+  const isChildActive = isChildPathActive(children, itemPath, activePath);
   const [open, setOpen] = useGroupOpenState(isChildActive, activePath);
-  const isToggle = hasChildren && !isMini;
-  const isSelected = hasChildren ? isChildActive : activePath === itemPath;
+  const isToggle = shouldToggleGroup(hasChildren, isMini);
+  const isSelected = isGroupSelected(hasChildren, isChildActive, activePath, itemPath);
 
   if (item.kind === "section") {
     return <NavigationSection title={t(item.titleKey)} mini={isMini} />;
@@ -163,7 +179,7 @@ export default function NavigationGroup({ item, parentPath = "", selectedPath, m
     <NavigationGroupItem
       item={item}
       title={t(item.titleKey)}
-      hint={item.hintKey ? t(item.hintKey) : undefined}
+      hint={getGroupHint(item, t)}
       itemPath={itemPath}
       badgeDescriptionId={badgeDescriptionId}
       isMini={isMini}
