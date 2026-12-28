@@ -275,3 +275,17 @@ describe('gamesAPI query building (getGames)', () => {
         expect(calledUrl(fetchMock).searchParams.get('page')).toBe('1');
     });
 });
+
+
+
+it('does not resolve prototype properties as game-detail resources', async () => {
+    const store = makeStore();
+    const result = await store.dispatch(gamesAPI.endpoints.getGameDetails.initiate({
+        id: 'game-id',
+        resource: '__proto__' as GameDetailsResource,
+    }));
+
+    expect(result.isError).toBe(true);
+    expect(fetchMock).not.toHaveBeenCalled();
+    store.dispatch(gamesAPI.util.resetApiState());
+});
