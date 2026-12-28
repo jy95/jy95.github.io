@@ -279,6 +279,7 @@ describe('gamesAPI query building (getGames)', () => {
 
 
 it('does not resolve prototype properties as game-detail resources', async () => {
+    fetchMock.mockReset();
     const store = makeStore();
     const result = await store.dispatch(gamesAPI.endpoints.getGameDetails.initiate({
         id: 'game-id',
