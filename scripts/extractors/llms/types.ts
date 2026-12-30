@@ -1,8 +1,14 @@
-export interface Game {
+export interface PublishedContent {
     title: string;
     platform: number;
     videoId?: string | null;
     playlistId?: string | null;
+}
+
+export interface DlcGroup {
+    id: string;
+    game_title: string;
+    dlcs: readonly PublishedContent[];
 }
 
 export interface Platform {
@@ -24,8 +30,8 @@ export interface Stats {
 }
 
 export interface LlmContextData {
-    staticPaths: readonly string[];
-    games: readonly Game[];
+    games: readonly PublishedContent[];
+    dlcs: readonly DlcGroup[];
     platforms: readonly Platform[];
     stats: Stats;
     backlog: readonly unknown[];
@@ -34,8 +40,14 @@ export interface LlmContextData {
 
 export interface LlmContextSourcePaths {
     games: string;
+    dlcs: string;
     platforms: string;
     stats: string;
     backlog: string;
     planning: string;
+}
+
+export interface LlmContextOutputPaths {
+    summary: string;
+    full: string;
 }
