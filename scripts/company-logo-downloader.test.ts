@@ -1,11 +1,27 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 
-const { openDatabaseMock, syncCoversBySearchMock, allMock, closeMock, prepareMock } = vi.hoisted(() => {
+const { withDatabaseMock, syncCoversBySearchMock, allMock, closeMock, prepareMock } = vi.hoisted(() => {
     const allMock = vi.fn();
     const closeMock = vi.fn();
     const prepareMock = vi.fn(() => ({ all: allMock }));
+    type MockDatabase = {
+        prepare: typeof prepareMock;
+        close: typeof closeMock;
+    };
+    const withDatabaseMock = vi.fn(async (
+        _options: { readonly: boolean },
+        callback: (db: MockDatabase) => Promise<void>,
+    ) => {
+        const db: MockDatabase = { prepare: prepareMock, close: closeMock };
+        try {
+            return await callback(db);
+        } finally {
+            closeMock();
+        }
+    });
+
     return {
-        openDatabaseMock: vi.fn(() => ({ prepare: prepareMock, close: closeMock })),
+        withDatabaseMock,
         syncCoversBySearchMock: vi.fn().mockResolvedValue(undefined),
         allMock,
         closeMock,
@@ -13,7 +29,7 @@ const { openDatabaseMock, syncCoversBySearchMock, allMock, closeMock, prepareMoc
     };
 });
 
-vi.mock('./common/db', () => ({ openDatabase: openDatabaseMock }));
+vi.mock('./common/db', () => ({ withDatabase: withDatabaseMock }));
 vi.mock('./common/coverSearchRunner', () => ({ syncCoversBySearch: syncCoversBySearchMock }));
 
 /**
@@ -24,7 +40,7 @@ vi.mock('./common/coverSearchRunner', () => ({ syncCoversBySearch: syncCoversByS
 describe('company-logo-downloader', () => {
     beforeEach(() => {
         vi.resetModules();
-        openDatabaseMock.mockClear();
+        withDatabaseMock.mockClear();
         syncCoversBySearchMock.mockClear().mockResolvedValue(undefined);
         allMock.mockReset().mockReturnValue([]);
         closeMock.mockClear();
@@ -35,9 +51,9 @@ describe('company-logo-downloader', () => {
         vi.restoreAllMocks();
     });
 
-    it('opens the database in read-only mode', async () => {
+    it('uses the database helper in read-only mode', async () => {
         await import('./company-logo-downloader');
-        expect(openDatabaseMock).toHaveBeenCalledWith({ readonly: true });
+        expect(withDatabaseMock).toHaveBeenCalledWith({ readonly: true }, expect.any(Function));
     });
 
     it('queries only id and name from the companies table', async () => {
@@ -68,6 +84,26 @@ describe('company-logo-downloader', () => {
         expect(syncCoversBySearchMock).toHaveBeenCalledWith([], expect.any(Object));
     });
 
+    it('waits for the search pipeline to finish before resolving', async () => {
+        let resolveSearch!: () => void;
+        syncCoversBySearchMock.mockReturnValueOnce(new Promise<void>((resolve) => {
+            resolveSearch = resolve;
+        }));
+
+        const importPromise = import('./company-logo-downloader');
+        await vi.waitFor(() => expect(syncCoversBySearchMock).toHaveBeenCalled());
+
+        let importResolved = false;
+        void importPromise.then(() => {
+            importResolved = true;
+        });
+
+        expect(importResolved).toBe(false);
+        resolveSearch();
+        await importPromise;
+        expect(closeMock).toHaveBeenCalledTimes(1);
+    });
+
     it('closes the database connection after a successful run', async () => {
         allMock.mockReturnValue([{ id: 1, name: 'Sega' }]);
         await import('./company-logo-downloader');
@@ -87,6 +123,6 @@ describe('company-logo-downloader', () => {
         await import('./company-logo-downloader');
 
         const outputRoot = syncCoversBySearchMock.mock.calls[0][1].outputRoot as string;
-        expect(outputRoot.replaceAll('\\', '/')).toMatch(/public\/companies$/);
+        expect(outputRoot.replaceAll('\\\\', '/')).toMatch(/public\\/companies$/);
     });
 });
