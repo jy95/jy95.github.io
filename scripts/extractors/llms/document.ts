@@ -1,7 +1,8 @@
 import { renderCatalog } from "./catalog";
 import { renderFeeds } from "./feeds";
 import { renderGuidance } from "./guidance";
-import { renderPublishedDlcs, renderPublishedGames } from "./published-content";
+import { renderPublishedDlcs } from "./published-dlcs";
+import { renderPublishedGames } from "./published-games";
 import { renderSitePages } from "./site-pages";
 import { renderBulletList, renderSection } from "./markdown";
 import type { LlmContextData } from "./types";

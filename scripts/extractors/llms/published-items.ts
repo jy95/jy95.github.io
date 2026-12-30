@@ -1,6 +1,6 @@
 import { buildPlaylistUrl, buildVideoUrl } from "@/domain/games";
 import { renderSection } from "./markdown";
-import type { DlcGroup, Platform, PublishedContent } from "./types";
+import type { Platform, PublishedContent } from "./types";
 
 const compareTitles = (left: PublishedContent, right: PublishedContent): number =>
     left.title < right.title ? -1 : left.title > right.title ? 1 : 0;
@@ -16,7 +16,7 @@ function findDuplicateTitles(items: readonly PublishedContent[]): Set<string> {
     return new Set([...counts].filter(([, count]) => count > 1).map(([title]) => title));
 }
 
-function renderPublishedItems(
+export function renderPublishedItems(
     section: "Published games" | "Published DLCs",
     sourceItems: readonly PublishedContent[],
     platforms: readonly Platform[],
@@ -35,17 +35,3 @@ function renderPublishedItems(
 
     return `${renderSection(section, "The complete list below is alphabetical.")}\n\n${lines.join("\n")}`;
 }
-
-export const renderPublishedGames = (
-    games: readonly PublishedContent[],
-    platforms: readonly Platform[],
-): string => renderPublishedItems("Published games", games, platforms);
-
-export const renderPublishedDlcs = (
-    groups: readonly DlcGroup[],
-    platforms: readonly Platform[],
-): string => renderPublishedItems(
-    "Published DLCs",
-    groups.flatMap(({ dlcs }) => dlcs),
-    platforms,
-);
