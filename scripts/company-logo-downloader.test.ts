@@ -123,6 +123,6 @@ describe('company-logo-downloader', () => {
         await import('./company-logo-downloader');
 
         const outputRoot = syncCoversBySearchMock.mock.calls[0][1].outputRoot as string;
-        expect(outputRoot.replaceAll('\\\\', '/')).toMatch(/public\\/companies$/);
+        expect(outputRoot.replaceAll(String.fromCharCode(92), '/').endsWith('public/companies')).toBe(true);
     });
 });
