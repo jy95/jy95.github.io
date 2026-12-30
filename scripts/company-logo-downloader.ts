@@ -23,10 +23,8 @@ interface CompanyRow {
  * @returns A promise that resolves when company logo searching and processing complete.
  * @throws {Error} Throws an error if the database operation or cover download pipeline encounters an issue.
  */
-export async function run() {
-
-    withDatabase({ readonly: true }, async (db) => {
-        
+export function run(): Promise<void> {
+    return withDatabase({ readonly: true }, async (db) => {
         const companies = db.prepare('SELECT id, name FROM companies').all() as CompanyRow[];
         await syncCoversBySearch(
             companies.map((company) => ({
