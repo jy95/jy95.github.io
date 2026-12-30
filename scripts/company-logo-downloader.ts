@@ -1,6 +1,6 @@
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { openDatabase } from './common/db';
+import { withDatabase } from './common/db';
 import { syncCoversBySearch } from './common/coverSearchRunner';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -23,12 +23,11 @@ interface CompanyRow {
  * @returns A promise that resolves when company logo searching and processing complete.
  * @throws {Error} Throws an error if the database operation or cover download pipeline encounters an issue.
  */
-export async function run(): Promise<void> {
-    const db = openDatabase({ readonly: true });
+export async function run() {
 
-    try {
+    withDatabase({ readonly: true }, async (db) => {
+        
         const companies = db.prepare('SELECT id, name FROM companies').all() as CompanyRow[];
-
         await syncCoversBySearch(
             companies.map((company) => ({
                 id: company.id,
@@ -37,9 +36,7 @@ export async function run(): Promise<void> {
             })),
             { outputRoot: OUTPUT_ROOT }
         );
-    } finally {
-        db.close();
-    }
+    });
 }
 
 await run();

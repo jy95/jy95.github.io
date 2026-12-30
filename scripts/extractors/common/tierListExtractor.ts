@@ -1,10 +1,6 @@
 import { writeJsonFile } from "./runExtractor";
 import type { Database } from "better-sqlite3";
 
-interface TierCategory {
-  slug: string;
-}
-
 interface BaseTierEntry {
   category_slug: string;
 }
