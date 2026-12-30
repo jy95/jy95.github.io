@@ -52,6 +52,7 @@ const FILES = {
     "TIER_LIST_TESTS": resolve(__dirname, '..', 'src/app/api/tier-lists/tests/tests.json'),
     "RELATED_GAMES": resolve(__dirname, '..', 'public/related-games'),
     "LLMS": resolve(__dirname, '..', 'src/app/llms.txt/llms.txt'),
+    "LLMS_FULL": resolve(__dirname, '..', 'src/app/llms-full.txt/llms-full.txt'),
     "COMPANIES": resolve(__dirname, '..', 'src/app/api/companies/companies.json'),
     "CATALOG_DATA": resolve(__dirname, '..', 'public/catalog-data')
 }
@@ -81,12 +82,16 @@ try {
     await extractAndSaveTierListTests(db, FILES.TIER_LIST_TESTS);
     await extractAndSaveRelatedGames(db, FILES.RELATED_GAMES);
     await extractAndSaveCompanies(db, FILES.COMPANIES);
-    await extractAndSaveLlmContext(FILES.LLMS, {
+    await extractAndSaveLlmContext({
+        summary: FILES.LLMS,
+        full: FILES.LLMS_FULL,
+    }, {
         games: FILES.GAMES,
+        dlcs: FILES.DLCS,
         platforms: FILES.PLATFORMS,
         stats: FILES.STATS,
         backlog: FILES.BACKLOG,
-        planning: FILES.PLANNING
+        planning: FILES.PLANNING,
     });
     await generateCatalogData({
         games: FILES.GAMES,

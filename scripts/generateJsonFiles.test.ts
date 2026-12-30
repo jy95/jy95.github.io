@@ -133,9 +133,11 @@ describe('generateJsonFiles script', () => {
             const callArgs = mockFn.mock.calls[0];
 
             if (name === 'extractAndSaveLlmContext') {
-                expect(normalizePath(callArgs[0]).endsWith('src/app/llms.txt/llms.txt')).toBe(true);
+                expect(normalizePath(callArgs[0].summary).endsWith('src/app/llms.txt/llms.txt')).toBe(true);
+                expect(normalizePath(callArgs[0].full).endsWith('src/app/llms-full.txt/llms-full.txt')).toBe(true);
                 expect(normalizePath(callArgs[1].stats).endsWith('src/app/api/stats/stats.json')).toBe(true);
                 expect(normalizePath(callArgs[1].games).endsWith('src/app/api/games/games.json')).toBe(true);
+                expect(normalizePath(callArgs[1].dlcs).endsWith('src/app/api/dlcs/dlcs.json')).toBe(true);
                 expect(normalizePath(callArgs[1].platforms).endsWith('src/app/api/platforms/platforms.json')).toBe(true);
                 continue;
             }
