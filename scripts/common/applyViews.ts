@@ -42,8 +42,8 @@ async function loadViewDefinitions(files: string[]): Promise<ViewDefinition[]> {
  * Executes DROP VIEW statements in reverse dependency order (e.g., 13 -> 01).
  */
 function dropViews(db: Database, views: ViewDefinition[]): void {
-  for (let i = views.length - 1; i >= 0; i--) {
-    db.exec(`DROP VIEW IF EXISTS "${views[i].name}"`);
+  for(const { name } of views.toReversed()) {
+    db.exec(`DROP VIEW IF EXISTS "${name}"`);
   }
 }
 
