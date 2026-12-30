@@ -1,6 +1,74 @@
 {
-	"tier_masterpiece": [],
-	"tier_excellent": [],
+	"tier_poor": [
+		{
+			"id": "PLRfhDHeBTBJ7kgZQ8pv1-OByUypdJLr8M",
+			"playlistId": "PLRfhDHeBTBJ7kgZQ8pv1-OByUypdJLr8M",
+			"title": "Creepy Road",
+			"releaseDate": "2018-05-18",
+			"platform": 1,
+			"duration": "00:33:32",
+			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ7kgZQ8pv1-OByUypdJLr8M",
+			"url_type": "PLAYLIST",
+			"imagePath": "/testscovers/PLRfhDHeBTBJ7kgZQ8pv1-OByUypdJLr8M/cover.webp"
+		},
+		{
+			"id": "2aPqECXPA_E",
+			"videoId": "2aPqECXPA_E",
+			"title": "Demon Pit",
+			"releaseDate": "2019-10-17",
+			"platform": 1,
+			"duration": "00:05:01",
+			"url": "https://www.youtube.com/watch?v=2aPqECXPA_E",
+			"url_type": "VIDEO",
+			"imagePath": "/testscovers/2aPqECXPA_E/cover.webp"
+		},
+		{
+			"id": "ip-PjOmBOb4",
+			"videoId": "ip-PjOmBOb4",
+			"title": "Metal Commando",
+			"releaseDate": "2020-11-18",
+			"platform": 1,
+			"duration": "00:16:45",
+			"url": "https://www.youtube.com/watch?v=ip-PjOmBOb4",
+			"url_type": "VIDEO",
+			"imagePath": "/testscovers/ip-PjOmBOb4/cover.webp"
+		},
+		{
+			"id": "3EUHvz2NpPE",
+			"videoId": "3EUHvz2NpPE",
+			"title": "Mirage 7",
+			"releaseDate": "2025-05-15",
+			"platform": 1,
+			"duration": "00:00:00",
+			"url": "https://www.youtube.com/watch?v=3EUHvz2NpPE",
+			"url_type": "VIDEO",
+			"imagePath": "/testscovers/3EUHvz2NpPE/cover.webp"
+		},
+		{
+			"id": "92xWnlnXX7A",
+			"videoId": "92xWnlnXX7A",
+			"title": "Spirit Roots",
+			"releaseDate": "2019-12-13",
+			"platform": 1,
+			"duration": "01:04:50",
+			"url": "https://www.youtube.com/watch?v=92xWnlnXX7A",
+			"url_type": "VIDEO",
+			"imagePath": "/testscovers/92xWnlnXX7A/cover.webp"
+		}
+	],
+	"tier_average": [
+		{
+			"id": "ghUYugzShf8",
+			"videoId": "ghUYugzShf8",
+			"title": "Damsel",
+			"releaseDate": "2018-10-19",
+			"platform": 1,
+			"duration": "00:35:30",
+			"url": "https://www.youtube.com/watch?v=ghUYugzShf8",
+			"url_type": "VIDEO",
+			"imagePath": "/testscovers/ghUYugzShf8/cover.webp"
+		}
+	],
 	"tier_good": [
 		{
 			"id": "VI5irWqgEZY",
@@ -69,76 +137,6 @@
 			"imagePath": "/testscovers/D4yPcvrfV2o/cover.webp"
 		}
 	],
-	"tier_average": [
-		{
-			"id": "ghUYugzShf8",
-			"videoId": "ghUYugzShf8",
-			"title": "Damsel",
-			"releaseDate": "2018-10-19",
-			"platform": 1,
-			"duration": "00:35:30",
-			"url": "https://www.youtube.com/watch?v=ghUYugzShf8",
-			"url_type": "VIDEO",
-			"imagePath": "/testscovers/ghUYugzShf8/cover.webp"
-		}
-	],
-	"tier_poor": [
-		{
-			"id": "PLRfhDHeBTBJ7kgZQ8pv1-OByUypdJLr8M",
-			"playlistId": "PLRfhDHeBTBJ7kgZQ8pv1-OByUypdJLr8M",
-			"title": "Creepy Road",
-			"releaseDate": "2018-05-18",
-			"platform": 1,
-			"duration": "00:33:32",
-			"url": "https://www.youtube.com/playlist?list=PLRfhDHeBTBJ7kgZQ8pv1-OByUypdJLr8M",
-			"url_type": "PLAYLIST",
-			"imagePath": "/testscovers/PLRfhDHeBTBJ7kgZQ8pv1-OByUypdJLr8M/cover.webp"
-		},
-		{
-			"id": "2aPqECXPA_E",
-			"videoId": "2aPqECXPA_E",
-			"title": "Demon Pit",
-			"releaseDate": "2019-10-17",
-			"platform": 1,
-			"duration": "00:05:01",
-			"url": "https://www.youtube.com/watch?v=2aPqECXPA_E",
-			"url_type": "VIDEO",
-			"imagePath": "/testscovers/2aPqECXPA_E/cover.webp"
-		},
-		{
-			"id": "ip-PjOmBOb4",
-			"videoId": "ip-PjOmBOb4",
-			"title": "Metal Commando",
-			"releaseDate": "2020-11-18",
-			"platform": 1,
-			"duration": "00:16:45",
-			"url": "https://www.youtube.com/watch?v=ip-PjOmBOb4",
-			"url_type": "VIDEO",
-			"imagePath": "/testscovers/ip-PjOmBOb4/cover.webp"
-		},
-		{
-			"id": "3EUHvz2NpPE",
-			"videoId": "3EUHvz2NpPE",
-			"title": "Mirage 7",
-			"releaseDate": "2025-05-15",
-			"platform": 1,
-			"duration": "00:00:00",
-			"url": "https://www.youtube.com/watch?v=3EUHvz2NpPE",
-			"url_type": "VIDEO",
-			"imagePath": "/testscovers/3EUHvz2NpPE/cover.webp"
-		},
-		{
-			"id": "92xWnlnXX7A",
-			"videoId": "92xWnlnXX7A",
-			"title": "Spirit Roots",
-			"releaseDate": "2019-12-13",
-			"platform": 1,
-			"duration": "01:04:50",
-			"url": "https://www.youtube.com/watch?v=92xWnlnXX7A",
-			"url_type": "VIDEO",
-			"imagePath": "/testscovers/92xWnlnXX7A/cover.webp"
-		}
-	],
 	"tier_bad": [
 		{
 			"id": "zR4m0LyTDAY",
@@ -151,6 +149,5 @@
 			"url_type": "VIDEO",
 			"imagePath": "/testscovers/zR4m0LyTDAY/cover.webp"
 		}
-	],
-	"tier_not_evaluated": []
+	]
 }
