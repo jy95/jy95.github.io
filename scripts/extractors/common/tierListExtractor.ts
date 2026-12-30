@@ -36,7 +36,7 @@ export async function extractAndSaveTierList<
   const result = Object.fromEntries(
     Object.entries(groupedItems).map(([category, items]) => [
       category,
-      (items as TRow[]).map(mapFn)
+      items!.map(mapFn)
     ])
   );
 
