@@ -34,12 +34,10 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
  * Checks if a path exists on the file system.
  */
 async function pathExists(filePath: string): Promise<boolean> {
-  try {
-    await access(filePath);
-    return true;
-  } catch {
-    return false;
-  }
+  return access(filePath).then(
+    () => true,
+    () => false,
+  );
 }
 
 /**

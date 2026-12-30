@@ -37,10 +37,11 @@ export async function withDatabase<T>(
     fn: (db: Database.Database) => T | Promise<T>,
 ) : Promise<T> {
 
-    const db = openDatabase(options);
+    let db: Database.Database | undefined;
     try {
+        db = openDatabase(options);
         return await fn(db);
     } finally {
-        db.close();
+        db?.close();
     }
 }
