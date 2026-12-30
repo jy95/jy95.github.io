@@ -22,26 +22,23 @@ export async function extractAndSaveTierList<
   query: string,
   mapFn: (row: TRow) => TResult
 ): Promise<void> {
-  // 1. Fetch categories to pre-populate keys
-  const categories = db
-    .prepare("SELECT slug FROM tier_categories ORDER BY display_order ASC")
-    .all() as TierCategory[];
 
-  const result: Record<string, TResult[]> = Object.fromEntries(
-    categories.map((cat) => [cat.slug, []])
-  );
-
-  // 2. Execute query
+  // 1. Execute query
   const rows = db.prepare(query).all() as TRow[];
 
-  // 3. Group and map items into categories
-  for (const row of rows) {
-    const { category_slug } = row;
-    if (!result[category_slug]) {
-      result[category_slug] = [];
-    }
-    result[category_slug].push(mapFn(row));
-  }
+  // 2. Group by
+  const groupedItems = Object.groupBy(
+    rows,
+    ({ category_slug }) => category_slug
+  );
+
+  // 3. Map items
+  const result = Object.fromEntries(
+    Object.entries(groupedItems).map(([category, items]) => [
+      category,
+      (items as TRow[]).map(mapFn)
+    ])
+  );
 
   // 4. Persist to disk
   await writeJsonFile(outputPath, result);
