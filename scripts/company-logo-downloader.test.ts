@@ -97,6 +97,7 @@ describe('company-logo-downloader', () => {
         void importPromise.then(() => {
             importResolved = true;
         });
+        await Promise.resolve();
 
         expect(importResolved).toBe(false);
         resolveSearch();
