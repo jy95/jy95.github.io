@@ -70,13 +70,10 @@ async function processItem(item: CoverSearchItem, outputRoot: string): Promise<I
     }
 }
 
-async function hasCover(itemDir: string): Promise<boolean> {
-    try {
-        const files = await readdir(itemDir);
-        return files.some(file => COVER_FILE_PATTERN.test(file));
-    } catch {
-        return false;
-    }
+function hasCover(itemDir: string): Promise<boolean> {
+    return readdir(itemDir)
+        .then(files => files.some(file => COVER_FILE_PATTERN.test(file)))
+        .catch(() => false);
 }
 
 async function downloadAndConvertCover(url: string, targetDir: string): Promise<void> {
