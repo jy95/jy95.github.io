@@ -203,15 +203,17 @@ async function loadGameCover(
     }
 }
 
-export function embedSeriesCovers(
+export async function embedSeriesCovers(
     serie: SeriesCover,
     root = repositoryRoot,
 ): Promise<Buffer[]> {
-    return Promise.all(
-        serie.games
-            .slice(0, maximumCovers)
-            .map(game => loadGameCover(game, serie.id, root)),
-    );
+    const sources: Buffer[] = [];
+
+    for (const game of serie.games.slice(0, maximumCovers)) {
+        sources.push(await loadGameCover(game, serie.id, root));
+    }
+
+    return sources;
 }
 
 function getSeriesOutputPath(serie: SeriesCover, root: string): string {
