@@ -1,4 +1,4 @@
-import fs from 'node:fs';
+import { readdir, mkdir, rename, unlink } from 'node:fs/promises';
 import path from 'node:path';
 import { imageSearch, closeBrowser } from 'imgsearch-api';
 import { sleep, randomDelay } from './delay';
@@ -53,7 +53,10 @@ export async function syncCoversBySearch(items: CoverSearchItem[], options: Cove
     try {
         for (const item of items) {
             const itemDir = path.join(outputRoot, String(item.id));
-            const existingFiles = fs.existsSync(itemDir) ? fs.readdirSync(itemDir) : [];
+            const existingFiles = await readdir(itemDir).catch((error: NodeJS.ErrnoException) => {
+                if (error.code === 'ENOENT') return [];
+                throw error;
+            });
 
             if (existingFiles.some((file) => /^cover\.(?:webp|png|jpe?g|gif|avif|bmp|svg)$/i.test(file))) {
                 console.log(`⏩ [${item.id}] ${item.label} (Already exists)`);
@@ -61,13 +64,19 @@ export async function syncCoversBySearch(items: CoverSearchItem[], options: Cove
             }
 
             console.log(`🔍 Searching: "${item.searchQuery}"`);
+
             try {
-                const results = await imageSearch(item.searchQuery, { engines: searchEngines, n: resultsPerSearch });
+                const results = await imageSearch(item.searchQuery, {
+                    engines: searchEngines,
+                    n: resultsPerSearch,
+                });
+
                 const imageUrl = results[0] ?? null;
 
                 if (imageUrl) {
                     console.log(`    🔗 Image found: ${imageUrl}`);
                     const saved = await downloadAndConvertCover(imageUrl, itemDir);
+
                     if (saved) console.log(`    ✅ Saved: ${item.id}/${saved}`);
                 } else {
                     console.log(`    ⚠️ No image found for: ${item.label} (${item.id})`);
@@ -96,23 +105,24 @@ export async function syncCoversBySearch(items: CoverSearchItem[], options: Cove
  * @returns A promise that resolves to the saved file name (`'cover.webp'`) on success, or `null` if the process failed.
  */
 async function downloadAndConvertCover(url: string, targetDir: string): Promise<string | null> {
-    if (!fs.existsSync(targetDir)) fs.mkdirSync(targetDir, { recursive: true });
-
     const fileName = 'cover.webp';
     const filePath = path.join(targetDir, fileName);
     const tmpPath = `${filePath}.tmp`;
 
-    return downloadImageBuffer(url)
-        .then(({ buffer }) => convertBufferToWebp(buffer, tmpPath))
-        .then(() => {
-            fs.renameSync(tmpPath, filePath);
-            return fileName;
-        })
-        .catch((error: unknown) => {
-            console.error(`      ❌ Download error: ${error instanceof Error ? error.message : String(error)}`);
-            return null;
-        })
-        .finally( () => {
-            if (fs.existsSync(tmpPath)) fs.unlinkSync(tmpPath);
+    try {
+        await mkdir(targetDir, { recursive: true });
+
+        const { buffer } = await downloadImageBuffer(url);
+        await convertBufferToWebp(buffer, tmpPath);
+        await rename(tmpPath, filePath);
+
+        return fileName;
+    } catch (error: unknown) {
+        console.error(`      ❌ Download error: ${error instanceof Error ? error.message : String(error)}`);
+        return null;
+    } finally {
+        await unlink(tmpPath).catch((error: NodeJS.ErrnoException) => {
+            if (error.code !== 'ENOENT') throw error;
         });
+    }
 }
