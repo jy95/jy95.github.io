@@ -1,10 +1,11 @@
-import { readdir, mkdir, rename, unlink } from 'node:fs/promises';
+import { mkdir, readdir, rename, unlink } from 'node:fs/promises';
 import path from 'node:path';
 import { imageSearch, closeBrowser } from 'imgsearch-api';
 import { sleep, randomDelay } from './delay';
 import { downloadImageBuffer } from './imageDownload';
 import { convertBufferToWebp } from './imageConvert';
 
+const COVER_FILE_NAME = 'cover.webp';
 const COVER_FILE_PATTERN = /^cover\.(?:webp|png|jpe?g|gif|avif|bmp|svg)$/i;
 
 export interface CoverSearchItem {
@@ -19,109 +20,148 @@ export interface CoverSearchItem {
 export interface CoverSearchOptions {
     /** Base destination folder path where item subdirectories are located or created. */
     outputRoot: string;
-    /** Min and max delay in milliseconds between processing consecutive items. Defaults to `[1000, 2000]`. */
+    /** Min and max delay in milliseconds between processing consecutive items. Defaults to \`[1000, 2000]\`. */
     delayRangeMs?: [number, number];
-    /** Search engines to query. Defaults to `['bing', 'ddg']`. */
+    /** Search engines to query. Defaults to \`['bing', 'ddg']\`. */
     searchEngines?: ('bing' | 'ddg' | 'yandex' | 'google')[];
-    /** Maximum number of search results to fetch per item query. Defaults to `5`. */
+    /** Maximum number of search results to fetch per item query. Defaults to \`5\`. */
     resultsPerSearch?: number;
 }
 
+type ResolvedCoverSearchOptions = Required<CoverSearchOptions>;
+
 /**
- * Iterates through a list of items, searches for missing cover images, downloads the top result,
- * converts it to `cover.webp`, and applies a randomized throttle delay between each item.
+ * Searches for missing cover images, downloads the first result and saves it as \`cover.webp\`.
  *
- * Items that already contain a `cover.*` file in their folder are automatically skipped.
- * Used by `backlog-cover-downloader.ts` and `company-logo-downloader.ts`.
+ * Items that already contain a \`cover.*\` file are skipped. A randomized delay is applied
+ * after each item that needs a search.
  *
- * @param items - Array of items containing search queries and identification data.
- * @param options - Configuration options for output paths, delays, and search settings.
- * @param options.outputRoot - Root folder path where cover folders are saved.
- * @param options.delayRangeMs - Tuple specifying minimum and maximum delay in milliseconds between requests.
- * @param options.searchEngines - Array of search engines to search across.
- * @param options.resultsPerSearch - Number of image results requested per search.
- * @returns A promise that resolves when all items have been processed and the browser instance is closed.
+ * Used by \`backlog-cover-downloader.ts\` and \`company-logo-downloader.ts\`.
+ *
+ * @param items - Items containing search queries and identification data.
+ * @param options - Output path, delay and search settings.
+ * @returns A promise that resolves when all items have been processed and the browser is closed.
  */
 export async function syncCoversBySearch(items: CoverSearchItem[], options: CoverSearchOptions): Promise<void> {
-    const {
-        outputRoot,
-        delayRangeMs = [1000, 2000],
-        searchEngines = ['bing', 'ddg'],
-        resultsPerSearch = 5,
-    } = options;
+    const settings: ResolvedCoverSearchOptions = {
+        outputRoot: options.outputRoot,
+        delayRangeMs: options.delayRangeMs ?? [1000, 2000],
+        searchEngines: options.searchEngines ?? ['bing', 'ddg'],
+        resultsPerSearch: options.resultsPerSearch ?? 5,
+    };
 
-    console.log(`🚀 Starting cover fetch for ${items.length} items...`);
+    console.log(\`🚀 Starting cover fetch for \${items.length} items...\`);
 
     try {
         for (const item of items) {
-            const itemDir = path.join(outputRoot, String(item.id));
-            const existingFiles = await readdir(itemDir);
-
-            if (existingFiles.some((file) => COVER_FILE_PATTERN.test(file))) {
-                console.log(`⏩ [${item.id}] ${item.label} (Already exists)`);
-                continue;
-            }
-
-            console.log(`🔍 Searching: "${item.searchQuery}"`);
-
-            try {
-                const results = await imageSearch(item.searchQuery, {
-                    engines: searchEngines,
-                    n: resultsPerSearch,
-                });
-
-                const imageUrl = results[0] ?? null;
-
-                if (imageUrl) {
-                    console.log(`    🔗 Image found: ${imageUrl}`);
-                    const saved = await downloadAndConvertCover(imageUrl, itemDir);
-
-                    if (saved) console.log(`    ✅ Saved: ${item.id}/${saved}`);
-                } else {
-                    console.log(`    ⚠️ No image found for: ${item.label} (${item.id})`);
-                }
-            } catch (error: unknown) {
-                console.error(`    ❌ Search error: ${error instanceof Error ? error.message : String(error)}`);
-            }
-
-            const delay = randomDelay(delayRangeMs[0], delayRangeMs[1]);
-            console.log(`    ⏳ Waiting ${delay} ms...`);
-            await sleep(delay);
+            await processItem(item, settings);
         }
     } finally {
         await closeBrowser();
     }
 
-    console.log('\n✨ Done!');
+    console.log('\\n✨ Done!');
+}
+
+/** Processes one item: skip an existing cover, or search and save a new one. */
+async function processItem(item: CoverSearchItem, options: ResolvedCoverSearchOptions): Promise<void> {
+    const itemDir = path.join(options.outputRoot, String(item.id));
+
+    if (await hasCover(itemDir)) {
+        console.log(\`⏩ [\${item.id}] \${item.label} (Already exists)\`);
+    } else {
+        await searchAndSaveCover(item, itemDir, options);
+        await waitBeforeNextItem(options.delayRangeMs);
+    }
+}
+
+/** Checks whether the item directory already contains a supported cover file. */
+async function hasCover(itemDir: string): Promise<boolean> {
+    let files: string[];
+
+    try {
+        files = await readdir(itemDir);
+    } catch (error: unknown) {
+        if (isMissingFileError(error)) return false;
+        throw error;
+    }
+
+    return files.some((file) => COVER_FILE_PATTERN.test(file));
+}
+
+/** Searches for one image and saves the first result when one is available. */
+async function searchAndSaveCover(
+    item: CoverSearchItem,
+    itemDir: string,
+    options: ResolvedCoverSearchOptions
+): Promise<void> {
+    console.log(\`🔍 Searching: "\${item.searchQuery}"\`);
+
+    try {
+        const results = await imageSearch(item.searchQuery, {
+            engines: options.searchEngines,
+            n: options.resultsPerSearch,
+        });
+        const imageUrl = results[0];
+
+        if (!imageUrl) {
+            console.log(\`    ⚠️ No image found for: \${item.label} (\${item.id})\`);
+        } else {
+            console.log(\`    🔗 Image found: \${imageUrl}\`);
+            const savedFileName = await downloadAndConvertCover(imageUrl, itemDir);
+
+            if (savedFileName) {
+                console.log(\`    ✅ Saved: \${item.id}/\${savedFileName}\`);
+            }
+        }
+    } catch (error: unknown) {
+        console.error(\`    ❌ Search error: \${getErrorMessage(error)}\`);
+    }
+}
+
+/** Applies the configured throttle delay before processing the next item. */
+async function waitBeforeNextItem([minimum, maximum]: [number, number]): Promise<void> {
+    const delay = randomDelay(minimum, maximum);
+    console.log(\`    ⏳ Waiting \${delay} ms...\`);
+    await sleep(delay);
 }
 
 /**
- * Downloads an image from a URL, converts it to WebP format, and writes it to disk safely
- * via a temporary file before renaming.
- *
- * @param url - The remote image URL to download.
- * @param targetDir - The directory where `cover.webp` should be saved.
- * @returns A promise that resolves to the saved file name (`'cover.webp'`) on success, or `null` if the process failed.
+ * Downloads and converts an image, then moves the temporary file into its final location.
+ * Failed downloads or conversions are logged and their temporary files are removed.
  */
 async function downloadAndConvertCover(url: string, targetDir: string): Promise<string | null> {
-    const fileName = 'cover.webp';
-    const filePath = path.join(targetDir, fileName);
-    const tmpPath = `${filePath}.tmp`;
+    const coverPath = path.join(targetDir, COVER_FILE_NAME);
+    const temporaryPath = \`\${coverPath}.tmp\`;
+
+    await mkdir(targetDir, { recursive: true });
 
     try {
-        await mkdir(targetDir, { recursive: true });
-
         const { buffer } = await downloadImageBuffer(url);
-        await convertBufferToWebp(buffer, tmpPath);
-        await rename(tmpPath, filePath);
+        await convertBufferToWebp(buffer, temporaryPath);
+        await rename(temporaryPath, coverPath);
 
-        return fileName;
+        return COVER_FILE_NAME;
     } catch (error: unknown) {
-        console.error(`      ❌ Download error: ${error instanceof Error ? error.message : String(error)}`);
+        await removeTemporaryFile(temporaryPath);
+        console.error(\`      ❌ Download error: \${getErrorMessage(error)}\`);
         return null;
-    } finally {
-        await unlink(tmpPath).catch((error: unknown) => {
-            if (!(error instanceof Error && 'code' in error && error.code === 'ENOENT')) throw error;
-        });
     }
+}
+
+/** Removes a temporary file, ignoring the case where it was never created. */
+async function removeTemporaryFile(filePath: string): Promise<void> {
+    try {
+        await unlink(filePath);
+    } catch (error: unknown) {
+        if (!isMissingFileError(error)) throw error;
+    }
+}
+
+function isMissingFileError(error: unknown): boolean {
+    return error instanceof Error && 'code' in error && error.code === 'ENOENT';
+}
+
+function getErrorMessage(error: unknown): string {
+    return error instanceof Error ? error.message : String(error);
 }
