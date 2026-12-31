@@ -92,7 +92,7 @@ export async function syncCoversBySearch(items: CoverSearchItem[], options: Cove
         await closeBrowser();
     }
 
-    console.log('\\n✨ Done!');
+    console.log('\n✨ Done!');
 }
 
 /**
