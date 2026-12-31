@@ -91,21 +91,19 @@ const imageSlots = new Map<number, ImageSlot[]>([
  */
 function renderSvgToString(element: ReactNode): Promise<string> {
     return new Promise((resolve, reject) => {
-        const chunks: Buffer[] = [];
+        let markup = '';
         const destination = new Writable({
             write(chunk, _encoding, callback) {
-                chunks.push(
-                    Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk),
-                );
+                markup += chunk.toString();
+                callback();
+            },
+            final(callback) {
+                resolve(markup);
                 callback();
             },
         });
 
-        destination.once('finish', () => {
-            resolve(Buffer.concat(chunks).toString('utf8'));
-        });
         destination.once('error', reject);
-
         const stream = renderToPipeableStream(element, {
             onAllReady: () => stream.pipe(destination),
             onShellError: reject,
@@ -163,6 +161,29 @@ export function generateSeriesSvg(
 ): Promise<string> {
     const covers = sources.slice(0, maximumCovers);
     const slots = imageSlots.get(covers.length) ?? [];
+    const slotIterator = slots.values();
+    const images = covers.map(source => {
+        if (!/^data:image[/]png;base64,[A-Za-z0-9+/]+={0,2}$/.test(source)) {
+            throw new Error('Series covers must be embedded PNG images');
+        }
+
+        const slot = slotIterator.next().value;
+        if (!slot) {
+            throw new Error('Missing SVG slot for cover');
+        }
+
+        return (
+            <image
+                key={`${slot.x}-${slot.y}`}
+                x={slot.x}
+                y={slot.y}
+                width={slot.width}
+                height={slot.height}
+                href={source}
+                preserveAspectRatio="xMidYMid slice"
+            />
+        );
+    });
 
     return renderSvgToString(
         <svg
@@ -172,17 +193,7 @@ export function generateSeriesSvg(
             viewBox={`0 0 ${canvasSize} ${canvasSize}`}
         >
             <title>{name}</title>
-            {slots.map((slot, index) => (
-                <image
-                    key={index}
-                    x={slot.x}
-                    y={slot.y}
-                    width={slot.width}
-                    height={slot.height}
-                    href={covers[index]}
-                    preserveAspectRatio="xMidYMid slice"
-                />
-            ))}
+            {images}
         </svg>,
     );
 }

@@ -161,7 +161,7 @@ describe('SVG generation', () => {
         async count => {
             const sources = Array.from(
                 { length: count },
-                (_, index) => `/cover-${index}.webp`,
+                (_, index) => `data:image/png;base64,${Buffer.from(String(index)).toString('base64')}`,
             );
 
             const svg = await generateSeriesSvg('Series', sources);
@@ -196,9 +196,9 @@ describe('SVG generation', () => {
         },
     );
 
-    it('lets React escape SVG text and attributes', async () => {
+    it('lets React escape SVG text', async () => {
         const name = "A & <B> \"C\" 'D'";
-        const source = "/cover?name=\"a\"&value='<b>'";
+        const source = 'data:image/png;base64,ZmFrZQ==';
 
         const svg = await generateSeriesSvg(name, [source]);
         const document = new DOMParser().parseFromString(
@@ -213,6 +213,11 @@ describe('SVG generation', () => {
         expect(svg).toContain('&amp;');
         expect(svg).toContain('&lt;');
         expect(svg).toContain('&gt;');
+    });
+
+    it('rejects unsafe image href values', async () => {
+        await expect(generateSeriesSvg('Series', ['javascript:alert(1)']))
+            .rejects.toThrow('Series covers must be embedded PNG images');
     });
 
     it.each([0, 1, 2, 3, 4, 5])(
