@@ -315,7 +315,7 @@ describe('cover loading', () => {
 
     it('adds context when a source file is not a valid image', async () => {
         vi.mocked(readFile).mockImplementation(async filePath =>
-            String(filePath).includes('/playlist/')
+            String(filePath) === resolve('/repository/public/covers/playlist/cover.webp')
                 ? Buffer.from('not an image')
                 : sourceWebp,
         );
