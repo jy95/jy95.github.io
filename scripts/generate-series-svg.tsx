@@ -142,7 +142,7 @@ export function generateSeriesSvg(
                 width={slot.width}
                 height={slot.height}
                 href={`data:image/png;base64,${source.toString('base64')}`}
-                preserveAspectRatio="xMidY slice"
+                preserveAspectRatio="xMidYMid slice"
             />
         );
     });
