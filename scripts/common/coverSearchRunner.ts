@@ -7,6 +7,10 @@ import { convertBufferToWebp } from './imageConvert';
 
 const COVER_FILE_NAME = 'cover.webp';
 const COVER_FILE_PATTERN = /^cover\.(?:webp|png|jpe?g|gif|avif|bmp|svg)$/i;
+const SEARCH_ENGINES: ('bing' | 'ddg')[] = ['bing', 'ddg'];
+const RESULTS_PER_SEARCH = 5;
+const MIN_DELAY_MS = 1000;
+const MAX_DELAY_MS = 2000;
 
 export interface CoverSearchItem {
     id: string | number;
@@ -14,30 +18,12 @@ export interface CoverSearchItem {
     searchQuery: string;
 }
 
-export interface CoverSearchOptions {
-    outputRoot: string;
-    delayRangeMs?: [number, number];
-    searchEngines?: ('bing' | 'ddg' | 'yandex' | 'google')[];
-    resultsPerSearch?: number;
-}
-
-type ImageSearchOptions = {
-    engines: NonNullable<CoverSearchOptions['searchEngines']>;
-    n: number;
-};
-
-export async function syncCoversBySearch(items: CoverSearchItem[], options: CoverSearchOptions): Promise<void> {
-    const delayRangeMs = options.delayRangeMs ?? [1000, 2000];
-    const searchOptions: ImageSearchOptions = {
-        engines: options.searchEngines ?? ['bing', 'ddg'],
-        n: options.resultsPerSearch ?? 5,
-    };
-
+export async function syncCoversBySearch(items: CoverSearchItem[], outputRoot: string): Promise<void> {
     console.log(`🚀 Starting cover fetch for ${items.length} items...`);
 
     try {
         for (const item of items) {
-            await processItem(item, options.outputRoot, delayRangeMs, searchOptions);
+            await processItem(item, outputRoot);
         }
     } finally {
         await closeBrowser();
@@ -46,12 +32,7 @@ export async function syncCoversBySearch(items: CoverSearchItem[], options: Cove
     console.log('\n✨ Done!');
 }
 
-async function processItem(
-    item: CoverSearchItem,
-    outputRoot: string,
-    delayRangeMs: [number, number],
-    searchOptions: ImageSearchOptions
-): Promise<void> {
+async function processItem(item: CoverSearchItem, outputRoot: string): Promise<void> {
     const itemDir = path.join(outputRoot, String(item.id));
 
     if (await hasCover(itemDir)) {
@@ -59,7 +40,7 @@ async function processItem(
         return;
     }
 
-    const imageUrl = await searchImage(item, searchOptions);
+    const imageUrl = await searchImage(item);
 
     if (imageUrl) {
         console.log(`    🔗 Image found: ${imageUrl}`);
@@ -71,7 +52,7 @@ async function processItem(
         }
     }
 
-    await waitBeforeNextItem(delayRangeMs);
+    await waitBeforeNextItem();
 }
 
 async function hasCover(itemDir: string): Promise<boolean> {
@@ -84,12 +65,15 @@ async function hasCover(itemDir: string): Promise<boolean> {
     }
 }
 
-async function searchImage(item: CoverSearchItem, options: ImageSearchOptions): Promise<string | null> {
+async function searchImage(item: CoverSearchItem): Promise<string | undefined> {
     console.log(`🔍 Searching: "${item.searchQuery}"`);
 
     try {
-        const results = await imageSearch(item.searchQuery, options);
-        const imageUrl = results[0] ?? null;
+        const results = await imageSearch(item.searchQuery, {
+            engines: SEARCH_ENGINES,
+            n: RESULTS_PER_SEARCH,
+        });
+        const imageUrl = results[0];
 
         if (!imageUrl) {
             console.log(`    ⚠️ No image found for: ${item.label} (${item.id})`);
@@ -98,12 +82,12 @@ async function searchImage(item: CoverSearchItem, options: ImageSearchOptions): 
         return imageUrl;
     } catch (error: unknown) {
         console.error(`    ❌ Search error: ${getErrorMessage(error)}`);
-        return null;
+        return undefined;
     }
 }
 
-async function waitBeforeNextItem([minimum, maximum]: [number, number]): Promise<void> {
-    const delay = randomDelay(minimum, maximum);
+async function waitBeforeNextItem(): Promise<void> {
+    const delay = randomDelay(MIN_DELAY_MS, MAX_DELAY_MS);
     console.log(`    ⏳ Waiting ${delay} ms...`);
     await sleep(delay);
 }
