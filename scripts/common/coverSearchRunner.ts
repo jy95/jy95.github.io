@@ -63,16 +63,15 @@ async function processItem(item: CoverSearchItem, outputRoot: string): Promise<I
         });
 
         if (!imageUrl) {
-            await waitBeforeNextItem();
             return { item, status: 'not-found' };
         }
 
         await downloadAndConvertCover(imageUrl, itemDir);
-        await waitBeforeNextItem();
         return { item, status: 'saved' };
     } catch (error: unknown) {
-        await waitBeforeNextItem();
         return { item, status: 'failed', error: getErrorMessage(error) };
+    } finally {
+        await waitBeforeNextItem();
     }
 }
 
