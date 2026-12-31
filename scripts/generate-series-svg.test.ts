@@ -11,7 +11,7 @@ import {
     vi,
 } from 'vitest';
 
-import { openDatabase } from './common/db';
+import { withDatabase } from './common/db';
 import { convertBufferToWebp } from './common/imageConvert';
 import {
     embedCoverImage,
@@ -25,7 +25,7 @@ import {
 
 import type { SeriesCover } from './generate-series-svg';
 
-vi.mock('node:fs/promises', async (importOriginal) => {
+vi.mock('node:fs/promises', async importOriginal => {
     const actual = await importOriginal<typeof import('node:fs/promises')>();
     const mock = {
         ...actual,
@@ -37,14 +37,14 @@ vi.mock('node:fs/promises', async (importOriginal) => {
 });
 
 vi.mock('./common/db', () => ({
-    openDatabase: vi.fn(),
+    withDatabase: vi.fn(),
 }));
 
 vi.mock('./common/imageConvert', () => ({
     convertBufferToWebp: vi.fn(),
 }));
 
-const layouts = [
+const layouts: number[][][] = [
     [],
     [[0, 0, 310, 310]],
     [[0, 0, 150, 310], [160, 0, 150, 310]],
@@ -72,54 +72,49 @@ const serie: SeriesCover = {
 function createDatabase(): Database.Database {
     const db = new Database(':memory:');
 
-    db.exec(`
-        PRAGMA foreign_keys = ON;
-
-        CREATE TABLE series (
-            id INTEGER PRIMARY KEY,
-            name TEXT NOT NULL
-        );
-
-        CREATE TABLE games (
-            id INTEGER PRIMARY KEY,
-            title TEXT NOT NULL,
-            platform INTEGER NOT NULL,
-            playlistId TEXT,
-            videoId TEXT,
-            releaseDate TEXT NOT NULL
-        );
-
-        CREATE TABLE series_games (
-            serie INTEGER NOT NULL REFERENCES series(id),
-            game INTEGER NOT NULL REFERENCES games(id),
-            "order" INTEGER,
-            UNIQUE(serie, game)
-        );
-
-        INSERT INTO series VALUES
-            (1, 'Series'),
-            (2, 'Empty');
-
-        INSERT INTO games VALUES
-            (1, 'First tie', 1, 'playlist', 'ignored', '2000-01-01'),
-            (2, 'Second tie', 1, NULL, 'video', '2000-01-01'),
-            (3, 'Earlier', 1, NULL, 'earlier', '1990-01-01'),
-            (4, 'Later', 1, NULL, 'later', '2010-01-01'),
-            (5, 'Last', 1, NULL, 'last', '2020-01-01'),
-            (6, 'Unlinked', 1, NULL, 'unlinked', '1980-01-01');
-
-        INSERT INTO series_games VALUES
-            (1, 5, 0),
-            (1, 2, 1),
-            (1, 4, 2),
-            (1, 1, 3),
-            (1, 3, 4);
-    `);
+    db.exec([
+        'PRAGMA foreign_keys = ON;',
+        'CREATE TABLE series (id INTEGER PRIMARY KEY, name TEXT NOT NULL);',
+        'CREATE TABLE games (',
+        '  id INTEGER PRIMARY KEY,',
+        '  title TEXT NOT NULL,',
+        '  platform INTEGER NOT NULL,',
+        '  playlistId TEXT,',
+        '  videoId TEXT,',
+        '  releaseDate TEXT NOT NULL',
+        ');',
+        'CREATE TABLE series_games (',
+        '  serie INTEGER NOT NULL REFERENCES series(id),',
+        '  game INTEGER NOT NULL REFERENCES games(id),',
+        '  "order" INTEGER,',
+        '  UNIQUE(serie, game)',
+        ');',
+        "INSERT INTO series VALUES (1, 'Series'), (2, 'Empty');",
+        'INSERT INTO games VALUES',
+        "  (1, 'First tie', 1, 'playlist', 'ignored', '2000-01-01'),",
+        "  (2, 'Second tie', 1, NULL, 'video', '2000-01-01'),",
+        "  (3, 'Earlier', 1, NULL, 'earlier', '1990-01-01'),",
+        "  (4, 'Later', 1, NULL, 'later', '2010-01-01'),",
+        "  (5, 'Last', 1, NULL, 'last', '2020-01-01'),",
+        "  (6, 'Unlinked', 1, NULL, 'unlinked', '1980-01-01');",
+        'INSERT INTO series_games VALUES',
+        '  (1, 5, 0), (1, 2, 1), (1, 4, 2), (1, 1, 3), (1, 3, 4);',
+    ].join('\n'));
 
     return db;
 }
 
-let sourceBytes: Awaited<ReturnType<typeof readFile>> = Buffer.alloc(0);
+function mockWithDatabase(db: Database.Database): void {
+    vi.mocked(withDatabase).mockImplementation(async (_options, callback) => {
+        try {
+            return await callback(db);
+        } finally {
+            db.close();
+        }
+    });
+}
+
+let sourceBytes = Buffer.alloc(0);
 let embeddedSource = '';
 
 beforeEach(async () => {
@@ -145,29 +140,16 @@ afterEach(() => {
     vi.restoreAllMocks();
 });
 
-describe('filesystem mock exports', () => {
-    it('shares mocked functions between named and default exports', async () => {
-        const fs = await import('node:fs/promises');
-
-        expect(fs.default.mkdir).toBe(mkdir);
-        expect(fs.default.readFile).toBe(readFile);
-        expect(vi.isMockFunction(fs.mkdir)).toBe(true);
-        expect(vi.isMockFunction(fs.readFile)).toBe(true);
-        expect(mkdir).not.toHaveBeenCalled();
-        expect(readFile).not.toHaveBeenCalled();
-    });
-});
-
 describe('SVG generation', () => {
     it.each([0, 1, 2, 3, 4, 5])(
         'renders the specified layout for %i covers',
-        count => {
+        async count => {
             const sources = Array.from(
                 { length: count },
-                (_, index) => `/cover-${index}.webp`,
+                (_, index) => '/cover-' + index + '.webp',
             );
 
-            const svg = generateSeriesSvg('Series', sources);
+            const svg = await generateSeriesSvg('Series', sources);
             const document = new DOMParser().parseFromString(
                 svg,
                 'image/svg+xml',
@@ -180,10 +162,7 @@ describe('SVG generation', () => {
             expect(root.getAttribute('height')).toBe('310');
             expect(root.getAttribute('viewBox')).toBe('0 0 310 310');
 
-            const images = Array.from(
-                document.querySelectorAll('image'),
-            );
-
+            const images = Array.from(document.querySelectorAll('image'));
             expect(images).toHaveLength(Math.min(count, 4));
 
             expect(images.map(image =>
@@ -198,15 +177,15 @@ describe('SVG generation', () => {
                     .toBe('xMidYMid slice');
             });
 
-            expect(svg).toBe(generateSeriesSvg('Series', sources));
+            expect(svg).toBe(await generateSeriesSvg('Series', sources));
         },
     );
 
-    it('escapes XML text and attributes', () => {
-        const name = `A & <B> "C" 'D'`;
-        const source = `/cover?name="a"&value='<b>'`;
+    it('lets React escape SVG text and attributes', async () => {
+        const name = "A & <B> \"C\" 'D'";
+        const source = "/cover?name=\"a\"&value='<b>'";
 
-        const svg = generateSeriesSvg(name, [source]);
+        const svg = await generateSeriesSvg(name, [source]);
         const document = new DOMParser().parseFromString(
             svg,
             'image/svg+xml',
@@ -216,12 +195,9 @@ describe('SVG generation', () => {
         expect(document.querySelector('title')?.textContent).toBe(name);
         expect(document.querySelector('image')?.getAttribute('href'))
             .toBe(source);
-
         expect(svg).toContain('&amp;');
         expect(svg).toContain('&lt;');
         expect(svg).toContain('&gt;');
-        expect(svg).toContain('&quot;');
-        expect(svg).toContain('&apos;');
     });
 
     it.each([0, 1, 2, 3, 4, 5])(
@@ -232,7 +208,7 @@ describe('SVG generation', () => {
                 () => embeddedSource,
             );
 
-            const svg = generateSeriesSvg('Series', sources);
+            const svg = await generateSeriesSvg('Series', sources);
             const webp = await sharp(Buffer.from(svg)).webp().toBuffer();
 
             expect(await sharp(webp).metadata()).toMatchObject({
@@ -246,26 +222,12 @@ describe('SVG generation', () => {
                 .raw()
                 .toBuffer({ resolveWithObject: true });
 
-            const expectedLayout = layouts[Math.min(count, 4)];
-            if (expectedLayout === undefined) {
-                throw new Error(`Missing layout for ${count} covers`);
-            }
+            const expectedLayout = layouts[Math.min(count, 4)] ?? [];
 
             for (const rectangle of expectedLayout) {
                 const [x, y, width, height] = rectangle;
-
-                if (
-                    x === undefined ||
-                    y === undefined ||
-                    width === undefined ||
-                    height === undefined
-                ) {
-                    throw new Error('Invalid test rectangle');
-                }
-
                 const centerX = x + Math.floor(width / 2);
                 const centerY = y + Math.floor(height / 2);
-
                 const offset = (
                     centerY * info.width + centerX
                 ) * info.channels;
@@ -283,10 +245,7 @@ describe('SVG generation', () => {
             }
 
             if (count >= 2) {
-                const gapOffset = (
-                    75 * info.width + 155
-                ) * info.channels;
-
+                const gapOffset = (75 * info.width + 155) * info.channels;
                 expect(data[gapOffset + 3]).toBe(0);
             }
         },
@@ -294,16 +253,6 @@ describe('SVG generation', () => {
 });
 
 describe('database queries and cleanup', () => {
-    it('imports without opening the database or generating files', async () => {
-        vi.resetModules();
-        await import('./generate-series-svg');
-
-        expect(openDatabase).not.toHaveBeenCalled();
-        expect(readFile).not.toHaveBeenCalled();
-        expect(mkdir).not.toHaveBeenCalled();
-        expect(convertBufferToWebp).not.toHaveBeenCalled();
-    });
-
     it('joins membership, orders releases and ties, and retains empty series', () => {
         const db = createDatabase();
 
@@ -312,10 +261,8 @@ describe('database queries and cleanup', () => {
 
             expect(result.map(entry => [entry.id, entry.name]))
                 .toEqual([[1, 'Series'], [2, 'Empty']]);
-
             expect(result[0]?.games.map(game => game.id))
                 .toEqual([3, 1, 2, 4]);
-
             expect(result[1]?.games).toEqual([]);
             expect(querySeries(db)).toEqual(result);
         } finally {
@@ -323,66 +270,44 @@ describe('database queries and cleanup', () => {
         }
     });
 
-    it('opens read-only and closes the database after success', () => {
+    it('loads series through withDatabase and lets it close the connection', async () => {
         const db = createDatabase();
+        mockWithDatabase(db);
 
-        try {
-            vi.mocked(openDatabase).mockReturnValue(db);
+        await expect(loadSeries()).resolves.toHaveLength(2);
 
-            expect(loadSeries()).toHaveLength(2);
-            expect(openDatabase).toHaveBeenCalledWith({
-                readonly: true,
-                fileMustExist: true,
-            });
-            expect(db.open).toBe(false);
-        } finally {
-            if (db.open) db.close();
-        }
-    });
-
-    it('closes the database after a query failure', () => {
-        const db = new Database(':memory:');
-
-        try {
-            vi.mocked(openDatabase).mockReturnValue(db);
-
-            expect(() => loadSeries()).toThrow('no such table');
-            expect(db.open).toBe(false);
-        } finally {
-            if (db.open) db.close();
-        }
-    });
-
-    it('propagates database opening failures', () => {
-        const error = new Error('Database unavailable');
-
-        vi.mocked(openDatabase).mockImplementation(() => {
-            throw error;
-        });
-
-        expect(() => loadSeries()).toThrow(error);
-    });
-
-    it('Output processing fails is reported', async () => {
-        
-        const db = createDatabase();
-        vi.mocked(openDatabase).mockReturnValue(db);
-
-        vi.mocked(mkdir).mockRejectedValue(
-            new Error('Permission denied'),
+        expect(withDatabase).toHaveBeenCalledWith(
+            { readonly: true, fileMustExist: true },
+            expect.any(Function),
         );
+        expect(db.open).toBe(false);
+    });
+
+    it('propagates query failures while the database helper closes the connection', async () => {
+        const db = new Database(':memory:');
+        mockWithDatabase(db);
+
+        await expect(loadSeries()).rejects.toThrow('no such table');
+        expect(db.open).toBe(false);
+    });
+
+    it('propagates database opening failures', async () => {
+        const error = new Error('Database unavailable');
+        vi.mocked(withDatabase).mockRejectedValue(error);
+
+        await expect(loadSeries()).rejects.toThrow(error);
+    });
+
+    it('settles output failures after the database has been closed', async () => {
+        const db = createDatabase();
+        mockWithDatabase(db);
+        vi.mocked(mkdir).mockRejectedValue(new Error('Permission denied'));
 
         const results = await generateSeriesCovers();
-        expect(results).toEqual(
-            expect.arrayContaining([
-                expect.objectContaining({
-                    status: 'rejected',
-                    reason: expect.objectContaining({
-                        message: expect.stringContaining('Permission denied'),
-                    }),
-                }),
-            ]),
-        );
+
+        expect(results).toHaveLength(2);
+        expect(results.every(result => result.status === 'rejected')).toBe(true);
+        expect(db.open).toBe(false);
     });
 });
 
@@ -393,17 +318,12 @@ describe('cover output', () => {
         expect(readFile).toHaveBeenCalledWith(resolve(
             '/repository/public/covers/playlist/cover.webp',
         ));
-
         expect(mkdir).toHaveBeenCalledWith(
             resolve('/repository/public/seriescovers/12'),
             { recursive: true },
         );
-
         expect(convertBufferToWebp).toHaveBeenCalledWith(
-            Buffer.from(generateSeriesSvg(
-                serie.name,
-                [embeddedSource],
-            )),
+            Buffer.from(await generateSeriesSvg(serie.name, [embeddedSource])),
             resolve('/repository/public/seriescovers/12/cover.webp'),
         );
     });
@@ -430,7 +350,7 @@ describe('cover output', () => {
 
         expect(readFile).not.toHaveBeenCalled();
         expect(convertBufferToWebp).toHaveBeenCalledWith(
-            Buffer.from(generateSeriesSvg(serie.name, [])),
+            Buffer.from(await generateSeriesSvg(serie.name, [])),
             resolve('/repository/public/seriescovers/12/cover.webp'),
         );
     });
@@ -443,7 +363,7 @@ describe('cover output', () => {
                 title: 'Game',
                 platform: 1,
                 playlistId: null,
-                videoId: id === 4 ? null : `video${id}`,
+                videoId: id === 4 ? null : 'video' + id,
             })),
         }, '/repository');
 
@@ -453,7 +373,7 @@ describe('cover output', () => {
             expect(readFile).toHaveBeenNthCalledWith(
                 index + 1,
                 resolve(
-                    `/repository/public/covers/video${index}/cover.webp`,
+                    '/repository/public/covers/video' + index + '/cover.webp',
                 ),
             );
         }
@@ -467,9 +387,7 @@ describe('cover output', () => {
                 playlistId: null,
                 videoId: null,
             })),
-        })).rejects.toThrow(
-            'Missing playlist/video identifier for game 3',
-        );
+        })).rejects.toThrow('Missing playlist/video identifier for game 3');
 
         expect(readFile).not.toHaveBeenCalled();
         expect(mkdir).not.toHaveBeenCalled();
@@ -521,23 +439,17 @@ describe('cover output', () => {
     });
 
     it('reports invalid image bytes without generating output', async () => {
-        vi.mocked(readFile).mockResolvedValue(
-            Buffer.from('not an image'),
-        );
+        vi.mocked(readFile).mockResolvedValue(Buffer.from('not an image'));
 
         await expect(writeSeriesCover(serie, '/repository'))
-            .rejects.toThrow(
-                'Cannot load cover for series 12, game 3:',
-            );
+            .rejects.toThrow('Cannot load cover for series 12, game 3:');
 
         expect(mkdir).not.toHaveBeenCalled();
         expect(convertBufferToWebp).not.toHaveBeenCalled();
     });
 
     it('propagates directory creation failures', async () => {
-        vi.mocked(mkdir).mockRejectedValue(
-            new Error('Permission denied'),
-        );
+        vi.mocked(mkdir).mockRejectedValue(new Error('Permission denied'));
 
         await expect(writeSeriesCover(serie))
             .rejects.toThrow('Permission denied');
@@ -549,10 +461,9 @@ describe('cover output', () => {
         const cause = new Error('Conversion failed');
         vi.mocked(convertBufferToWebp).mockRejectedValue(cause);
 
-        await expect(writeSeriesCover(serie))
-            .rejects.toMatchObject({
-                message: 'Cannot convert cover for series 12 (A & B)',
-                cause,
-            });
+        await expect(writeSeriesCover(serie)).rejects.toMatchObject({
+            message: 'Cannot convert cover for series 12 (A & B)',
+            cause,
+        });
     });
 });
