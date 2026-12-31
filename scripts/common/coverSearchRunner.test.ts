@@ -189,7 +189,7 @@ describe('syncCoversBySearch', () => {
 
         await expect(runSearch([item])).rejects.toThrow('browser close failed');
 
-        expect(console.log).toHaveBeenCalledWith(expect.stringContaining('Cover search completed: 1 items'));
+        expect(console.log).toHaveBeenCalledWith(expect.stringContaining('Cover search completed: 1 items\nSaved: 0'));
         expect(closeBrowserMock).toHaveBeenCalledOnce();
     });
 });
