@@ -52,7 +52,18 @@ async function processItem(item: CoverSearchItem, options: ResolvedCoverSearchOp
         return;
     }
 
-    await searchAndSaveCover(item, itemDir, options);
+    const imageUrl = await searchImage(item, options);
+
+    if (imageUrl) {
+        console.log(`    🔗 Image found: ${imageUrl}`);
+
+        const savedFileName = await downloadAndConvertCover(imageUrl, itemDir);
+
+        if (savedFileName) {
+            console.log(`    ✅ Saved: ${item.id}/${savedFileName}`);
+        }
+    }
+
     await waitBeforeNextItem(options.delayRangeMs);
 }
 
@@ -66,38 +77,27 @@ async function hasCover(itemDir: string): Promise<boolean> {
     }
 }
 
-async function searchAndSaveCover(
+async function searchImage(
     item: CoverSearchItem,
-    itemDir: string,
     options: ResolvedCoverSearchOptions
-): Promise<void> {
+): Promise<string | null> {
     console.log(`🔍 Searching: "${item.searchQuery}"`);
 
-    let results: string[];
-
     try {
-        results = await imageSearch(item.searchQuery, {
+        const results = await imageSearch(item.searchQuery, {
             engines: options.searchEngines,
             n: options.resultsPerSearch,
         });
+        const imageUrl = results[0] ?? null;
+
+        if (!imageUrl) {
+            console.log(`    ⚠️ No image found for: ${item.label} (${item.id})`);
+        }
+
+        return imageUrl;
     } catch (error: unknown) {
         console.error(`    ❌ Search error: ${getErrorMessage(error)}`);
-        return;
-    }
-
-    const imageUrl = results[0];
-
-    if (!imageUrl) {
-        console.log(`    ⚠️ No image found for: ${item.label} (${item.id})`);
-        return;
-    }
-
-    console.log(`    🔗 Image found: ${imageUrl}`);
-
-    const savedFileName = await downloadAndConvertCover(imageUrl, itemDir);
-
-    if (savedFileName) {
-        console.log(`    ✅ Saved: ${item.id}/${savedFileName}`);
+        return null;
     }
 }
 
