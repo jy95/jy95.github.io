@@ -23,7 +23,7 @@ vi.mock('imgsearch-api', () => ({ imageSearch: imageSearchMock, closeBrowser: cl
 const { downloadImageBufferMock } = vi.hoisted(() => ({ downloadImageBufferMock: vi.fn() }));
 vi.mock('./imageDownload', () => ({ downloadImageBuffer: downloadImageBufferMock }));
 
-const { convertBufferToWebpMock } = vi.hoisted(() => ({ convertBufferToWebp: convertBufferToWebpMock }));
+const { convertBufferToWebpMock } = vi.hoisted(() => ({ convertBufferToWebpMock: vi.fn() }));
 vi.mock('./imageConvert', () => ({ convertBufferToWebp: convertBufferToWebpMock }));
 
 const { syncCoversBySearch } = await import('./coverSearchRunner');
