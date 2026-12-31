@@ -72,34 +72,49 @@ const serie: SeriesCover = {
 function createDatabase(): Database.Database {
     const db = new Database(':memory:');
 
-    db.exec([
-        'PRAGMA foreign_keys = ON;',
-        'CREATE TABLE series (id INTEGER PRIMARY KEY, name TEXT NOT NULL);',
-        'CREATE TABLE games (',
-        '  id INTEGER PRIMARY KEY,',
-        '  title TEXT NOT NULL,',
-        '  platform INTEGER NOT NULL,',
-        '  playlistId TEXT,',
-        '  videoId TEXT,',
-        '  releaseDate TEXT NOT NULL',
-        ');',
-        'CREATE TABLE series_games (',
-        '  serie INTEGER NOT NULL REFERENCES series(id),',
-        '  game INTEGER NOT NULL REFERENCES games(id),',
-        '  "order" INTEGER,',
-        '  UNIQUE(serie, game)',
-        ');',
-        "INSERT INTO series VALUES (1, 'Series'), (2, 'Empty');",
-        'INSERT INTO games VALUES',
-        "  (1, 'First tie', 1, 'playlist', 'ignored', '2000-01-01'),",
-        "  (2, 'Second tie', 1, NULL, 'video', '2000-01-01'),",
-        "  (3, 'Earlier', 1, NULL, 'earlier', '1990-01-01'),",
-        "  (4, 'Later', 1, NULL, 'later', '2010-01-01'),",
-        "  (5, 'Last', 1, NULL, 'last', '2020-01-01'),",
-        "  (6, 'Unlinked', 1, NULL, 'unlinked', '1980-01-01');",
-        'INSERT INTO series_games VALUES',
-        '  (1, 5, 0), (1, 2, 1), (1, 4, 2), (1, 1, 3), (1, 3, 4);',
-    ].join('\n'));
+    db.exec(`
+        PRAGMA foreign_keys = ON;
+
+        CREATE TABLE series (
+            id INTEGER PRIMARY KEY,
+            name TEXT NOT NULL
+        );
+
+        CREATE TABLE games (
+            id INTEGER PRIMARY KEY,
+            title TEXT NOT NULL,
+            platform INTEGER NOT NULL,
+            playlistId TEXT,
+            videoId TEXT,
+            releaseDate TEXT NOT NULL
+        );
+
+        CREATE TABLE series_games (
+            serie INTEGER NOT NULL REFERENCES series(id),
+            game INTEGER NOT NULL REFERENCES games(id),
+            "order" INTEGER,
+            UNIQUE(serie, game)
+        );
+
+        INSERT INTO series VALUES
+            (1, 'Series'),
+            (2, 'Empty');
+
+        INSERT INTO games VALUES
+            (1, 'First tie', 1, 'playlist', 'ignored', '2000-01-01'),
+            (2, 'Second tie', 1, NULL, 'video', '2000-01-01'),
+            (3, 'Earlier', 1, NULL, 'earlier', '1990-01-01'),
+            (4, 'Later', 1, NULL, 'later', '2010-01-01'),
+            (5, 'Last', 1, NULL, 'last', '2020-01-01'),
+            (6, 'Unlinked', 1, NULL, 'unlinked', '1980-01-01');
+
+        INSERT INTO series_games VALUES
+            (1, 5, 0),
+            (1, 2, 1),
+            (1, 4, 2),
+            (1, 1, 3),
+            (1, 3, 4);
+    `);
 
     return db;
 }
