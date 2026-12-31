@@ -289,7 +289,7 @@ describe('cover loading', () => {
     });
 
     it.each([null, '', '../escape', 'a/b', 'a\\b'])(
-        'rejects an unsafe cover identifier: %s',
+        'reports invalid cover identifiers: %s',
         async coverId => {
             await expect(embedSeriesCovers({
                 ...serie,

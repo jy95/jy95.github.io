@@ -186,13 +186,18 @@ async function loadGameCover(
     seriesId: number,
     root: string,
 ): Promise<Buffer> {
-    const source = getGameCoverPath(game, root);
+    let source: string | undefined;
 
     try {
+        source = getGameCoverPath(game, root);
         return await sharp(await readFile(source)).png().toBuffer();
     } catch (cause) {
+        const details = source ?? (
+            cause instanceof Error ? cause.message : String(cause)
+        );
+
         throw new Error(
-            `Cannot load cover for series ${seriesId}, game ${game.id}: ${source}`,
+            `Cannot load cover for series ${seriesId}, game ${game.id}: ${details}`,
             { cause },
         );
     }
