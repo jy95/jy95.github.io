@@ -31,7 +31,7 @@ const { syncCoversBySearch } = await import('./coverSearchRunner');
 const baseOptions = { outputRoot: '/pub/backlogcovers', delayRangeMs: [0, 0] as [number, number] };
 
 /**
- * Unit test suite for \`syncCoversBySearch\`.
+ * Unit test suite for `syncCoversBySearch`.
  * Tests image search queries, skipping existing files, image processing,
  * error handling, temporary file cleanup, delay ranges, and browser cleanup.
  */
@@ -52,7 +52,7 @@ describe('syncCoversBySearch', () => {
     afterEach(() => vi.restoreAllMocks());
 
     /**
-     * Verifies that items with existing \`cover.*\` files in their target directory are bypassed without triggering a search.
+     * Verifies that items with existing `cover.*` files in their target directory are bypassed without triggering a search.
      */
     it('skips an item whose directory already has a cover.* file', async () => {
         readdirMock.mockResolvedValue(['cover.png']);
@@ -71,7 +71,7 @@ describe('syncCoversBySearch', () => {
     });
 
     /**
-     * Verifies that \`imageSearch\` is called with the requested query and default search engines and result count.
+     * Verifies that `imageSearch` is called with the requested query and default search engines and result count.
      */
     it('searches with the given query and default engines/result count', async () => {
         imageSearchMock.mockResolvedValue(['https://example.com/a.jpg']);
@@ -82,7 +82,7 @@ describe('syncCoversBySearch', () => {
     });
 
     /**
-     * Verifies that the top search result image is downloaded, converted to \`.webp\`, and saved via a temporary \`.tmp\` path.
+     * Verifies that the top search result image is downloaded, converted to `.webp`, and saved via a temporary `.tmp` path.
      */
     it('downloads the first search result and converts it to cover.webp, regardless of source content-type', async () => {
         imageSearchMock.mockResolvedValue(['https://example.com/a.jpg', 'https://example.com/b.jpg']);
@@ -207,7 +207,7 @@ describe('syncCoversBySearch', () => {
     });
 
     /**
-     * Verifies that the delay between item iterations falls within the range specified by \`delayRangeMs\`.
+     * Verifies that the delay between item iterations falls within the range specified by `delayRangeMs`.
      */
     it('waits a delay within the configured range', async () => {
         const setTimeoutSpy = vi.spyOn(global, 'setTimeout');
@@ -223,7 +223,7 @@ describe('syncCoversBySearch', () => {
     });
 
     /**
-     * Verifies that user-defined \`searchEngines\` and \`resultsPerSearch\` options are forwarded to \`imageSearch\`.
+     * Verifies that user-defined `searchEngines` and `resultsPerSearch` options are forwarded to `imageSearch`.
      */
     it('respects custom search engines and result count', async () => {
         await syncCoversBySearch(
@@ -234,7 +234,7 @@ describe('syncCoversBySearch', () => {
     });
 
     /**
-     * Verifies that \`closeBrowser\` is always called even if an item cannot be processed.
+     * Verifies that `closeBrowser` is always called even if an item cannot be processed.
      */
     it('always closes the imgsearch browser when an item fails', async () => {
         readdirMock.mockRejectedValue(new Error('directory unavailable'));
