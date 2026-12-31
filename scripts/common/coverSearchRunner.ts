@@ -43,11 +43,12 @@ export async function syncCoversBySearch(items: CoverSearchItem[], outputRoot: s
         `Not found: ${counts['not-found']}`,
         `Failed: ${failures.length}`,
         ...failures,
-    ].join('\n'));
+    ].join('\\n'));
 }
 
 async function processItem(item: CoverSearchItem, outputRoot: string): Promise<ItemStatus> {
     const itemDir = path.join(outputRoot, String(item.id));
+    await mkdir(itemDir, { recursive: true });
 
     if (await hasCover(itemDir)) {
         return 'existing';
@@ -71,9 +72,7 @@ async function processItem(item: CoverSearchItem, outputRoot: string): Promise<I
 }
 
 function hasCover(itemDir: string): Promise<boolean> {
-    return readdir(itemDir)
-        .then(files => files.some(file => COVER_FILE_PATTERN.test(file)))
-        .catch(() => false);
+    return readdir(itemDir).then(files => files.some(file => COVER_FILE_PATTERN.test(file)));
 }
 
 async function downloadAndConvertCover(url: string, targetDir: string): Promise<void> {
@@ -81,8 +80,6 @@ async function downloadAndConvertCover(url: string, targetDir: string): Promise<
     const temporaryPath = `${coverPath}.tmp`;
 
     try {
-        await mkdir(targetDir, { recursive: true });
-
         const { buffer } = await downloadImageBuffer(url);
         await convertBufferToWebp(buffer, temporaryPath);
         await rename(temporaryPath, coverPath);
