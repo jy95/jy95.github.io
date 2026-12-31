@@ -5,6 +5,8 @@ import { sleep, randomDelay } from './delay';
 import { downloadImageBuffer } from './imageDownload';
 import { convertBufferToWebp } from './imageConvert';
 
+const COVER_FILE_PATTERN = /^cover\.(?:webp|png|jpe?g|gif|avif|bmp|svg)$/i;
+
 export interface CoverSearchItem {
     /** Unique identifier for the item (used as directory name). */
     id: string | number;
@@ -53,12 +55,9 @@ export async function syncCoversBySearch(items: CoverSearchItem[], options: Cove
     try {
         for (const item of items) {
             const itemDir = path.join(outputRoot, String(item.id));
-            const existingFiles = await readdir(itemDir).catch((error: NodeJS.ErrnoException) => {
-                if (error.code === 'ENOENT') return [];
-                throw error;
-            });
+            const existingFiles = await readdir(itemDir);
 
-            if (existingFiles.some((file) => /^cover\.(?:webp|png|jpe?g|gif|avif|bmp|svg)$/i.test(file))) {
+            if (existingFiles.some((file) => COVER_FILE_PATTERN.test(file))) {
                 console.log(`⏩ [${item.id}] ${item.label} (Already exists)`);
                 continue;
             }
@@ -93,7 +92,7 @@ export async function syncCoversBySearch(items: CoverSearchItem[], options: Cove
         await closeBrowser();
     }
 
-    console.log('\n✨ Done!');
+    console.log('\\n✨ Done!');
 }
 
 /**
@@ -121,8 +120,8 @@ async function downloadAndConvertCover(url: string, targetDir: string): Promise<
         console.error(`      ❌ Download error: ${error instanceof Error ? error.message : String(error)}`);
         return null;
     } finally {
-        await unlink(tmpPath).catch((error: NodeJS.ErrnoException) => {
-            if (error.code !== 'ENOENT') throw error;
+        await unlink(tmpPath).catch((error: unknown) => {
+            if (!(error instanceof Error && 'code' in error && error.code === 'ENOENT')) throw error;
         });
     }
 }
