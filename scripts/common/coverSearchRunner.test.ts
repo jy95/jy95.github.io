@@ -76,7 +76,7 @@ describe('syncCoversBySearch', () => {
     });
 
     it("searches when the item's directory is missing", async () => {
-        readdirMock.mockRejectedValueOnce(Object.assign(new Error('directory not found'), { code: 'ENOENT' }));
+        readdirMock.mockRejectedValueOnce(new Error('directory not found'));
 
         await runSearch([item]);
 
@@ -156,7 +156,7 @@ describe('syncCoversBySearch', () => {
     it('ignores a missing temporary file during cleanup', async () => {
         imageSearchMock.mockResolvedValue(['https://example.com/cover.jpg']);
         downloadImageBufferMock.mockRejectedValue(new Error('network down'));
-        unlinkMock.mockRejectedValueOnce(Object.assign(new Error('file not found'), { code: 'ENOENT' }));
+        unlinkMock.mockRejectedValueOnce(new Error('file not found'));
 
         await expect(runSearch([item])).resolves.toBeUndefined();
 
