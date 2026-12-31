@@ -20,6 +20,12 @@ const { imageSearchMock, closeBrowserMock } = vi.hoisted(() => ({
 }));
 vi.mock('imgsearch-api', () => ({ imageSearch: imageSearchMock, closeBrowser: closeBrowserMock }));
 
+const { sleepMock, randomDelayMock } = vi.hoisted(() => ({
+    sleepMock: vi.fn().mockResolvedValue(undefined),
+    randomDelayMock: vi.fn().mockReturnValue(1500),
+}));
+vi.mock('./delay', () => ({ sleep: sleepMock, randomDelay: randomDelayMock }));
+
 const { downloadImageBufferMock } = vi.hoisted(() => ({ downloadImageBufferMock: vi.fn() }));
 vi.mock('./imageDownload', () => ({ downloadImageBuffer: downloadImageBufferMock }));
 
@@ -30,16 +36,8 @@ const { syncCoversBySearch } = await import('./coverSearchRunner');
 
 const item = { id: 1, label: 'Game A', searchQuery: 'Game A box art' };
 
-function runSearch(
-    items: Parameters<typeof syncCoversBySearch>[0],
-    options: Partial<Parameters<typeof syncCoversBySearch>[1]> = {}
-): Promise<void> {
-    return syncCoversBySearch(items, {
-        outputRoot: '/pub/backlogcovers',
-        delayRangeMs: [0, 0],
-        ...options,
-    });
-}
+const runSearch = (items: Parameters<typeof syncCoversBySearch>[0]) =>
+    syncCoversBySearch(items, '/pub/backlogcovers');
 
 describe('syncCoversBySearch', () => {
     beforeEach(() => {
@@ -129,26 +127,11 @@ describe('syncCoversBySearch', () => {
         expect(imageSearchMock).toHaveBeenCalledTimes(2);
     });
 
-    it('uses custom search engines and result count', async () => {
-        await runSearch([item], {
-            searchEngines: ['google'],
-            resultsPerSearch: 3,
-        });
+    it('waits for the default delay between items that need a search', async () => {
+        await runSearch([item]);
 
-        expect(imageSearchMock).toHaveBeenCalledWith(item.searchQuery, {
-            engines: ['google'],
-            n: 3,
-        });
-    });
-
-    it('waits within the configured delay range', async () => {
-        const setTimeoutSpy = vi.spyOn(global, 'setTimeout');
-
-        await runSearch([item], { delayRangeMs: [1000, 2000] });
-
-        const delay = setTimeoutSpy.mock.calls[0][1] as number;
-        expect(delay).toBeGreaterThanOrEqual(1000);
-        expect(delay).toBeLessThanOrEqual(2000);
+        expect(randomDelayMock).toHaveBeenCalledWith(1000, 2000);
+        expect(sleepMock).toHaveBeenCalledWith(1500);
     });
 
     it('propagates unexpected directory read errors and closes the browser', async () => {
