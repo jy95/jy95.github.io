@@ -193,7 +193,7 @@ async function loadGameCover(
         return await sharp(await readFile(source)).png().toBuffer();
     } catch (cause) {
         const details = source ?? (
-            cause instanceof Error ? cause.message : String(cause)
+            String(cause)
         );
 
         throw new Error(
