@@ -183,4 +183,13 @@ describe('syncCoversBySearch', () => {
 
         expect(closeBrowserMock).toHaveBeenCalledOnce();
     });
+
+    it('prints the summary even when closing the browser fails', async () => {
+        closeBrowserMock.mockRejectedValueOnce(new Error('browser close failed'));
+
+        await expect(runSearch([item])).rejects.toThrow('browser close failed');
+
+        expect(console.log).toHaveBeenCalledWith(expect.stringContaining('Cover search completed: 1 items'));
+        expect(closeBrowserMock).toHaveBeenCalledOnce();
+    });
 });
