@@ -182,15 +182,7 @@ function getGameCoverPath(
 }
 
 function getErrorMessage(error: unknown): string {
-    if (
-        typeof error === 'object' &&
-        error !== null &&
-        'message' in error
-    ) {
-        return String(error.message);
-    }
-
-    return String(error);
+    return String((error as Error)?.message ?? error);
 }
 
 async function loadGameCover(
@@ -215,17 +207,15 @@ async function loadGameCover(
     }
 }
 
-export async function embedSeriesCovers(
+export function embedSeriesCovers(
     serie: SeriesCover,
     root = repositoryRoot,
 ): Promise<Buffer[]> {
-    const sources: Buffer[] = [];
-
-    for (const game of serie.games.slice(0, maximumCovers)) {
-        sources.push(await loadGameCover(game, serie.id, root));
-    }
-
-    return sources;
+    return Promise.all(
+        serie.games
+            .slice(0, maximumCovers)
+            .map(game => loadGameCover(game, serie.id, root)),
+    );
 }
 
 function getSeriesOutputPath(serie: SeriesCover, root: string): string {
