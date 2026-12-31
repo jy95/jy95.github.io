@@ -31,7 +31,7 @@ export async function syncCoversBySearch(items: CoverSearchItem[], outputRoot: s
             `Not found: ${counts['not-found']}`,
             `Failed: ${failures.length}`,
             ...failures,
-        ].join('\\n'));
+        ].join('\n'));
     };
 
     try {
