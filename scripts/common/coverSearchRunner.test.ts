@@ -111,7 +111,7 @@ describe('syncCoversBySearch', () => {
         expect(mkdirMock).toHaveBeenCalledWith(expect.stringContaining('/1'), { recursive: true });
     });
 
-    it('logs a warning when no image is found', async () => {
+    it('includes items without a search result in the final summary', async () => {
         await runSearch([item]);
 
         expect(downloadImageBufferMock).not.toHaveBeenCalled();
@@ -143,7 +143,7 @@ describe('syncCoversBySearch', () => {
         expect(closeBrowserMock).toHaveBeenCalledOnce();
     });
 
-    it('logs download errors and removes the temporary file', async () => {
+    it('reports download errors and removes the temporary file', async () => {
         imageSearchMock.mockResolvedValue(['https://example.com/cover.jpg']);
         downloadImageBufferMock.mockRejectedValue(new Error('network down'));
 
@@ -160,7 +160,7 @@ describe('syncCoversBySearch', () => {
 
         await expect(runSearch([item])).resolves.toBeUndefined();
 
-        expect(console.error).toHaveBeenCalledWith('      ❌ Download error: network down');
+        expect(console.log).toHaveBeenCalledWith(expect.stringContaining('network down'));
     });
 
     it('keeps the original download failure when temporary file cleanup fails', async () => {
