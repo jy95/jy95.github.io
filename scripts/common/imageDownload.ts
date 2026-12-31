@@ -11,8 +11,8 @@ export interface DownloadImageOptions {
 export interface DownloadedImage {
     /** The raw binary buffer of the downloaded image. */
     buffer: Buffer;
-    /** The MIME type of the image (e.g., 'image/png'), or `null` if header is missing. */
-    contentType: string | null;
+    /** The MIME type of the image (e.g., 'image/png'), or `undefined` if header is missing. */
+    contentType?: string;
 }
 
 /**
@@ -26,35 +26,30 @@ export interface DownloadedImage {
  * @param options - Configuration options for the fetch request.
  * @param options.timeoutMs - Time in milliseconds before the request aborts.
  * @param options.userAgent - The User-Agent string sent with the request headers.
- * @returns A promise that resolves to an object containing the image `buffer` and `contentType`.
- * @throws {Error} Throws an error if the HTTP response status is not OK (200-299) or if the request times out.
+ * @returns A promise that resolves to an object containing the image `buffer` and `contentType` (undefined if missing).
+ * @throws {Error} If the HTTP response status is not OK (200-299).
+ * @throws {DOMException} If the request exceeds the configured timeout (`TimeoutError`).
  */
 export async function downloadImageBuffer(
     url: string,
-    options: DownloadImageOptions = {}
+    { timeoutMs = 10_000, userAgent = DEFAULT_USER_AGENT }: DownloadImageOptions = {}
 ): Promise<DownloadedImage> {
-    const { timeoutMs = 10_000, userAgent = DEFAULT_USER_AGENT } = options;
 
-    const controller = new AbortController();
-    const timeoutId = setTimeout(() => { controller.abort(); }, timeoutMs);
+    const response = await fetch(url, {
+        headers: { 'User-Agent': userAgent },
+        signal: AbortSignal.timeout(timeoutMs),
+    });
 
-    try {
-        const response = await fetch(url, {
-            method: 'GET',
-            signal: controller.signal,
-            headers: { 'User-Agent': userAgent },
-        });
-
-        if (!response.ok) {
-            throw new Error(`HTTP error! status: ${response.status}`);
-        }
-
-        const rawContentType = response.headers.get('content-type');
-        const contentType = rawContentType ? rawContentType.split(';')[0].trim().toLowerCase() : null;
-        const arrayBuffer = await response.arrayBuffer();
-
-        return { buffer: Buffer.from(arrayBuffer), contentType };
-    } finally {
-        clearTimeout(timeoutId);
+    if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
     }
+
+    const contentType = response.headers.get('content-type');
+    const cleanContentType = contentType?.split(';', 1)[0].trim().toLowerCase();
+    const bufferContent = await response.arrayBuffer();
+
+    return {
+        buffer: Buffer.from(bufferContent),
+        contentType: cleanContentType,
+    };
 }

@@ -149,9 +149,9 @@ describe('syncCoversBySearch', () => {
     });
 
     /**
-     * Verifies that temporary `.tmp` files are deleted if an error occurs during image download or processing.
+     * Verifies that temporary files are deleted if an error occurs during image download or processing.
      */
-    it('cleans up the .tmp file and returns null when the download fails', async () => {
+    it('cleans up the temporary file and logs download failures', async () => {
         imageSearchMock.mockResolvedValue(['https://example.com/a.jpg']);
         downloadImageBufferMock.mockRejectedValue(new Error('network down'));
         existsSyncMock.mockImplementation((path: string) => path.toString().endsWith('.tmp'));
@@ -159,20 +159,22 @@ describe('syncCoversBySearch', () => {
         await syncCoversBySearch([{ id: 1, label: 'Game A', searchQuery: 'q' }], baseOptions);
 
         expect(unlinkSyncMock).toHaveBeenCalledWith(expect.stringContaining('.tmp'));
+        expect(console.error).toHaveBeenCalledWith('      ❌ Download error: network down');
     });
 
     /**
-     * Verifies that an `AbortError` triggers a specific timeout error message in console output.
+     * Verifies that a timout triggers a specific error message in console output.
      */
-    it('reports an AbortError with the dedicated timeout message', async () => {
+    it('logs timeout errors using their original message', async () => {
         imageSearchMock.mockResolvedValue(['https://example.com/a.jpg']);
-        const abortError = new Error('Aborted');
-        abortError.name = 'AbortError';
-        downloadImageBufferMock.mockRejectedValue(abortError);
+
+        const error = new Error('Request timed out');
+        error.name = 'TimeoutError';
+        downloadImageBufferMock.mockRejectedValue(error);
 
         await syncCoversBySearch([{ id: 1, label: 'Game A', searchQuery: 'q' }], baseOptions);
 
-        expect(console.error).toHaveBeenCalledWith(expect.stringContaining('Request timed out'));
+        expect(console.error).toHaveBeenCalledWith('      ❌ Download error: Request timed out');
     });
 
     /**
@@ -209,5 +211,19 @@ describe('syncCoversBySearch', () => {
         imageSearchMock.mockRejectedValueOnce(new Error('boom'));
         await syncCoversBySearch([{ id: 1, label: 'A', searchQuery: 'a' }], baseOptions);
         expect(closeBrowserMock).toHaveBeenCalledTimes(1);
+    });
+
+    it('cleans up the temporary file when conversion fails', async () => {
+        imageSearchMock.mockResolvedValue(['https://example.com/a.jpg']);
+        downloadImageBufferMock.mockResolvedValue({ buffer: Buffer.from('x') });
+        convertBufferToWebpMock.mockRejectedValue(new Error('conversion failed'));
+
+        existsSyncMock.mockImplementation((path: string) => path.toString().endsWith('.tmp'));
+
+        await syncCoversBySearch([{ id: 1, label: 'Game A', searchQuery: 'q' }], baseOptions);
+
+        expect(unlinkSyncMock).toHaveBeenCalledWith(expect.stringContaining('.tmp'));
+        expect(renameSyncMock).not.toHaveBeenCalled();
+        expect(console.error).toHaveBeenCalledWith('      ❌ Download error: conversion failed');
     });
 });
