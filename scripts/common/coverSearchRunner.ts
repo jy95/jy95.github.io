@@ -21,21 +21,23 @@ export interface CoverSearchOptions {
     resultsPerSearch?: number;
 }
 
-type ResolvedCoverSearchOptions = Required<CoverSearchOptions>;
+type ImageSearchOptions = {
+    engines: NonNullable<CoverSearchOptions['searchEngines']>;
+    n: number;
+};
 
 export async function syncCoversBySearch(items: CoverSearchItem[], options: CoverSearchOptions): Promise<void> {
-    const settings: ResolvedCoverSearchOptions = {
-        outputRoot: options.outputRoot,
-        delayRangeMs: options.delayRangeMs ?? [1000, 2000],
-        searchEngines: options.searchEngines ?? ['bing', 'ddg'],
-        resultsPerSearch: options.resultsPerSearch ?? 5,
+    const delayRangeMs = options.delayRangeMs ?? [1000, 2000];
+    const searchOptions: ImageSearchOptions = {
+        engines: options.searchEngines ?? ['bing', 'ddg'],
+        n: options.resultsPerSearch ?? 5,
     };
 
     console.log(`🚀 Starting cover fetch for ${items.length} items...`);
 
     try {
         for (const item of items) {
-            await processItem(item, settings);
+            await processItem(item, options.outputRoot, delayRangeMs, searchOptions);
         }
     } finally {
         await closeBrowser();
@@ -44,15 +46,20 @@ export async function syncCoversBySearch(items: CoverSearchItem[], options: Cove
     console.log('\n✨ Done!');
 }
 
-async function processItem(item: CoverSearchItem, options: ResolvedCoverSearchOptions): Promise<void> {
-    const itemDir = path.join(options.outputRoot, String(item.id));
+async function processItem(
+    item: CoverSearchItem,
+    outputRoot: string,
+    delayRangeMs: [number, number],
+    searchOptions: ImageSearchOptions
+): Promise<void> {
+    const itemDir = path.join(outputRoot, String(item.id));
 
     if (await hasCover(itemDir)) {
         console.log(`⏩ [${item.id}] ${item.label} (Already exists)`);
         return;
     }
 
-    const imageUrl = await searchImage(item, options);
+    const imageUrl = await searchImage(item, searchOptions);
 
     if (imageUrl) {
         console.log(`    🔗 Image found: ${imageUrl}`);
@@ -64,7 +71,7 @@ async function processItem(item: CoverSearchItem, options: ResolvedCoverSearchOp
         }
     }
 
-    await waitBeforeNextItem(options.delayRangeMs);
+    await waitBeforeNextItem(delayRangeMs);
 }
 
 async function hasCover(itemDir: string): Promise<boolean> {
@@ -77,17 +84,11 @@ async function hasCover(itemDir: string): Promise<boolean> {
     }
 }
 
-async function searchImage(
-    item: CoverSearchItem,
-    options: ResolvedCoverSearchOptions
-): Promise<string | null> {
+async function searchImage(item: CoverSearchItem, options: ImageSearchOptions): Promise<string | null> {
     console.log(`🔍 Searching: "${item.searchQuery}"`);
 
     try {
-        const results = await imageSearch(item.searchQuery, {
-            engines: options.searchEngines,
-            n: options.resultsPerSearch,
-        });
+        const results = await imageSearch(item.searchQuery, options);
         const imageUrl = results[0] ?? null;
 
         if (!imageUrl) {
