@@ -102,18 +102,17 @@ async function downloadAndConvertCover(url: string, targetDir: string): Promise<
     const filePath = path.join(targetDir, fileName);
     const tmpPath = `${filePath}.tmp`;
 
-    try {
-        const { buffer } = await downloadImageBuffer(url);
-        await convertBufferToWebp(buffer, tmpPath);
-        fs.renameSync(tmpPath, filePath);
-        return fileName;
-    } catch (error: unknown) {
-        if (fs.existsSync(tmpPath)) fs.unlinkSync(tmpPath);
-        if (error instanceof Error && error.name === 'AbortError') {
-            console.error('      ❌ Download error: Request timed out');
-        } else {
+    return downloadImageBuffer(url)
+        .then(({ buffer }) => convertBufferToWebp(buffer, tmpPath))
+        .then(() => {
+            fs.renameSync(tmpPath, filePath);
+            return fileName;
+        })
+        .catch((error: unknown) => {
             console.error(`      ❌ Download error: ${error instanceof Error ? error.message : String(error)}`);
-        }
-        return null;
-    }
+            return null;
+        })
+        .finally( () => {
+            if (fs.existsSync(tmpPath)) fs.unlinkSync(tmpPath);
+        });
 }

@@ -67,12 +67,12 @@ describe('downloadImageBuffer', () => {
     });
 
     /**
-     * Verifies that `contentType` resolves to `null` when the HTTP response header is absent.
+     * Verifies that `contentType` is undefined when the HTTP response header is absent.
      */
-    it('returns null content-type when the header is missing', async () => {
+    it('returns undefined content-type when the header is missing', async () => {
         (global.fetch as any).mockResolvedValue(makeMockResponse(200));
         const result = await downloadImageBuffer('https://example.com/img');
-        expect(result.contentType).toBeNull();
+        expect(result.contentType).toBeUndefined();
     });
 
     /**
@@ -114,21 +114,30 @@ describe('downloadImageBuffer', () => {
     });
 
     /**
-     * Verifies that requests abort and throw an `AbortError` when the designated timeout period expires.
+     * Verifies that requests abort and throw an `TimeoutError` when the designated timeout period expires.
      */
-    it('aborts the request once the timeout elapses', async () => {
+    it('throws a TimeoutError when the request exceeds the timeout', async () => {
         (global.fetch as any).mockImplementation((_url: string, init: RequestInit) =>
             new Promise((_resolve, reject) => {
-                init.signal?.addEventListener('abort', () => {
-                    const err = new Error('Aborted');
-                    err.name = 'AbortError';
-                    reject(err);
-                });
+                const signal = init.signal;
+
+                if (!signal) {
+                    reject(new Error('Missing abort signal'));
+                    return;
+                }
+
+                if (signal.aborted) {
+                    reject(signal.reason);
+                    return;
+                }
+
+                signal.addEventListener('abort', () => reject(signal.reason), { once: true });
             })
         );
 
-        const promise = downloadImageBuffer('https://example.com/slow.jpg', { timeoutMs: 5 });
-        await expect(promise).rejects.toThrow('Aborted');
+        await expect(
+            downloadImageBuffer('https://example.com/slow.jpg', { timeoutMs: 5 })
+        ).rejects.toMatchObject({ name: 'TimeoutError' });
     });
 
     /**
