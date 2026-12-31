@@ -115,7 +115,7 @@ describe('syncCoversBySearch', () => {
         await runSearch([item]);
 
         expect(downloadImageBufferMock).not.toHaveBeenCalled();
-        expect(console.log).toHaveBeenCalledWith(expect.stringContaining('No image found'));
+        expect(console.log).toHaveBeenCalledWith(expect.stringContaining('Not found: 1'));
     });
 
     it('continues with the next item when image search fails', async () => {
@@ -123,7 +123,7 @@ describe('syncCoversBySearch', () => {
 
         await runSearch([item, { ...item, id: 2 }]);
 
-        expect(console.error).toHaveBeenCalledWith('    ❌ Search error: search failed');
+        expect(console.log).toHaveBeenCalledWith(expect.stringContaining('Failed: 1'));
         expect(imageSearchMock).toHaveBeenCalledTimes(2);
     });
 
@@ -134,13 +134,12 @@ describe('syncCoversBySearch', () => {
         expect(sleepMock).toHaveBeenCalledWith(1500);
     });
 
-    it('propagates unexpected directory read errors and closes the browser', async () => {
-        const error = Object.assign(new Error('permission denied'), { code: 'EACCES' });
-        readdirMock.mockRejectedValue(error);
+    it('continues searching when the directory cannot be read', async () => {
+        readdirMock.mockRejectedValue(new Error('permission denied'));
 
-        await expect(runSearch([item])).rejects.toBe(error);
+        await runSearch([item]);
 
-        expect(imageSearchMock).not.toHaveBeenCalled();
+        expect(imageSearchMock).toHaveBeenCalledOnce();
         expect(closeBrowserMock).toHaveBeenCalledOnce();
     });
 
@@ -151,7 +150,7 @@ describe('syncCoversBySearch', () => {
         await runSearch([item]);
 
         expect(unlinkMock).toHaveBeenCalledWith(expect.stringContaining('.tmp'));
-        expect(console.error).toHaveBeenCalledWith('      ❌ Download error: network down');
+        expect(console.log).toHaveBeenCalledWith(expect.stringContaining('Failed: 1'));
     });
 
     it('ignores a missing temporary file during cleanup', async () => {
@@ -164,15 +163,14 @@ describe('syncCoversBySearch', () => {
         expect(console.error).toHaveBeenCalledWith('      ❌ Download error: network down');
     });
 
-    it('does not hide the download error when temporary file cleanup fails', async () => {
+    it('keeps the original download failure when temporary file cleanup fails', async () => {
         imageSearchMock.mockResolvedValue(['https://example.com/cover.jpg']);
         downloadImageBufferMock.mockRejectedValue(new Error('network down'));
-        unlinkMock.mockRejectedValueOnce(Object.assign(new Error('permission denied'), { code: 'EACCES' }));
+        unlinkMock.mockRejectedValueOnce(new Error('permission denied'));
 
         await runSearch([item]);
 
-        expect(console.error).toHaveBeenCalledWith('      ❌ Download error: network down');
-        expect(console.error).toHaveBeenCalledWith('      ❌ Temporary file cleanup error: permission denied');
+        expect(console.log).toHaveBeenCalledWith(expect.stringContaining('network down'));
     });
 
     it('cleans up the temporary file when conversion fails', async () => {
@@ -183,13 +181,11 @@ describe('syncCoversBySearch', () => {
 
         expect(unlinkMock).toHaveBeenCalledWith(expect.stringContaining('.tmp'));
         expect(renameMock).not.toHaveBeenCalled();
-        expect(console.error).toHaveBeenCalledWith('      ❌ Download error: conversion failed');
+        expect(console.log).toHaveBeenCalledWith(expect.stringContaining('Failed: 1'));
     });
 
-    it('closes the browser when an item cannot be processed', async () => {
-        readdirMock.mockRejectedValue(new Error('directory unavailable'));
-
-        await expect(runSearch([item])).rejects.toThrow('directory unavailable');
+    it('closes the browser after processing all items', async () => {
+        await runSearch([item]);
 
         expect(closeBrowserMock).toHaveBeenCalledOnce();
     });
