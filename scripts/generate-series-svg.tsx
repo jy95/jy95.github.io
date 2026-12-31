@@ -48,12 +48,12 @@ const secondPosition = 160;
 const maximumCovers = 4;
 
 /** Every supported cover count maps directly to its SVG image positions. */
-const imageSlots: Readonly<Record<number, readonly ImageSlot[]>> = {
-    0: [],
-    1: [
+const imageSlots = new Map<number, ImageSlot[]>([
+    [0, []],
+    [1, [
         { x: 0, y: 0, width: canvasSize, height: canvasSize },
-    ],
-    2: [
+    ]],
+    [2, [
         { x: 0, y: 0, width: tileSize, height: canvasSize },
         {
             x: secondPosition,
@@ -61,8 +61,8 @@ const imageSlots: Readonly<Record<number, readonly ImageSlot[]>> = {
             width: tileSize,
             height: canvasSize,
         },
-    ],
-    3: [
+    ]],
+    [3, [
         { x: 0, y: 0, width: tileSize, height: canvasSize },
         { x: secondPosition, y: 0, width: tileSize, height: tileSize },
         {
@@ -71,8 +71,8 @@ const imageSlots: Readonly<Record<number, readonly ImageSlot[]>> = {
             width: tileSize,
             height: tileSize,
         },
-    ],
-    4: [
+    ]],
+    [4, [
         { x: 0, y: 0, width: tileSize, height: tileSize },
         { x: secondPosition, y: 0, width: tileSize, height: tileSize },
         { x: 0, y: secondPosition, width: tileSize, height: tileSize },
@@ -82,8 +82,8 @@ const imageSlots: Readonly<Record<number, readonly ImageSlot[]>> = {
             width: tileSize,
             height: tileSize,
         },
-    ],
-};
+    ]],
+]);
 
 /**
  * Collect React's server-rendered stream as a string for the SVG rasterizer.
@@ -118,26 +118,26 @@ function renderSvgToString(element: ReactNode): Promise<string> {
  * Select the first four games by release date, then database ID.
  */
 export function querySeries(db: Database): SeriesCover[] {
-    const series = db.prepare<[], SeriesRow>([
-        'SELECT id, name',
-        'FROM series',
-        'ORDER BY id ASC',
-    ].join('\n')).all();
+    const series = db.prepare<[], SeriesRow>(`
+        SELECT id, name
+        FROM series
+        ORDER BY id ASC
+    `).all();
 
-    const games = db.prepare<[number], SeriesCoverGame>([
-        'SELECT',
-        '    g.id,',
-        '    g.title,',
-        '    g.platform,',
-        '    g.playlistId,',
-        '    g.videoId',
-        'FROM series AS s',
-        'JOIN series_games AS sg ON sg.serie = s.id',
-        'JOIN games AS g ON g.id = sg.game',
-        'WHERE s.id = ?',
-        'ORDER BY g.releaseDate ASC, g.id ASC',
-        'LIMIT 4',
-    ].join('\n'));
+    const games = db.prepare<[number], SeriesCoverGame>(`
+        SELECT
+            g.id,
+            g.title,
+            g.platform,
+            g.playlistId,
+            g.videoId
+        FROM series AS s
+        JOIN series_games AS sg ON sg.serie = s.id
+        JOIN games AS g ON g.id = sg.game
+        WHERE s.id = ?
+        ORDER BY g.releaseDate ASC, g.id ASC
+        LIMIT 4
+    `);
 
     return series.map(serie => ({
         ...serie,
@@ -162,7 +162,7 @@ export function generateSeriesSvg(
     sources: readonly string[],
 ): Promise<string> {
     const covers = sources.slice(0, maximumCovers);
-    const slots = imageSlots[covers.length] ?? [];
+    const slots = imageSlots.get(covers.length) ?? [];
 
     return renderSvgToString(
         <svg
