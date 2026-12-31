@@ -69,11 +69,10 @@ async function searchImage(item: CoverSearchItem): Promise<string | undefined> {
     console.log(`🔍 Searching: "${item.searchQuery}"`);
 
     try {
-        const results = await imageSearch(item.searchQuery, {
+        const [imageUrl] = await imageSearch(item.searchQuery, {
             engines: SEARCH_ENGINES,
             n: RESULTS_PER_SEARCH,
         });
-        const imageUrl = results[0];
 
         if (!imageUrl) {
             console.log(`    ⚠️ No image found for: ${item.label} (${item.id})`);
