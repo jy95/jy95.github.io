@@ -18,7 +18,7 @@
     "generate-api-json-files": "npx tsx scripts/generateJsonFiles.ts",
     "db:sync-views": "npx tsx scripts/db-sync-views.ts",
     "analyze:company-duplicates": "tsx scripts/analyze-company-duplicates/index.ts",
-    "generate-series-svg": "tsx scripts/generate-series-svg.ts"
+    "generate-series-svg": "tsx scripts/generate-series-svg.tsx"
   },
   "dependencies": {
     "@emotion/cache": "^11.14.0",
