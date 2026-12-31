@@ -59,9 +59,8 @@ async function hasCover(itemDir: string): Promise<boolean> {
     try {
         const files = await readdir(itemDir);
         return files.some((file) => COVER_FILE_PATTERN.test(file));
-    } catch (error: unknown) {
-        if (isMissingFileError(error)) return false;
-        throw error;
+    } catch {
+        return false;
     }
 }
 
@@ -113,19 +112,11 @@ async function downloadAndConvertCover(url: string, targetDir: string): Promise<
 async function removeTemporaryFile(filePath: string): Promise<void> {
     try {
         await unlink(filePath);
-    } catch (error: unknown) {
-        if (!isMissingFileError(error)) {
-            console.error(`      ❌ Temporary file cleanup error: ${getErrorMessage(error)}`);
-        }
+    } catch {
+        // The temporary file may not exist.
     }
 }
 
-function isMissingFileError(error: unknown): boolean {
-    return typeof error === 'object' &&
-        error !== null &&
-        'code' in error &&
-        error.code === 'ENOENT';
-}
 
 function getErrorMessage(error: unknown): string {
     if (
