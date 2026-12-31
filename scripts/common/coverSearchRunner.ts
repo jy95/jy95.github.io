@@ -18,54 +18,43 @@ export interface CoverSearchItem {
     searchQuery: string;
 }
 
+type ItemResult = {
+    item: CoverSearchItem;
+    status: 'existing' | 'saved' | 'not-found' | 'failed';
+    error?: string;
+};
+
 export async function syncCoversBySearch(items: CoverSearchItem[], outputRoot: string): Promise<void> {
-    console.log(`🚀 Starting cover fetch for ${items.length} items...`);
+    const results: ItemResult[] = [];
 
     try {
         for (const item of items) {
-            await processItem(item, outputRoot);
+            results.push(await processItem(item, outputRoot));
         }
     } finally {
         await closeBrowser();
     }
 
-    console.log('\n✨ Done!');
+    const count = (status: ItemResult['status']) =>
+        results.filter(result => result.status === status).length;
+    const failures = results.filter(result => result.status === 'failed');
+
+    console.log([
+        `Cover search completed: ${results.length} items`,
+        `Saved: ${count('saved')}`,
+        `Already present: ${count('existing')}`,
+        `Not found: ${count('not-found')}`,
+        `Failed: ${failures.length}`,
+        ...failures.map(({ item, error }) => `- [${item.id}] ${item.label}: ${error}`),
+    ].join('\n'));
 }
 
-async function processItem(item: CoverSearchItem, outputRoot: string): Promise<void> {
+async function processItem(item: CoverSearchItem, outputRoot: string): Promise<ItemResult> {
     const itemDir = path.join(outputRoot, String(item.id));
 
     if (await hasCover(itemDir)) {
-        console.log(`⏩ [${item.id}] ${item.label} (Already exists)`);
-        return;
+        return { item, status: 'existing' };
     }
-
-    const imageUrl = await searchImage(item);
-
-    if (imageUrl) {
-        console.log(`    🔗 Image found: ${imageUrl}`);
-
-        const savedFileName = await downloadAndConvertCover(imageUrl, itemDir);
-
-        if (savedFileName) {
-            console.log(`    ✅ Saved: ${item.id}/${savedFileName}`);
-        }
-    }
-
-    await waitBeforeNextItem();
-}
-
-async function hasCover(itemDir: string): Promise<boolean> {
-    try {
-        const files = await readdir(itemDir);
-        return files.some((file) => COVER_FILE_PATTERN.test(file));
-    } catch {
-        return false;
-    }
-}
-
-async function searchImage(item: CoverSearchItem): Promise<string | undefined> {
-    console.log(`🔍 Searching: "${item.searchQuery}"`);
 
     try {
         const [imageUrl] = await imageSearch(item.searchQuery, {
@@ -74,23 +63,33 @@ async function searchImage(item: CoverSearchItem): Promise<string | undefined> {
         });
 
         if (!imageUrl) {
-            console.log(`    ⚠️ No image found for: ${item.label} (${item.id})`);
+            await waitBeforeNextItem();
+            return { item, status: 'not-found' };
         }
 
-        return imageUrl;
+        await downloadAndConvertCover(imageUrl, itemDir);
+        await waitBeforeNextItem();
+        return { item, status: 'saved' };
     } catch (error: unknown) {
-        console.error(`    ❌ Search error: ${getErrorMessage(error)}`);
-        return undefined;
+        await waitBeforeNextItem();
+        return { item, status: 'failed', error: getErrorMessage(error) };
+    }
+}
+
+async function hasCover(itemDir: string): Promise<boolean> {
+    try {
+        const files = await readdir(itemDir);
+        return files.some(file => COVER_FILE_PATTERN.test(file));
+    } catch {
+        return false;
     }
 }
 
 async function waitBeforeNextItem(): Promise<void> {
-    const delay = randomDelay(MIN_DELAY_MS, MAX_DELAY_MS);
-    console.log(`    ⏳ Waiting ${delay} ms...`);
-    await sleep(delay);
+    await sleep(randomDelay(MIN_DELAY_MS, MAX_DELAY_MS));
 }
 
-async function downloadAndConvertCover(url: string, targetDir: string): Promise<string | null> {
+async function downloadAndConvertCover(url: string, targetDir: string): Promise<void> {
     const coverPath = path.join(targetDir, COVER_FILE_NAME);
     const temporaryPath = `${coverPath}.tmp`;
 
@@ -100,12 +99,9 @@ async function downloadAndConvertCover(url: string, targetDir: string): Promise<
         const { buffer } = await downloadImageBuffer(url);
         await convertBufferToWebp(buffer, temporaryPath);
         await rename(temporaryPath, coverPath);
-
-        return COVER_FILE_NAME;
     } catch (error: unknown) {
         await removeTemporaryFile(temporaryPath);
-        console.error(`      ❌ Download error: ${getErrorMessage(error)}`);
-        return null;
+        throw error;
     }
 }
 
@@ -117,13 +113,8 @@ async function removeTemporaryFile(filePath: string): Promise<void> {
     }
 }
 
-
 function getErrorMessage(error: unknown): string {
-    if (
-        typeof error === 'object' &&
-        error !== null &&
-        'message' in error
-    ) {
+    if (typeof error === 'object' && error !== null && 'message' in error) {
         return String(error.message);
     }
 
