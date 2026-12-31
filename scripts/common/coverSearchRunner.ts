@@ -19,36 +19,56 @@ export interface CoverSearchItem {
 }
 
 type ItemStatus = 'saved' | 'existing' | 'not-found';
+type ItemCounts = Record<ItemStatus, number>;
 
 export async function syncCoversBySearch(items: CoverSearchItem[], outputRoot: string): Promise<void> {
-    const counts = { saved: 0, existing: 0, 'not-found': 0 };
+    const counts: ItemCounts = { saved: 0, existing: 0, 'not-found': 0 };
     const failures: string[] = [];
-    const logSummary = () => {
-        console.log([
-            `Cover search completed: ${items.length} items`,
-            `Saved: ${counts.saved}`,
-            `Already present: ${counts.existing}`,
-            `Not found: ${counts['not-found']}`,
-            `Failed: ${failures.length}`,
-            ...failures,
-        ].join('\n'));
-    };
 
     try {
         for (const item of items) {
-            try {
-                counts[await processItem(item, outputRoot)]++;
-            } catch (error: unknown) {
-                failures.push(`- [${item.id}] ${item.label}: ${getErrorMessage(error)}`);
-            }
+            await recordItemResult(item, outputRoot, counts, failures);
         }
     } finally {
-        try {
-            await closeBrowser();
-        } finally {
-            logSummary();
-        }
+        await closeBrowserAndLogSummary(() => logSummary(items.length, counts, failures));
     }
+}
+
+async function recordItemResult(
+    item: CoverSearchItem,
+    outputRoot: string,
+    counts: ItemCounts,
+    failures: string[],
+): Promise<void> {
+    try {
+        const status = await processItem(item, outputRoot);
+        counts[status]++;
+    } catch (error: unknown) {
+        failures.push(`- [${item.id}] ${item.label}: ${getErrorMessage(error)}`);
+    }
+}
+
+async function closeBrowserAndLogSummary(logSummary: () => void): Promise<void> {
+    try {
+        await closeBrowser();
+    } finally {
+        logSummary();
+    }
+}
+
+function logSummary(
+    total: number,
+    counts: ItemCounts,
+    failures: string[],
+): void {
+    console.log([
+        `Cover search completed: ${total} items`,
+        `Saved: ${counts.saved}`,
+        `Already present: ${counts.existing}`,
+        `Not found: ${counts['not-found']}`,
+        `Failed: ${failures.length}`,
+        ...failures,
+    ].join('\\n'));
 }
 
 async function processItem(item: CoverSearchItem, outputRoot: string): Promise<ItemStatus> {
@@ -59,6 +79,10 @@ async function processItem(item: CoverSearchItem, outputRoot: string): Promise<I
         return 'existing';
     }
 
+    return searchAndSaveCover(item, itemDir);
+}
+
+async function searchAndSaveCover(item: CoverSearchItem, itemDir: string): Promise<ItemStatus> {
     try {
         const [imageUrl] = await imageSearch(item.searchQuery, {
             engines: SEARCH_ENGINES,
@@ -89,20 +113,15 @@ async function downloadAndConvertCover(url: string, targetDir: string): Promise<
         await convertBufferToWebp(buffer, temporaryPath);
         await rename(temporaryPath, coverPath);
     } catch (error: unknown) {
-        try {
-            await unlink(temporaryPath);
-        } catch {
-            // The temporary file may not exist.
-        }
-
+        await removeTemporaryFile(temporaryPath);
         throw error;
     }
 }
 
-function getErrorMessage(error: unknown): string {
-    if (typeof error === 'object' && error !== null && 'message' in error) {
-        return String(error.message);
-    }
+function removeTemporaryFile(filePath: string): Promise<void> {
+    return unlink(filePath).catch(() => {});
+}
 
-    return String(error);
+function getErrorMessage(error: unknown): string {
+    return String((error as Error)?.message ?? error);
 }
