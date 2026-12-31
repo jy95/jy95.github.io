@@ -61,7 +61,7 @@ describe('syncCoversBySearch', () => {
         await runSearch([item]);
 
         expect(imageSearchMock).not.toHaveBeenCalled();
-        expect(mkdirMock).not.toHaveBeenCalled();
+        expect(mkdirMock).toHaveBeenCalledWith('/pub/backlogcovers/1', { recursive: true });
     });
 
     it('searches again when only an unfinished cover file exists', async () => {
@@ -75,11 +75,11 @@ describe('syncCoversBySearch', () => {
         });
     });
 
-    it("searches when the item's directory is missing", async () => {
-        readdirMock.mockRejectedValueOnce(new Error('directory not found'));
-
+    it('searches when the item directory does not exist yet', async () => {
         await runSearch([item]);
 
+        expect(mkdirMock).toHaveBeenCalledWith('/pub/backlogcovers/1', { recursive: true });
+        expect(readdirMock).toHaveBeenCalledWith('/pub/backlogcovers/1');
         expect(imageSearchMock).toHaveBeenCalledWith(item.searchQuery, {
             engines: ['bing', 'ddg'],
             n: 5,
@@ -101,14 +101,6 @@ describe('syncCoversBySearch', () => {
             expect.stringContaining('42/cover.webp')
         );
         expect(unlinkMock).not.toHaveBeenCalled();
-    });
-
-    it('creates the item directory before saving a cover', async () => {
-        imageSearchMock.mockResolvedValue(['https://example.com/cover.jpg']);
-
-        await runSearch([item]);
-
-        expect(mkdirMock).toHaveBeenCalledWith(expect.stringContaining('/1'), { recursive: true });
     });
 
     it('includes items without a search result in the final summary', async () => {
@@ -134,12 +126,14 @@ describe('syncCoversBySearch', () => {
         expect(sleepMock).toHaveBeenCalledWith(1500);
     });
 
-    it('continues searching when the directory cannot be read', async () => {
+    it('does not overwrite a cover when its directory cannot be read', async () => {
         readdirMock.mockRejectedValue(new Error('permission denied'));
 
         await runSearch([item]);
 
-        expect(imageSearchMock).toHaveBeenCalledOnce();
+        expect(imageSearchMock).not.toHaveBeenCalled();
+        expect(downloadImageBufferMock).not.toHaveBeenCalled();
+        expect(console.log).toHaveBeenCalledWith(expect.stringContaining('Failed: 1'));
         expect(closeBrowserMock).toHaveBeenCalledOnce();
     });
 
