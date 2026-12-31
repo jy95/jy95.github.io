@@ -142,7 +142,7 @@ export function generateSeriesSvg(
                 width={slot.width}
                 height={slot.height}
                 href={`data:image/png;base64,${source.toString('base64')}`}
-                preserveAspectRatio="xMidYMid slice"
+                preserveAspectRatio="xMidY slice"
             />
         );
     });
@@ -274,16 +274,16 @@ if (
 ) {
     generateSeriesCovers()
         .then(results => {
-            const failures = results.filter(result => result.status === 'rejected');
-
-            console.log(
-                `Series covers: ${results.length - failures.length} generated, ${failures.length} failed.`,
+            const failures = results.flatMap(result =>
+                result.status === 'rejected' ? [getErrorMessage(result.reason)] : [],
             );
 
+            console.log([
+                `Series covers: ${results.length - failures.length} generated, ${failures.length} failed.`,
+                ...failures,
+            ].join('\n'));
+
             if (failures.length) {
-                console.error(failures.map(result =>
-                    result.status === 'rejected' ? getErrorMessage(result.reason) : '',
-                ).join('\n'));
                 process.exitCode = 1;
             }
         })
