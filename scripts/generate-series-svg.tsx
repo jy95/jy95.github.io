@@ -181,6 +181,14 @@ function getGameCoverPath(
     );
 }
 
+function getErrorMessage(error: unknown): string {
+    return typeof error === 'object' &&
+        error !== null &&
+        'message' in error
+        ? String(error.message)
+        : String(error);
+}
+
 async function loadGameCover(
     game: SeriesCoverGame,
     seriesId: number,
