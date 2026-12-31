@@ -128,9 +128,13 @@ function isMissingFileError(error: unknown): boolean {
 }
 
 function getErrorMessage(error: unknown): string {
-    return typeof error === 'object' &&
+    if (
+        typeof error === 'object' &&
         error !== null &&
         'message' in error
-        ? String(error.message)
-        : String(error);
+    ) {
+        return String(error.message);
+    }
+
+    return String(error);
 }
