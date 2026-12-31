@@ -257,28 +257,34 @@ export async function generateSeriesCovers() {
     return Promise.allSettled(series.map(serie => writeSeriesCover(serie)));
 }
 
+function isRejected(
+    result: PromiseSettledResult<void>,
+): result is PromiseRejectedResult {
+    return result.status === 'rejected';
+}
+
+function reportSeriesResults(results: PromiseSettledResult<void>[]): void {
+    const failures = results
+        .filter(isRejected)
+        .map(({ reason }) => getErrorMessage(reason));
+
+    console.log([
+        `Series covers: ${results.length - failures.length} generated, ${failures.length} failed.`,
+        ...failures,
+    ].join('\n'));
+
+    process.exitCode = Number(failures.length > 0);
+}
+
+function reportSeriesError(error: unknown): void {
+    console.error(getErrorMessage(error));
+    process.exitCode = 1;
+}
+
 // Importing this module does not open the database or generate files.
 if (
     process.argv[1] &&
     import.meta.url === pathToFileURL(resolve(process.argv[1])).href
 ) {
-    generateSeriesCovers()
-        .then(results => {
-            const failures = results.flatMap(result =>
-                result.status === 'rejected' ? [getErrorMessage(result.reason)] : [],
-            );
-
-            console.log([
-                `Series covers: ${results.length - failures.length} generated, ${failures.length} failed.`,
-                ...failures,
-            ].join('\n'));
-
-            if (failures.length) {
-                process.exitCode = 1;
-            }
-        })
-        .catch((error: unknown) => {
-            console.error(getErrorMessage(error));
-            process.exitCode = 1;
-        });
+    generateSeriesCovers().then(reportSeriesResults, reportSeriesError);
 }
