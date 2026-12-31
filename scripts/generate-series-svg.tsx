@@ -5,19 +5,16 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { renderToStaticMarkup } from 'react-dom/server';
 
 import { COVER_PATHS } from '@/domain/games/coverPaths';
-import { extractGameCardProps } from '@/domain/games/youtube';
 
 import { withDatabase } from './common/db';
 import { convertBufferToWebp } from './common/imageConvert';
 
 import type { Database } from 'better-sqlite3';
-import type { RawGame } from '@/domain/games/types';
 
-export type SeriesCoverGame = Pick<RawGame, 'title' | 'platform'> & {
+export interface SeriesCoverGame {
     id: number;
-    playlistId: string | null;
-    videoId: string | null;
-};
+    coverId: string | null;
+}
 
 interface SeriesRow {
     id: number;
@@ -97,10 +94,7 @@ export function querySeries(db: Database): SeriesCover[] {
     const games = db.prepare<[number], SeriesCoverGame>(`
         SELECT
             g.id,
-            g.title,
-            g.platform,
-            g.playlistId,
-            g.videoId
+            COALESCE(g.playlistId, g.videoId) AS coverId
         FROM series AS s
         JOIN series_games AS sg ON sg.serie = s.id
         JOIN games AS g ON g.id = sg.game
@@ -129,16 +123,12 @@ export function loadSeries(): Promise<SeriesCover[]> {
  */
 export function generateSeriesSvg(
     name: string,
-    sources: readonly string[],
+    sources: readonly Buffer[],
 ): string {
     const covers = sources.slice(0, maximumCovers);
     const slots = imageSlots.get(covers.length) ?? [];
     const slotIterator = slots.values();
     const images = covers.map(source => {
-        if (!/^data:image[/]png;base64,[A-Za-z0-9+/]+={0,2}$/.test(source)) {
-            throw new Error('Series covers must be embedded PNG images');
-        }
-
         const slot = slotIterator.next().value;
         if (!slot) {
             throw new Error('Missing SVG slot for cover');
@@ -151,7 +141,7 @@ export function generateSeriesSvg(
                 y={slot.y}
                 width={slot.width}
                 height={slot.height}
-                href={source}
+                href={`data:image/png;base64,${source.toString('base64')}`}
                 preserveAspectRatio="xMidYMid slice"
             />
         );
@@ -170,107 +160,78 @@ export function generateSeriesSvg(
     );
 }
 
-/**
- * Adapt nullable database fields to the canonical domain identity helper.
- * A present playlist identifier takes precedence over a video identifier.
- */
-function coverIdentifier(game: SeriesCoverGame): string {
-    const base = {
-        title: game.title,
-        platform: game.platform,
-    };
+function getGameCoverPath(
+    game: SeriesCoverGame,
+    root: string,
+): string {
+    const coverId = game.coverId ?? '';
 
-    let rawGame: RawGame;
-
-    if (typeof game.playlistId === 'string') {
-        rawGame = {
-            ...base,
-            playlistId: game.playlistId,
-        };
-    } else if (typeof game.videoId === 'string') {
-        rawGame = {
-            ...base,
-            videoId: game.videoId,
-        };
-    } else {
+    if (!/^[A-Za-z0-9_-]+$/.test(coverId)) {
         throw new Error(
-            `Missing playlist/video identifier for game ${game.id}`,
+            `Invalid cover identifier for game ${game.id}: ${coverId || 'missing'}`,
         );
     }
 
-    const { id } = extractGameCardProps(rawGame);
+    return resolve(
+        root,
+        'public',
+        COVER_PATHS.games.slice(1),
+        coverId,
+        'cover.webp',
+    );
+}
 
-    // YouTube identifiers are directory names, not filesystem paths.
-    if (!/^[A-Za-z0-9_-]+$/.test(id)) {
+async function loadGameCover(
+    game: SeriesCoverGame,
+    seriesId: number,
+    root: string,
+): Promise<Buffer> {
+    const source = getGameCoverPath(game, root);
+
+    try {
+        return await sharp(await readFile(source)).png().toBuffer();
+    } catch (cause) {
         throw new Error(
-            `Invalid cover identifier for game ${game.id}: ${id}`,
+            `Cannot load cover for series ${seriesId}, game ${game.id}: ${source}`,
+            { cause },
         );
     }
-
-    return id;
 }
 
-/**
- * Embed PNG bytes so SVG rasterization does not need external images.
- * Convert the source WebP to PNG entirely in memory.
- */
-export async function embedCoverImage(buffer: Buffer): Promise<string> {
-    const png = await sharp(buffer).png().toBuffer();
-    return `data:image/png;base64,${png.toString('base64')}`;
-}
-
-export async function embedSeriesCovers(
+export function embedSeriesCovers(
     serie: SeriesCover,
     root = repositoryRoot,
-): Promise<string[]> {
-    const sources: string[] = [];
+): Promise<Buffer[]> {
+    return Promise.all(
+        serie.games
+            .slice(0, maximumCovers)
+            .map(game => loadGameCover(game, serie.id, root)),
+    );
+}
 
-    for (const game of serie.games.slice(0, maximumCovers)) {
-        const identifier = coverIdentifier(game);
-
-        const source = resolve(
-            root,
-            'public',
-            COVER_PATHS.games.slice(1),
-            identifier,
-            'cover.webp',
-        );
-
-        try {
-            const buffer = await readFile(source);
-            sources.push(await embedCoverImage(buffer));
-        } catch (cause) {
-            throw new Error(
-                `Cannot load cover for series ${serie.id}, game ${game.id}: ${source}`,
-                { cause },
-            );
-        }
+function getSeriesOutputPath(serie: SeriesCover, root: string): string {
+    if (!Number.isSafeInteger(serie.id) || serie.id <= 0) {
+        throw new Error(`Invalid series ID: ${serie.id}`);
     }
 
-    return sources;
+    return resolve(
+        root,
+        'public',
+        'seriescovers',
+        String(serie.id),
+        'cover.webp',
+    );
 }
 
 export async function writeSeriesCover(
     serie: SeriesCover,
     root = repositoryRoot,
 ): Promise<void> {
-    if (!Number.isSafeInteger(serie.id) || serie.id <= 0) {
-        throw new Error(`Invalid series ID: ${serie.id}`);
-    }
-
+    const outputPath = getSeriesOutputPath(serie, root);
     const sources = await embedSeriesCovers(serie, root);
-
-    const outputDirectory = resolve(
-        root,
-        'public',
-        'seriescovers',
-        String(serie.id),
-    );
-
-    await mkdir(outputDirectory, { recursive: true });
-
     const svg = generateSeriesSvg(serie.name, sources);
-    const outputPath = resolve(outputDirectory, 'cover.webp');
+
+    await mkdir(dirname(outputPath), { recursive: true });
 
     try {
         await convertBufferToWebp(Buffer.from(svg, 'utf8'), outputPath);
