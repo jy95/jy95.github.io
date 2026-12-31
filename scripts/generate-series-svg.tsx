@@ -169,7 +169,7 @@ export function generateSeriesSvg(
             xmlns="http://www.w3.org/2000/svg"
             width={canvasSize}
             height={canvasSize}
-            viewBox={'0 0 ' + canvasSize + ' ' + canvasSize}
+            viewBox={`0 0 ${canvasSize} ${canvasSize}`}
         >
             <title>{name}</title>
             {slots.map((slot, index) => (
@@ -211,7 +211,7 @@ function coverIdentifier(game: SeriesCoverGame): string {
         };
     } else {
         throw new Error(
-            'Missing playlist/video identifier for game ' + game.id,
+            `Missing playlist/video identifier for game ${game.id}`,
         );
     }
 
@@ -220,7 +220,7 @@ function coverIdentifier(game: SeriesCoverGame): string {
     // YouTube identifiers are directory names, not filesystem paths.
     if (!/^[A-Za-z0-9_-]+$/.test(id)) {
         throw new Error(
-            'Invalid cover identifier for game ' + game.id + ': ' + id,
+            `Invalid cover identifier for game ${game.id}: ${id}`,
         );
     }
 
@@ -233,7 +233,7 @@ function coverIdentifier(game: SeriesCoverGame): string {
  */
 export async function embedCoverImage(buffer: Buffer): Promise<string> {
     const png = await sharp(buffer).png().toBuffer();
-    return 'data:image/png;base64,' + png.toString('base64');
+    return `data:image/png;base64,${png.toString('base64')}`;
 }
 
 export async function embedSeriesCovers(
@@ -258,8 +258,7 @@ export async function embedSeriesCovers(
             sources.push(await embedCoverImage(buffer));
         } catch (cause) {
             throw new Error(
-                'Cannot load cover for series ' + serie.id +
-                    ', game ' + game.id + ': ' + source,
+                `Cannot load cover for series ${serie.id}, game ${game.id}: ${source}`,
                 { cause },
             );
         }
@@ -273,7 +272,7 @@ export async function writeSeriesCover(
     root = repositoryRoot,
 ): Promise<void> {
     if (!Number.isSafeInteger(serie.id) || serie.id <= 0) {
-        throw new Error('Invalid series ID: ' + serie.id);
+        throw new Error(`Invalid series ID: ${serie.id}`);
     }
 
     const sources = await embedSeriesCovers(serie, root);
@@ -294,8 +293,7 @@ export async function writeSeriesCover(
         await convertBufferToWebp(Buffer.from(svg, 'utf8'), outputPath);
     } catch (cause) {
         throw new Error(
-            'Cannot convert cover for series ' + serie.id +
-                ' (' + serie.name + ')',
+            `Cannot convert cover for series ${serie.id} (${serie.name})`,
             { cause },
         );
     }

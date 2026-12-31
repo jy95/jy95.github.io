@@ -161,7 +161,7 @@ describe('SVG generation', () => {
         async count => {
             const sources = Array.from(
                 { length: count },
-                (_, index) => '/cover-' + index + '.webp',
+                (_, index) => `/cover-${index}.webp`,
             );
 
             const svg = await generateSeriesSvg('Series', sources);
@@ -378,7 +378,7 @@ describe('cover output', () => {
                 title: 'Game',
                 platform: 1,
                 playlistId: null,
-                videoId: id === 4 ? null : 'video' + id,
+                videoId: id === 4 ? null : `video${id}`,
             })),
         }, '/repository');
 
@@ -388,7 +388,7 @@ describe('cover output', () => {
             expect(readFile).toHaveBeenNthCalledWith(
                 index + 1,
                 resolve(
-                    '/repository/public/covers/video' + index + '/cover.webp',
+                    `/repository/public/covers/video${index}/cover.webp`,
                 ),
             );
         }
