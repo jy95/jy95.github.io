@@ -20,23 +20,23 @@ export interface CoverSearchItem {
 export interface CoverSearchOptions {
     /** Base destination folder path where item subdirectories are located or created. */
     outputRoot: string;
-    /** Min and max delay in milliseconds between processing consecutive items. Defaults to \`[1000, 2000]\`. */
+    /** Min and max delay in milliseconds between processing consecutive items. Defaults to `[1000, 2000]`. */
     delayRangeMs?: [number, number];
-    /** Search engines to query. Defaults to \`['bing', 'ddg']\`. */
+    /** Search engines to query. Defaults to `['bing', 'ddg']`. */
     searchEngines?: ('bing' | 'ddg' | 'yandex' | 'google')[];
-    /** Maximum number of search results to fetch per item query. Defaults to \`5\`. */
+    /** Maximum number of search results to fetch per item query. Defaults to `5`. */
     resultsPerSearch?: number;
 }
 
 type ResolvedCoverSearchOptions = Required<CoverSearchOptions>;
 
 /**
- * Searches for missing cover images, downloads the first result and saves it as \`cover.webp\`.
+ * Searches for missing cover images, downloads the first result and saves it as `cover.webp`.
  *
- * Items that already contain a \`cover.*\` file are skipped. A randomized delay is applied
+ * Items that already contain a `cover.*` file are skipped. A randomized delay is applied
  * after each item that needs a search.
  *
- * Used by \`backlog-cover-downloader.ts\` and \`company-logo-downloader.ts\`.
+ * Used by `backlog-cover-downloader.ts` and `company-logo-downloader.ts`.
  *
  * @param items - Items containing search queries and identification data.
  * @param options - Output path, delay and search settings.
@@ -50,7 +50,7 @@ export async function syncCoversBySearch(items: CoverSearchItem[], options: Cove
         resultsPerSearch: options.resultsPerSearch ?? 5,
     };
 
-    console.log(\`🚀 Starting cover fetch for \${items.length} items...\`);
+    console.log(`🚀 Starting cover fetch for ${items.length} items...`);
 
     try {
         for (const item of items) {
@@ -60,7 +60,7 @@ export async function syncCoversBySearch(items: CoverSearchItem[], options: Cove
         await closeBrowser();
     }
 
-    console.log('\\n✨ Done!');
+    console.log('\n✨ Done!');
 }
 
 /** Processes one item: skip an existing cover, or search and save a new one. */
@@ -68,7 +68,7 @@ async function processItem(item: CoverSearchItem, options: ResolvedCoverSearchOp
     const itemDir = path.join(options.outputRoot, String(item.id));
 
     if (await hasCover(itemDir)) {
-        console.log(\`⏩ [\${item.id}] \${item.label} (Already exists)\`);
+        console.log(`⏩ [${item.id}] ${item.label} (Already exists)`);
     } else {
         await searchAndSaveCover(item, itemDir, options);
         await waitBeforeNextItem(options.delayRangeMs);
@@ -95,7 +95,7 @@ async function searchAndSaveCover(
     itemDir: string,
     options: ResolvedCoverSearchOptions
 ): Promise<void> {
-    console.log(\`🔍 Searching: "\${item.searchQuery}"\`);
+    console.log(`🔍 Searching: "${item.searchQuery}"`);
 
     try {
         const results = await imageSearch(item.searchQuery, {
@@ -105,24 +105,24 @@ async function searchAndSaveCover(
         const imageUrl = results[0];
 
         if (!imageUrl) {
-            console.log(\`    ⚠️ No image found for: \${item.label} (\${item.id})\`);
+            console.log(`    ⚠️ No image found for: ${item.label} (${item.id})`);
         } else {
-            console.log(\`    🔗 Image found: \${imageUrl}\`);
+            console.log(`    🔗 Image found: ${imageUrl}`);
             const savedFileName = await downloadAndConvertCover(imageUrl, itemDir);
 
             if (savedFileName) {
-                console.log(\`    ✅ Saved: \${item.id}/\${savedFileName}\`);
+                console.log(`    ✅ Saved: ${item.id}/${savedFileName}`);
             }
         }
     } catch (error: unknown) {
-        console.error(\`    ❌ Search error: \${getErrorMessage(error)}\`);
+        console.error(`    ❌ Search error: ${getErrorMessage(error)}`);
     }
 }
 
 /** Applies the configured throttle delay before processing the next item. */
 async function waitBeforeNextItem([minimum, maximum]: [number, number]): Promise<void> {
     const delay = randomDelay(minimum, maximum);
-    console.log(\`    ⏳ Waiting \${delay} ms...\`);
+    console.log(`    ⏳ Waiting ${delay} ms...`);
     await sleep(delay);
 }
 
@@ -132,7 +132,7 @@ async function waitBeforeNextItem([minimum, maximum]: [number, number]): Promise
  */
 async function downloadAndConvertCover(url: string, targetDir: string): Promise<string | null> {
     const coverPath = path.join(targetDir, COVER_FILE_NAME);
-    const temporaryPath = \`\${coverPath}.tmp\`;
+    const temporaryPath = `${coverPath}.tmp`;
 
     await mkdir(targetDir, { recursive: true });
 
@@ -144,7 +144,7 @@ async function downloadAndConvertCover(url: string, targetDir: string): Promise<
         return COVER_FILE_NAME;
     } catch (error: unknown) {
         await removeTemporaryFile(temporaryPath);
-        console.error(\`      ❌ Download error: \${getErrorMessage(error)}\`);
+        console.error(`      ❌ Download error: ${getErrorMessage(error)}`);
         return null;
     }
 }
