@@ -272,8 +272,23 @@ if (
     process.argv[1] &&
     import.meta.url === pathToFileURL(resolve(process.argv[1])).href
 ) {
-    generateSeriesCovers().catch((error: unknown) => {
-        console.error(error);
-        process.exitCode = 1;
-    });
+    generateSeriesCovers()
+        .then(results => {
+            const failures = results.filter(result => result.status === 'rejected');
+
+            console.log(
+                `Series covers: ${results.length - failures.length} generated, ${failures.length} failed.`,
+            );
+
+            if (failures.length) {
+                console.error(failures.map(result =>
+                    result.status === 'rejected' ? getErrorMessage(result.reason) : '',
+                ).join('\n'));
+                process.exitCode = 1;
+            }
+        })
+        .catch((error: unknown) => {
+            console.error(getErrorMessage(error));
+            process.exitCode = 1;
+        });
 }
