@@ -42,7 +42,7 @@ export async function run(): Promise<void> {
             label: game.title,
             searchQuery: [game.title, PLATFORMS_MAP[game.platform], 'official box art'].filter(Boolean).join(' '),
         })),
-        { outputRoot: OUTPUT_ROOT }
+        OUTPUT_ROOT
     );
 }
 
