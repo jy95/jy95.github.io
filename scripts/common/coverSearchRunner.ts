@@ -18,42 +18,39 @@ export interface CoverSearchItem {
     searchQuery: string;
 }
 
-type ItemResult = {
-    item: CoverSearchItem;
-    status: 'existing' | 'saved' | 'not-found' | 'failed';
-    error?: string;
-};
+type ItemStatus = 'saved' | 'existing' | 'not-found';
 
 export async function syncCoversBySearch(items: CoverSearchItem[], outputRoot: string): Promise<void> {
-    const results: ItemResult[] = [];
+    const counts = { saved: 0, existing: 0, 'not-found': 0 };
+    const failures: string[] = [];
 
     try {
         for (const item of items) {
-            results.push(await processItem(item, outputRoot));
+            try {
+                counts[await processItem(item, outputRoot)]++;
+            } catch (error: unknown) {
+                failures.push(`- [${item.id}] ${item.label}: ${getErrorMessage(error)}`);
+            }
         }
     } finally {
         await closeBrowser();
     }
 
-    const count = (status: ItemResult['status']) =>
-        results.filter(result => result.status === status).length;
-    const failures = results.filter(result => result.status === 'failed');
-
     console.log([
-        `Cover search completed: ${results.length} items`,
-        `Saved: ${count('saved')}`,
-        `Already present: ${count('existing')}`,
-        `Not found: ${count('not-found')}`,
+        `Cover search completed: ${items.length} items`,
+        `Saved: ${counts.saved}`,
+        `Already present: ${counts.existing}`,
+        `Not found: ${counts['not-found']}`,
         `Failed: ${failures.length}`,
-        ...failures.map(({ item, error }) => `- [${item.id}] ${item.label}: ${error}`),
+        ...failures,
     ].join('\n'));
 }
 
-async function processItem(item: CoverSearchItem, outputRoot: string): Promise<ItemResult> {
+async function processItem(item: CoverSearchItem, outputRoot: string): Promise<ItemStatus> {
     const itemDir = path.join(outputRoot, String(item.id));
 
     if (await hasCover(itemDir)) {
-        return { item, status: 'existing' };
+        return 'existing';
     }
 
     try {
@@ -63,15 +60,13 @@ async function processItem(item: CoverSearchItem, outputRoot: string): Promise<I
         });
 
         if (!imageUrl) {
-            return { item, status: 'not-found' };
+            return 'not-found';
         }
 
         await downloadAndConvertCover(imageUrl, itemDir);
-        return { item, status: 'saved' };
-    } catch (error: unknown) {
-        return { item, status: 'failed', error: getErrorMessage(error) };
+        return 'saved';
     } finally {
-        await waitBeforeNextItem();
+        await sleep(randomDelay(MIN_DELAY_MS, MAX_DELAY_MS));
     }
 }
 
@@ -82,10 +77,6 @@ async function hasCover(itemDir: string): Promise<boolean> {
     } catch {
         return false;
     }
-}
-
-async function waitBeforeNextItem(): Promise<void> {
-    await sleep(randomDelay(MIN_DELAY_MS, MAX_DELAY_MS));
 }
 
 async function downloadAndConvertCover(url: string, targetDir: string): Promise<void> {
@@ -99,16 +90,13 @@ async function downloadAndConvertCover(url: string, targetDir: string): Promise<
         await convertBufferToWebp(buffer, temporaryPath);
         await rename(temporaryPath, coverPath);
     } catch (error: unknown) {
-        await removeTemporaryFile(temporaryPath);
-        throw error;
-    }
-}
+        try {
+            await unlink(temporaryPath);
+        } catch {
+            // The temporary file may not exist.
+        }
 
-async function removeTemporaryFile(filePath: string): Promise<void> {
-    try {
-        await unlink(filePath);
-    } catch {
-        // The temporary file may not exist.
+        throw error;
     }
 }
 
