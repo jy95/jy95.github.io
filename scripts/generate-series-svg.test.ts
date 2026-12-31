@@ -158,13 +158,13 @@ afterEach(() => {
 describe('SVG generation', () => {
     it.each([0, 1, 2, 3, 4, 5])(
         'renders the specified layout for %i covers',
-        async count => {
+        count => {
             const sources = Array.from(
                 { length: count },
                 (_, index) => `data:image/png;base64,${Buffer.from(String(index)).toString('base64')}`,
             );
 
-            const svg = await generateSeriesSvg('Series', sources);
+            const svg = generateSeriesSvg('Series', sources);
             const document = new DOMParser().parseFromString(
                 svg,
                 'image/svg+xml',
@@ -192,15 +192,15 @@ describe('SVG generation', () => {
                     .toBe('xMidYMid slice');
             });
 
-            expect(svg).toBe(await generateSeriesSvg('Series', sources));
+            expect(svg).toBe(generateSeriesSvg('Series', sources));
         },
     );
 
-    it('lets React escape SVG text', async () => {
+    it('lets React escape SVG text', () => {
         const name = "A & <B> \"C\" 'D'";
         const source = 'data:image/png;base64,ZmFrZQ==';
 
-        const svg = await generateSeriesSvg(name, [source]);
+        const svg = generateSeriesSvg(name, [source]);
         const document = new DOMParser().parseFromString(
             svg,
             'image/svg+xml',
@@ -215,9 +215,9 @@ describe('SVG generation', () => {
         expect(svg).toContain('&gt;');
     });
 
-    it('rejects unsafe image href values', async () => {
-        await expect(generateSeriesSvg('Series', ['javascript:alert(1)']))
-            .rejects.toThrow('Series covers must be embedded PNG images');
+    it('rejects unsafe image href values', () => {
+        expect(() => generateSeriesSvg('Series', ['javascript:alert(1)']))
+            .toThrow('Series covers must be embedded PNG images');
     });
 
     it.each([0, 1, 2, 3, 4, 5])(
@@ -228,7 +228,7 @@ describe('SVG generation', () => {
                 () => embeddedSource,
             );
 
-            const svg = await generateSeriesSvg('Series', sources);
+            const svg = generateSeriesSvg('Series', sources);
             const webp = await sharp(Buffer.from(svg)).webp().toBuffer();
 
             expect(await sharp(webp).metadata()).toMatchObject({
@@ -343,7 +343,7 @@ describe('cover output', () => {
             { recursive: true },
         );
         expect(convertBufferToWebp).toHaveBeenCalledWith(
-            Buffer.from(await generateSeriesSvg(serie.name, [embeddedSource])),
+            Buffer.from(generateSeriesSvg(serie.name, [embeddedSource])),
             resolve('/repository/public/seriescovers/12/cover.webp'),
         );
     });
@@ -370,7 +370,7 @@ describe('cover output', () => {
 
         expect(readFile).not.toHaveBeenCalled();
         expect(convertBufferToWebp).toHaveBeenCalledWith(
-            Buffer.from(await generateSeriesSvg(serie.name, [])),
+            Buffer.from(generateSeriesSvg(serie.name, [])),
             resolve('/repository/public/seriescovers/12/cover.webp'),
         );
     });

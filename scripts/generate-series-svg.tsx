@@ -1,9 +1,8 @@
 import sharp from 'sharp';
 import { mkdir, readFile } from 'node:fs/promises';
-import { Writable } from 'node:stream';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { renderToPipeableStream } from 'react-dom/server';
+import { renderToStaticMarkup } from 'react-dom/server';
 
 import { COVER_PATHS } from '@/domain/games/coverPaths';
 import { extractGameCardProps } from '@/domain/games/youtube';
@@ -12,7 +11,6 @@ import { withDatabase } from './common/db';
 import { convertBufferToWebp } from './common/imageConvert';
 
 import type { Database } from 'better-sqlite3';
-import type { ReactNode } from 'react';
 import type { RawGame } from '@/domain/games/types';
 
 export type SeriesCoverGame = Pick<RawGame, 'title' | 'platform'> & {
@@ -86,32 +84,6 @@ const imageSlots = new Map<number, ImageSlot[]>([
 ]);
 
 /**
- * Collect React's server-rendered stream as a string for the SVG rasterizer.
- * React handles SVG markup and escaping instead of assembling XML manually.
- */
-function renderSvgToString(element: ReactNode): Promise<string> {
-    return new Promise((resolve, reject) => {
-        let markup = '';
-        const destination = new Writable({
-            write(chunk, _encoding, callback) {
-                markup += chunk.toString();
-                callback();
-            },
-            final(callback) {
-                resolve(markup);
-                callback();
-            },
-        });
-
-        destination.once('error', reject);
-        const stream = renderToPipeableStream(element, {
-            onAllReady: () => stream.pipe(destination),
-            onShellError: reject,
-        });
-    });
-}
-
-/**
  * Retain empty series.
  * Select the first four games by release date, then database ID.
  */
@@ -158,7 +130,7 @@ export function loadSeries(): Promise<SeriesCover[]> {
 export function generateSeriesSvg(
     name: string,
     sources: readonly string[],
-): Promise<string> {
+): string {
     const covers = sources.slice(0, maximumCovers);
     const slots = imageSlots.get(covers.length) ?? [];
     const slotIterator = slots.values();
@@ -185,7 +157,7 @@ export function generateSeriesSvg(
         );
     });
 
-    return renderSvgToString(
+    return renderToStaticMarkup(
         <svg
             xmlns="http://www.w3.org/2000/svg"
             width={canvasSize}
@@ -297,7 +269,7 @@ export async function writeSeriesCover(
 
     await mkdir(outputDirectory, { recursive: true });
 
-    const svg = await generateSeriesSvg(serie.name, sources);
+    const svg = generateSeriesSvg(serie.name, sources);
     const outputPath = resolve(outputDirectory, 'cover.webp');
 
     try {
