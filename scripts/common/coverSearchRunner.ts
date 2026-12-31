@@ -121,9 +121,12 @@ async function removeTemporaryFile(filePath: string): Promise<void> {
 }
 
 function isMissingFileError(error: unknown): boolean {
-    return error instanceof Error && 'code' in error && error.code === 'ENOENT';
+    return typeof error === 'object' &&
+        error !== null &&
+        'code' in error &&
+        error.code === 'ENOENT';
 }
 
 function getErrorMessage(error: unknown): string {
-    return error instanceof Error ? error.message : String(error);
+    return String(error);
 }
