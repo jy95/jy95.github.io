@@ -74,14 +74,14 @@ describe('company-logo-downloader', () => {
                 { id: 1, label: 'Capcom', searchQuery: 'Capcom logo' },
                 { id: 2, label: 'Insomniac Games', searchQuery: 'Insomniac Games logo' },
             ],
-            expect.objectContaining({ outputRoot: expect.stringContaining('public/companies') })
+            expect.stringContaining('public/companies')
         );
     });
 
     it('passes an empty item list through when there are no companies', async () => {
         allMock.mockReturnValue([]);
         await import('./company-logo-downloader');
-        expect(syncCoversBySearchMock).toHaveBeenCalledWith([], expect.any(Object));
+        expect(syncCoversBySearchMock).toHaveBeenCalledWith([], expect.stringContaining('public/companies'));
     });
 
     it('waits for the search pipeline to finish before resolving', async () => {
@@ -123,7 +123,7 @@ describe('company-logo-downloader', () => {
         allMock.mockReturnValue([{ id: 1, name: 'Sega' }]);
         await import('./company-logo-downloader');
 
-        const outputRoot = syncCoversBySearchMock.mock.calls[0][1].outputRoot as string;
+        const outputRoot = syncCoversBySearchMock.mock.calls[0][1] as string;
         expect(outputRoot.replaceAll(String.fromCharCode(92), '/').endsWith('public/companies')).toBe(true);
     });
 });
