@@ -23,14 +23,16 @@ type ItemStatus = 'saved' | 'existing' | 'not-found';
 export async function syncCoversBySearch(items: CoverSearchItem[], outputRoot: string): Promise<void> {
     const counts = { saved: 0, existing: 0, 'not-found': 0 };
     const failures: string[] = [];
-    const logSummary = () => console.log([
-        `Cover search completed: ${items.length} items`,
-        `Saved: ${counts.saved}`,
-        `Already present: ${counts.existing}`,
-        `Not found: ${counts['not-found']}`,
-        `Failed: ${failures.length}`,
-        ...failures,
-    ].join('\\n'));
+    const logSummary = () => {
+        console.log([
+            `Cover search completed: ${items.length} items`,
+            `Saved: ${counts.saved}`,
+            `Already present: ${counts.existing}`,
+            `Not found: ${counts['not-found']}`,
+            `Failed: ${failures.length}`,
+            ...failures,
+        ].join('\\n'));
+    };
 
     try {
         for (const item of items) {
