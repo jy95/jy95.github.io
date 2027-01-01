@@ -6,7 +6,7 @@ import { downloadImageBuffer } from './imageDownload';
 import { convertBufferToWebp } from './imageConvert';
 
 const COVER_FILE_NAME = 'cover.webp';
-const COVER_FILE_PATTERN = /^cover\\.(?:webp|png|jpe?g|gif|avif|bmp|svg)$/i;
+const COVER_FILE_PATTERN = /^cover\.(?:webp|png|jpe?g|gif|avif|bmp|svg)$/i;
 const SEARCH_ENGINES: ('bing' | 'ddg')[] = ['bing', 'ddg'];
 const RESULTS_PER_SEARCH = 5;
 const MIN_DELAY_MS = 1000;
@@ -42,7 +42,7 @@ export async function syncCoversBySearch(items: CoverSearchItem[], outputRoot: s
                 `Not found: ${counts.notFound}`,
                 `Failed: ${failures.length}`,
                 ...failures,
-            ].join('\\n'));
+            ].join('\n'));
         });
     }
 }
@@ -51,7 +51,7 @@ async function processCoverItem(item: CoverSearchItem, outputRoot: string): Prom
     const itemDir = path.join(outputRoot, String(item.id));
     await mkdir(itemDir, { recursive: true });
 
-    if ((await readdir(itemDir)).some(file => COVER_FILE_PATTERN.test(file))) {
+const COVER_FILE_PATTERN = /^cover\.(?:webp|png|jpe?g|gif|avif|bmp|svg)$/i;
         return 'existing';
     }
 
