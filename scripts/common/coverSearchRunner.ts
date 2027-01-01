@@ -6,7 +6,7 @@ import { downloadImageBuffer } from './imageDownload';
 import { convertBufferToWebp } from './imageConvert';
 
 const COVER_FILE_NAME = 'cover.webp';
-const COVER_FILE_PATTERN = /^cover\\.(?:webp|png|jpe?g|gif|avif|bmp|svg)$/i;
+const COVER_FILE_PATTERN = /^cover\.(?:webp|png|jpe?g|gif|avif|bmp|svg)$/i;
 const SEARCH_ENGINES: ('bing' | 'ddg')[] = ['bing', 'ddg'];
 const RESULTS_PER_SEARCH = 5;
 const MIN_DELAY_MS = 1000;
