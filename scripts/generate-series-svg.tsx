@@ -208,16 +208,12 @@ export async function generateSeriesCovers() {
     return Promise.allSettled(series.map(serie => writeSeriesCover(serie)));
 }
 
-function isRejected(
-    result: PromiseSettledResult<void>,
-): result is PromiseRejectedResult {
-    return result.status === 'rejected';
-}
-
 function reportSeriesResults(results: PromiseSettledResult<void>[]): void {
-    const failures = results
-        .filter(isRejected)
-        .map(({ reason }) => String((reason as Error)?.message ?? reason));
+    const failures = results.flatMap(result =>
+        result.status === 'rejected'
+            ? [String((result.reason as Error)?.message ?? result.reason)]
+            : [],
+    );
 
     console.log([
         `Series covers: ${results.length - failures.length} generated, ${failures.length} failed.`,
