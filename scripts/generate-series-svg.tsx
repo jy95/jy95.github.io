@@ -109,14 +109,14 @@ export function generateSeriesSvg(
     sources: readonly Buffer[],
 ): string {
     const covers = sources.slice(0, maximumCovers);
-    const slots = imageSlots.get(covers.length) ?? [];
-    const images = slots.map((slot, index) => (
+    const slots = imageLayouts[covers.length] ?? [];
+    const images = slots.map(([x, y, width, height], index) => (
         <image
-            key={`${slot.x}-${slot.y}`}
-            x={slot.x}
-            y={slot.y}
-            width={slot.width}
-            height={slot.height}
+            key={`${x}-${y}`}
+            x={x}
+            y={y}
+            width={width}
+            height={height}
             href={`data:image/png;base64,${covers[index]?.toString('base64') ?? ''}`}
             preserveAspectRatio="xMidYMid slice"
         />
