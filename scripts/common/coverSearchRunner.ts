@@ -21,25 +21,36 @@ export interface CoverSearchItem {
 type CoverSearchStatus = 'saved' | 'existing' | 'notFound';
 
 export async function syncCoversBySearch(items: CoverSearchItem[], outputRoot: string): Promise<void> {
-    const results = await Promise.allSettled(items.map(item => processCoverItem(item, outputRoot)));
     const counts = new Map<CoverSearchStatus, number>();
-    const failures = results.flatMap((result, index) => {
-        if (result.status === 'rejected') {
-            return `- [${items[index].id}] ${items[index].label}: ${String(result.reason)}`;
+    const failures: string[] = [];
+
+    try {
+        for (const item of items) {
+            try {
+                const status = await processCoverItem(item, outputRoot);
+                counts.set(status, (counts.get(status) ?? 0) + 1);
+            } catch (error: unknown) {
+                failures.push(`- [${item.id}] ${item.label}: ${String(error)}`);
+            }
         }
+    } finally {
+        await closeBrowser().finally(() => printSummary(items.length, counts, failures));
+    }
+}
 
-        counts.set(result.value, (counts.get(result.value) ?? 0) + 1);
-        return [];
-    });
-
-    await closeBrowser().finally(() => console.log([
-            `Cover search completed: ${items.length} items`,
-            `Saved: ${counts.get('saved') ?? 0}`,
-            `Already present: ${counts.get('existing') ?? 0}`,
-            `Not found: ${counts.get('notFound') ?? 0}`,
-            `Failed: ${failures.length}`,
-            ...failures,
-    ].join('\n')));
+function printSummary(
+    total: number,
+    counts: Map<CoverSearchStatus, number>,
+    failures: string[],
+): void {
+    console.log([
+        `Cover search completed: ${total} items`,
+        `Saved: ${counts.get('saved') ?? 0}`,
+        `Already present: ${counts.get('existing') ?? 0}`,
+        `Not found: ${counts.get('notFound') ?? 0}`,
+        `Failed: ${failures.length}`,
+        ...failures,
+    ].join('\n'));
 }
 
 async function processCoverItem(item: CoverSearchItem, outputRoot: string): Promise<CoverSearchStatus> {
