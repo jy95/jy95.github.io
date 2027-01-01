@@ -68,7 +68,7 @@ function logSummary(
         `Not found: ${counts['not-found']}`,
         `Failed: ${failures.length}`,
         ...failures,
-    ].join('\\n'));
+    ].join('\n'));
 }
 
 async function processItem(item: CoverSearchItem, outputRoot: string): Promise<ItemStatus> {
