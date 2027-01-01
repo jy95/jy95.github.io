@@ -127,8 +127,9 @@ export function generateSeriesSvg(
 ): string {
     const covers = sources.slice(0, maximumCovers);
     const slots = imageSlots.get(covers.length) ?? [];
-    const images = covers.map((source, index) => {
-        const slot = slots[index] as ImageSlot;
+    const coverIterator = covers.values();
+    const images = slots.map(slot => {
+        const source = coverIterator.next().value as Buffer;
 
         return (
             <image
