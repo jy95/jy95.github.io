@@ -2,6 +2,7 @@ import sharp from 'sharp';
 import { mkdir, readFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { renderToStaticMarkup } from 'react-dom/server';
 
 import { COVER_PATHS } from '@/domain/games/coverPaths';
 
@@ -109,25 +110,40 @@ export function generateSeriesSvg(
 ): string {
     const covers = sources.slice(0, maximumCovers);
     const slots = imageLayouts[covers.length] ?? [];
-    const images = slots.map(([x, y, width, height], index) => {
-        const source = covers[index]?.toString('base64') ?? '';
+    const images = covers.map((cover, index) => {
+        const slot = slots[index];
 
-        return `<image x="${x}" y="${y}" width="${width}" height="${height}" href="data:image/png;base64,${source}" preserveAspectRatio="xMidYMid slice"/>`;
+        if (!slot || !Buffer.isBuffer(cover)) {
+            return null;
+        }
+
+        const [x, y, width, height] = slot;
+        const href = `data:image/png;base64,${cover.toString('base64')}`;
+
+        return (
+            <image
+                key={index}
+                x={x}
+                y={y}
+                width={width}
+                height={height}
+                href={href}
+                preserveAspectRatio="xMidYMid slice"
+            />
+        );
     });
 
-    const title = name
-        .replaceAll('&', '&amp;')
-        .replaceAll('<', '&lt;')
-        .replaceAll('>', '&gt;')
-        .replaceAll('"', '&quot;')
-        .replaceAll("'", '&apos;');
-
-    return [
-        `<svg xmlns="http://www.w3.org/2000/svg" width="${canvasSize}" height="${canvasSize}" viewBox="0 0 ${canvasSize} ${canvasSize}">`,
-        `<title>${title}</title>`,
-        ...images,
-        '</svg>',
-    ].join('');
+    return renderToStaticMarkup(
+        <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width={canvasSize}
+            height={canvasSize}
+            viewBox={`0 0 ${canvasSize} ${canvasSize}`}
+        >
+            <title>{name}</title>
+            {images}
+        </svg>,
+    );
 }
 
 function getGameCoverPath(
