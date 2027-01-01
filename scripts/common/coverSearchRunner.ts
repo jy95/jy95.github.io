@@ -28,11 +28,13 @@ export async function syncCoversBySearch(items: CoverSearchItem[], outputRoot: s
         for (const item of items) {
             try {
                 const status = await processCoverItem(item, outputRoot);
-                switch (status) {
-                    case 'saved': counts.saved++; break;
-                    case 'existing': counts.existing++; break;
-                    case 'notFound': counts.notFound++; break;
-                }
+                const incrementCount = new Map<CoverSearchStatus, () => void>([
+                    ['saved', () => counts.saved++],
+                    ['existing', () => counts.existing++],
+                    ['notFound', () => counts.notFound++],
+                ]);
+
+                incrementCount.get(status)?.();
             } catch (error: unknown) {
                 failures.push(`- [${item.id}] ${item.label}: ${String((error as Error)?.message ?? error)}`);
             }
