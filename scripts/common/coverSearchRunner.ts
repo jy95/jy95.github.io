@@ -34,7 +34,9 @@ export async function syncCoversBySearch(items: CoverSearchItem[], outputRoot: s
             }
         }
     } finally {
-        await closeBrowser().finally(() => printSummary(items.length, counts, failures));
+        await closeBrowser().finally(() => {
+            printSummary(items.length, counts, failures);
+        });
     }
 }
 
