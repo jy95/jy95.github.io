@@ -2,7 +2,6 @@ import sharp from 'sharp';
 import { mkdir, readFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { renderToStaticMarkup } from 'react-dom/server';
 
 import { COVER_PATHS } from '@/domain/games/coverPaths';
 
@@ -110,29 +109,28 @@ export function generateSeriesSvg(
 ): string {
     const covers = sources.slice(0, maximumCovers);
     const slots = imageLayouts[covers.length] ?? [];
-    const images = slots.map(([x, y, width, height], index) => (
-        <image
-            key={`${x}-${y}`}
-            x={x}
-            y={y}
-            width={width}
-            height={height}
-            href={`data:image/png;base64,${covers[index]?.toString('base64') ?? ''}`}
-            preserveAspectRatio="xMidYMid slice"
-        />
-    ));
+    const images = slots.map(([x, y, width, height], index) => {
+        const source = covers[index];
 
-    return renderToStaticMarkup(
-        <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width={canvasSize}
-            height={canvasSize}
-            viewBox={`0 0 ${canvasSize} ${canvasSize}`}
-        >
-            <title>{name}</title>
-            {images}
-        </svg>,
-    );
+        return source
+            ? `<image x="${x}" y="${y}" width="${width}" height="${height}" href="data:image/png;base64,${source.toString('base64')}" preserveAspectRatio="xMidYMid slice"/>`
+            : '';
+    });
+
+    const title = name.replace(/[&<>"']/g, character => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&apos;',
+    })[character] ?? character);
+
+    return [
+        `<svg xmlns="http://www.w3.org/2000/svg" width="${canvasSize}" height="${canvasSize}" viewBox="0 0 ${canvasSize} ${canvasSize}">`,
+        `<title>${title}</title>`,
+        ...images,
+        '</svg>',
+    ].join('');
 }
 
 function getGameCoverPath(
