@@ -6,7 +6,7 @@ import { downloadImageBuffer } from './imageDownload';
 import { convertBufferToWebp } from './imageConvert';
 
 const COVER_FILE_NAME = 'cover.webp';
-const COVER_FILE_PATTERN = /^cover\.(?:webp|png|jpe?g|gif|avif|bmp|svg)$/i;
+const COVER_FILE_PATTERN = /^cover\\.(?:webp|png|jpe?g|gif|avif|bmp|svg)$/i;
 const SEARCH_ENGINES: ('bing' | 'ddg')[] = ['bing', 'ddg'];
 const RESULTS_PER_SEARCH = 5;
 const MIN_DELAY_MS = 1000;
@@ -18,39 +18,17 @@ export interface CoverSearchItem {
     searchQuery: string;
 }
 
+type CoverSearchStatus = 'saved' | 'existing' | 'notFound';
+
 export async function syncCoversBySearch(items: CoverSearchItem[], outputRoot: string): Promise<void> {
     const counts = { saved: 0, existing: 0, notFound: 0 };
     const failures: string[] = [];
 
     try {
         for (const item of items) {
-            const itemDir = path.join(outputRoot, String(item.id));
-
             try {
-                await mkdir(itemDir, { recursive: true });
-
-                if ((await readdir(itemDir)).some(file => COVER_FILE_PATTERN.test(file))) {
-                    counts.existing++;
-                    continue;
-                }
-
-                const status = await imageSearch(item.searchQuery, {
-                    engines: SEARCH_ENGINES,
-                    n: RESULTS_PER_SEARCH,
-                }).then(async ([imageUrl]) => {
-                    if (!imageUrl) {
-                        return 'notFound';
-                    }
-
-                    await downloadAndConvertCover(imageUrl, itemDir);
-                    return 'saved';
-                }).finally(() => sleep(randomDelay(MIN_DELAY_MS, MAX_DELAY_MS)));
-
-                if (status === 'saved') {
-                    counts.saved++;
-                } else {
-                    counts.notFound++;
-                }
+                const status = await processCoverItem(item, outputRoot);
+                counts[status]++;
             } catch (error: unknown) {
                 failures.push(`- [${item.id}] ${item.label}: ${String((error as Error)?.message ?? error)}`);
             }
@@ -64,8 +42,33 @@ export async function syncCoversBySearch(items: CoverSearchItem[], outputRoot: s
                 `Not found: ${counts.notFound}`,
                 `Failed: ${failures.length}`,
                 ...failures,
-            ].join('\n'));
+            ].join('\\n'));
         });
+    }
+}
+
+async function processCoverItem(item: CoverSearchItem, outputRoot: string): Promise<CoverSearchStatus> {
+    const itemDir = path.join(outputRoot, String(item.id));
+    await mkdir(itemDir, { recursive: true });
+
+    if ((await readdir(itemDir)).some(file => COVER_FILE_PATTERN.test(file))) {
+        return 'existing';
+    }
+
+    try {
+        const [imageUrl] = await imageSearch(item.searchQuery, {
+            engines: SEARCH_ENGINES,
+            n: RESULTS_PER_SEARCH,
+        });
+
+        if (!imageUrl) {
+            return 'notFound';
+        }
+
+        await downloadAndConvertCover(imageUrl, itemDir);
+        return 'saved';
+    } finally {
+        await sleep(randomDelay(MIN_DELAY_MS, MAX_DELAY_MS));
     }
 }
 
