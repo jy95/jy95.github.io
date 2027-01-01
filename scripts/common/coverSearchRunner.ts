@@ -21,20 +21,18 @@ export interface CoverSearchItem {
 type CoverSearchStatus = 'saved' | 'existing' | 'notFound';
 
 export async function syncCoversBySearch(items: CoverSearchItem[], outputRoot: string): Promise<void> {
-    const counts = { saved: 0, existing: 0, notFound: 0 };
+    const counts = new Map<CoverSearchStatus, number>([
+        ['saved', 0],
+        ['existing', 0],
+        ['notFound', 0],
+    ]);
     const failures: string[] = [];
 
     try {
         for (const item of items) {
             try {
                 const status = await processCoverItem(item, outputRoot);
-                const incrementCount = new Map<CoverSearchStatus, () => void>([
-                    ['saved', () => counts.saved++],
-                    ['existing', () => counts.existing++],
-                    ['notFound', () => counts.notFound++],
-                ]);
-
-                incrementCount.get(status)?.();
+                counts.set(status, counts.get(status)! + 1);
             } catch (error: unknown) {
                 failures.push(`- [${item.id}] ${item.label}: ${String((error as Error)?.message ?? error)}`);
             }
@@ -43,9 +41,9 @@ export async function syncCoversBySearch(items: CoverSearchItem[], outputRoot: s
         await closeBrowser().finally(() => {
             console.log([
                 `Cover search completed: ${items.length} items`,
-                `Saved: ${counts.saved}`,
-                `Already present: ${counts.existing}`,
-                `Not found: ${counts.notFound}`,
+                `Saved: ${counts.get('saved')}`,
+                `Already present: ${counts.get('existing')}`,
+                `Not found: ${counts.get('notFound')}`,
                 `Failed: ${failures.length}`,
                 ...failures,
             ].join('\n'));
