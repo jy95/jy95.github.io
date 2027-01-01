@@ -26,25 +26,15 @@ export async function syncCoversBySearch(items: CoverSearchItem[], outputRoot: s
 
     try {
         for (const item of items) {
-            const status = await processCoverItemSafely(item, outputRoot, failures);
-            if (status) {
+            try {
+                const status = await processCoverItem(item, outputRoot);
                 counts.set(status, (counts.get(status) ?? 0) + 1);
+            } catch (error: unknown) {
+                failures.push(`- [${item.id}] ${item.label}: ${String(error)}`);
             }
         }
     } finally {
         await closeBrowser().finally(() => printSummary(items.length, counts, failures));
-    }
-}
-
-async function processCoverItemSafely(
-    item: CoverSearchItem,
-    outputRoot: string,
-    failures: string[],
-): Promise<CoverSearchStatus | undefined> {
-    try {
-        return await processCoverItem(item, outputRoot);
-    } catch (error: unknown) {
-        failures.push(`- [${item.id}] ${item.label}: ${String(error)}`);
     }
 }
 
