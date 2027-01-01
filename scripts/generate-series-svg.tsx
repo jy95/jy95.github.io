@@ -127,12 +127,8 @@ export function generateSeriesSvg(
 ): string {
     const covers = sources.slice(0, maximumCovers);
     const slots = imageSlots.get(covers.length) ?? [];
-    const slotIterator = slots.values();
-    const images = covers.map(source => {
-        const slot = slotIterator.next().value;
-        if (!slot) {
-            throw new Error('Missing SVG slot for cover');
-        }
+    const images = covers.map((source, index) => {
+        const slot = slots[index] as ImageSlot;
 
         return (
             <image
@@ -160,31 +156,6 @@ export function generateSeriesSvg(
     );
 }
 
-function getGameCoverPath(
-    game: SeriesCoverGame,
-    root: string,
-): string {
-    const coverId = game.coverId ?? '';
-
-    if (!/^[A-Za-z0-9_-]+$/.test(coverId)) {
-        throw new Error(
-            `Invalid cover identifier for game ${game.id}: ${coverId || 'missing'}`,
-        );
-    }
-
-    return resolve(
-        root,
-        'public',
-        COVER_PATHS.games.slice(1),
-        coverId,
-        'cover.webp',
-    );
-}
-
-function getErrorMessage(error: unknown): string {
-    return String((error as Error)?.message ?? error);
-}
-
 async function loadGameCover(
     game: SeriesCoverGame,
     seriesId: number,
@@ -193,12 +164,21 @@ async function loadGameCover(
     let source: string | undefined;
 
     try {
-        source = getGameCoverPath(game, root);
+        const coverId = game.coverId ?? '';
+        if (!/^[A-Za-z0-9_-]+$/.test(coverId)) {
+            throw new Error(`Invalid cover identifier: ${coverId || 'missing'}`);
+        }
+
+        source = resolve(
+            root,
+            'public',
+            COVER_PATHS.games.slice(1),
+            coverId,
+            'cover.webp',
+        );
         return await sharp(await readFile(source)).png().toBuffer();
     } catch (cause) {
-        const details = source ?? (
-            getErrorMessage(cause)
-        );
+        const details = source ?? String((cause as Error)?.message ?? cause);
 
         throw new Error(
             `Cannot load cover for series ${seriesId}, game ${game.id}: ${details}`,
@@ -218,25 +198,21 @@ export function embedSeriesCovers(
     );
 }
 
-function getSeriesOutputPath(serie: SeriesCover, root: string): string {
+export async function writeSeriesCover(
+    serie: SeriesCover,
+    root = repositoryRoot,
+): Promise<void> {
     if (!Number.isSafeInteger(serie.id) || serie.id <= 0) {
         throw new Error(`Invalid series ID: ${serie.id}`);
     }
 
-    return resolve(
+    const outputPath = resolve(
         root,
         'public',
         'seriescovers',
         String(serie.id),
         'cover.webp',
     );
-}
-
-export async function writeSeriesCover(
-    serie: SeriesCover,
-    root = repositoryRoot,
-): Promise<void> {
-    const outputPath = getSeriesOutputPath(serie, root);
     const sources = await embedSeriesCovers(serie, root);
     const svg = generateSeriesSvg(serie.name, sources);
 
@@ -276,15 +252,13 @@ function reportSeriesResults(results: PromiseSettledResult<void>[]): void {
     process.exitCode = Number(failures.length > 0);
 }
 
-function reportSeriesError(error: unknown): void {
-    console.error(getErrorMessage(error));
-    process.exitCode = 1;
-}
-
 // Importing this module does not open the database or generate files.
 if (
     process.argv[1] &&
     import.meta.url === pathToFileURL(resolve(process.argv[1])).href
 ) {
-    generateSeriesCovers().then(reportSeriesResults, reportSeriesError);
+    generateSeriesCovers().then(reportSeriesResults, error => {
+        console.error(String((error as Error)?.message ?? error));
+        process.exitCode = 1;
+    });
 }
