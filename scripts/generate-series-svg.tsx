@@ -127,11 +127,13 @@ export function generateSeriesSvg(
 ): string {
     const covers = sources.slice(0, maximumCovers);
     const slots = imageSlots.get(covers.length) ?? [];
-    const coverIterator = covers.values();
-    const images = slots.map(slot => {
-        const source = coverIterator.next().value as Buffer;
+    const images = covers.flatMap((source, index) => {
+        const slot = slots[index];
+        if (!slot) {
+            return [];
+        }
 
-        return (
+        return [
             <image
                 key={`${slot.x}-${slot.y}`}
                 x={slot.x}
@@ -140,8 +142,8 @@ export function generateSeriesSvg(
                 height={slot.height}
                 href={`data:image/png;base64,${source.toString('base64')}`}
                 preserveAspectRatio="xMidYMid slice"
-            />
-        );
+            />,
+        ];
     });
 
     return renderToStaticMarkup(
@@ -241,9 +243,7 @@ function isRejected(
 }
 
 function reportSeriesResults(results: PromiseSettledResult<void>[]): void {
-    const failures = results
-        .filter(isRejected)
-        .map(({ reason }) => String((reason as Error)?.message ?? reason));
+    const failures = results.filter(isRejected).map(result => String(result.reason));
 
     console.log([
         `Series covers: ${results.length - failures.length} generated, ${failures.length} failed.`,
