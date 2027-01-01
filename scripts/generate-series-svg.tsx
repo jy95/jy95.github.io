@@ -135,11 +135,19 @@ export function generateSeriesSvg(
     );
 }
 
-function getGameCoverPath(game: SeriesCoverGame, root: string): string {
+function getGameCoverPath(
+    game: SeriesCoverGame,
+    seriesId: number,
+    root: string,
+): string {
     const coverId = game.coverId ?? '';
 
     if (!/^[A-Za-z0-9_-]+$/.test(coverId)) {
-        throw new Error(`Invalid cover identifier: ${coverId || 'missing'}`);
+        const cause = new Error(`Invalid cover identifier: ${coverId || 'missing'}`);
+        throw new Error(
+            `Cannot load cover for series ${seriesId}, game ${game.id}: ${cause.message}`,
+            { cause },
+        );
     }
 
     return resolve(
@@ -156,7 +164,7 @@ async function loadGameCover(
     seriesId: number,
     root: string,
 ): Promise<Buffer> {
-    const source = getGameCoverPath(game, root);
+    const source = getGameCoverPath(game, seriesId, root);
 
     try {
         return await sharp(await readFile(source)).png().toBuffer();
