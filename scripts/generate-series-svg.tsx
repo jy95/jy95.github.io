@@ -25,12 +25,12 @@ export interface SeriesCover extends SeriesRow {
     games: SeriesCoverGame[];
 }
 
-interface ImageSlot {
-    x: number;
-    y: number;
-    width: number;
-    height: number;
-}
+type ImageSlot = readonly [
+    x: number,
+    y: number,
+    width: number,
+    height: number,
+];
 
 const repositoryRoot = resolve(
     dirname(fileURLToPath(import.meta.url)),
@@ -42,43 +42,26 @@ const tileSize = 150;
 const secondPosition = 160;
 const maximumCovers = 4;
 
-/** Every supported cover count maps directly to its SVG image positions. */
-const imageSlots = new Map<number, ImageSlot[]>([
-    [0, []],
-    [1, [
-        { x: 0, y: 0, width: canvasSize, height: canvasSize },
-    ]],
-    [2, [
-        { x: 0, y: 0, width: tileSize, height: canvasSize },
-        {
-            x: secondPosition,
-            y: 0,
-            width: tileSize,
-            height: canvasSize,
-        },
-    ]],
-    [3, [
-        { x: 0, y: 0, width: tileSize, height: canvasSize },
-        { x: secondPosition, y: 0, width: tileSize, height: tileSize },
-        {
-            x: secondPosition,
-            y: secondPosition,
-            width: tileSize,
-            height: tileSize,
-        },
-    ]],
-    [4, [
-        { x: 0, y: 0, width: tileSize, height: tileSize },
-        { x: secondPosition, y: 0, width: tileSize, height: tileSize },
-        { x: 0, y: secondPosition, width: tileSize, height: tileSize },
-        {
-            x: secondPosition,
-            y: secondPosition,
-            width: tileSize,
-            height: tileSize,
-        },
-    ]],
-]);
+/** SVG positions for zero to four covers, indexed by cover count. */
+const imageLayouts: ImageSlot[][] = [
+    [],
+    [[0, 0, canvasSize, canvasSize]],
+    [
+        [0, 0, tileSize, canvasSize],
+        [secondPosition, 0, tileSize, canvasSize],
+    ],
+    [
+        [0, 0, tileSize, canvasSize],
+        [secondPosition, 0, tileSize, tileSize],
+        [secondPosition, secondPosition, tileSize, tileSize],
+    ],
+    [
+        [0, 0, tileSize, tileSize],
+        [secondPosition, 0, tileSize, tileSize],
+        [0, secondPosition, tileSize, tileSize],
+        [secondPosition, secondPosition, tileSize, tileSize],
+    ],
+];
 
 /**
  * Retain empty series.
@@ -157,29 +140,25 @@ async function loadGameCover(
     seriesId: number,
     root: string,
 ): Promise<Buffer> {
-    let source: string | undefined;
+    const coverId = game.coverId ?? '';
+    const context = `Cannot load cover for series ${seriesId}, game ${game.id}: `;
+
+    if (!/^[A-Za-z0-9_-]+$/.test(coverId)) {
+        throw new Error(`${context}Invalid cover identifier: ${coverId || 'missing'}`);
+    }
+
+    const source = resolve(
+        root,
+        'public',
+        COVER_PATHS.games.slice(1),
+        coverId,
+        'cover.webp',
+    );
 
     try {
-        const coverId = game.coverId ?? '';
-        if (!/^[A-Za-z0-9_-]+$/.test(coverId)) {
-            throw new Error(`Invalid cover identifier: ${coverId || 'missing'}`);
-        }
-
-        source = resolve(
-            root,
-            'public',
-            COVER_PATHS.games.slice(1),
-            coverId,
-            'cover.webp',
-        );
         return await sharp(await readFile(source)).png().toBuffer();
     } catch (cause) {
-        const details = source ?? String((cause as Error)?.message ?? cause);
-
-        throw new Error(
-            `Cannot load cover for series ${seriesId}, game ${game.id}: ${details}`,
-            { cause },
-        );
+        throw new Error(`${context}${source}`, { cause });
     }
 }
 
