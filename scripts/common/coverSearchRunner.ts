@@ -21,34 +21,25 @@ export interface CoverSearchItem {
 type CoverSearchStatus = 'saved' | 'existing' | 'notFound';
 
 export async function syncCoversBySearch(items: CoverSearchItem[], outputRoot: string): Promise<void> {
-    const counts = new Map<CoverSearchStatus, number>([
-        ['saved', 0],
-        ['existing', 0],
-        ['notFound', 0],
-    ]);
-    const failures: string[] = [];
-
-    try {
-        for (const item of items) {
-            try {
-                const status = await processCoverItem(item, outputRoot);
-                counts.set(status, (counts.get(status) ?? 0) + 1);
-            } catch (error: unknown) {
-                failures.push(`- [${item.id}] ${item.label}: ${String((error as Error)?.message ?? error)}`);
-            }
+    const results = await Promise.allSettled(items.map(item => processCoverItem(item, outputRoot)));
+    const counts = new Map<CoverSearchStatus, number>();
+    const failures = results.flatMap((result, index) => {
+        if (result.status === 'rejected') {
+            return `- [${items[index].id}] ${items[index].label}: ${String(result.reason)}`;
         }
-    } finally {
-        await closeBrowser().finally(() => {
-            console.log([
-                `Cover search completed: ${items.length} items`,
-                `Saved: ${counts.get('saved')}`,
-                `Already present: ${counts.get('existing')}`,
-                `Not found: ${counts.get('notFound')}`,
-                `Failed: ${failures.length}`,
-                ...failures,
-            ].join('\n'));
-        });
-    }
+
+        counts.set(result.value, (counts.get(result.value) ?? 0) + 1);
+        return [];
+    });
+
+    await closeBrowser().finally(() => console.log([
+            `Cover search completed: ${items.length} items`,
+            `Saved: ${counts.get('saved') ?? 0}`,
+            `Already present: ${counts.get('existing') ?? 0}`,
+            `Not found: ${counts.get('notFound') ?? 0}`,
+            `Failed: ${failures.length}`,
+            ...failures,
+    ].join('\n')));
 }
 
 async function processCoverItem(item: CoverSearchItem, outputRoot: string): Promise<CoverSearchStatus> {
