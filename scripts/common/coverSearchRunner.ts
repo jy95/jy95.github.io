@@ -27,11 +27,12 @@ export async function syncCoversBySearch(items: CoverSearchItem[], outputRoot: s
     try {
         for (const item of items) {
             const result = await processCoverItemSafely(item, outputRoot);
-            if (result.status) {
+            if ('status' in result) {
                 counts.set(result.status, (counts.get(result.status) ?? 0) + 1);
-            } else {
-                failures.push(`- [${item.id}] ${item.label}: ${result.error}`);
+                continue;
             }
+
+            failures.push(`- [${item.id}] ${item.label}: ${result.error}`);
         }
     } finally {
         await closeBrowser().finally(() => printSummary(items.length, counts, failures));
