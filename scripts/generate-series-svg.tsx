@@ -242,7 +242,7 @@ function isRejected(
 function reportSeriesResults(results: PromiseSettledResult<void>[]): void {
     const failures = results
         .filter(isRejected)
-        .map(({ reason }) => getErrorMessage(reason));
+        .map(({ reason }) => String((reason as Error)?.message ?? reason));
 
     console.log([
         `Series covers: ${results.length - failures.length} generated, ${failures.length} failed.`,
