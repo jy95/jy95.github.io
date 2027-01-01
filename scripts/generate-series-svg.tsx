@@ -110,20 +110,17 @@ export function generateSeriesSvg(
     const covers = sources.slice(0, maximumCovers);
     const slots = imageLayouts[covers.length] ?? [];
     const images = slots.map(([x, y, width, height], index) => {
-        const source = covers[index];
+        const source = covers[index]?.toString('base64') ?? '';
 
-        return source
-            ? `<image x="${x}" y="${y}" width="${width}" height="${height}" href="data:image/png;base64,${source.toString('base64')}" preserveAspectRatio="xMidYMid slice"/>`
-            : '';
+        return `<image x="${x}" y="${y}" width="${width}" height="${height}" href="data:image/png;base64,${source}" preserveAspectRatio="xMidYMid slice"/>`;
     });
 
-    const title = name.replace(/[&<>"']/g, character => ({
-        '&': '&amp;',
-        '<': '&lt;',
-        '>': '&gt;',
-        '"': '&quot;',
-        "'": '&apos;',
-    })[character] ?? character);
+    const title = name
+        .replaceAll('&', '&amp;')
+        .replaceAll('<', '&lt;')
+        .replaceAll('>', '&gt;')
+        .replaceAll('"', '&quot;')
+        .replaceAll("'", '&apos;');
 
     return [
         `<svg xmlns="http://www.w3.org/2000/svg" width="${canvasSize}" height="${canvasSize}" viewBox="0 0 ${canvasSize} ${canvasSize}">`,
