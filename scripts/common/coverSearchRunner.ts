@@ -26,13 +26,10 @@ export async function syncCoversBySearch(items: CoverSearchItem[], outputRoot: s
 
     try {
         for (const item of items) {
-            const result = await processCoverItemSafely(item, outputRoot);
-            if ('status' in result) {
-                counts.set(result.status, (counts.get(result.status) ?? 0) + 1);
-                continue;
+            const status = await processCoverItemSafely(item, outputRoot, failures);
+            if (status) {
+                counts.set(status, (counts.get(status) ?? 0) + 1);
             }
-
-            failures.push(`- [${item.id}] ${item.label}: ${result.error}`);
         }
     } finally {
         await closeBrowser().finally(() => printSummary(items.length, counts, failures));
@@ -42,11 +39,12 @@ export async function syncCoversBySearch(items: CoverSearchItem[], outputRoot: s
 async function processCoverItemSafely(
     item: CoverSearchItem,
     outputRoot: string,
-): Promise<{ status: CoverSearchStatus } | { error: string }> {
+    failures: string[],
+): Promise<CoverSearchStatus | undefined> {
     try {
-        return { status: await processCoverItem(item, outputRoot) };
+        return await processCoverItem(item, outputRoot);
     } catch (error: unknown) {
-        return { error: String(error) };
+        failures.push(`- [${item.id}] ${item.label}: ${String(error)}`);
     }
 }
 
