@@ -30,7 +30,9 @@ export async function syncCoversBySearch(items: CoverSearchItem[], outputRoot: s
             await recordItemResult(item, outputRoot, counts, failures);
         }
     } finally {
-        await closeBrowserAndLogSummary(() => logSummary(items.length, counts, failures));
+        await closeBrowserAndLogSummary(() => {
+            logSummary(items.length, counts, failures);
+        });
     }
 }
 
@@ -42,9 +44,23 @@ async function recordItemResult(
 ): Promise<void> {
     try {
         const status = await processItem(item, outputRoot);
-        counts[status]++;
+        incrementCount(counts, status);
     } catch (error: unknown) {
         failures.push(`- [${item.id}] ${item.label}: ${getErrorMessage(error)}`);
+    }
+}
+
+function incrementCount(counts: ItemCounts, status: ItemStatus): void {
+    switch (status) {
+        case 'saved':
+            counts.saved++;
+            break;
+        case 'existing':
+            counts.existing++;
+            break;
+        case 'not-found':
+            counts['not-found']++;
+            break;
     }
 }
 
@@ -119,7 +135,7 @@ async function downloadAndConvertCover(url: string, targetDir: string): Promise<
 }
 
 function removeTemporaryFile(filePath: string): Promise<void> {
-    return unlink(filePath).catch(() => {});
+    return unlink(filePath).catch(() => undefined);
 }
 
 function getErrorMessage(error: unknown): string {
