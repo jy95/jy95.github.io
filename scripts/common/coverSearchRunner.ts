@@ -51,7 +51,7 @@ async function processCoverItem(item: CoverSearchItem, outputRoot: string): Prom
     const itemDir = path.join(outputRoot, String(item.id));
     await mkdir(itemDir, { recursive: true });
 
-const COVER_FILE_PATTERN = /^cover\.(?:webp|png|jpe?g|gif|avif|bmp|svg)$/i;
+    if ((await readdir(itemDir)).some(file => COVER_FILE_PATTERN.test(file))) {
         return 'existing';
     }
 
