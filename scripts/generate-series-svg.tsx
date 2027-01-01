@@ -25,12 +25,12 @@ export interface SeriesCover extends SeriesRow {
     games: SeriesCoverGame[];
 }
 
-interface ImageSlot {
-    x: number;
-    y: number;
-    width: number;
-    height: number;
-}
+type ImageSlot = readonly [
+    x: number,
+    y: number,
+    width: number,
+    height: number,
+];
 
 const repositoryRoot = resolve(
     dirname(fileURLToPath(import.meta.url)),
@@ -42,43 +42,26 @@ const tileSize = 150;
 const secondPosition = 160;
 const maximumCovers = 4;
 
-/** Every supported cover count maps directly to its SVG image positions. */
-const imageSlots = new Map<number, ImageSlot[]>([
-    [0, []],
-    [1, [
-        { x: 0, y: 0, width: canvasSize, height: canvasSize },
-    ]],
-    [2, [
-        { x: 0, y: 0, width: tileSize, height: canvasSize },
-        {
-            x: secondPosition,
-            y: 0,
-            width: tileSize,
-            height: canvasSize,
-        },
-    ]],
-    [3, [
-        { x: 0, y: 0, width: tileSize, height: canvasSize },
-        { x: secondPosition, y: 0, width: tileSize, height: tileSize },
-        {
-            x: secondPosition,
-            y: secondPosition,
-            width: tileSize,
-            height: tileSize,
-        },
-    ]],
-    [4, [
-        { x: 0, y: 0, width: tileSize, height: tileSize },
-        { x: secondPosition, y: 0, width: tileSize, height: tileSize },
-        { x: 0, y: secondPosition, width: tileSize, height: tileSize },
-        {
-            x: secondPosition,
-            y: secondPosition,
-            width: tileSize,
-            height: tileSize,
-        },
-    ]],
-]);
+/** SVG positions for zero to four covers, indexed by cover count. */
+const imageLayouts: ImageSlot[][] = [
+    [],
+    [[0, 0, canvasSize, canvasSize]],
+    [
+        [0, 0, tileSize, canvasSize],
+        [secondPosition, 0, tileSize, canvasSize],
+    ],
+    [
+        [0, 0, tileSize, canvasSize],
+        [secondPosition, 0, tileSize, tileSize],
+        [secondPosition, secondPosition, tileSize, tileSize],
+    ],
+    [
+        [0, 0, tileSize, tileSize],
+        [secondPosition, 0, tileSize, tileSize],
+        [0, secondPosition, tileSize, tileSize],
+        [secondPosition, secondPosition, tileSize, tileSize],
+    ],
+];
 
 /**
  * Retain empty series.
@@ -125,23 +108,23 @@ export function generateSeriesSvg(
     name: string,
     sources: readonly Buffer[],
 ): string {
-    const covers = sources.slice(0, maximumCovers);
-    const slots = imageSlots.get(covers.length) ?? [];
-    const slotIterator = slots.values();
-    const images = covers.map(source => {
-        const slot = slotIterator.next().value;
-        if (!slot) {
-            throw new Error('Missing SVG slot for cover');
+    const slots = imageLayouts[Math.min(sources.length, maximumCovers)] ?? [];
+    const covers = sources[Symbol.iterator]();
+    const images = slots.map(([x, y, width, height], index) => {
+        const cover = covers.next().value;
+
+        if (!cover) {
+            return null;
         }
 
         return (
             <image
-                key={`${slot.x}-${slot.y}`}
-                x={slot.x}
-                y={slot.y}
-                width={slot.width}
-                height={slot.height}
-                href={`data:image/png;base64,${source.toString('base64')}`}
+                key={index}
+                x={x}
+                y={y}
+                width={width}
+                height={height}
+                href={`data:image/png;base64,${cover.toString('base64')}`}
                 preserveAspectRatio="xMidYMid slice"
             />
         );
@@ -162,13 +145,16 @@ export function generateSeriesSvg(
 
 function getGameCoverPath(
     game: SeriesCoverGame,
+    seriesId: number,
     root: string,
 ): string {
     const coverId = game.coverId ?? '';
 
     if (!/^[A-Za-z0-9_-]+$/.test(coverId)) {
+        const cause = new Error(`Invalid cover identifier: ${coverId || 'missing'}`);
         throw new Error(
-            `Invalid cover identifier for game ${game.id}: ${coverId || 'missing'}`,
+            `Cannot load cover for series ${seriesId}, game ${game.id}: ${cause.message}`,
+            { cause },
         );
     }
 
@@ -186,18 +172,13 @@ async function loadGameCover(
     seriesId: number,
     root: string,
 ): Promise<Buffer> {
-    let source: string | undefined;
+    const source = getGameCoverPath(game, seriesId, root);
 
     try {
-        source = getGameCoverPath(game, root);
         return await sharp(await readFile(source)).png().toBuffer();
     } catch (cause) {
-        const details = source ?? (
-            cause instanceof Error ? cause.message : String(cause)
-        );
-
         throw new Error(
-            `Cannot load cover for series ${seriesId}, game ${game.id}: ${details}`,
+            `Cannot load cover for series ${seriesId}, game ${game.id}: ${source}`,
             { cause },
         );
     }
@@ -214,7 +195,7 @@ export function embedSeriesCovers(
     );
 }
 
-function getSeriesOutputPath(serie: SeriesCover, root: string): string {
+function getSeriesCoverPath(serie: SeriesCover, root: string): string {
     if (!Number.isSafeInteger(serie.id) || serie.id <= 0) {
         throw new Error(`Invalid series ID: ${serie.id}`);
     }
@@ -232,7 +213,7 @@ export async function writeSeriesCover(
     serie: SeriesCover,
     root = repositoryRoot,
 ): Promise<void> {
-    const outputPath = getSeriesOutputPath(serie, root);
+    const outputPath = getSeriesCoverPath(serie, root);
     const sources = await embedSeriesCovers(serie, root);
     const svg = generateSeriesSvg(serie.name, sources);
 
@@ -253,13 +234,28 @@ export async function generateSeriesCovers() {
     return Promise.allSettled(series.map(serie => writeSeriesCover(serie)));
 }
 
+function reportSeriesResults(results: PromiseSettledResult<void>[]): void {
+    const failures = results.flatMap(result =>
+        result.status === 'rejected'
+            ? [String((result.reason as Error)?.message ?? result.reason)]
+            : [],
+    );
+
+    console.log([
+        `Series covers: ${results.length - failures.length} generated, ${failures.length} failed.`,
+        ...failures,
+    ].join('\n'));
+
+    process.exitCode = Number(failures.length > 0);
+}
+
 // Importing this module does not open the database or generate files.
 if (
     process.argv[1] &&
     import.meta.url === pathToFileURL(resolve(process.argv[1])).href
 ) {
-    generateSeriesCovers().catch((error: unknown) => {
-        console.error(error);
+    generateSeriesCovers().then(reportSeriesResults, error => {
+        console.error(String((error as Error)?.message ?? error));
         process.exitCode = 1;
     });
 }

@@ -314,7 +314,11 @@ describe('cover loading', () => {
     });
 
     it('adds context when a source file is not a valid image', async () => {
-        vi.mocked(readFile).mockResolvedValue(Buffer.from('not an image'));
+        vi.mocked(readFile).mockImplementation(async filePath =>
+            String(filePath) === resolve('/repository/public/covers/playlist/cover.webp')
+                ? Buffer.from('not an image')
+                : sourceWebp,
+        );
 
         await expect(embedSeriesCovers(serie, '/repository'))
             .rejects.toThrow('Cannot load cover for series 12, game 3:');

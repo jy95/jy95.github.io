@@ -1,21 +1,17 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 
-const { existsSyncMock, mkdirSyncMock, readdirSyncMock, renameSyncMock, unlinkSyncMock } = vi.hoisted(() => ({
-    existsSyncMock: vi.fn(),
-    mkdirSyncMock: vi.fn(),
-    readdirSyncMock: vi.fn(),
-    renameSyncMock: vi.fn(),
-    unlinkSyncMock: vi.fn(),
+const { readdirMock, mkdirMock, renameMock, unlinkMock } = vi.hoisted(() => ({
+    readdirMock: vi.fn(),
+    mkdirMock: vi.fn(),
+    renameMock: vi.fn(),
+    unlinkMock: vi.fn(),
 }));
 
-vi.mock('node:fs', () => ({
-    default: {
-        existsSync: existsSyncMock,
-        mkdirSync: mkdirSyncMock,
-        readdirSync: readdirSyncMock,
-        renameSync: renameSyncMock,
-        unlinkSync: unlinkSyncMock,
-    },
+vi.mock('node:fs/promises', () => ({
+    readdir: readdirMock,
+    mkdir: mkdirMock,
+    rename: renameMock,
+    unlink: unlinkMock,
 }));
 
 const { imageSearchMock, closeBrowserMock } = vi.hoisted(() => ({
@@ -23,6 +19,12 @@ const { imageSearchMock, closeBrowserMock } = vi.hoisted(() => ({
     closeBrowserMock: vi.fn().mockResolvedValue(undefined),
 }));
 vi.mock('imgsearch-api', () => ({ imageSearch: imageSearchMock, closeBrowser: closeBrowserMock }));
+
+const { sleepMock, randomDelayMock } = vi.hoisted(() => ({
+    sleepMock: vi.fn().mockResolvedValue(undefined),
+    randomDelayMock: vi.fn().mockReturnValue(1500),
+}));
+vi.mock('./delay', () => ({ sleep: sleepMock, randomDelay: randomDelayMock }));
 
 const { downloadImageBufferMock } = vi.hoisted(() => ({ downloadImageBufferMock: vi.fn() }));
 vi.mock('./imageDownload', () => ({ downloadImageBuffer: downloadImageBufferMock }));
@@ -32,20 +34,20 @@ vi.mock('./imageConvert', () => ({ convertBufferToWebp: convertBufferToWebpMock 
 
 const { syncCoversBySearch } = await import('./coverSearchRunner');
 
-const baseOptions = { outputRoot: '/pub/backlogcovers', delayRangeMs: [0, 0] as [number, number] };
+const item = { id: 1, label: 'Game A', searchQuery: 'Game A box art' };
 
-/**
- * Unit test suite for `syncCoversBySearch`.
- * Tests image search queries, skipping existing files, image processing,
- * error handling, temporary file cleanup, delay ranges, and browser cleanup.
- */
+const runSearch = (items: Parameters<typeof syncCoversBySearch>[0]) =>
+    syncCoversBySearch(items, '/pub/backlogcovers');
+
 describe('syncCoversBySearch', () => {
     beforeEach(() => {
         vi.clearAllMocks();
-        existsSyncMock.mockReturnValue(false);
-        readdirSyncMock.mockReturnValue([]);
+        readdirMock.mockResolvedValue([]);
+        mkdirMock.mockResolvedValue(undefined);
+        renameMock.mockResolvedValue(undefined);
+        unlinkMock.mockResolvedValue(undefined);
         imageSearchMock.mockResolvedValue([]);
-        downloadImageBufferMock.mockResolvedValue({ buffer: Buffer.from('x'), contentType: 'image/jpeg' });
+        downloadImageBufferMock.mockResolvedValue({ buffer: Buffer.from('image') });
         convertBufferToWebpMock.mockResolvedValue(undefined);
         vi.spyOn(console, 'log').mockImplementation(() => {});
         vi.spyOn(console, 'error').mockImplementation(() => {});
@@ -53,177 +55,141 @@ describe('syncCoversBySearch', () => {
 
     afterEach(() => vi.restoreAllMocks());
 
-    /**
-     * Verifies that items with existing `cover.*` files in their target directory are bypassed without triggering a search.
-     */
-    it('skips an item whose directory already has a cover.* file', async () => {
-        existsSyncMock.mockReturnValue(true);
-        readdirSyncMock.mockReturnValue(['cover.png']);
+    it('skips an item that already has a cover', async () => {
+        readdirMock.mockResolvedValue(['cover.png']);
 
-        await syncCoversBySearch([{ id: 1, label: 'Game A', searchQuery: 'Game A box art' }], baseOptions);
+        await runSearch([item]);
 
         expect(imageSearchMock).not.toHaveBeenCalled();
+        expect(mkdirMock).toHaveBeenCalledWith('/pub/backlogcovers/1', { recursive: true });
     });
 
     it('searches again when only an unfinished cover file exists', async () => {
-        existsSyncMock.mockReturnValue(true);
-        readdirSyncMock.mockReturnValue(['cover.webp.tmp']);
+        readdirMock.mockResolvedValue(['cover.webp.tmp']);
 
-        await syncCoversBySearch([{ id: 1, label: 'Game A', searchQuery: 'Game A box art' }], baseOptions);
+        await runSearch([item]);
 
-        expect(imageSearchMock).toHaveBeenCalledWith('Game A box art', { engines: ['bing', 'ddg'], n: 5 });
+        expect(imageSearchMock).toHaveBeenCalledWith(item.searchQuery, {
+            engines: ['bing', 'ddg'],
+            n: 5,
+        });
     });
 
-    /**
-     * Verifies that `imageSearch` is called with the requested query and default search engines and result count.
-     */
-    it('searches with the given query and default engines/result count', async () => {
-        imageSearchMock.mockResolvedValue(['https://example.com/a.jpg']);
+    it('searches when the item directory does not exist yet', async () => {
+        await runSearch([item]);
 
-        await syncCoversBySearch([{ id: 1, label: 'Game A', searchQuery: 'Game A PC box art' }], baseOptions);
-
-        expect(imageSearchMock).toHaveBeenCalledWith('Game A PC box art', { engines: ['bing', 'ddg'], n: 5 });
+        expect(mkdirMock).toHaveBeenCalledWith('/pub/backlogcovers/1', { recursive: true });
+        expect(readdirMock).toHaveBeenCalledWith('/pub/backlogcovers/1');
+        expect(imageSearchMock).toHaveBeenCalledWith(item.searchQuery, {
+            engines: ['bing', 'ddg'],
+            n: 5,
+        });
     });
 
-    /**
-     * Verifies that the top search result image is downloaded, converted to `.webp`, and saved via a temporary `.tmp` path.
-     */
-    it('downloads the first search result and converts it to cover.webp, regardless of source content-type', async () => {
-        imageSearchMock.mockResolvedValue(['https://example.com/a.jpg', 'https://example.com/b.jpg']);
-        downloadImageBufferMock.mockResolvedValue({ buffer: Buffer.from('x'), contentType: 'image/gif' });
+    it('downloads the first result and saves it as WebP', async () => {
+        imageSearchMock.mockResolvedValue(['https://example.com/first.jpg', 'https://example.com/second.jpg']);
 
-        await syncCoversBySearch([{ id: 42, label: 'Game A', searchQuery: 'q' }], baseOptions);
+        await runSearch([{ ...item, id: 42 }]);
 
-        expect(downloadImageBufferMock).toHaveBeenCalledWith('https://example.com/a.jpg');
+        expect(downloadImageBufferMock).toHaveBeenCalledWith('https://example.com/first.jpg');
         expect(convertBufferToWebpMock).toHaveBeenCalledWith(
             expect.any(Buffer),
-            expect.stringContaining('cover.webp.tmp')
+            expect.stringContaining('42/cover.webp.tmp')
         );
-        expect(renameSyncMock).toHaveBeenCalledWith(
-            expect.stringContaining('cover.webp.tmp'),
+        expect(renameMock).toHaveBeenCalledWith(
+            expect.stringContaining('42/cover.webp.tmp'),
             expect.stringContaining('42/cover.webp')
         );
+        expect(unlinkMock).not.toHaveBeenCalled();
     });
 
-    /**
-     * Verifies that the item's target subdirectory is recursively created when missing.
-     */
-    it('creates the item directory when it does not exist yet', async () => {
-        imageSearchMock.mockResolvedValue(['https://example.com/a.jpg']);
-        existsSyncMock.mockReturnValue(false);
-
-        await syncCoversBySearch([{ id: 7, label: 'Game A', searchQuery: 'q' }], baseOptions);
-
-        expect(mkdirSyncMock).toHaveBeenCalledWith(expect.stringContaining('7'), { recursive: true });
-    });
-
-    /**
-     * Verifies that when no search results are returned, a warning is logged and no download attempt is made.
-     */
-    it('logs a warning and does not download when no image result is found', async () => {
-        imageSearchMock.mockResolvedValue([]);
-
-        await syncCoversBySearch([{ id: 1, label: 'Game A', searchQuery: 'q' }], baseOptions);
+    it('includes items without a search result in the final summary', async () => {
+        await runSearch([item]);
 
         expect(downloadImageBufferMock).not.toHaveBeenCalled();
-        expect(console.log).toHaveBeenCalledWith(expect.stringContaining('No image found'));
+        expect(console.log).toHaveBeenCalledWith(expect.stringContaining('Not found: 1'));
     });
 
-    /**
-     * Verifies that search errors on individual items are caught, logged, and do not interrupt the processing of subsequent items.
-     */
-    it('logs an error and continues when the search itself throws', async () => {
+    it('continues with the next item when image search fails', async () => {
         imageSearchMock.mockRejectedValueOnce(new Error('search failed'));
 
-        await syncCoversBySearch(
-            [
-                { id: 1, label: 'Game A', searchQuery: 'q1' },
-                { id: 2, label: 'Game B', searchQuery: 'q2' },
-            ],
-            baseOptions
-        );
+        await runSearch([item, { ...item, id: 2 }]);
 
-        expect(console.error).toHaveBeenCalledWith(expect.stringContaining('Search error'));
-        // The second item is still processed despite the first one failing.
+        expect(console.log).toHaveBeenCalledWith(expect.stringContaining('Failed: 1'));
         expect(imageSearchMock).toHaveBeenCalledTimes(2);
     });
 
-    /**
-     * Verifies that temporary files are deleted if an error occurs during image download or processing.
-     */
-    it('cleans up the temporary file and logs download failures', async () => {
-        imageSearchMock.mockResolvedValue(['https://example.com/a.jpg']);
+    it('waits for the default delay between items that need a search', async () => {
+        await runSearch([item]);
+
+        expect(randomDelayMock).toHaveBeenCalledWith(1000, 2000);
+        expect(sleepMock).toHaveBeenCalledWith(1500);
+    });
+
+    it('does not overwrite a cover when its directory cannot be read', async () => {
+        readdirMock.mockRejectedValue(new Error('permission denied'));
+
+        await runSearch([item]);
+
+        expect(imageSearchMock).not.toHaveBeenCalled();
+        expect(downloadImageBufferMock).not.toHaveBeenCalled();
+        expect(console.log).toHaveBeenCalledWith(expect.stringContaining('Failed: 1'));
+        expect(closeBrowserMock).toHaveBeenCalledOnce();
+    });
+
+    it('reports download errors and removes the temporary file', async () => {
+        imageSearchMock.mockResolvedValue(['https://example.com/cover.jpg']);
         downloadImageBufferMock.mockRejectedValue(new Error('network down'));
-        existsSyncMock.mockImplementation((path: string) => path.toString().endsWith('.tmp'));
 
-        await syncCoversBySearch([{ id: 1, label: 'Game A', searchQuery: 'q' }], baseOptions);
+        await runSearch([item]);
 
-        expect(unlinkSyncMock).toHaveBeenCalledWith(expect.stringContaining('.tmp'));
-        expect(console.error).toHaveBeenCalledWith('      ❌ Download error: network down');
+        expect(unlinkMock).toHaveBeenCalledWith(expect.stringContaining('.tmp'));
+        expect(console.log).toHaveBeenCalledWith(expect.stringContaining('Failed: 1'));
     });
 
-    /**
-     * Verifies that a timout triggers a specific error message in console output.
-     */
-    it('logs timeout errors using their original message', async () => {
-        imageSearchMock.mockResolvedValue(['https://example.com/a.jpg']);
+    it('ignores a missing temporary file during cleanup', async () => {
+        imageSearchMock.mockResolvedValue(['https://example.com/cover.jpg']);
+        downloadImageBufferMock.mockRejectedValue(new Error('network down'));
+        unlinkMock.mockRejectedValueOnce(new Error('file not found'));
 
-        const error = new Error('Request timed out');
-        error.name = 'TimeoutError';
-        downloadImageBufferMock.mockRejectedValue(error);
+        await expect(runSearch([item])).resolves.toBeUndefined();
 
-        await syncCoversBySearch([{ id: 1, label: 'Game A', searchQuery: 'q' }], baseOptions);
-
-        expect(console.error).toHaveBeenCalledWith('      ❌ Download error: Request timed out');
+        expect(console.log).toHaveBeenCalledWith(expect.stringContaining('network down'));
     });
 
-    /**
-     * Verifies that the delay between item iterations falls within the range specified by `delayRangeMs`.
-     */
-    it('waits a delay within the configured range between items', async () => {
-        const setTimeoutSpy = vi.spyOn(global, 'setTimeout');
-        await syncCoversBySearch(
-            [{ id: 1, label: 'A', searchQuery: 'a' }],
-            { ...baseOptions, delayRangeMs: [1000, 2000] }
-        );
+    it('keeps the original download failure when temporary file cleanup fails', async () => {
+        imageSearchMock.mockResolvedValue(['https://example.com/cover.jpg']);
+        downloadImageBufferMock.mockRejectedValue(new Error('network down'));
+        unlinkMock.mockRejectedValueOnce(new Error('permission denied'));
 
-        const delay = setTimeoutSpy.mock.calls[0][1] as number;
-        expect(delay).toBeGreaterThanOrEqual(1000);
-        expect(delay).toBeLessThanOrEqual(2000);
-        setTimeoutSpy.mockRestore();
-    });
+        await runSearch([item]);
 
-    /**
-     * Verifies that user-defined `searchEngines` and `resultsPerSearch` options are forwarded to `imageSearch`.
-     */
-    it('respects custom search engines and result count', async () => {
-        await syncCoversBySearch(
-            [{ id: 1, label: 'A', searchQuery: 'a' }],
-            { ...baseOptions, searchEngines: ['google'], resultsPerSearch: 3 }
-        );
-        expect(imageSearchMock).toHaveBeenCalledWith('a', { engines: ['google'], n: 3 });
-    });
-
-    /**
-     * Verifies that `closeBrowser` is always called in the `finally` block even if an exception occurs.
-     */
-    it('always closes the imgsearch browser, even if an item throws', async () => {
-        imageSearchMock.mockRejectedValueOnce(new Error('boom'));
-        await syncCoversBySearch([{ id: 1, label: 'A', searchQuery: 'a' }], baseOptions);
-        expect(closeBrowserMock).toHaveBeenCalledTimes(1);
+        expect(console.log).toHaveBeenCalledWith(expect.stringContaining('network down'));
     });
 
     it('cleans up the temporary file when conversion fails', async () => {
-        imageSearchMock.mockResolvedValue(['https://example.com/a.jpg']);
-        downloadImageBufferMock.mockResolvedValue({ buffer: Buffer.from('x') });
+        imageSearchMock.mockResolvedValue(['https://example.com/cover.jpg']);
         convertBufferToWebpMock.mockRejectedValue(new Error('conversion failed'));
 
-        existsSyncMock.mockImplementation((path: string) => path.toString().endsWith('.tmp'));
+        await runSearch([item]);
 
-        await syncCoversBySearch([{ id: 1, label: 'Game A', searchQuery: 'q' }], baseOptions);
+        expect(unlinkMock).toHaveBeenCalledWith(expect.stringContaining('.tmp'));
+        expect(renameMock).not.toHaveBeenCalled();
+        expect(console.log).toHaveBeenCalledWith(expect.stringContaining('Failed: 1'));
+    });
 
-        expect(unlinkSyncMock).toHaveBeenCalledWith(expect.stringContaining('.tmp'));
-        expect(renameSyncMock).not.toHaveBeenCalled();
-        expect(console.error).toHaveBeenCalledWith('      ❌ Download error: conversion failed');
+    it('closes the browser after processing all items', async () => {
+        await runSearch([item]);
+
+        expect(closeBrowserMock).toHaveBeenCalledOnce();
+    });
+
+    it('prints the summary even when closing the browser fails', async () => {
+        closeBrowserMock.mockRejectedValueOnce(new Error('browser close failed'));
+
+        await expect(runSearch([item])).rejects.toThrow('browser close failed');
+
+        expect(console.log).toHaveBeenCalledWith(expect.stringContaining('Cover search completed: 1 items\nSaved: 0'));
+        expect(closeBrowserMock).toHaveBeenCalledOnce();
     });
 });

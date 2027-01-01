@@ -63,7 +63,7 @@ describe('backlog-cover-downloader', () => {
                 { id: 1, label: 'Mario Kart', searchQuery: 'Mario Kart GBA official box art' },
                 { id: 2, label: 'Unknown Platform Game', searchQuery: 'Unknown Platform Game official box art' },
             ],
-            expect.objectContaining({ outputRoot: expect.stringContaining('backlogcovers') })
+            expect.stringContaining('backlogcovers')
         );
     });
 
@@ -84,6 +84,6 @@ describe('backlog-cover-downloader', () => {
     it('passes an empty item list through when backlog.json is an empty array', async () => {
         readFileSyncMock.mockReturnValue('[]');
         await run();
-        expect(syncCoversBySearchMock).toHaveBeenCalledWith([], expect.any(Object));
+        expect(syncCoversBySearchMock).toHaveBeenCalledWith([], expect.stringContaining('backlogcovers'));
     });
 });

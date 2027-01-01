@@ -32,7 +32,7 @@ export function run(): Promise<void> {
                 label: company.name,
                 searchQuery: `${company.name} logo`,
             })),
-            { outputRoot: OUTPUT_ROOT }
+            OUTPUT_ROOT
         );
     });
 }
