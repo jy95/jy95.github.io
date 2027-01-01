@@ -109,8 +109,13 @@ export function generateSeriesSvg(
     sources: readonly Buffer[],
 ): string {
     const slots = imageLayouts[Math.min(sources.length, maximumCovers)] ?? [];
+    const covers = sources[Symbol.iterator]();
     const images = slots.map(([x, y, width, height], index) => {
-        const cover = sources[index];
+        const cover = covers.next().value;
+
+        if (!cover) {
+            return null;
+        }
 
         return (
             <image
