@@ -135,30 +135,36 @@ export function generateSeriesSvg(
     );
 }
 
-async function loadGameCover(
-    game: SeriesCoverGame,
-    seriesId: number,
-    root: string,
-): Promise<Buffer> {
+function getGameCoverPath(game: SeriesCoverGame, root: string): string {
     const coverId = game.coverId ?? '';
-    const context = `Cannot load cover for series ${seriesId}, game ${game.id}: `;
 
     if (!/^[A-Za-z0-9_-]+$/.test(coverId)) {
-        throw new Error(`${context}Invalid cover identifier: ${coverId || 'missing'}`);
+        throw new Error(`Invalid cover identifier: ${coverId || 'missing'}`);
     }
 
-    const source = resolve(
+    return resolve(
         root,
         'public',
         COVER_PATHS.games.slice(1),
         coverId,
         'cover.webp',
     );
+}
+
+async function loadGameCover(
+    game: SeriesCoverGame,
+    seriesId: number,
+    root: string,
+): Promise<Buffer> {
+    const source = getGameCoverPath(game, root);
 
     try {
         return await sharp(await readFile(source)).png().toBuffer();
     } catch (cause) {
-        throw new Error(`${context}${source}`, { cause });
+        throw new Error(
+            `Cannot load cover for series ${seriesId}, game ${game.id}: ${source}`,
+            { cause },
+        );
     }
 }
 
@@ -173,21 +179,25 @@ export function embedSeriesCovers(
     );
 }
 
-export async function writeSeriesCover(
-    serie: SeriesCover,
-    root = repositoryRoot,
-): Promise<void> {
+function getSeriesCoverPath(serie: SeriesCover, root: string): string {
     if (!Number.isSafeInteger(serie.id) || serie.id <= 0) {
         throw new Error(`Invalid series ID: ${serie.id}`);
     }
 
-    const outputPath = resolve(
+    return resolve(
         root,
         'public',
         'seriescovers',
         String(serie.id),
         'cover.webp',
     );
+}
+
+export async function writeSeriesCover(
+    serie: SeriesCover,
+    root = repositoryRoot,
+): Promise<void> {
+    const outputPath = getSeriesCoverPath(serie, root);
     const sources = await embedSeriesCovers(serie, root);
     const svg = generateSeriesSvg(serie.name, sources);
 
