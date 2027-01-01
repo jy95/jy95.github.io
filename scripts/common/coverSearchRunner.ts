@@ -28,7 +28,11 @@ export async function syncCoversBySearch(items: CoverSearchItem[], outputRoot: s
         for (const item of items) {
             try {
                 const status = await processCoverItem(item, outputRoot);
-                counts[status]++;
+                switch (status) {
+                    case 'saved': counts.saved++; break;
+                    case 'existing': counts.existing++; break;
+                    case 'notFound': counts.notFound++; break;
+                }
             } catch (error: unknown) {
                 failures.push(`- [${item.id}] ${item.label}: ${String((error as Error)?.message ?? error)}`);
             }
