@@ -24,20 +24,21 @@ export async function syncCoversBySearch(items: CoverSearchItem[], outputRoot: s
     const counts = new Map<CoverSearchStatus, number>();
     const failures: string[] = [];
 
-    try {
-        for (const item of items) {
-            try {
-                const status = await processCoverItem(item, outputRoot);
-                counts.set(status, (counts.get(status) ?? 0) + 1);
-            } catch (error: unknown) {
-                failures.push(`- [${item.id}] ${item.label}: ${String(error)}`);
-            }
-        }
-    } finally {
-        await closeBrowser().finally(() => {
-            printSummary(items.length, counts, failures);
-        });
+    for (const item of items) {
+        await processCoverItem(item, outputRoot)
+            .then(
+                (status) => {
+                    counts.set(status, (counts.get(status) ?? 0) + 1);
+                },
+                (error : unknown) => {
+                    failures.push(`- [${item.id}] ${item.label}: ${String(error)}`);
+                }
+            )
     }
+
+    await closeBrowser().finally(() => {
+        printSummary(items.length, counts, failures);
+    }); 
 }
 
 function printSummary(
